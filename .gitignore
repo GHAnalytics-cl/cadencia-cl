@@ -1,0 +1,18 @@
+# Datos crudos y corpus de medios (no redistribuir textos con copyright)
+datos/crudo/
+datos/limpio/
+datos/sft/
+datos/dpo/
+datos/eval/generaciones/
+
+# Pesos de modelos y checkpoints locales
+modelos/
+corridas/
+
+# Python / uv / OS
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
