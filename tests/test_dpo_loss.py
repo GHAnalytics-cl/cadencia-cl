@@ -126,6 +126,8 @@ def test_cli_sft_fusion_precalculo_dpo_y_fusion(tmp_path):
 
     sft, sp = config("sft", base)
     run("scripts/entrenar_sft.py", "--config", sp)
+    sft_adapter_cfg = json.loads((Path(sft["adapter_path"])/"adapter_config.json").read_text())
+    assert sft_adapter_cfg["optimizer_config"]["adamw"]["bias_correction"] is True
     fuse(base, sft["adapter_path"], ref)
     cfg, cp = config("dpo", ref)
     run("scripts/precomputar_ref_dpo.py", "--config", cp)

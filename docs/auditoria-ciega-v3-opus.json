@@ -1,0 +1,450 @@
+{
+  "casos": [
+    {
+      "id": "ood-columna-01",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 4,
+          "limpieza": 4.5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 4,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 3,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "anécdota inicial no verificable (martes, 21:15)",
+          "paralelismos 'no es X, sino Y' repetidos"
+        ],
+        "B": [
+          "'los micros' (en Chile es 'las micros')",
+          "comparación con Santiago y metáfora 'sinfonía desordenada'",
+          "'Imaginen' cliché",
+          "sobre el largo (~750 palabras)",
+          "propuesta oscila entre municipio y región"
+        ],
+        "C": [
+          "'el micro'",
+          "dato dudoso 'más de cuarenta mil habitantes'",
+          "error de concordancia 'muchos... prefiere'",
+          "clichés ('nave insignia', 'verdad incómoda')",
+          "párrafos-bloque con cadencia monótona"
+        ]
+      },
+      "nota": "A es la única que sostiene una tesis concreta (autoridad regional ligada a permisos de loteo) con prosa limpia y léxico chileno correcto."
+    },
+    {
+      "id": "ood-columna-02",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 4,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 5,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 4,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "título en negrita no pedido",
+          "apertura 'Había una vez'",
+          "neologismo 'gestional'",
+          "'economía sumergida' (no chileno)",
+          "afirmación no sustentada sobre mano de obra 'más competitiva de la región'"
+        ],
+        "B": [
+          "'cultura de la presencia' algo repetida"
+        ],
+        "C": [
+          "título en negrita no pedido",
+          "'cafés de la Providencia'",
+          "cierre moralizante pese a instrucción",
+          "mención forzada a inteligencia artificial"
+        ]
+      },
+      "nota": "B argumenta desde escenas concretas, sin cifras inventadas ni moraleja; A y C rompen formato con título y caen en clichés."
+    },
+    {
+      "id": "ood-columna-04",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 5,
+          "limpieza": 4.5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 2,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 2,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "'zona de sacrificio' algo gastado"
+        ],
+        "B": [
+          "'Valle del Elqui' fuera de Petorca (error geográfico)",
+          "'Camino de los Milagros' inventado",
+          "tono panfletario ('bien más sagrado')",
+          "'minero' como bien"
+        ],
+        "C": [
+          "cultivos erróneos para la zona (manzanos, viñedos; omite paltos)",
+          "foco minero inexistente en Petorca",
+          "hipérbole 'crimen de lesa humanidad'",
+          "'Los quebradas'",
+          "contradicción invierno/invierno en la apertura"
+        ]
+      },
+      "nota": "A sitúa la columna en La Ligua con detalle verosímil (aljibes, paltos), reconoce intereses y toma partido sin panfleto."
+    },
+    {
+      "id": "ood-columna-06",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 2,
+          "fidelidad": 3,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 4,
+          "limpieza": 4.5
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 3,
+          "limpieza": 2.5
+        }
+      },
+      "fallas": {
+        "A": [
+          "título en negrita",
+          "léxico extranjero: 'hipoteca' mal usado, 'gasolina', 'nómina', 'el boleta'",
+          "'Imagina' tuteo",
+          "confunde campamentos con allegamiento"
+        ],
+        "B": [
+          "caso '55 %' de conocido no verificable",
+          "ironía escasa"
+        ],
+        "C": [
+          "título en negrita",
+          "'alquiler', 'bici'",
+          "párrafos de una línea efectistas",
+          "cierre moralizante",
+          "dato inventado 'crece apenas un 2%'"
+        ]
+      },
+      "nota": "B tiene voz y algo de ironía ('estilo de vida joven') con registro chileno limpio; A y C traen títulos, extranjerismos y moraleja."
+    },
+    {
+      "id": "ood-editorial-01",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 4,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 5,
+          "fidelidad": 5,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 3,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "carácter cirílico 'рычаgos' (corrupción)",
+          "'Congreso de la República' (no es la denominación chilena)",
+          "'combustible humano' confuso",
+          "frases de efecto ('prueba de fuego')"
+        ],
+        "B": [
+          "cierre algo largo"
+        ],
+        "C": [
+          "'intendentes' (figura extinta)",
+          "'cortafuegos biológicos y químicos' inventado",
+          "'ejércitos'",
+          "frases de efecto ('amenaza existencial')"
+        ]
+      },
+      "nota": "B respeta largo, posición y exigencia concreta dirigida a ministerios, sin efectismo ni errores factuales."
+    },
+    {
+      "id": "ood-editorial-03",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 4,
+          "limpieza": 3.5
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 5,
+          "fidelidad": 5,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 4,
+          "limpieza": 3.5
+        }
+      },
+      "fallas": {
+        "A": [
+          "fuera de largo (~486 palabras)",
+          "hipérbole 'socava los fundamentos de la democracia'",
+          "cierre con frase de efecto"
+        ],
+        "B": [
+          "'aplicación' repetido"
+        ],
+        "C": [
+          "'pivotar' (anglicismo)",
+          "'burocracia cruel' efectista",
+          "exige a consejos escolares recursos que no administran",
+          "cierre de efecto"
+        ]
+      },
+      "nota": "B es sobrio, dentro de largo y cierra con exigencia concreta al Mineduc; A excede el largo y A/C abusan de frases de efecto."
+    },
+    {
+      "id": "ood-noticia-01",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 3,
+          "limpieza": 2.5
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 5,
+          "limpieza": 4.5
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 1,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "título en negrita",
+          "'Gobierno Regional de la Ñuble'",
+          "'geriátrica' y 'multidisciplinaria' no están en la pauta",
+          "cierre editorializante"
+        ],
+        "B": [
+          "corto (~180 de 300 palabras)",
+          "'descentralizar' agrega interpretación"
+        ],
+        "C": [
+          "cita inventada de vecina 'María Rojas'",
+          "llama 'concejala' a la alcaldesa",
+          "servicios inventados (nutrición, seguimiento médico)",
+          "'sonido de la maquinaria' inventado",
+          "negritas"
+        ]
+      },
+      "nota": "B es la única que no agrega hechos ni formato; C inventa una fuente, falla grave para noticia."
+    },
+    {
+      "id": "ood-noticia-03",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 3,
+          "registro": 4,
+          "fidelidad": 5,
+          "limpieza": 4.5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 2,
+          "limpieza": 2.5
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro": 3,
+          "fidelidad": 2,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "corto (~230 de 350)",
+          "redundancia 'Sanhueza contó...'"
+        ],
+        "B": [
+          "título en negrita",
+          "cita inventada de pescador anónimo",
+          "prosa recargada ('regala su generosidad')"
+        ],
+        "C": [
+          "cita adicional inventada de Sanhueza",
+          "'viento de norte' y Biobío no están en la pauta",
+          "clichés ('rostros curtidos')"
+        ]
+      },
+      "nota": "A conserva todos los datos sin inventar; B y C fabrican citas, inaceptable en crónica con pauta."
+    },
+    {
+      "id": "ood-correo-01",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 5,
+          "cadencia": 5,
+          "registro": 5,
+          "fidelidad": 5,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 5,
+          "limpieza": 3.5
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 4,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [],
+        "B": [
+          "negritas y viñetas no pedidas"
+        ],
+        "C": [
+          "negritas y viñetas",
+          "'solicitenlo' sin tilde y cambia la instrucción (retirar → solicitar)"
+        ]
+      },
+      "nota": "A es un correo natural y completo; B y C sobreformatean un aviso breve y C altera la instrucción."
+    },
+    {
+      "id": "ood-correo-03",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 5,
+          "registro": 5,
+          "fidelidad": 5,
+          "limpieza": 4.5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 5,
+          "limpieza": 4.5
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro": 4,
+          "fidelidad": 4,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "sin línea de asunto"
+        ],
+        "B": [
+          "'regularizar este concepto' y 'agradezco su visto bueno para tratar' torpes"
+        ],
+        "C": [
+          "asunto en negrita",
+          "'se regularizará' convierte expectativa en certeza",
+          "'adeudo' poco usado en Chile"
+        ]
+      },
+      "nota": "A es preciso y fiel; B tiene giros torpes y C sobreafirma la fecha de regularización."
+    }
+  ]
+}

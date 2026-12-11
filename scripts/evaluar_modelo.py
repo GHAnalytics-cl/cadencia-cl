@@ -130,8 +130,30 @@ async def _generar_omlx(
         return list(await asyncio.gather(*(_uno(m) for m in lotes_mensajes)))
 
 
-def verificar_restricciones_ood(texto: str, restricciones: dict[str, Any]) -> dict[str, Any]:
-    res: dict[str, Any] = {"ok_formato": True, "ok_palabras": True, "preservacion_hechos": None, "detalles": []}
+def detectar_bucle(texto: str) -> bool:
+    import re
+    toks = re.findall(r"[a-záéíóúñü0-9]+", texto.lower())
+    if len(toks) < 36:
+        return False
+    seen: dict[tuple[str, ...], int] = {}
+    for i in range(len(toks) - 5):
+        ng = tuple(toks[i : i + 6])
+        seen[ng] = seen.get(ng, 0) + 1
+        if seen[ng] >= 3:
+            return True
+    return False
+
+
+def verificar_restricciones_ood(texto: str, restricciones: dict[str, Any], prompt_user: str = "") -> dict[str, Any]:
+    res: dict[str, Any] = {
+        "ok_formato": True,
+        "ok_palabras": True,
+        "ok_min_palabras": True,
+        "preservacion_hechos": None,
+        "bucle_6gram3": detectar_bucle(texto),
+        "cifras_inventadas": 0,
+        "detalles": [],
+    }
     palabras = contar_palabras(texto)
 
     if restricciones.get("formato_json"):
@@ -159,11 +181,18 @@ def verificar_restricciones_ood(texto: str, restricciones: dict[str, Any]) -> di
         res["ok_palabras"] = False
         res["detalles"].append(f"excede_palabras:{palabras}>{max_p}")
 
+    min_p = restricciones.get("min_palabras")
+    if min_p and palabras < int(min_p):
+        res["ok_min_palabras"] = False
+        res["detalles"].append(f"bajo_min_palabras:{palabras}<{min_p}")
+
     hechos = restricciones.get("hechos_obligatorios") or []
     if hechos:
         t_pleg = plegar(texto)
         presentes = sum(1 for h in hechos if plegar(str(h)) in t_pleg)
         res["preservacion_hechos"] = round(presentes / len(hechos), 4)
+        if prompt_user:
+            res["cifras_inventadas"] = len(verificar_preservacion(prompt_user, texto)["cifras_nuevas"])
 
     return res
 
@@ -242,11 +271,15 @@ def main() -> None:
     ood_formato_total = 0
     ood_formato_ok = 0
     ood_hechos_scores: list[float] = []
+    ood_cifras_inv: list[int] = []
+    ood_bucles = 0
+    ood_min_ok = 0
+    ood_min_total = 0
     ood_unicode_bad = 0
 
     for row, out in zip(ood_rows, ood_outs, strict=True):
         restr = row.get("restricciones") or {}
-        ver = verificar_restricciones_ood(out, restr)
+        ver = verificar_restricciones_ood(out, restr, prompt_user=row.get("user", ""))
         invis = detectar_unicode_invisible(out)["total"]
         if invis > 0:
             ood_unicode_bad += 1
@@ -254,10 +287,17 @@ def main() -> None:
             ood_formato_total += 1
             if ver["ok_formato"] and ver["ok_palabras"]:
                 ood_formato_ok += 1
+        if restr.get("min_palabras"):
+            ood_min_total += 1
+            if ver["ok_min_palabras"]:
+                ood_min_ok += 1
         if ver["preservacion_hechos"] is not None:
             ood_hechos_scores.append(ver["preservacion_hechos"])
+            ood_cifras_inv.append(ver["cifras_inventadas"])
         if not restr.get("formato_json"):
             ood_prosa.append(out)
+            if ver["bucle_6gram3"]:
+                ood_bucles += 1
         ood_registros.append(
             {
                 "id": row["id"],
@@ -338,6 +378,10 @@ def main() -> None:
             "slop_mediana": slop_ood.get("slop_index", {}).get("mediana"),
             "ia_ismos_1k": slop_ood.get("ia_ismos_por_1000_palabras"),
             "burstiness_cv": slop_ood.get("ritmo_media", {}).get("burstiness_cv"),
+            "mtld": slop_ood.get("ritmo_media", {}).get("mtld"),
+            "bucles_6gram3": f"{ood_bucles}/{len(ood_prosa)}",
+            "min_palabras_ok": f"{ood_min_ok}/{ood_min_total}",
+            "cifras_inventadas_media": round(sum(ood_cifras_inv) / max(len(ood_cifras_inv), 1), 3),
             "unicode_afectados": ood_unicode_bad,
             "formato_ok": f"{ood_formato_ok}/{ood_formato_total}",
             "formato_tasa": round(ood_formato_ok / max(ood_formato_total, 1), 4),

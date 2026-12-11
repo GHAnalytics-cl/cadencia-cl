@@ -151,6 +151,11 @@ def perdida_sft(model, tokens, limites, escala):
 def entrenar_sft(config):
     activar_gated_delta_chunk()
     args = SimpleNamespace(**(lora.CONFIG_DEFAULTS | config))
+    opt_name = str(args.optimizer).lower()
+    if opt_name in ("adam", "adamw"):
+        opt_cfg = {k: dict(v) for k, v in (args.optimizer_config or {}).items()}
+        opt_cfg.setdefault(opt_name, {}).setdefault("bias_correction", True)
+        args.optimizer_config = opt_cfg
     if not args.mask_prompt or args.fine_tune_type != "lora" or args.epochs != 1:
         raise ValueError("SFT requiere mask_prompt, LoRA y una época")
     if min(args.batch_size, args.grad_accumulation_steps) < 1:

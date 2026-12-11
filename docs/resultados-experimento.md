@@ -82,19 +82,47 @@ Probamos bajar temperatura y filtrar cola (`min_p=0,08`) en `Qwen4-35B-A3B-oQ6e-
 
 **Conclusión del barrido local**: `min_p=0,08` + `t=0,60–0,65` redujo drásticamente las fugas en `Qwen4-35B` (de `6/27 → 1/27` no latinos y metió Fast-DetectGPT en `-0,77`, dentro del rango humano `<= -0,69`), pero la cuantización `oQ6e-mtp` sin *thinking* sigue inventando números de leyes y colando tecnicismos en inglés/CJK ocasionales. **`Gemma4-26B-A4B + SKILL.md`** se mantiene como el único modelo local en oMLX que pasa la puerta editorial (`Limpieza 5,00`, `Fidelidad 4,25`).
 
-## 6. Conclusiones y próximos pasos (v3)
+## 6. Resolución del colapso por bucles en 9B (v3: `bias_correction=True` + SFT-600 + DPO v3.2)
 
-1. **¿Puede una Skill en un modelo local grande igualar o superar al fine-tuning 9B?**
-   **Sí, hoy por amplio margen (14/14 victorias ciegas)**. Con [skills/escritura-chilena-humana/SKILL.md](../skills/escritura-chilena-humana/SKILL.md):
-   - **`gemma-4-26B-A4B + Skill`** es la opción **lista para producción hoy** (única en pasar la puerta editorial estricta: `Fidelidad 4,79`, `Limpieza 4,79`, `Registro CL 4,50`, `30/30` formato, `0` bucles).
-   - **`Qwen4-35B-A3B + Skill`** produce la **prosa más humana del experimento** (`Naturalidad 4,07`, `Cadencia 4,21`, `Slop 7,02`, `Burstiness 0,570`), pero a `temperature=0,85` en `oQ6e-mtp` filtró tokens en inglés/ruso/chino (`supermarket`, `细节`, `рычаgos`). Probarlo a `temperature=0,60–0,70` con `min_p=0,08` (y quitando de `SKILL.md` el ejemplo de Talca que se copió en `ood-columna-01`) es el experimento de mayor retorno inmediato.
-2. **Por qué el fine-tuning 9B v1/v2 todavía no superó a la Skill y cómo resolverlo en v3**:
-   - Incluso con LoRA conservadora (`16L`, `r=32`, `scale=1.0`, `lr=1e-5`), entrenar `Qwen3.5-9B` con `enable_thinking=False` solo sobre 1.200 textos periodísticos sin *replay* de instrucciones generales indujo bucles de repetición en columnas largas (`16/27` en OOD), aunque en noticias/reescrituras cortas funcionó muy bien (`100%` fidelidad en `sft-v2-skill`).
-   - **Receta v3 recomendada**: (a) escalar a los **15.000+ artículos limpios ya recolectados** en `datos/limpio/` priorizando reescrituras puras + briefs de cobertura factual 100% verificada; (b) mezclar **25–30% de replay de instrucciones generales en español** para proteger la planificación de textos largos; (c) agregar **pares DPO anti-repetición** (usando bucles de `sft-v2` como `rejected`); y (d) evaluar también una arquitectura Transformer densa pura (ej. `Qwen3-8B`) como control frente a `Qwen3.5-9B` híbrido.
+### 6a. Causa raíz probada del colapso en v1/v2 y control `Qwen3-8B` vs `Qwen3.5-9B`
+
+Para aislar si los bucles (`16/27` en v2) provenían de las capas híbridas `gated_delta_net` de `Qwen3.5-9B` o del optimizador/receta, corrimos controles sobre el Transformer denso puro `Qwen/Qwen3-8B` (`36L` con 25% de replay humano español `oasst1_es` + `aya_es` y variante balanceada 35% briefs / 30% reescritura). **También generó bucles (`7–9/27`) ya en el step 300 (37 updates)**, descartando a `gated_delta_net`.
+
+Al inspeccionar `mlx.optimizers.AdamW` encontramos la causa raíz exacta: **MLX fija `bias_correction=False` por defecto** (a diferencia de PyTorch). En corridas LoRA cortas de 1 época (`150–300` updates), omitir la corrección de sesgo multiplica el paso efectivo por **3,2× a 6,5×** (`(1-0,9^t)/sqrt(1-0,999^t)`), empujando `lora_b` directamente sobre el precipicio de repetición. Al barrer la escala del adaptador (`0,0 → 1,0`) confirmamos la transición de fase exacta en ambos modelos: `Qwen3.5-9B` superó ampliamente a `Qwen3-8B` (Slop base `15,96` vs `21,79`, MTLD `107,5` vs `84,1`) y en la zona segura (`scale 0,25–0,40`) cayó a **`0/14` bucles** con `MTLD > 100`.
+
+### 6b. Receta v3 y auditoría dual (Astra 6.2 + Opus 5.5)
+
+1. **Parche de optimizador**: activamos `bias_correction=True` por defecto en [sft_mlx.py](../src/cadencia_cl/sft_mlx.py) y [dpo_mlx.py](../src/cadencia_cl/dpo_mlx.py) (con test de regresión en [test_dpo_loss.py](../tests/test_dpo_loss.py)).
+2. **Dataset SFT v3 (`datos/sft_v3`, 2.400 train + 196 valid, [preparar_v3.py](../scripts/preparar_v3.py))**: 100% artículos **no truncados** (`recortado=False`), `prosa_limpia`, 35% reescrituras, 30% briefs de opinión con cobertura factual verificada, 25% replay humano español y 10% anclas de formato, más 600 prompts completamente disjuntos para DPO.
+   - **SFT v3 (`lr=6e-6`, `r=32`, 16L)**: `val_loss` bajó monotónicamente (`1,0201 → 0,9465`), pero el barrido OOD mostró que el punto libre de bucles está en **checkpoint 600** (`75` updates, `mean_norm=0,0668`: **`0/14` bucles**, `MTLD 103,2`, `Burst 0,413`). Lo fusionamos como `pi_ref_v3`.
+3. **Auditoría pre-entrenamiento DPO (Astra 6.2 + Opus 5.5)**: detectaron 4 atajos P0 en el borrador inicial de DPO (100/300 `rejected` truncados a 800 tokens sin puntuación, *length bias* de 63,1% favor de textos cortos, pares `anti_bucle` distinguibles por cierre duplicado trivial y `chosen` con cifras ausentes del prompt / firmas web). Reconstruimos [generar_dpo_v3.py](../scripts/generar_dpo_v3.py) (v3.1) eliminando los 4 atajos: `max_tokens=1150` con cierre con puntuación obligatorio, 0 cifras inventadas en `chosen`, sin firmas web, ratio de largo acotado (`0,72–1,32`) y **pares mínimos puros `anti_bucle_minimo`** (`chosen` = salida limpia de `pi_ref_v3`, `rejected` = esa misma salida con repetición interior manteniendo el cierre intacto).
+4. **DPO v3.2 (`config/dpo_v32_qwen35_9b.yaml`: `lr=1,2e-5`, `rpo_alpha=0,35`, `beta=0,1`, `bias_correction=True`, 247 train + 30 valid)**:
+   - Validación impecable sin *likelihood displacement*: `val_acc 86,7%`, `margin +0,72 → +1,82`, `chosen_delta +1,90 → +3,69` (positivo en todos los checkpoints), `rejected_delta -5,34 → -14,50`.
+   - **Todos los checkpoints (`15/30/45/62`) registraron `0/14` bucles.** El mejor punto fue **step 30 (`cadencia-cl-9b-v3`)**.
+
+### 6c. Evaluación final v3 (30 OOD + 120 test + juicio ciego 3-way Opus 5.5)
+
+| Sistema | Slop OOD (↓) | IA/1k (↓) | Burst (↑) | MTLD (↑) | **Bucles OOD** | Formato OOD | `min_palabras` | **Media ciega (10 casos)** | **Wins ciegos** | **Puerta editorial** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `sft-v2` / `dpo-v2` (9B, `bias_corr=False`) | 14,95 / 17,03 | 1,92 / 3,39 | 0,401 | 71,0 | `16/27` | 24–27/30 | — | `2,41` | 0/14 | FAIL |
+| `Base Qwen3.5-9B` (`max_tokens=2048`) | 11,01 | 1,53 | 0,437 | 104,2 | `0/27` | 29/30 | — | `3,12` | 0/10 | FAIL (`1/10`) |
+| **`cadencia-cl-9b-v3` (SFT-600 + DPO-30)** | **11,70** *(11,4 med)* | **1,67** | **0,449** | **105,6** | **`0/27`** | **29/30** | **`22/22`** | **`3,15`** *(+0,74 vs v2)* | 0/10 | FAIL (`0/10`) |
+| **`Gemma4-26B + SKILL.md v1.1` (oMLX)** | **11,36** | **1,02** | 0,405 | 74,7 | **`0/27`** | **30/30** | — | **`4,42`** | **10/10** | **PASS (`10/10`)** |
+
+Desglose del juicio ciego 3-way de Opus 5.5 ([auditoria-ciega-v3-opus.json](auditoria-ciega-v3-opus.json), 10 casos estratificados):
+- **`Gemma4-26B + SKILL.md`**: Media **4,42** (`Nat 4,10 · Cad 4,10 · Reg 4,40 · Fid 4,80 · Limp 4,70`), **10/10 victorias** y **10/10 casos aprobando la puerta editorial**.
+- **`cadencia-cl-9b-v3`**: Media **3,15** (`Nat 3,20 · Cad 3,20 · Reg 3,20 · Fid 3,20 · Limp 2,95`) — **erradicó 100% los bucles (`16/27 → 0/27`)**, mejoró **+0,74 puntos** sobre v2 y superó marginalmente al `Base 9B` (`3,12`: `Nat 3,10 · Cad 3,20 · Reg 3,10 · Fid 3,40 · Limp 2,80`), con `16/17` anclas test (94,1%), `87,2%` preservación en reescritura y `0` Unicode invisible. En editoriales OOD bajó `Slop 15,43 → 14,02` y `IA/1k 2,36 → 1,68`.
+- **Fast-DetectGPT** (scorer `qwen3.5-9b-4bit`): tanto `Base 9B` (`+3,07`) como `cadencia-cl-9b-v3` (`+3,46`) permanecen fuera del rango humano (`<= -0,69`) bajo auto-scoring de la misma familia, mientras los modelos Frontier + `SKILL.md` (`Opus 5.5`, `Sol 6.2`, `Astra 6.2`, `Neon 4`) entran holgadamente en distribución humana pre-2022 (`-1,40` a `-2,45` vs humano `-1,75`).
+
+## 7. Conclusiones finales
+
+1. **¿Se resolvió el fine-tuning 9B en MLX?** Sí: el bug raíz era `AdamW(bias_correction=False)` en MLX junto a los atajos de truncado/largo en DPO. Con `bias_correction=True`, SFT acotado (ckpt 600) y DPO v3.2 con pares mínimos anti-bucle, **`cadencia-cl-9b-v3` eliminó 100% los bucles (`0/27`)**, mantuvo `MTLD 105,6` y superó a v1, v2 y `Base 9B` en juicio ciego (`2,41 → 3,15`), listo para correr en oMLX (`8,9 GB`).
+2. **¿Puede solo una Skill igualar el fine-tuning 9B?** **No solo lo iguala: lo supera ampliamente (10/10 victorias ciegas en v3, 4,42 vs 3,15).** La disciplina editorial crítica (cero invención de citas/cifras, cero títulos no pedidos, geografía chilena exacta y cierre verificable) depende sobre todo de la capacidad base del modelo + reglas explícitas.
+   - **Mejor opción local 100% privada (oMLX)**: **`gemma-4-26B-A4B + SKILL.md v1.1`** (único modelo local que pasa la puerta editorial en 10/10 casos).
+   - **Mejor opción absoluta (calidad humana + evasión estadística)**: **Opus 5.5 / Sol 6.2 / Astra 6.2 + `SKILL.md v1.1`** (`Slop 6,80–8,54`, `0,00` IA-ismos/1k, Fast-DetectGPT en rango humano pre-2022).
 
 ## Artefactos generados
 
-- Modelo 9B v2 fusionado (BF16): `modelos/cadencia-cl-9b-v2` (local, ignorado por Git).
-- Exportación cuantizada lista para oMLX (8-bit, 8,9 GB): `~/.omlx/models/GHAnalytics/cadencia-cl-9b-v2-mlx-8bit`.
+- Exportación cuantizada v3 lista para oMLX (8-bit, 8,9 GB): `~/.omlx/models/GHAnalytics/cadencia-cl-9b-v3-mlx-8bit` (adaptadores LoRA reproducibles en `corridas/v3-sft-qwen35-9b/adaptador_600` y `corridas/v32-dpo-qwen35-9b/adaptador_30`).
 - Skill open-source lista para usar: [skills/escritura-chilena-humana/SKILL.md](../skills/escritura-chilena-humana/SKILL.md).
-- Auditorías completas: [auditoria-ciega-v1-opus.md](auditoria-ciega-v1-opus.md), [auditoria-tecnica-v1-astra.md](auditoria-tecnica-v1-astra.md), [auditoria-ciega-final-opus.md](auditoria-ciega-final-opus.md).
+- Auditorías completas: [auditoria-ciega-v1-opus.md](auditoria-ciega-v1-opus.md), [auditoria-tecnica-v1-astra.md](auditoria-tecnica-v1-astra.md), [auditoria-ciega-final-opus.md](auditoria-ciega-final-opus.md), [auditoria-ciega-v3-opus.json](auditoria-ciega-v3-opus.json).

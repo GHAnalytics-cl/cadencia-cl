@@ -225,7 +225,8 @@ def entrenar_dpo(cfg):
     updates = math.ceil(len(data["train"])/efectivo) * cfg["epochs"]
     opt = optim.AdamW(learning_rate=build_schedule(config_schedule(cfg["learning_rate"], updates,
                                                                     cfg["warmup_ratio"])),
-                      weight_decay=cfg.get("weight_decay", 0.))
+                      weight_decay=cfg.get("weight_decay", 0.),
+                      bias_correction=cfg.get("bias_correction", True))
     grad_fn = nn.value_and_grad(model, _objetivo)
     out = Path(cfg["adapter_path"])
     out.mkdir(parents=True, exist_ok=False)
