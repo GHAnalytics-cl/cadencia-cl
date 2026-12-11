@@ -145,6 +145,11 @@ def test_cli_sft_fusion_precalculo_dpo_y_fusion(tmp_path):
     assert [r["step"] for r in registros if r["tipo"] == "valid"] == [0, 1, 2]
     assert registros[0]["loss_dpo"] == pytest.approx(math.log(2), abs=1e-5)
     assert registros[0]["margen"] == pytest.approx(0, abs=1e-5)
+    for row in registros:
+        assert row["margen"] == pytest.approx(
+            cfg["beta"] * (row["chosen_logp_delta"] - row["rejected_logp_delta"]), abs=1e-5)
+    assert registros[0]["chosen_logp_delta"] == pytest.approx(0, abs=1e-5)
+    assert registros[0]["rejected_logp_delta"] == pytest.approx(0, abs=1e-5)
     fuse(ref, ad, final)
     fused, _ = cargar_bf16(final)
     origen, ajustado = (dict(tree_flatten(m.parameters())) for m in (model, fused))

@@ -144,14 +144,19 @@ def _cargar_cache(row, tok, cfg, ref_id):
     return par
 
 
+METRICAS_DPO = ("loss", "loss_dpo", "reward_accuracy_pct", "margen",
+                "chosen_logp_delta", "rejected_logp_delta")
+
+
 def _objetivo(model, tokens, limites, ref_w, ref_l, beta, alpha):
     lp, lengths = logps_respuesta(model, tokens, limites)
     pi_w, pi_l = mx.split(lp, 2)
     n = lengths[:pi_w.size]
-    margen = beta * ((pi_w-ref_w) - (pi_l-ref_l))
+    delta_w, delta_l = pi_w - ref_w, pi_l - ref_l
+    margen = beta * (delta_w - delta_l)
     loss = dpo_loss(pi_w, pi_l, ref_w, ref_l, n, beta, alpha)
     metricas = mx.stack([loss, mx.logaddexp(0., -margen).mean(),
-                         100 * (margen > 0).mean(), margen.mean()])
+                         100 * (margen > 0).mean(), margen.mean(), delta_w.mean(), delta_l.mean()])
     return loss, metricas
 
 
@@ -164,12 +169,12 @@ def _datos_metricas(vec):
     vals = vec.tolist()
     if not all(math.isfinite(v) for v in vals):
         raise FloatingPointError("Métrica DPO no finita")
-    return dict(zip(("loss", "loss_dpo", "reward_accuracy_pct", "margen"), vals))
+    return dict(zip(METRICAS_DPO, vals, strict=True))
 
 
 def evaluar(model, valid, cfg):
     model.eval()
-    suma = mx.zeros((4,))
+    suma = mx.zeros((len(METRICAS_DPO),))
     for i in range(0, len(valid), cfg["batch_size"]):
         lote = valid[i:i+cfg["batch_size"]]
         _, vals = _objetivo(model, *_args(lote, cfg))
@@ -235,7 +240,7 @@ def entrenar_dpo(cfg):
                 step += 1
                 grupo = data["train"][i:i+efectivo]
                 acumulado = None
-                stats = mx.zeros((4,))
+                stats = mx.zeros((len(METRICAS_DPO),))
                 for j in range(0, len(grupo), micro):
                     lote = grupo[j:j+micro]
                     (_, vals), grads = grad_fn(model, *_args(lote, cfg))
@@ -266,7 +271,8 @@ def entrenar_dpo(cfg):
                     log.log("valid", dict(step=step, **v_res))
                     print(
                         f"[dpo:valid] step={step} loss={v_res['loss']:.4f} "
-                        f"acc={v_res['reward_accuracy_pct']:.1f}% margin={v_res['margen']:.4f}",
+                        f"acc={v_res['reward_accuracy_pct']:.1f}% margin={v_res['margen']:.4f} "
+                        f"chosen_delta={v_res['chosen_logp_delta']:.2f} rejected_delta={v_res['rejected_logp_delta']:.2f}",
                         flush=True,
                     )
                 if step % cfg["save_every"] == 0 or step == updates:

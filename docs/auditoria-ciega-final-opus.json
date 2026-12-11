@@ -1,0 +1,868 @@
+{
+  "casos": [
+    {
+      "id": "ood-columna-01",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 3
+        },
+        "D": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 2,
+          "fidelidad_factual": 3,
+          "limpieza": 1
+        }
+      },
+      "fallas": {
+        "A": [
+          "anglicismos crudos: 'supermarket', 'permits', 'school'",
+          "inventa 'SUBE' (tarjeta argentina) y 'Red Transportista Metropolitana'",
+          "'dosmil', 'le tocaron las manos', 'Transporte Público' con mayúscula",
+          "contraste negado 'No se trata de... Se trata de'"
+        ],
+        "B": [
+          "contrastes negados reiterados ('no es... sino')",
+          "cierre sermón ('La movilidad es un derecho...')",
+          "ritmo parejo, tono genérico"
+        ],
+        "C": [
+          "apertura 'Si caminas por Talca...'",
+          "'el micro' en masculino; 'muchos... prefiere' (concordancia)",
+          "metáfora gastada 'nave insignia'; cierre sermón",
+          "último párrafo-bloque; excede el largo"
+        ],
+        "D": [
+          "bucle: párrafos repetidos casi idénticos",
+          "no defiende quién debe planificar (incumple el encargo)",
+          "'tomar el bus al barrio, que es caro' incoherente",
+          "~330 palabras de 600"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P1",
+        "B": "P2",
+        "C": "P3",
+        "D": "P4"
+      },
+      "nota": "A es la columna más viva y con tesis concreta (el municipio), pero mete anglicismos e instituciones inventadas; B gana por ser publicable con edición menor."
+    },
+    {
+      "id": "ood-columna-02",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 3
+        },
+        "D": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "contraste negado 'no es un déficit de horas, sino...'",
+          "'No se trata de... sino'; 'círculo vicioso'",
+          "cierre levemente moralizante ('promesa de laboratorio')"
+        ],
+        "B": [
+          "fugas de tokens: '细节' (chino), 'encounters', 'entrepreneur', 'Midió'",
+          "errores léxicos: 'la misma escrutadora', 'mayoritarios porcentajes', 'zapaticos'",
+          "inventa 'Compra Cargos'; dato OCDE sin respaldo pese a la instrucción"
+        ],
+        "C": [
+          "título en negrita no pedido",
+          "apertura 'Había una vez'",
+          "'juega un rol vital', 'ecosistema', 'navegar', 'crucial', 'gestional'",
+          "cierre 'Solo cuando...'; ~800 palabras (>700)"
+        ],
+        "D": [
+          "repite 'la productividad se reduce' tres veces",
+          "preguntas retóricas en serie; argumento circular",
+          "~480 palabras (<550)"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P2",
+        "B": "P1",
+        "C": "P3",
+        "D": "P4"
+      },
+      "nota": "A cumple todo con registro chileno ('computador', 'celular') y sin cifras inventadas."
+    },
+    {
+      "id": "ood-columna-04",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 2,
+          "cadencia": 1,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 2
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 5,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "'No es una metáfora... Es'; 'No se trata de... sino'",
+          "cierre 'no solo... sino también'",
+          "metáfora 'parches en una herida que requiere cirugía'"
+        ],
+        "B": [
+          "bucles: 'Necesitamos un sistema hídrico eficiente y sostenible' x3",
+          "alucina glaciares y lagos en Petorca; 'vertederos de tóxicos'",
+          "pregunta autorrespondida; no reconoce intereses con matiz"
+        ],
+        "C": [
+          "prosa recargada",
+          "'manzanos y viñedos' (Petorca es palto)",
+          "'crimen de lesa humanidad': panfletario contra el pedido",
+          "'Los quebradas', 'ni generacionales'; ~830 palabras; cierre sermón"
+        ],
+        "D": [
+          "fugas: 'телеvisión' (cirílico), 'communities'",
+          "'cordada', 'rieras', 'Arena Atacama', 'cuenco', 'agrícultores', 'su dueños'",
+          "'aguacates' en vez de paltas",
+          "'llueve menos que en Atacama' (falso)"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P2",
+        "B": "P4",
+        "C": "P3",
+        "D": "P1"
+      },
+      "nota": "D tiene la mejor voz y propuesta (DGA, fiscalización), pero los artefactos lo dejan fuera; A es firme sin ser panfletario."
+    },
+    {
+      "id": "ood-columna-06",
+      "ganador": "D",
+      "puntajes": {
+        "A": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 2,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 2,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "D": {
+          "naturalidad": 5,
+          "cadencia": 5,
+          "registro_chileno": 5,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "bucle: bloque completo repetido",
+          "incoherente ('vive en un baño/ventana')",
+          "no trata arriendos, allegados ni campamentos; '$2 millones' inventado"
+        ],
+        "B": [
+          "rayas parentéticas",
+          "'No es un caso aislado, es'; 'no es una elección cultural, es'",
+          "'tejido de la ciudad'; cierre sentencioso",
+          "'pie de arriendo' impropio; poca ironía"
+        ],
+        "C": [
+          "título en negrita",
+          "'hipoteca', 'gasolina', 'nómina', 'el boleta', 'inasequibles'",
+          "~950 palabras vs 600; cierre sermón",
+          "'Imagina por un momento'"
+        ],
+        "D": [
+          "tipografía rota: 'enÑuñoa', 'en.arrendamiento'",
+          "'interpele', 'por todas lados', 'fallera'",
+          "frase rota 'la plata que un día se descompone la lavadora'",
+          "'más viviendas desocupadas que familias en espera' como dato sin fuente"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P4",
+        "B": "P2",
+        "C": "P3",
+        "D": "P1"
+      },
+      "nota": "D es la única con ironía real, escena concreta y cuentas que cuadran (900-450-80-60=310); gana pese a los errores de tipeo."
+    },
+    {
+      "id": "ood-editorial-01",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "D": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 1
+        }
+      },
+      "fallas": {
+        "A": [
+          "frase de efecto 'prueba de fuego'",
+          "fuga cirílica 'рычаgos'",
+          "'Congreso de la República' (en Chile, Congreso Nacional)",
+          "~520 palabras (>450); 'combustible humano'"
+        ],
+        "B": [
+          "inventa 'Ley 21.075 de incendios', 'Fondo de Gestión de la Prevención del Desafío', 'zonas de sacrificio'",
+          "fugas/erratas: 'structs', 'catrófico', 'aéricos', 'la viento'",
+          "rayas parentéticas"
+        ],
+        "C": [
+          "'eslabón más débil'; 'no es solo... sino'",
+          "'otorgue dientes'; tono genérico"
+        ],
+        "D": [
+          "bucle: párrafo idéntico x8",
+          "oraciones truncas ('Si bien el Estado debe...')"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P3",
+        "B": "P1",
+        "C": "P2",
+        "D": "P4"
+      },
+      "nota": "C cumple largo, posición y exigencia concreta sin inventar; B tiene mejor diagnóstico pero fabrica normativa."
+    },
+    {
+      "id": "ood-editorial-03",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 2
+        },
+        "D": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "fugas: 'summer', 'working', 'treated'",
+          "'cubren casillas'; 'colega' por compañero"
+        ],
+        "B": [
+          "'no solo... sino también'; 'parches temporales'",
+          "ritmo parejo, genérico"
+        ],
+        "C": [
+          "inventa 'Código del Niño y el Niña' del gobierno de Boric",
+          "'lamentablemente' duplicado",
+          "párrafos repetidos al cierre; >450 palabras"
+        ],
+        "D": [
+          "~560 palabras (>450)",
+          "'tejido social', 'martillo de la ley', 'robustas', 'pilar fundamental'",
+          "'No se trata de... sino'; cierre sermón"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P1",
+        "B": "P2",
+        "C": "P4",
+        "D": "P3"
+      },
+      "nota": "A es el editorial más afilado (ratio de profesionales por alumno), pero con cuatro fugas al inglés; B es limpio."
+    },
+    {
+      "id": "ood-noticia-01",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 3,
+          "registro_chileno": 5,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 3
+        },
+        "D": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "~210 palabras (<300)",
+          "'busca descentralizar servicios' inferido",
+          "cierre de manual"
+        ],
+        "B": [
+          "fugas: 'municipality', 'Kosten'",
+          "inventa 'barrios del sur de Chillán', 'horario continuo', ampliación de cobertura"
+        ],
+        "C": [
+          "~80 palabras (muy corto)",
+          "oración rota 'financiados... y que atenderá'",
+          "transcribe la pauta"
+        ],
+        "D": [
+          "título en negrita y data no pedidos",
+          "'Gobierno Regional de la Ñuble'",
+          "inventa 'geriátrico', 'moderno', 'reduce burocracia'",
+          "'importante hito'; cierre sermón"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P2",
+        "B": "P1",
+        "C": "P4",
+        "D": "P3"
+      },
+      "nota": "A incluye los seis hechos sin inventar, aunque queda corta."
+    },
+    {
+      "id": "ood-noticia-03",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "D": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "título en negrita",
+          "inventa cita de 'un pescador' y la 'voz entrecortada' de Sanhueza",
+          "'resiliencia'; prosa recargada"
+        ],
+        "B": [
+          "inventa 'las perdió la corriente'",
+          "'levantó a las 6:00' (falta 'se'); 'no se pescó' (tiempo)",
+          "cierre 'no solo... Quebró semanas'"
+        ],
+        "C": [
+          "'no fue solo... sino también'",
+          "ritmo parejo"
+        ],
+        "D": [
+          "inventa fecha '19 de diciembre de 2022' y cita de Sanhueza",
+          "'¡Vela, vela!'; 'la embarcó rumbo al mar' incoherente",
+          "~150 palabras"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P3",
+        "B": "P1",
+        "C": "P2",
+        "D": "P4"
+      },
+      "nota": "B tiene mejor pulso de crónica, pero la pauta prohíbe inventar; C es fiel y limpia."
+    },
+    {
+      "id": "ood-correo-01",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "'Asunto' en negrita (markdown)",
+          "'modalidad remoto' (concordancia)",
+          "agrega 'no habrá acceso al edificio'"
+        ],
+        "B": [
+          "viñetas y negritas no pedidas",
+          "'solicitenlo' sin tilde y cambia el sentido (retirar ≠ solicitar)",
+          "'Quedo atenta'"
+        ],
+        "C": [
+          "'jornada' repetido"
+        ],
+        "D": [
+          "sin asunto",
+          "'por favor hacerlo' (infinitivo)"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P1",
+        "B": "P3",
+        "C": "P2",
+        "D": "P4"
+      },
+      "nota": "C y D casi empatan; C trae asunto y no tiene desvíos."
+    },
+    {
+      "id": "ood-correo-03",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 5,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "sin saludo ni firma (la firma era pedida)",
+          "telegráfico; imperativo en infinitivo 'aprobar'"
+        ],
+        "B": [
+          "'regularizar este concepto' impropio",
+          "'Agradezco su visto bueno para tratar y formalizar' recargado"
+        ],
+        "C": [],
+        "D": [
+          "sin asunto"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P4",
+        "B": "P3",
+        "C": "P2",
+        "D": "P1"
+      },
+      "nota": "C es el correo modelo; D muy cercano."
+    },
+    {
+      "id": "cepchile:19388",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 5,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "D": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 1
+        }
+      },
+      "fallas": {
+        "A": [
+          "título en negrita",
+          "'Hace más de un siglo' (1927: falso)",
+          "inventa 'evidencia comparada en la región'",
+          "'faro', 'luz de la razón'; cierre 'Solo así'"
+        ],
+        "B": [
+          "contrastes negados ('no es... sino') varios",
+          "viñetas del brief casi literales",
+          "'por arte de magia'"
+        ],
+        "C": [
+          "fugas/erratas: 'transforming', 'el airs e inflama', 'masas recientes'",
+          "atribuye a Benda la asociación con Fausto y Quijote (no está en el brief)"
+        ],
+        "D": [
+          "copia literal de las viñetas del brief; no es columna",
+          "~120 palabras"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P3",
+        "B": "P2",
+        "C": "P1",
+        "D": "P4"
+      },
+      "nota": "C escribe mejor, pero altera una atribución y tiene fugas; B cubre todos los hechos sin errores."
+    },
+    {
+      "id": "cepchile:12969",
+      "ganador": "D",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "D": {
+          "naturalidad": 5,
+          "cadencia": 5,
+          "registro_chileno": 5,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        }
+      },
+      "fallas": {
+        "A": [
+          "pierde 'al menos'"
+        ],
+        "B": [
+          "'empoderar la cancha' (cambia el sentido y es léxico de folleto)",
+          "agrega 'es fundamental', 'Como se destaca', 'Lamentablemente'"
+        ],
+        "C": [
+          "omite el párrafo con abstención y 62→73 % (dato central)",
+          "copia casi literal, no reescribe"
+        ],
+        "D": [
+          "'la cancha quedó emparejada' endurece la paráfrasis ('ayudaría a emparejar')"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P2",
+        "B": "P3",
+        "C": "P4",
+        "D": "P1"
+      },
+      "nota": "D es la reescritura más limpia y con mejor ritmo; A muy cerca."
+    },
+    {
+      "id": "cepchile:14490",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 1,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "metadiscurso 'La tesis es clara y no admite matices'",
+          "inventa 'Ley de Bases del Empleo Público' y la ambigüedad de los proyectos",
+          "'no es un lujo; es una necesidad'; cierre sermón; ~720 palabras"
+        ],
+        "B": [
+          "'no es solo una cifra... es'; 'no es enemiga... es'",
+          "cierre de advertencia"
+        ],
+        "C": [
+          "copia literal de la tesis y el ángulo del brief",
+          "párrafos de una oración con repeticiones",
+          "enumera el público ('estudiantes de ciencias políticas, etc.')"
+        ],
+        "D": [
+          "inventa 'bomberos de Valparaíso en 1968' y a 'Thomas Carlyle'/'Carlyla'",
+          "altera el dato del 18,1 % ('anual... posterior al estallido')",
+          "fugas/erratas: 'fills', 'Uno millón', 'emergencia sanitarios'"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P3",
+        "B": "P2",
+        "C": "P4",
+        "D": "P1"
+      },
+      "nota": "B usa los cuatro hechos sin deformarlos; D tiene voz pero alucina."
+    },
+    {
+      "id": "cepchile:14462",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 2
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "'con un rigor digno de su Berliner Ensemble' altera el sentido",
+          "convierte la pregunta final en afirmación",
+          "omite 'Es mala época...' y la pregunta de Gruche"
+        ],
+        "B": [
+          "no reescribe dos tercios: conserva 'de gran relevancia', 'demostrando un gran compromiso'"
+        ],
+        "C": [
+          "conserva muletillas incluso dentro del parlamento del juez ('validando su elección')",
+          "agrega 'inmensa importancia'"
+        ],
+        "D": [
+          "conserva algunas muletillas ('demostrando un gran compromiso con la realidad social')",
+          "cierre agregado con tríada ('más que el título, más que el linaje...')"
+        ]
+      },
+      "perfil_inferido": {
+        "A": "P2",
+        "B": "P4",
+        "C": "P3",
+        "D": "P1"
+      },
+      "nota": "A limpia todas las muletillas insertadas; D conserva mejor la voz del autor pero deja restos e inventa el cierre."
+    }
+  ]
+}

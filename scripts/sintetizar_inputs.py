@@ -21,6 +21,7 @@ import time
 from typing import Any
 
 import httpx
+import mlx.core as mx
 from mlx_lm import batch_generate, load
 from mlx_lm.sample_utils import make_sampler
 from mlx_lm.tokenizer_utils import load as load_tokenizer
@@ -134,7 +135,9 @@ def generar_lote_mlx(
         prefill_batch_size=min(16, batch_size),
         verbose=False,
     )
-    return list(res.texts)
+    textos = list(res.texts)
+    mx.clear_cache()
+    return textos
 
 
 async def _generar_lote_omlx(

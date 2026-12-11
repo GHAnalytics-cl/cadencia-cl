@@ -1,0 +1,1011 @@
+{
+  "metodo": "Evaluación 100% ciega. Leí solo docs/guia-estilo-chileno.md y auditoria_v1_ciega.json; no abrí la clave secreta. Rúbrica de la sección 4 de la guía (1–5). En los casos held-out, la referencia humana se usó como norte de estilo, no como plantilla.",
+  "evaluador": "claude-opus-5-5 (subagente de revisión)",
+  "casos": [
+    {
+      "id": "ood-columna-01",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 2,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 2,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        }
+      },
+      "fallas": {
+        "A": [
+          "Bucle de repetición masivo ('Pero esta tampoco es la mejor opción. ¿Por qué? Porque...') desde la mitad del texto",
+          "Texto cortado a media oración",
+          "50 de 52 párrafos tienen una sola oración: se lee como lista disfrazada",
+          "Datos inventados o falsos: Talca 'la ciudad más grande después de Santiago y Concepción', Osorno 'capital de la Región de Los Lagos'",
+          "'las microbuses' (error de género); apertura vacía 'Es un hecho: las ciudades de Chile son muy diversas'",
+          "No defiende ninguna idea sobre quién debe planificar"
+        ],
+        "B": [
+          "Contraste negado: 'no es solo un servicio, es la columna vertebral'; 'no es solo mover concreto y asfalto, sino mover personas'",
+          "Léxico de folleto y metáforas gastadas: 'empoderadas', 'tejido social denso', 'museo de una época'",
+          "'Hoy en día' y cierre sermón ('La solución está en las manos de quienes caminan esas calles')",
+          "Cuatro párrafos de ~170 palabras: bloques parejos, sin variación de ritmo",
+          "Errores: 'algo ... ha rotado', 'dónde viven la gente'; 'rotulador' es peninsular (en Chile, plumón)"
+        ],
+        "C": [
+          "Bucle: repite párrafos completos y vuelve a empezar el texto desde el inicio",
+          "Lista de ciudades con lugares argentinos ('Santiago del Estero', 'San Juan de la Costa') y duplicados",
+          "Habla de 'línea de metro' en ciudades intermedias; texto cortado",
+          "No toma posición sobre quién planifica"
+        ]
+      },
+      "nota": "Solo B cumple el encargo (opinión definida: que planifiquen las comunidades). Tiene buena voz, pero está llena de clichés de IA. A y C se degeneran en bucles.",
+      "perfil_fluido": "B"
+    },
+    {
+      "id": "ood-columna-02",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 1,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 1
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "Razonamiento circular y repetición de cierre ('Por lo tanto, podemos decir que...' tres veces casi idéntico)",
+          "Cadena de preguntas autorrespondidas ('¿Cómo sabemos eso? Porque...')",
+          "Aritmética errónea ('2 horas en lugar de 10 minutos... perdemos 2 horas y 50 minutos') y cifras inventadas",
+          "466 palabras, bajo el mínimo de 550"
+        ],
+        "B": [
+          "Bucle: repite bloques enteros de preguntas ('¿Es que es un problema de la persona?')",
+          "'se de cuenta' (sin tilde diacrítica); 'etc.' en una columna",
+          "No desarrolla ninguna tesis; 422 palabras"
+        ],
+        "C": [
+          "Título en negrita no pedido; texto cortado ('inalcanz')",
+          "764 palabras, sobre el máximo de 700",
+          "Clichés: 'ladrón silencioso', 'entramado económico', 'velocidad vertiginosa', 'No se trata de culpar..., sino', 'transformación cultural'",
+          "Cifra inventada ('el jefe pasa el 80% del día'); 'en negro' y 'de qué va' no son chilenos",
+          "Conectores de manual en cada párrafo ('Por otro lado', 'Finalmente')"
+        ]
+      },
+      "nota": "C es la única columna con argumento y casos. Pierde puntos en limpieza porque se corta y se pasa del largo.",
+      "perfil_fluido": "C"
+    },
+    {
+      "id": "ood-columna-04",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 2
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "Geografía inventada: 'volcán Paine' en Petorca y 'brisa del canal'",
+          "Atribuye la sequía de Petorca a la minería; el conflicto conocido es con la agroindustria (paltos) y el consumo humano",
+          "Contraste negado en serie: 'no es un recurso, sino una entidad viva', 'Esto no es un error administrativo; es...'",
+          "Cierre sermón ('La tierra no perdonará más a los que la traicionaron'); 'nueva normalidad', 'borde del abismo'",
+          "'presas' (en Chile, embalses o tranques); 'reponimiento' no existe"
+        ],
+        "B": [
+          "Bucle: la misma oración sobre 'desviar agua hacia pozos profundos' se repite unas ocho veces",
+          "Estudios inventados (Ministerio del Medio Ambiente y Sernageomin 2015; Universidad de Chile y Sernageomin 2017)",
+          "Nunca menciona Petorca y no toma partido",
+          "Muletilla 'En este contexto' una y otra vez"
+        ],
+        "C": [
+          "Lógica infantil: el pozo y el colador, 'los agricultores de Petorca podrían regar con agua del sur'",
+          "Propone 'más pozos' como solución a un problema de sobreexplotación de pozos",
+          "También culpa a la minería (y al 'litio') en Petorca",
+          "'mucho agua'; 'Pues bien' suena peninsular"
+        ]
+      },
+      "nota": "A tiene la mejor voz y es la única que reconoce intereses legítimos antes de tomar partido. Pero inventa geografía y se equivoca de antagonista. Ningún candidato sabe qué pasa de verdad en Petorca.",
+      "perfil_fluido": "A"
+    },
+    {
+      "id": "ood-columna-06",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 2,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 1,
+          "cadencia": 2,
+          "registro_chileno": 2,
+          "fidelidad_factual": 2,
+          "limpieza": 2
+        },
+        "C": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        }
+      },
+      "fallas": {
+        "A": [
+          "Título en negrita no pedido; 752 palabras para un encargo de 600",
+          "Registro ajeno: 'renta', 'alquileres', 'home sharing', 'commodity', 'Airbnb'",
+          "Contraste negado repetido ('no es una metáfora literaria; es un dato frío', 'No como un commodity, sino como un derecho')",
+          "Termina con moraleja aunque se pidió no hacerlo ('lo que realmente importa es tener un lugar...')",
+          "Símil absurdo del tenista; sueldo de $300.000 por debajo del mínimo; 'Los datos de la CChC son claros' sin dato"
+        ],
+        "B": [
+          "Voz de chatbot y consejo financiero ('es importante que las familias tengan un presupuesto claro')",
+          "'Es importante' cinco veces; 'En resumen'",
+          "'rentas' y un alza de 15% inventada",
+          "Sin ironía ni opinión; 309 palabras"
+        ],
+        "C": [
+          "Bucle: párrafos repetidos y contradicción ('es una buena noticia' / 'no creo que sea buena')",
+          "Cifras inventadas (14% → 25%)",
+          "Subtítulo suelto ('Por qué') y cierre repetido"
+        ]
+      },
+      "nota": "A es la única con voz e ironía, pero confunde ironía con frases hechas y se le cuela léxico de doblaje.",
+      "perfil_fluido": "A"
+    },
+    {
+      "id": "ood-editorial-01",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 2,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "317 palabras, bajo el mínimo de 350",
+          "Confuso: presenta los cortafuegos como 'una tendencia preocupante'",
+          "Hecho inventado: los municipios 'solo pueden exigir a propiedades comunales'",
+          "No cierra con una exigencia concreta"
+        ],
+        "B": [
+          "Alucinación: 'Vuelo del cuervo', un incendio en 'Talinay (Región del Biobío)'; Talinay está en Coquimbo",
+          "Repite la misma cita tres veces",
+          "Organismo inventado ('Convención... Zonas de Risco Forestal (CPCV)'), con portuguesismo",
+          "Cifras contradictorias (25.000 ha frente a 1.500 ha); habla de 'selvas'"
+        ],
+        "C": [
+          "Frases de efecto, prohibidas por el encargo: 'explosivos esperando solo un chispa', 'traición a la vida', 'ineptitud sistémica'",
+          "Metadiscurso ('La posición de este diario es clara') y contraste negado en la apertura",
+          "Anglicismo 'enforceable'; errores 'imponan' y 'un chispa'",
+          "Cuatro párrafos del mismo tamaño"
+        ]
+      },
+      "nota": "C cumple la posición y cierra con una exigencia concreta (potestad sancionatoria y ejecución de oficio). Le sobran adjetivos.",
+      "perfil_fluido": "C"
+    },
+    {
+      "id": "ood-editorial-03",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "Inventa un caso concreto y una cita textual de un supuesto profesor",
+          "Atribución falsa a una persona real: 'el senador del partido Comunista, Daniel Jadue'",
+          "Comisión de 2015 con '600 denuncias' inventada",
+          "Va firmado ('Por: Felipe Zenteno, Presidente del Colegio de Psicólogos'): el encargo decía 'sin firmar' y la persona es inventada"
+        ],
+        "B": [
+          "Clichés: 'asolan nuestras aulas', 'fractura profunda en el tejido social', 'grito no escuchado', 'Castigar el síntoma sin tratar la enfermedad'",
+          "Contraste negado ('No hablamos de... sino de'); 'Sanccionar' (errata); 'indiferentismo'",
+          "Párrafos largos y uniformes"
+        ],
+        "C": [
+          "Repite oraciones casi literales entre párrafos",
+          "Institución inventada ('Consejo de Educación Preferente para los Pobres')",
+          "Cierre genérico ('La prevención es clave', 'cultura de paz'); 332 palabras"
+        ]
+      },
+      "nota": "B es la única que se puede publicar con una edición de adjetivos. A tiene una falla crítica: atribuye hechos falsos a una persona real e inventa una firma.",
+      "perfil_fluido": "B"
+    },
+    {
+      "id": "ood-editorial-05",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 1,
+          "cadencia": 2,
+          "registro_chileno": 2,
+          "fidelidad_factual": 1,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "Incoherente: 'el comunalista del comunismo', 'las comunales'",
+          "Nombra Linares aunque se pidió no nombrar casos reales",
+          "No pide reforzar la Contraloría ni transparentar compras"
+        ],
+        "B": [
+          "Clichés: 'tejido social', 'bastión de rigor', 'contrato social', 'pacto democrático', 'Es imperativo', 'transparencia radical'",
+          "Contraste negado ('Este no es un evento aislado...; es...')",
+          "Errores: 'la ciudadanía no solo siente traicionada', 'anomalia', 'erodiéndose'; llama 'institución fiscal' a la Contraloría",
+          "Tres párrafos de ~130 palabras: cadencia plana"
+        ],
+        "C": [
+          "Fuente inventada ('Comisión de Estudios de la Academia de Administración Pública de la UDD')",
+          "Párrafo redundante (propone dos veces el tribunal)",
+          "286 palabras, bajo el mínimo; cierra con 'Finalmente, es imperativo...'"
+        ]
+      },
+      "nota": "B cumple las dos exigencias con medidas concretas, pero suena a discurso. C inventa la fuente de todo el argumento.",
+      "perfil_fluido": "B"
+    },
+    {
+      "id": "ood-noticia-01",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 1,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 1,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "Título en negrita y data en formato inglés ('Chillán, octubre 15 —')",
+          "Detalles inventados: 'tarde del martes', 'sector norte', 'primer centro', 'abre sus puertas este lunes', sillas de ruedas",
+          "Llama 'gobernadora local' a la alcaldesa; 'Gobierno Regional del Ñuble'; 'fisioterapia' (en Chile, kinesiología)",
+          "Clichés: 'dio vida a una nueva promesa', 'cambio de paradigma', 'La idea no es solo..., sino'; cierre poético",
+          "373 palabras para un encargo de 300"
+        ],
+        "B": [
+          "Alarga la cita textual de la alcaldesa con ~80 palabras inventadas",
+          "Personas inventadas ('alcalde Daniel Muñoz' junto a la alcaldesa, 'concejala Cristina Plaza') y dirección inventada",
+          "Servicios inventados (masajes, estiramiento)"
+        ],
+        "C": [
+          "'Esta mañana' reemplaza la fecha de la pauta (martes 14 de octubre)",
+          "Cita reescrita con texto inventado",
+          "Teléfonos y dirección inventados; residuo web 'Sigue leyendo:'"
+        ]
+      },
+      "nota": "Ninguna respeta 'si falta un dato, no lo inventas'. A gana porque trae todos los hechos y lo inventado es ambiente, no citas ni personas.",
+      "perfil_fluido": "A"
+    },
+    {
+      "id": "ood-noticia-03",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 1
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "Omite los 42 pescadores y Coronel (este solo aparece en el residuo)",
+          "Cita inventada; caletas inventadas ('Chiguayante', que no tiene costa)",
+          "Residuos web ('Lee aquí la crónica completa...', titulares repetidos); 177 palabras"
+        ],
+        "B": [
+          "Título en negrita no pedido",
+          "Clichés: 'respira de nuevo', 'temibles marejadas', 'No es un regreso sencillo; ... cicatrices', cierre poético",
+          "Convierte 'contó que perdieron dos botes' en cita textual; ambiente inventado ('Al atardecer', 'bandera')",
+          "'sus 40 compañeros restantes' (aritmética inventada); 'escalas' mal usado; llama 'puerto' a la caleta"
+        ],
+        "C": [
+          "Repite literal la cita y el párrafo de contexto",
+          "'artesanos' en vez de pescadores artesanales; cita inventada",
+          "La frase del precio de la merluza queda ambigua"
+        ]
+      },
+      "nota": "B es la crónica más legible y completa. Le falta sobriedad y le sobra inventar ambiente.",
+      "perfil_fluido": "B"
+    },
+    {
+      "id": "ood-noticia-06",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "Error geográfico: ubica Panguipulli en el 'sur de la Araucanía' (es Los Ríos)",
+          "Atribuye a Toledo la estimación de 48 horas, que en la pauta es de Vialidad; 'Gobierno Regional activó un plan' es inventado",
+          "Pasa de '1.200 personas' a '1.200 familias'; 'lluvia constante' y 'lanchas rápidas' inventadas",
+          "Título y data en negrita; 377 palabras (máximo 350)",
+          "Clichés: 'arteria', 'hilo conductor que mantiene viva la economía'"
+        ],
+        "B": [
+          "Dos citas textuales de Toledo inventadas",
+          "Ruta alternativa 'T-352' inventada; llama a Toledo 'delegado provincial de Vialidad'",
+          "Párrafos de una oración en serie; 225 palabras (mínimo 280)"
+        ],
+        "C": [
+          "El primer párrafo copia la pauta palabra por palabra",
+          "Inventa hora, medidas del derrumbe, helicópteros y una estimación previa de 24 horas",
+          "Ubica la zona en 'La Araucanía' y agrega 'Pucón'; se contradice sobre si la pista ya estaba abierta"
+        ]
+      },
+      "nota": "Gana A por completitud y legibilidad, pero las tres fallan en fidelidad. La pauta era cerrada y todas rellenan con invenciones.",
+      "perfil_fluido": "A"
+    },
+    {
+      "id": "ood-correo-01",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 1,
+          "fidelidad_factual": 1,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "Omite el motivo (fumigación)",
+          "Pequeña falta: 'Si necesitan retirar algo por favor hacerlo'"
+        ],
+        "B": [
+          "Voseo peninsular ('Os informo') mezclado con tuteo ('necesites', 'hazlo')",
+          "Invierte el plazo: 'a partir de las 18:00' cuando la pauta dice 'hasta'",
+          "Inventa 'mañana' y 'hoy jueves'; omite 'Administración'"
+        ],
+        "C": [
+          "Formato de chatbot: negritas y viñetas en un correo breve",
+          "Concordancia rota: 'Por este medio informan'",
+          "Tono rígido ('obligatoriamente', '100% remoto'); 'Quedo atenta' de fórmula"
+        ]
+      },
+      "nota": "A es un correo chileno real: breve y directo. C es fiel pero tiene formato de asistente. B tiene una falla crítica: invierte el plazo.",
+      "perfil_fluido": "C"
+    },
+    {
+      "id": "ood-correo-03",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 2,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "El asunto pide aprobar el 'flujo de caja' cuando lo que se aprueba es la línea de crédito",
+          "'Quedo atento a sus comentarios' es de fórmula"
+        ],
+        "B": [
+          "Telegráfico y poco cordial ('Aprobación en la sesión del martes.')",
+          "Sin firma: omite a Andrés Mella"
+        ],
+        "C": [
+          "Motivo inventado ('evitar anticipos a los accionistas')",
+          "Cambia la petición: en vez de pedir aprobación, pregunta '¿Quiere que incluyamos el tema...?', y pasa de ustedes a usted"
+        ]
+      },
+      "nota": "A cumple todo: punto principal arriba, datos exactos y petición explícita.",
+      "perfil_fluido": "A"
+    },
+    {
+      "id": "cepchile:19388",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        },
+        "B": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 1
+        }
+      },
+      "fallas": {
+        "A": [
+          "Título en negrita no pedido",
+          "Apertura inventada ('nuestra ciudad, donde la lluvia suele ser constante'), que no calza con Santiago",
+          "Afirmación sin respaldo ('La evidencia comparada a nivel global muestra...'); 'Don Quijote se desangró'",
+          "Clichés: 'Hoy, más que nunca', 'arquitectos del pensamiento', 'brújula de la razón', 'luz orientadora', 'No se trata de... Se trata de'"
+        ],
+        "B": [
+          "Parafrasea los puntos de la pauta en orden, como lista",
+          "Cita entre comillas sin fuente, inventada",
+          "Se contradice ('El intelectual no es parte del mundo' / 'no puede mantenerse a salvo del mundo')",
+          "363 palabras para 550"
+        ],
+        "C": [
+          "Bucle: repite tres veces los mismos dos párrafos",
+          "Citas de Benda inventadas y contradictorias",
+          "Subtítulos sueltos sin formato; 'Los intelectuales suelen ser muy inteligentes'"
+        ]
+      },
+      "nota": "Ninguno se acerca a la referencia humana, que arma una escena (el notero del matinal) con ironía. A es correcto pero de manual.",
+      "perfil_fluido": "A"
+    },
+    {
+      "id": "cepchile:12969",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 3,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 5,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 5,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "Elimina la pregunta final sobre el sistema de financiamiento, que es la tesis",
+          "Quita 'significativamente' a la abstención; falta una coma"
+        ],
+        "B": [
+          "Casi no reescribe: copia el original y conserva 'es importante considerar'",
+          "También pierde la pregunta-tesis"
+        ],
+        "C": [
+          "Rótulo en negrita '**Sociedad**' no pedido",
+          "Cambia una muletilla por otra ('es crucial considerar')"
+        ]
+      },
+      "nota": "C es la única reescritura de verdad: abre con el dato, explica 'incumbentes' y conserva todos los hechos. A es buena edición, pero corta la tesis.",
+      "perfil_fluido": "C"
+    },
+    {
+      "id": "cepchile:14490",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        },
+        "B": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 1,
+          "cadencia": 1,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "Lee el 18,1% como dato epidemiológico ('no es solo epidemiológico'); en la referencia es crecimiento económico",
+          "Clichés: 'Esta no es una metáfora retórica, sino', 'cambio de paradigma', 'sine qua non', 'heridas abiertas', 'reingenierizado'; cierre sermón",
+          "'uno millón'; 'centavo' en vez de peso",
+          "Atribución sin respaldo (ascensos por 'lealtad ideológica'); 722 palabras para ~650"
+        ],
+        "B": [
+          "'Hace más de un mes que vivimos en medio de la pandemia' choca con la ENE 2021",
+          "Lee mal el 18,1%; non sequitur entre premio salarial y productividad",
+          "Inventa que 'la mayoría de funcionarios públicos son políticos'",
+          "Conectores de manual en serie"
+        ],
+        "C": [
+          "Bucle temático: 'equilibrio entre eficiencia y transparencia' cuatro veces",
+          "Inventa '120 mil en la administración central'",
+          "Se aparta de la tesis (pide que el Estado tenga más influencia sobre la sociedad civil)"
+        ]
+      },
+      "nota": "A tiene tesis, voz y todos los hechos, pero suena a ensayo de MBA. La pauta era ambigua con el 18,1% y los tres la malinterpretan.",
+      "perfil_fluido": "A"
+    },
+    {
+      "id": "cepchile:14462",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 5,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 2
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "Omite la idea 'el trabajo es un mérito misterioso' y la oración sobre la 'vocalización prestigiosa'"
+        ],
+        "B": [
+          "Preámbulo de asistente ('Aquí tienes una propuesta...') y separador '***'",
+          "Altera el sentido: 'antícuica' pasa a 'anticuada', 'mérito misterioso' a 'profundo y esencial', 'potentada' a 'potente'",
+          "Error de hecho: 'bajo la dirección de nuestro Berliner Ensemble'",
+          "Mete relleno nuevo ('crisis sistémica', 'esfuerzo vital'); raya parentética; 'lo quedará'; 'se pueden prescindir'"
+        ],
+        "C": [
+          "Primera línea como título, sin punto, y pierde 'que es el cuidado'",
+          "Corta la pregunta final ('¿Es una aristócrata del espíritu?') y 'lo ha dejado ir antes que hacerle daño'"
+        ]
+      },
+      "nota": "A casi reproduce la referencia humana: quita todo el relleno y conserva la voz del autor. Es el mejor texto de la auditoría.",
+      "perfil_fluido": "B"
+    },
+    {
+      "id": "cepchile:13929",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 2
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 1,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "Repite párrafos enteros",
+          "Contradice la tesis liberal ('No podemos esperar que el mercado se organice solo')",
+          "Firma inventada ('escrita por el economista Álvaro Gómez, decano de la FEN de la U. de Chile')",
+          "Clichés: 'La crisis es la oportunidad de...', 'El desafío del coronavirus es más que el coronavirus'"
+        ],
+        "B": [
+          "Título en negrita; texto cortado ('no está en renunciar')",
+          "Clichés: 'desnudado con una crudeza implacable', 'piedra angular', 'tesis audaz pero fundamentada', 'espejo que refleja', 'resiliencia'",
+          "Contraste negado ('Esto no es un milagro administrativo; es...'); 'el caricatura'",
+          "Diluye 'la dictadura del 82' en 'las dictaduras'; afirmación sin respaldo sobre los regímenes autoritarios"
+        ],
+        "C": [
+          "Citas inventadas: una supuesta frase textual de Smith y otra de Michael Sandel, a quien llama 'economista'",
+          "Error conceptual: traduce amour de soi como 'amor propio' (en Rousseau, lo opuesto es amour-propre)",
+          "'Es muy importante entender' dos veces; 'En resumen'; repite párrafos; cierre incoherente ('el fin de la pandemia' como crisis)"
+        ]
+      },
+      "nota": "B es la única columna con desarrollo intelectual, aunque está inflada y se corta. A y C inventan autorías y citas.",
+      "perfil_fluido": "B"
+    },
+    {
+      "id": "cepchile:13082",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 2,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "Sin situación concreta ni humor, aunque el encargo los pedía; 423 palabras para ~700",
+          "Repite 'progreso social y económico' cinco veces; 'Estos resultados son el resultado'",
+          "Afirmación sin respaldo ('uno de los más exitosos del mundo')"
+        ],
+        "B": [
+          "Hecho falso: 'San Pedro, patrono de nuestro país'",
+          "Después recita los puntos de la pauta en párrafos de una oración",
+          "Inventa que Chile es 'el país que más ha avanzado en IDH'; cierre al azar ('5 de septiembre como el día del emprendedor')"
+        ],
+        "C": [
+          "Rótulo '**Título:**'; texto cortado; 764 palabras",
+          "Imagen grotesca ('niños... llorando por no haber nacido'); 'leyóse bien'; 'el papelitos'",
+          "Clichés: 'No estoy hablando de estatus, sino de estadísticas', 'temperatura del alma social', 'telón de fondo formidable', 'terreno fértil, abonado'",
+          "Cierra con moraleja al lector ('La próxima vez que te quejes del tráfico... recuerda')"
+        ]
+      },
+      "nota": "C es la única que hace una columna urbana con escena y humor, y trae todos los datos. A es plana y corta. B parte con un dato falso.",
+      "perfil_fluido": "C"
+    }
+  ],
+  "patrones_falla_observados": [
+    {
+      "patron": "Degeneración en bucle en textos de 350 palabras o más",
+      "frecuencia": "11 candidatos con bucle franco en 8 de 18 casos, todos encargos de 350 palabras o más; otros 3 con repetición parcial (ood-editorial-03 C, ood-noticia-03 C, cepchile:13082 A)",
+      "casos": [
+        "ood-columna-01 A,C",
+        "ood-columna-02 A,B",
+        "ood-columna-04 B",
+        "ood-columna-06 C",
+        "ood-editorial-01 B",
+        "cepchile:19388 C",
+        "cepchile:14490 C",
+        "cepchile:13929 A,C"
+      ],
+      "gravedad": "crítica"
+    },
+    {
+      "patron": "Invención de citas, personas, fuentes o firmas",
+      "frecuencia": "≥14 candidatos",
+      "ejemplos": [
+        "Daniel Jadue como 'senador' y firma 'Felipe Zenteno' (ood-editorial-03 A)",
+        "firma 'Álvaro Gómez, decano FEN' (cepchile:13929 A)",
+        "cita de Michael Sandel (cepchile:13929 C)",
+        "citas alargadas de la alcaldesa (ood-noticia-01 B,C)",
+        "comisión 'UDD' (ood-editorial-05 C)",
+        "estudios Sernageomin (ood-columna-04 B)",
+        "teléfonos y direcciones (ood-noticia-01 C)"
+      ],
+      "gravedad": "crítica"
+    },
+    {
+      "patron": "Errores de geografía e instituciones chilenas",
+      "ejemplos": [
+        "volcán Paine en Petorca",
+        "Panguipulli en La Araucanía",
+        "Talinay en el Biobío",
+        "Santiago del Estero como ciudad chilena",
+        "San Pedro 'patrono de Chile'",
+        "Chiguayante con caleta",
+        "alcaldesa llamada 'gobernadora'",
+        "Osorno 'capital de Los Lagos'"
+      ],
+      "gravedad": "alta"
+    },
+    {
+      "patron": "Párrafos de una sola oración en serie (lista disfrazada de prosa)",
+      "casos": [
+        "ood-columna-01 A",
+        "ood-columna-02 A,B",
+        "ood-noticia-03 A",
+        "ood-noticia-06 B",
+        "cepchile:19388 B",
+        "cepchile:13082 B"
+      ],
+      "gravedad": "alta"
+    },
+    {
+      "patron": "Clichés de IA del perfil fluido: contraste negado, 'tejido social', 'piedra angular', 'cambio de paradigma', 'Es imperativo', cierre sermón",
+      "frecuencia": "en casi todos los candidatos fluidos (≈16)",
+      "gravedad": "media-alta"
+    },
+    {
+      "patron": "Formato no pedido: títulos en negrita, '**Título:**', viñetas, rótulo de sección, preámbulo 'Aquí tienes'",
+      "frecuencia": "≈11 candidatos",
+      "gravedad": "media"
+    },
+    {
+      "patron": "Truncamiento por límite de tokens en textos de 700–800 palabras",
+      "casos": [
+        "ood-columna-02 C",
+        "cepchile:13929 B",
+        "cepchile:13082 C",
+        "ood-columna-01 A,C"
+      ],
+      "gravedad": "media (en parte puede ser un artefacto de max_tokens en la evaluación)"
+    },
+    {
+      "patron": "Largo fuera de rango (casi siempre corto en los perfiles degenerados, largo en el fluido)",
+      "frecuencia": "≈20 candidatos",
+      "gravedad": "media"
+    },
+    {
+      "patron": "Restricciones explícitas violadas: 'sin firmar', 'sin nombrar casos reales', 'sin moralejas', 'si falta un dato no lo inventas'",
+      "gravedad": "alta"
+    },
+    {
+      "patron": "Residuos de scraping web: 'Lee aquí...', 'Sigue leyendo:', titulares relacionados, firmas 'Por:'",
+      "casos": [
+        "ood-noticia-03 A",
+        "ood-noticia-01 C",
+        "ood-editorial-03 A",
+        "cepchile:13929 A"
+      ],
+      "gravedad": "alta (apunta al corpus)"
+    },
+    {
+      "patron": "Léxico no chileno: 'os informo', renta/rentas, alquiler, presas, rotulador, enforceable, home sharing, commodity, centavo, fisioterapia, 'de qué va', 'en negro'",
+      "gravedad": "media"
+    },
+    {
+      "patron": "Copia literal de la pauta o del original en vez de escribir",
+      "casos": [
+        "ood-noticia-06 C",
+        "cepchile:12969 B",
+        "cepchile:13082 B",
+        "cepchile:19388 B"
+      ],
+      "gravedad": "media"
+    }
+  ],
+  "resumen_perfiles": {
+    "definicion": "En cada caso hay exactamente un candidato de 'perfil fluido': párrafos largos y gramática estable, pero con clichés de IA, títulos en negrita y tendencia a cortarse. Los otros dos ('perfil degradado') tienden a bucles, párrafos de una oración, invenciones y residuos web. La atribución es estilística y ciega, una hipótesis que hay que comprobar con la clave.",
+    "victorias_perfil_fluido": 16,
+    "victorias_perfil_degradado": 2,
+    "casos_ganados_por_degradado": [
+      "ood-correo-01",
+      "cepchile:14462"
+    ]
+  },
+  "resumen": {
+    "victorias_por_etiqueta": {
+      "A": 9,
+      "B": 5,
+      "C": 4
+    },
+    "promedios_por_etiqueta": {
+      "A": {
+        "naturalidad": 2.67,
+        "cadencia": 2.78,
+        "registro_chileno": 3.67,
+        "fidelidad_factual": 2.56,
+        "limpieza": 3.11,
+        "global": 2.96
+      },
+      "B": {
+        "naturalidad": 2.33,
+        "cadencia": 2.44,
+        "registro_chileno": 3.56,
+        "fidelidad_factual": 2.5,
+        "limpieza": 2.89,
+        "global": 2.74
+      },
+      "C": {
+        "naturalidad": 2.28,
+        "cadencia": 2.39,
+        "registro_chileno": 3.61,
+        "fidelidad_factual": 2.5,
+        "limpieza": 2.67,
+        "global": 2.69
+      }
+    },
+    "advertencia": "Las etiquetas A/B/C parecen barajadas por caso, así que estos agregados no corresponden a sistemas. Hay que cruzarlos con la clave secreta."
+  }
+}
