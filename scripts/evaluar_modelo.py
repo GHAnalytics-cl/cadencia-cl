@@ -96,19 +96,24 @@ async def _generar_omlx(
     lotes_mensajes: list[list[dict[str, str]]],
     *,
     temperature: float,
+    min_p: float,
+    top_p: float,
+    repetition_penalty: float,
     max_tokens: int,
     concurrencia: int,
 ) -> list[str]:
     sem = asyncio.Semaphore(concurrencia)
     headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
-    async with httpx.AsyncClient(timeout=120.0) as client:
+    async with httpx.AsyncClient(timeout=180.0) as client:
         async def _uno(msgs: list[dict[str, str]]) -> str:
-            payload = {
+            payload: dict[str, Any] = {
                 "model": modelo,
                 "messages": msgs,
                 "max_tokens": max_tokens,
                 "temperature": temperature,
-                "top_p": 1.0,
+                "top_p": top_p,
+                "min_p": min_p,
+                "repetition_penalty": repetition_penalty,
                 "chat_template_kwargs": {"enable_thinking": False},
             }
             async with sem:
@@ -176,6 +181,7 @@ def main() -> None:
     parser.add_argument("--test-sft", type=Path, default=Path("datos/eval/test_sft.jsonl"))
     parser.add_argument("--limite-test", type=int, default=120, help="Cantidad de filas held-out de test_sft a evaluar")
     parser.add_argument("--temperature", type=float, default=0.9)
+    parser.add_argument("--top-p", type=float, default=1.0)
     parser.add_argument("--min-p", type=float, default=0.05)
     parser.add_argument("--repetition-penalty", type=float, default=1.02)
     parser.add_argument("--max-tokens", type=int, default=1024)
@@ -219,6 +225,9 @@ def main() -> None:
                 args.modelo,
                 todos_msgs,
                 temperature=args.temperature,
+                min_p=args.min_p,
+                top_p=args.top_p,
+                repetition_penalty=args.repetition_penalty,
                 max_tokens=args.max_tokens,
                 concurrencia=2,
             )

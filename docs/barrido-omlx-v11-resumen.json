@@ -1,0 +1,129 @@
+[
+  {
+    "modelo": "Qwen4-35B v1.0 t=0.85 (prev)",
+    "folder": "omlx-qwen4-35b-skill",
+    "slop": 7.02,
+    "ia_1k": 0.89,
+    "burst": 0.57,
+    "mtld": 105.515,
+    "non_latin_docs": 6,
+    "stray_en_docs": 2,
+    "loops": 0,
+    "fast_detectgpt": -0.57,
+    "perplejidad": 9.43,
+    "non_latin_ej": [
+      [
+        "ood-columna-02",
+        "细节"
+      ],
+      [
+        "ood-columna-04",
+        "теле"
+      ],
+      [
+        "ood-columna-05",
+        "降级"
+      ],
+      [
+        "ood-columna-07",
+        "фо"
+      ],
+      [
+        "ood-editorial-02",
+        "需要在"
+      ]
+    ],
+    "stray_en_ej": [
+      [
+        "ood-columna-01",
+        [
+          "supermarket"
+        ]
+      ],
+      [
+        "ood-columna-02",
+        [
+          "encounters"
+        ]
+      ]
+    ]
+  },
+  {
+    "modelo": "Qwen4-35B v1.1 t=0.65 min_p",
+    "folder": "omlx-qwen4-35b-v11-t065",
+    "slop": 8.09,
+    "ia_1k": 0.83,
+    "burst": 0.497,
+    "mtld": 100.311,
+    "non_latin_docs": 1,
+    "stray_en_docs": 0,
+    "loops": 0,
+    "fast_detectgpt": -0.65,
+    "perplejidad": 8.71,
+    "non_latin_ej": [
+      [
+        "ood-columna-01",
+        "潘奎"
+      ]
+    ],
+    "stray_en_ej": []
+  },
+  {
+    "modelo": "Qwen4-35B v1.1 t=0.60 min_p",
+    "folder": "omlx-qwen4-35b-v11-t060",
+    "slop": 8.72,
+    "ia_1k": 1.29,
+    "burst": 0.531,
+    "mtld": 101.459,
+    "non_latin_docs": 3,
+    "stray_en_docs": 0,
+    "loops": 0,
+    "fast_detectgpt": -0.77,
+    "perplejidad": 8.61,
+    "non_latin_ej": [
+      [
+        "ood-columna-06",
+        "共享"
+      ],
+      [
+        "ood-editorial-01",
+        "历史"
+      ],
+      [
+        "ood-correo-03",
+        "缺口"
+      ]
+    ],
+    "stray_en_ej": []
+  },
+  {
+    "modelo": "Qwen3.8-27B v1.1 t=0.65 min_p",
+    "folder": "omlx-qwen38-27b-v11-t065",
+    "slop": 10.72,
+    "ia_1k": 0.9,
+    "burst": 0.426,
+    "mtld": 94.196,
+    "non_latin_docs": 0,
+    "stray_en_docs": 0,
+    "loops": 0,
+    "fast_detectgpt": 1.46,
+    "perplejidad": 6.59,
+    "non_latin_ej": [],
+    "stray_en_ej": []
+  },
+  {
+    "modelo": "Gemma4-26B v1.0 t=0.85 (champ)",
+    "folder": "omlx-gemma4-26b-skill",
+    "slop": 11.36,
+    "ia_1k": 1.02,
+    "burst": 0.405,
+    "mtld": 73.837,
+    "non_latin_docs": 0,
+    "stray_en_docs": 0,
+    "loops": 0,
+    "fast_detectgpt": 0.99,
+    "perplejidad": 6.5,
+    "non_latin_ej": [],
+    "stray_en_ej": []
+  }
+]

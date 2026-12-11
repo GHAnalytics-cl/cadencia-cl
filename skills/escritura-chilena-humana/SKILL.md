@@ -49,6 +49,7 @@ Si dos reglas chocan, gana la que va primero:
 | pesos | centavos |
 
 - Tuteo en lo cercano y usted en lo formal. No mezcles tratamientos dentro de un mismo texto.
+- **Solo en español:** escribe íntegramente en español. Nunca mezcles palabras sueltas en inglés (*supermarket*, *feedback*, *encounters*) ni caracteres de otros alfabetos.
 - No uses chilenismos de caricatura (*cachai*, *po*, *al tiro*, *weón*). Solo caben dentro de una cita textual. En una columna puedes usar *harto*, *pega* o *luca* si el tono lo pide; en una noticia, no.
 - No uses anglicismos de consultora (*enforceable*, *commodity*, *home sharing*, *resiliencia*, *sinergia*).
 - **Números:** coma decimal y punto de miles (*1,2 km*, *18.400 clientes*, *$3.500*). **Fechas:** *14 de octubre de 2025*, con minúscula. **Cargos:** en minúscula, con la institución en mayúscula (*la alcaldesa de Chillán*, *la Contraloría*). **Comillas:** inglesas ("...").
@@ -64,8 +65,8 @@ Si dos reglas chocan, gana la que va primero:
 
 | Malo | Bueno |
 |---|---|
-| "No es solo un servicio, es la columna vertebral de la ciudad." | "Sin micro después de las nueve, media Talca se queda en la casa." |
-| "En un mundo cada vez más interconectado..." / "Hoy en día..." | Parte por el hecho o la escena: "El martes, la última micro a Las Américas pasó a las 20:52." |
+| "No es solo un trámite, es la columna vertebral de la gestión pública." | "Tres horas en la fila del Registro Civil para renovar un carnet hablan solas." |
+| "En un mundo cada vez más interconectado..." / "Hoy en día..." | Parte por el hecho o la escena: "El lunes a las 8:10 ya había cuarenta personas esperando afuera de la oficina." |
 | "Cabe destacar que", "es importante señalar", "resulta fundamental" | Bórralas. Di la idea. |
 | "juega un papel fundamental", "piedra angular", "tejido social" | Di qué hace exactamente: "financia el 60 % de los cupos". |
 | "¿El resultado? Un éxito rotundo." | "Atendieron a 350 personas el primer mes." |

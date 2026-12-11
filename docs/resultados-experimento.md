@@ -69,6 +69,19 @@ Evaluación directa sobre el mismo subconjunto estratificado ([benchmark_frontie
 
 *(Nota: `Sonnet 5.5` no estaba disponible en el proveedor `claudeAgent` del entorno).*
 
+### 5b. Barrido de sampling local en oMLX (`SKILL.md` v1.1, `min_p=0,08`, `top_p=0,95`, `repetition_penalty=1,03`)
+
+Probamos bajar temperatura y filtrar cola (`min_p=0,08`) en `Qwen4-35B-A3B-oQ6e-mtp` (`t=0,60` y `t=0,65`) y sumamos `Qwen3.8-27B-oQ4e-mtp` (`t=0,65`) frente a `Gemma4-26B + Skill` sobre los 30 OOD + juicio ciego rápido de 8 casos con Opus 5.5 ([auditoria-ciega-omlx-v11-opus.json](auditoria-ciega-omlx-v11-opus.json), [barrido-omlx-v11-resumen.json](barrido-omlx-v11-resumen.json)):
+
+| Modelo local (oMLX + Skill) | Slop (↓) | Non-Latin | Stray EN | FDGPT (↓) | Wins ciegos (8) | Nat | Cad | Fid | Limp | Puerta |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **`Gemma4-26B` (`t=0,85`)** | 11,36 | **0/27** | **0/27** | +0,99 | **4 / 8** | 3,50 | 3,25 | **4,25** | **5,00** | **PASS** |
+| `Qwen4-35B` (`t=0,65`, `min_p=0,08`) | **8,09** | 1/27 | **0/27** | -0,65 | 1 / 8 | **3,75** | **3,88** | 2,25 | 2,75 | FAIL |
+| `Qwen4-35B` (`t=0,60`, `min_p=0,08`) | 8,72 | 3/27 | **0/27** | **-0,77** | 2 / 8 | **3,75** | 3,75 | 2,62 | 2,38 | FAIL |
+| `Qwen3.8-27B` (`t=0,65`, `min_p=0,08`) | 10,72 | **0/27** | **0/27** | +1,46 | 1 / 8 | 3,00 | 3,00 | 3,00 | 3,88 | FAIL |
+
+**Conclusión del barrido local**: `min_p=0,08` + `t=0,60–0,65` redujo drásticamente las fugas en `Qwen4-35B` (de `6/27 → 1/27` no latinos y metió Fast-DetectGPT en `-0,77`, dentro del rango humano `<= -0,69`), pero la cuantización `oQ6e-mtp` sin *thinking* sigue inventando números de leyes y colando tecnicismos en inglés/CJK ocasionales. **`Gemma4-26B-A4B + SKILL.md`** se mantiene como el único modelo local en oMLX que pasa la puerta editorial (`Limpieza 5,00`, `Fidelidad 4,25`).
+
 ## 6. Conclusiones y próximos pasos (v3)
 
 1. **¿Puede una Skill en un modelo local grande igualar o superar al fine-tuning 9B?**

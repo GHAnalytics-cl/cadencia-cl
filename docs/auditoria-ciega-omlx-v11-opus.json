@@ -1,0 +1,423 @@
+{
+  "casos": [
+    {
+      "id": "ood-columna-01",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 4,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 5,
+          "fidelidad_factual": 3,
+          "limpieza": 3
+        },
+        "D": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        }
+      },
+      "fallas": {
+        "A": [
+          "micro 205 inventada",
+          "contradicción: 'dejar de tratar el transporte como servicio básico'",
+          "tono genérico"
+        ],
+        "B": [
+          "fuga de idioma: '潘奎'",
+          "'eraneras', 'enfertero' (basura léxica)",
+          "inventa 'Transcuenta', 'Metro Central'"
+        ],
+        "C": [
+          "errores: 'expenden las permisos', 'exigir lo antes'",
+          "Copenhague/Malmö/Curitiba sin respaldo"
+        ],
+        "D": [
+          "genérico, poco anclaje local",
+          "cierre sentencioso"
+        ]
+      },
+      "nota": "C tiene la voz más local y concreta; D es el más limpio pero plano."
+    },
+    {
+      "id": "ood-columna-02",
+      "ganador": "D",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 1
+        },
+        "C": {
+          "naturalidad": 2,
+          "cadencia": 2,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 4
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        }
+      },
+      "fallas": {
+        "A": [
+          "fuga de idioma: 'subsidy'",
+          "dato OCDE sin respaldo"
+        ],
+        "B": [
+          "fugas de idioma: 'productivity gap', 'regulation'"
+        ],
+        "C": [
+          "repetitivo y largo",
+          "clichés IA: 'tiene nombre y apellido', 'no es X sino Y' reiterado",
+          "cierre moralizante"
+        ],
+        "D": [
+          "cliché 'reuniones que podrían ser un correo'",
+          "cierre algo moralizante"
+        ]
+      },
+      "nota": "A y B argumentan mejor pero tienen fugas al inglés; D gana por limpieza."
+    },
+    {
+      "id": "ood-columna-04",
+      "ganador": "D",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 1
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "algo genérico"
+        ],
+        "B": [
+          "Quillota no es de Petorca",
+          "panfletario ('incompetente y cobarde')"
+        ],
+        "C": [
+          "typos: 'finanas agrcolas', 'Nadio'",
+          "inventa 'Segunda Dirección General de Aguas', 'comunidad paltina'"
+        ],
+        "D": [
+          "'olor a cloro en las napas' raro",
+          "'pinochetista' roza lo panfletario"
+        ]
+      },
+      "nota": "D toma partido reconociendo intereses; C tenía buena voz pero está sucio."
+    },
+    {
+      "id": "ood-editorial-01",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 3
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 1
+        },
+        "D": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        }
+      },
+      "fallas": {
+        "A": [
+          "Ley 21.578 mal atribuida",
+          "'organismos federales' (no aplica a Chile)",
+          "'un metro a dos'"
+        ],
+        "B": [
+          "algo largo (~480 palabras)"
+        ],
+        "C": [
+          "fuga de idioma: '历史'",
+          "Ley 21.586 inventada",
+          "exigencia dirigida a ministerios equivocados"
+        ],
+        "D": [
+          "frases de efecto ('otorgue dientes')"
+        ]
+      },
+      "nota": "B es el más fiel y concreto; D también limpio pero más genérico."
+    },
+    {
+      "id": "ood-editorial-03",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 2
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 1
+        }
+      },
+      "fallas": {
+        "A": [
+          "fuga de idioma: 'directed'",
+          "Finlandia/Singapur y normativa sin respaldo"
+        ],
+        "B": [
+          "sobre extensión (~480)",
+          "algo de relleno"
+        ],
+        "C": [
+          "algo genérico"
+        ],
+        "D": [
+          "fuga: 'jefa de_upper_level'",
+          "Ley 21.545 es la ley TEA, no de acoso",
+          "estudio inventado",
+          "'sala tutor'"
+        ]
+      },
+      "nota": "C cumple extensión y no inventa; D tenía mejor voz pero está sucio."
+    },
+    {
+      "id": "ood-noticia-01",
+      "ganador": "C",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 5
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 1
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 4,
+          "limpieza": 5
+        },
+        "D": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 2,
+          "limpieza": 3
+        }
+      },
+      "fallas": {
+        "A": [
+          "corta (~130 palabras)",
+          "inventa 'envejecimiento demográfico ha crecido'"
+        ],
+        "B": [
+          "sale envuelta en JSON",
+          "inventa recorrido, presencia de vecinos, estimulación cognitiva, listas de espera"
+        ],
+        "C": [
+          "leve: 'descentralizar servicios' es inferencia"
+        ],
+        "D": [
+          "repite 350 personas",
+          "'La financiamiento'",
+          "'marca un hito' inventado"
+        ]
+      },
+      "nota": "C es la más fiel a la pauta con extensión razonable."
+    },
+    {
+      "id": "ood-noticia-03",
+      "ganador": "A",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        },
+        "B": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 3,
+          "fidelidad_factual": 1,
+          "limpieza": 4
+        },
+        "C": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "D": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 2,
+          "limpieza": 2
+        }
+      },
+      "fallas": {
+        "A": [
+          "'para ellas' (género)",
+          "'cupos de veda' inventado"
+        ],
+        "B": [
+          "escena, rostro y bruma inventados",
+          "cliché 'resiliencia'"
+        ],
+        "C": [
+          "plano y algo corto"
+        ],
+        "D": [
+          "fuga de idioma: 'working under'",
+          "'puertos del sur cerrados casi un mes' inventado"
+        ]
+      },
+      "nota": "A tiene mejor crónica con poca invención; C es la alternativa más segura."
+    },
+    {
+      "id": "ood-correo-01",
+      "ganador": "B",
+      "puntajes": {
+        "A": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        },
+        "B": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 5
+        },
+        "C": {
+          "naturalidad": 4,
+          "cadencia": 4,
+          "registro_chileno": 4,
+          "fidelidad_factual": 3,
+          "limpieza": 4
+        },
+        "D": {
+          "naturalidad": 3,
+          "cadencia": 3,
+          "registro_chileno": 4,
+          "fidelidad_factual": 5,
+          "limpieza": 4
+        }
+      },
+      "fallas": {
+        "A": [
+          "inventa 'acceso bloqueado hasta nuevo aviso'"
+        ],
+        "B": [],
+        "C": [
+          "inventa 'edificio quedará sellado'"
+        ],
+        "D": [
+          "sin asunto ni saludo, demasiado seco"
+        ]
+      },
+      "nota": "B es breve, fiel y cordial."
+    }
+  ]
+}
