@@ -122,6 +122,10 @@ def precomputar(config):
                             outrow[f"ref_{k}_tokens"] = lengths[n]
                             outrow[f"ref_{k}_logp_mean"] = scores[n] / lengths[n]
                         print(json.dumps(outrow, ensure_ascii=False, allow_nan=False), file=f)
+                    if (i // batch_size + 1) % 8 == 0:
+                        mx.clear_cache()
+                    if (i // batch_size + 1) % 50 == 0 or i + batch_size >= len(rows):
+                        print(f"[precomputar:{s}] {min(i+batch_size, len(rows))}/{len(rows)}", flush=True)
         staged.rename(out)
 
 
@@ -171,6 +175,8 @@ def evaluar(model, valid, cfg):
         _, vals = _objetivo(model, *_args(lote, cfg))
         suma += len(lote) * vals
         mx.eval(suma)
+        if (i // cfg["batch_size"] + 1) % 8 == 0:
+            mx.clear_cache()
     model.train()
     return _datos_metricas(suma / len(valid))
 
@@ -245,10 +251,23 @@ def entrenar_dpo(cfg):
                     raise FloatingPointError(f"Gradiente no finito en paso {step}")
                 opt.update(model, grads)
                 mx.eval(model.trainable_parameters(), opt.state)
+                mx.clear_cache()
                 lr = opt.learning_rate.item()
-                log.log("train", dict(step=step, epoch=epoch, pares=len(grupo), lr=lr,
-                                      grad_norm=norma, **metrics))
+                row_train = dict(step=step, epoch=epoch, pares=len(grupo), lr=lr, grad_norm=norma, **metrics)
+                log.log("train", row_train)
+                print(
+                    f"[dpo] step={step}/{updates} loss={metrics['loss']:.4f} "
+                    f"acc={metrics['reward_accuracy_pct']:.1f}% margin={metrics['margen']:.4f} grad={norma:.2f}",
+                    flush=True,
+                )
                 if step % cfg["steps_per_eval"] == 0 or step == updates:
-                    log.log("valid", dict(step=step, **evaluar(model, data["valid"], cfg)))
+                    v_res = evaluar(model, data["valid"], cfg)
+                    mx.clear_cache()
+                    log.log("valid", dict(step=step, **v_res))
+                    print(
+                        f"[dpo:valid] step={step} loss={v_res['loss']:.4f} "
+                        f"acc={v_res['reward_accuracy_pct']:.1f}% margin={v_res['margen']:.4f}",
+                        flush=True,
+                    )
                 if step % cfg["save_every"] == 0 or step == updates:
                     guardar_adaptador(model, out, step)
