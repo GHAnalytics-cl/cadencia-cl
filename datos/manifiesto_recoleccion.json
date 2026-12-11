@@ -1,0 +1,60 @@
+{
+  "total_crudo": 22131,
+  "fuentes": [
+    {
+      "fuente": "cepchile",
+      "total_en_disco": 1800,
+      "lineas_reparadas": 0
+    },
+    {
+      "fuente": "ciper",
+      "total_en_disco": 1900,
+      "lineas_reparadas": 0
+    },
+    {
+      "fuente": "elciudadano",
+      "total_en_disco": 2500,
+      "lineas_reparadas": 0
+    },
+    {
+      "fuente": "ellibero",
+      "total_en_disco": 3000,
+      "lineas_reparadas": 0
+    },
+    {
+      "fuente": "elquintopoder",
+      "total_en_disco": 3000,
+      "lineas_reparadas": 0
+    },
+    {
+      "fuente": "espaciopublico",
+      "total_en_disco": 1497,
+      "lineas_reparadas": 7
+    },
+    {
+      "fuente": "exante",
+      "total_en_disco": 2999,
+      "lineas_reparadas": 2
+    },
+    {
+      "fuente": "fen_uah",
+      "total_en_disco": 1200,
+      "lineas_reparadas": 0
+    },
+    {
+      "fuente": "lyd",
+      "total_en_disco": 1998,
+      "lineas_reparadas": 4
+    },
+    {
+      "fuente": "malaespina",
+      "total_en_disco": 1500,
+      "lineas_reparadas": 0
+    },
+    {
+      "fuente": "palabrapublica",
+      "total_en_disco": 737,
+      "lineas_reparadas": 3
+    }
+  ]
+}
