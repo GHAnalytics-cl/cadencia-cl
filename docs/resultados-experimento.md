@@ -50,7 +50,26 @@ Evaluación ciega completa en [auditoria-ciega-final-opus.md](auditoria-ciega-fi
 | `base-9b` (`Qwen3.5-9B` sin Skill) | 0 / 14 | 2,21 | 2,57 | 3,36 | 3,29 | 3,00 | 2,89 | FAIL (folleto inflado, léxico no chileno) |
 | `sft-v2` (9B fine-tuned) | 0 / 14 | 1,86 | 1,93 | 3,29 | 2,93 | 2,07 | 2,41 | FAIL (bucles en textos largos OOD) |
 
-## 5. Conclusiones y próximos pasos (v3)
+## 5. Frente 2b — Modelos frontier con la misma Skill (8 prompts OOD estratificados, `low` effort)
+
+Evaluación directa sobre el mismo subconjunto estratificado ([benchmark_frontier_8.jsonl](../datos/eval/benchmark_frontier_8.jsonl): 2 columnas, 2 editoriales, 2 noticias con hechos obligatorios, 1 correo, 1 JSON estricto) con [skills/escritura-chilena-humana/SKILL.md](../skills/escritura-chilena-humana/SKILL.md):
+
+| Modelo | SlopBench (↓) | IA/1k (↓) | Burstiness (↑) | MATTR | MTLD | Registro | Formato | Hechos | Bucles |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| *Referencia humana chilena (564)* | *8,90* | *1,44* | *0,554* | *0,798* | *86,5* | *0,06* | — | — | *0* |
+| **`Opus 5.5 + Skill`** | **6,80** | **0,00** | **0,532** | 0,807 | 93,9 | **0,00** | **8/8** | **100,0%** | **0** |
+| **`Sol 6.2 + Skill`** | **7,80** | **0,00** | 0,447 | 0,829 | 96,0 | **0,00** | **8/8** | **100,0%** | **0** |
+| **`Astra 6.2 + Skill`** | **8,54** | **0,41** | 0,471 | 0,823 | 97,6 | **0,00** | **8/8** | **100,0%** | **0** |
+| `Qwen4-35B + Skill` (local oMLX) | 10,10 | 2,00 | **0,534** | 0,811 | 97,5 | **0,00** | **8/8** | **100,0%** | **0** |
+| **`Neon 4 + Skill`** | 10,63 | 1,21 | 0,425 | **0,841** | **121,8** | **0,00** | **8/8** | **100,0%** | **0** |
+| `Base 9B + Skill` (local) | 10,99 | 0,33 | 0,369 | 0,828 | 117,4 | 0,15 | 7/8 | 83,9% | 0 |
+| `SFT-v2 9B` (local FT) | 11,10 | 1,10 | 0,447 | 0,770 | 62,4 | **0,00** | 5/8 | **100,0%** | 3 |
+| `Base Qwen3.5-9B` (local) | 13,79 | 2,60 | 0,422 | 0,819 | 95,8 | **0,00** | 8/8 | 96,4% | 0 |
+| `Gemma4-26B + Skill` (local oMLX) | 13,81 | 1,65 | 0,395 | 0,781 | 73,6 | 0,16 | **8/8** | 96,4% | 0 |
+
+*(Nota: `Sonnet 5.5` no estaba disponible en el proveedor `claudeAgent` del entorno).*
+
+## 6. Conclusiones y próximos pasos (v3)
 
 1. **¿Puede una Skill en un modelo local grande igualar o superar al fine-tuning 9B?**
    **Sí, hoy por amplio margen (14/14 victorias ciegas)**. Con [skills/escritura-chilena-humana/SKILL.md](../skills/escritura-chilena-humana/SKILL.md):

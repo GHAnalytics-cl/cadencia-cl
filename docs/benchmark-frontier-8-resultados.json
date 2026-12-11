@@ -1,0 +1,199 @@
+[
+  {
+    "modelo": "Opus 5.5 + Skill",
+    "slop": 6.8,
+    "ia_1k": 0.0,
+    "burst": 0.532,
+    "mattr": 0.807,
+    "mtld": 93.914,
+    "reg": 0.0,
+    "fmt": "8/8",
+    "hechos": 100.0,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": []
+  },
+  {
+    "modelo": "Sol 6.2 + Skill",
+    "slop": 7.8,
+    "ia_1k": 0.0,
+    "burst": 0.447,
+    "mattr": 0.829,
+    "mtld": 95.986,
+    "reg": 0.0,
+    "fmt": "8/8",
+    "hechos": 100.0,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": []
+  },
+  {
+    "modelo": "Astra 6.2 + Skill",
+    "slop": 8.54,
+    "ia_1k": 0.41,
+    "burst": 0.471,
+    "mattr": 0.823,
+    "mtld": 97.614,
+    "reg": 0.0,
+    "fmt": "8/8",
+    "hechos": 100.0,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": [
+      [
+        "abrir_puertas",
+        1
+      ]
+    ]
+  },
+  {
+    "modelo": "Neon 4 + Skill",
+    "slop": 10.63,
+    "ia_1k": 1.21,
+    "burst": 0.425,
+    "mattr": 0.841,
+    "mtld": 121.786,
+    "reg": 0.0,
+    "fmt": "8/8",
+    "hechos": 100.0,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": [
+      [
+        "en_este_contexto",
+        2
+      ],
+      [
+        "no_solo_sino_tambien",
+        1
+      ]
+    ]
+  },
+  {
+    "modelo": "Qwen4-35B + Skill",
+    "slop": 10.1,
+    "ia_1k": 2.0,
+    "burst": 0.534,
+    "mattr": 0.811,
+    "mtld": 97.457,
+    "reg": 0.0,
+    "fmt": "8/8",
+    "hechos": 100.0,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": [
+      [
+        "no_es_x_punto_es_y",
+        4
+      ],
+      [
+        "mosaico_crisol",
+        1
+      ]
+    ]
+  },
+  {
+    "modelo": "Gemma4-26B + Skill",
+    "slop": 13.81,
+    "ia_1k": 1.65,
+    "burst": 0.395,
+    "mattr": 0.781,
+    "mtld": 73.586,
+    "reg": 0.16,
+    "fmt": "8/8",
+    "hechos": 96.4,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": [
+      [
+        "no_solo_sino_tambien",
+        2
+      ],
+      [
+        "no_es_solo_sino",
+        2
+      ]
+    ]
+  },
+  {
+    "modelo": "Base 9B + Skill",
+    "slop": 10.99,
+    "ia_1k": 0.33,
+    "burst": 0.369,
+    "mattr": 0.828,
+    "mtld": 117.357,
+    "reg": 0.15,
+    "fmt": "7/8",
+    "hechos": 83.9,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": [
+      [
+        "la_pregunta_no_es",
+        1
+      ]
+    ]
+  },
+  {
+    "modelo": "Base Qwen3.5-9B",
+    "slop": 13.79,
+    "ia_1k": 2.6,
+    "burst": 0.422,
+    "mattr": 0.819,
+    "mtld": 95.757,
+    "reg": 0.0,
+    "fmt": "8/8",
+    "hechos": 96.4,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": [
+      [
+        "papel_crucial",
+        1
+      ],
+      [
+        "juega_un_papel",
+        1
+      ],
+      [
+        "en_este_contexto",
+        1
+      ],
+      [
+        "no_es_solo_es",
+        1
+      ],
+      [
+        "robusto",
+        1
+      ]
+    ]
+  },
+  {
+    "modelo": "SFT-v2 9B (local)",
+    "slop": 11.1,
+    "ia_1k": 1.1,
+    "burst": 0.447,
+    "mattr": 0.77,
+    "mtld": 62.371,
+    "reg": 0.0,
+    "fmt": "5/8",
+    "hechos": 100.0,
+    "loops": 3,
+    "uni": 0,
+    "top_patrones": [
+      [
+        "en_definitiva",
+        1
+      ],
+      [
+        "sin_precedentes",
+        1
+      ],
+      [
+        "no_es_solo_es",
+        1
+      ]
+    ]
+  }
+]
