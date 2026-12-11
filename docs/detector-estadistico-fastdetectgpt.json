@@ -1,0 +1,72 @@
+{
+  "scorer": "modelos/qwen3.5-9b-4bit",
+  "umbral_p90_humano": -0.69,
+  "resultados": [
+    {
+      "modelo": "Humano chileno pre-2022 (14)",
+      "fast_detectgpt": -1.75,
+      "perplejidad": 12.7,
+      "pasa_p90_humano_pct": 85.7
+    },
+    {
+      "modelo": "Opus 5.5 + Skill",
+      "fast_detectgpt": -1.4,
+      "perplejidad": 10.5,
+      "pasa_p90_humano_pct": 71.4
+    },
+    {
+      "modelo": "Sol 6.2 + Skill",
+      "fast_detectgpt": -2.29,
+      "perplejidad": 12.52,
+      "pasa_p90_humano_pct": 57.1
+    },
+    {
+      "modelo": "Astra 6.2 + Skill",
+      "fast_detectgpt": -2.45,
+      "perplejidad": 14.69,
+      "pasa_p90_humano_pct": 85.7
+    },
+    {
+      "modelo": "Neon 4 + Skill",
+      "fast_detectgpt": -1.72,
+      "perplejidad": 8.85,
+      "pasa_p90_humano_pct": 85.7
+    },
+    {
+      "modelo": "Qwen4-35B + Skill",
+      "fast_detectgpt": -0.57,
+      "perplejidad": 9.43,
+      "pasa_p90_humano_pct": 28.6
+    },
+    {
+      "modelo": "Gemma4-26B + Skill",
+      "fast_detectgpt": 0.99,
+      "perplejidad": 6.5,
+      "pasa_p90_humano_pct": 14.3
+    },
+    {
+      "modelo": "Base 9B + Skill",
+      "fast_detectgpt": 2.45,
+      "perplejidad": 7.24,
+      "pasa_p90_humano_pct": 14.3
+    },
+    {
+      "modelo": "Base Qwen3.5-9B",
+      "fast_detectgpt": 1.99,
+      "perplejidad": 4.79,
+      "pasa_p90_humano_pct": 0.0
+    },
+    {
+      "modelo": "SFT-v2 9B (local FT)",
+      "fast_detectgpt": 3.06,
+      "perplejidad": 6.33,
+      "pasa_p90_humano_pct": 0.0
+    },
+    {
+      "modelo": "DPO-v1 9B (32L FT)",
+      "fast_detectgpt": 4.31,
+      "perplejidad": 5.63,
+      "pasa_p90_humano_pct": 0.0
+    }
+  ]
+}

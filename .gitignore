@@ -6,6 +6,7 @@ datos/sft_*/
 datos/dpo/
 datos/dpo_*/
 datos/eval/generaciones/
+datos/eval/test_sft.jsonl
 
 # Pesos de modelos y checkpoints locales
 modelos/
