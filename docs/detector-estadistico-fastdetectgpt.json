@@ -21,6 +21,12 @@
       "pasa_p90_humano_pct": 57.1
     },
     {
+      "modelo": "Astra 6.3 + Skill",
+      "fast_detectgpt": -1.41,
+      "perplejidad": 13.2,
+      "pasa_p90_humano_pct": 71.4
+    },
+    {
       "modelo": "Astra 6.2 + Skill",
       "fast_detectgpt": -2.45,
       "perplejidad": 14.69,

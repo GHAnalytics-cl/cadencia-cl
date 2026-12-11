@@ -28,6 +28,20 @@
     "top_patrones": []
   },
   {
+    "modelo": "Astra 6.3 + Skill",
+    "slop": 8.26,
+    "ia_1k": 0.0,
+    "burst": 0.444,
+    "mattr": 0.807,
+    "mtld": 86.957,
+    "reg": 0.0,
+    "fmt": "8/8",
+    "hechos": 100.0,
+    "loops": 0,
+    "uni": 0,
+    "top_patrones": []
+  },
+  {
     "modelo": "Astra 6.2 + Skill",
     "slop": 8.54,
     "ia_1k": 0.41,
