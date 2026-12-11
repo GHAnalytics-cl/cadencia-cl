@@ -2,7 +2,9 @@
 datos/crudo/
 datos/limpio/
 datos/sft/
+datos/sft_*/
 datos/dpo/
+datos/dpo_*/
 datos/eval/generaciones/
 
 # Pesos de modelos y checkpoints locales

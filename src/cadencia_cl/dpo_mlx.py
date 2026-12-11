@@ -18,6 +18,7 @@ from mlx_lm.tuner.trainer import grad_checkpoint
 from mlx_lm.tuner.utils import build_schedule, linear_to_lora_layers
 from mlx_lm.utils import save_config
 
+from .gated_delta_chunk import activar_gated_delta_chunk
 from .sft_mlx import (Registro, batch_tokens, cargar_bf16, config_schedule, leer_filas,
                       logps_respuesta, secuencia_respuesta)
 
@@ -190,6 +191,7 @@ def guardar_adaptador(model, out, step):
 
 
 def entrenar_dpo(cfg):
+    activar_gated_delta_chunk()
     if min(cfg[k] for k in ("batch_size", "grad_accumulation_steps", "epochs",
                             "steps_per_eval", "save_every")) < 1:
         raise ValueError("Lote, acumulación, épocas e intervalos deben ser positivos")

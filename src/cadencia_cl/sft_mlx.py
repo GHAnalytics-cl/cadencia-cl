@@ -16,6 +16,8 @@ from mlx.utils import tree_flatten
 import numpy as np
 import yaml
 
+from .gated_delta_chunk import activar_gated_delta_chunk
+
 
 def cargar_config(path):
     return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
@@ -147,6 +149,7 @@ def perdida_sft(model, tokens, limites, escala):
 
 
 def entrenar_sft(config):
+    activar_gated_delta_chunk()
     args = SimpleNamespace(**(lora.CONFIG_DEFAULTS | config))
     if not args.mask_prompt or args.fine_tune_type != "lora" or args.epochs != 1:
         raise ValueError("SFT requiere mask_prompt, LoRA y una época")
