@@ -10,17 +10,17 @@ max_seq_length: 2048
 grad_checkpoint: true
 beta: 0.1
 rpo_alpha: 0.05
-learning_rate: 0.000003
+learning_rate: 0.000005
 warmup_ratio: 0.05
 weight_decay: 0.0
 max_grad_norm: 1.0
-steps_per_eval: 40
-save_every: 40
+steps_per_eval: 25
+save_every: 25
 seed: 42
 lora_parameters:
   rank: 32
-  scale: 32.0
-  dropout: 0.0
+  scale: 2.0
+  dropout: 0.05
   keys:
     - self_attn.q_proj
     - self_attn.k_proj
