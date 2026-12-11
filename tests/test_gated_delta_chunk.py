@@ -63,3 +63,18 @@ def test_fallback_con_mascara():
     mx.eval(y_ref, s_ref, y_chk, s_chk)
     assert mx.abs(y_ref - y_chk).max().item() == 0.0
     assert mx.abs(s_ref - s_chk).max().item() == 0.0
+
+
+def test_llaves_colineales_sin_overflow_ni_nan():
+    """Caso adversario que desborda potencias A^k: llaves idénticas con g=1, beta=1."""
+    B, T, H, D = 1, 128, 2, 32
+    u = mx.ones((B, T, H, D), dtype=mx.float32) / (D ** 0.5)
+    v = mx.ones((B, T, H, D), dtype=mx.float32) * 0.5
+    g = mx.ones((B, T, H), dtype=mx.float32)
+    beta = mx.ones((B, T, H), dtype=mx.float32)
+    y_ref, s_ref = _REF_GATED_DELTA_OPS(u, u, v, g, beta)
+    y_chk, s_chk = chunk_gated_delta_ops(u, u, v, g, beta)
+    mx.eval(y_ref, s_ref, y_chk, s_chk)
+    assert mx.all(mx.isfinite(y_chk)).item()
+    assert mx.abs(y_ref - y_chk).max().item() < 1e-5
+    assert mx.abs(s_ref - s_chk).max().item() < 1e-5

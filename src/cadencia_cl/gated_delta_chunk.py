@@ -16,6 +16,31 @@ from mlx_lm.models import gated_delta as _gd
 _REF_GATED_DELTA_OPS = _gd.gated_delta_ops
 
 
+def _inv_unit_lower_tri(L: mx.array) -> mx.array:
+    """Inversa exacta y numéricamente estable de L = I + A triangular inferior (C = 2^k).
+
+    Usa inversión recursiva de Schur por bloques 2x2: cada bloque intermedio es una
+    inversa triangular exacta (sin formar potencias A^k que desbordan float32 cuando
+    tokens consecutivos tienen llaves casi colineales).
+    """
+    n = L.shape[-1]
+    if n == 2:
+        return 2.0 * mx.eye(2, dtype=L.dtype) - L
+    h = n // 2
+    L11 = L[..., :h, :h]
+    L22 = L[..., h:, h:]
+    L21 = L[..., h:, :h]
+    both_inv = _inv_unit_lower_tri(mx.stack([L11, L22], axis=-3))
+    I11 = both_inv[..., 0, :, :]
+    I22 = both_inv[..., 1, :, :]
+    I21 = -(I22 @ (L21 @ I11))
+    Z12 = mx.zeros_like(I11)
+    return mx.concatenate(
+        [mx.concatenate([I11, Z12], axis=-1), mx.concatenate([I21, I22], axis=-1)],
+        axis=-2,
+    )
+
+
 def chunk_gated_delta_ops(
     q: mx.array,
     k: mx.array,
@@ -44,7 +69,7 @@ def chunk_gated_delta_ops(
     q_f = q.transpose(0, 2, 1, 3).astype(mx.float32)
     k_f = k.transpose(0, 2, 1, 3).astype(mx.float32)
     v_f = v.transpose(0, 2, 1, 3).astype(mx.float32)
-    g_f = mx.log(mx.maximum(g.transpose(0, 2, 1).astype(mx.float32), 1e-30))
+    g_f = mx.log(mx.maximum(g.transpose(0, 2, 1).astype(mx.float32), 1e-12))
     b_f = beta.transpose(0, 2, 1).astype(mx.float32)
 
     C = chunk_size
@@ -69,23 +94,15 @@ def chunk_gated_delta_ops(
     causal_mask = idx[:, None] >= idx[None, :]
 
     diff_G = G[..., :, None] - G[..., None, :]
-    decay_strict = mx.where(strict_lower, mx.exp(mx.where(strict_lower, diff_G, -1e9)), 0.0)
-    decay_causal = mx.where(causal_mask, mx.exp(mx.where(causal_mask, diff_G, -1e9)), 0.0)
+    decay_strict = mx.where(strict_lower, mx.exp(mx.where(strict_lower, diff_G, -60.0)), 0.0)
+    decay_causal = mx.where(causal_mask, mx.exp(mx.where(causal_mask, diff_G, -60.0)), 0.0)
 
     k_beta = k_c * b_c[..., None]
     v_beta = v_c * b_c[..., None]
     A = (k_beta @ k_c.swapaxes(-1, -2)) * decay_strict
 
-    # Inversa exacta (I + A)^(-1) para A estrictamente triangular inferior de tamaño C=2^k:
-    # (I - A)(I + A^2)(I + A^4)...(I + A^(C/2)) = (I - A^C) / (I + A) = (I + A)^(-1).
     eye = mx.eye(C, dtype=mx.float32)
-    T_inv = eye - A
-    A_pow = A @ A
-    steps = (C - 1).bit_length() - 1
-    for s in range(steps):
-        T_inv = T_inv @ (eye + A_pow)
-        if s + 1 < steps:
-            A_pow = A_pow @ A_pow
+    T_inv = _inv_unit_lower_tri(eye + A)
 
     W = T_inv @ (k_beta * mx.exp(G)[..., None])
     U = T_inv @ v_beta
