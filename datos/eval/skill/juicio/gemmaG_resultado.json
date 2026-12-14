@@ -1,0 +1,229 @@
+{
+ "nombre": "gemmaG",
+ "x": "datos/eval/skill/gemma4-v11-r0/salidas.jsonl",
+ "y": "datos/eval/skill/gemma4-v2g-r2/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "x": 18,
+  "y": 21,
+  "empate": 1
+ },
+ "medias": {
+  "x": {
+   "humano": 3.27,
+   "fidelidad": 3.1,
+   "formato": 4.25,
+   "registro": 3.48,
+   "calidad": 3.0
+  },
+  "y": {
+   "humano": 3.35,
+   "fidelidad": 3.08,
+   "formato": 4.05,
+   "registro": 3.73,
+   "calidad": 3.12
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "ganador": "x",
+   "motivo": "B aterriza el ahorro en 200 lucas, aunque ambos dan por hecho que vivir allá cuesta menos y A hasta asegura que mudarse será fácil."
+  },
+  {
+   "id": "chat-02",
+   "ganador": "y",
+   "motivo": "B conserva los dos horarios y lo que falta probar en una respuesta más ágil para Slack."
+  },
+  {
+   "id": "chat-03",
+   "ganador": "y",
+   "motivo": "A cuida la liquidez y habla como un forero chileno, aunque supone un plazo obligatorio y B presenta la bonificación como retorno inmediato en pleno voseo rioplatense."
+  },
+  {
+   "id": "chat-04",
+   "ganador": "x",
+   "motivo": "B reconoce la molestia sin conceder el punto y evita asegurar a qué se destinan los 25 mil."
+  },
+  {
+   "id": "chat-05",
+   "ganador": "y",
+   "motivo": "B da una recomendación clara sin inventar mitades del presupuesto y del viaje ni sugerir un «piloto automático» para la lluvia."
+  },
+  {
+   "id": "chat-06",
+   "ganador": "y",
+   "motivo": "A matiza la posibilidad de multa y evita el tropiezo de «una multa que la determina»."
+  },
+  {
+   "id": "chat-07",
+   "ganador": "y",
+   "motivo": "B suena a dueño que se hace cargo y ofrece ambas soluciones, aunque promete una devolución inmediata sin tener confirmado el plazo."
+  },
+  {
+   "id": "chat-08",
+   "ganador": "y",
+   "motivo": "B contesta con franqueza y cercanía, aunque presupone mayor estabilidad en Derecho, mientras A se enreda y hasta pronostica que será mediocre."
+  },
+  {
+   "id": "chat-09",
+   "ganador": "x",
+   "motivo": "A considera el fin del soporte y propone avanzar por módulos, mientras B asegura sin antecedentes que la migración tomará meses."
+  },
+  {
+   "id": "chat-10",
+   "ganador": "empate",
+   "motivo": "Ambas suenan naturales en el grupo y confirman con igual precisión la hora aproximada de llegada y el motivo."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "x",
+   "motivo": "A se acerca más al largo y explica cómo ajustar la red, aunque inventa un paradero y condiciones de licitación, y B agrega tarifas triples y media población aislada."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "y",
+   "motivo": "A queda dos palabras corta pero ilustra mejor el tiempo perdido en trámites y evita la escena multitudinaria del Metro y las reiteraciones de B."
+  },
+  {
+   "id": "ood-columna-03",
+   "ganador": "x",
+   "motivo": "A desarrolla la salida de médicos y se acerca a las 600 palabras pese al algoritmo inventado, mientras B confunde la renuncia con un segundo turno y fija consultas de quince minutos."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "x",
+   "motivo": "A vincula el empleo con comunas concretas y la prioridad del agua con los camiones aljibe, mientras B atribuye el colapso del acuífero a grandes predios sin respaldo."
+  },
+  {
+   "id": "ood-columna-05",
+   "ganador": "y",
+   "motivo": "B propone prácticas y equipamiento pese a quedarse en 545 palabras y reproducir rumores de pasillo, mientras A presenta el liceo como refugio de quienes ya postularon a la universidad."
+  },
+  {
+   "id": "ood-columna-06",
+   "ganador": "y",
+   "motivo": "A encuentra algo de ironía en el mercado que no duerme en campamentos pese a duplicar sin base los traslados, mientras B inventa un 60 % y habla de «allegación»."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "y",
+   "motivo": "B sitúa mejor la discusión en la conectividad de Magallanes pese a sus 491 palabras y sus generalizaciones sobre permisos, mientras A inventa una gestión personal del lunes pasado."
+  },
+  {
+   "id": "ood-columna-08",
+   "ganador": "y",
+   "motivo": "B ilustra trámites en línea y la necesidad de atención presencial pese a sus 437 palabras y sus plazos gratuitos, mientras A inventa hasta la edad y el código del vecino."
+  },
+  {
+   "id": "ood-correo-01",
+   "ganador": "y",
+   "motivo": "B comunica el trabajo remoto en una frase directa, aunque sobra la coma tras «oficina» y ambos adelantan ligeramente el límite de retiro."
+  },
+  {
+   "id": "ood-correo-02",
+   "ganador": "x",
+   "motivo": "B inventa el aviso por libreta, pero A deja en el correo instrucciones de edición con modalidades y fechas hipotéticas de devolución."
+  },
+  {
+   "id": "ood-correo-03",
+   "ganador": "y",
+   "motivo": "B conserva los montos y el plazo sin añadir que el atraso fue la causa exclusiva del déficit, aunque A pide la aprobación con más tacto."
+  },
+  {
+   "id": "ood-correo-04",
+   "ganador": "x",
+   "motivo": "A identifica la comuna y entrega fecha y ticket sin el rodeo de las molestias que se le hayan podido causar al vecino."
+  },
+  {
+   "id": "ood-correo-05",
+   "ganador": "y",
+   "motivo": "B evita presumir la trayectoria del invitado y prometer la gestión de pasajes, aunque ambos permiten responder el día 20 y dan por reciente el estudio."
+  },
+  {
+   "id": "ood-editorial-01",
+   "ganador": "x",
+   "motivo": "A cumple el rango y pide facultades y sanciones precisas, mientras B queda en 331 palabras y reduce toda la normativa a sugerencias."
+  },
+  {
+   "id": "ood-editorial-02",
+   "ganador": "y",
+   "motivo": "B propone una ventanilla única y trámites paralelos sin fijar los más de cinco años de espera que A da por hechos."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "B cumple el largo y exige estabilidad al ministerio, aunque remata con un eslogan, mientras A queda en 317 palabras y presupone licitaciones anuales."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "x",
+   "motivo": "B se acerca más al largo y exige un calendario en 30 días como propuesta editorial, aunque inventa operativos semanales y A también les atribuye duración y lugares sin fuente."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "y",
+   "motivo": "A precisa qué publicar sobre proveedores y montos y usa ejemplos reconocibles, aunque generaliza sobre las compras menores y B cierra con destinatarios más claros."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "y",
+   "motivo": "A conecta veredas y atención de enfermedades crónicas con medidas concretas, mientras B anuncia una cifra que nunca entrega y da por segura la dependencia generalizada."
+  },
+  {
+   "id": "ood-formato-01",
+   "ganador": "y",
+   "motivo": "B entrega un titular publicable y respeta ambos topes, aunque pierde el desglose comunal que A conserva a costa del error «en la Tarapacá»."
+  },
+  {
+   "id": "ood-formato-02",
+   "ganador": "y",
+   "motivo": "B explicita la prohibición vehicular y su finalidad en 29 palabras y entrega las tres claves temáticas pedidas."
+  },
+  {
+   "id": "ood-formato-03",
+   "ganador": "x",
+   "motivo": "A informa 46 palabras en vez de 51 y B declara 63 en vez de 57, pero A es más directa y mantiene más claro el vínculo del préstamo con los alumnos."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "x",
+   "motivo": "A agrega un inicio inmediato y una descongestión sin respaldo, pero B además atribuye explicaciones ajenas a la cita de la alcaldesa y repite el horario."
+  },
+  {
+   "id": "ood-noticia-02",
+   "ganador": "y",
+   "motivo": "A confunde el corte con una interrupción de faenas, pero B inventa instrucciones para localizar estanques y una reposición gradual que podría desorientar a los usuarios."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "x",
+   "motivo": "A atribuye el alza a una escasez no documentada y queda corta, pero B añade además motivaciones de los pescadores y efectos en el consumo local."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "x",
+   "motivo": "A supone requisitos y etapas de selección, pero B promete cobertura de matrícula sin respaldo y convierte una meta de participación en cuota."
+  },
+  {
+   "id": "ood-noticia-05",
+   "ganador": "x",
+   "motivo": "B queda en apenas 138 palabras y amplía la cita textual, pero evita dar por confirmadas las desvinculaciones que A atribuye al cierre."
+  },
+  {
+   "id": "ood-noticia-06",
+   "ganador": "x",
+   "motivo": "A inventa maquinaria en terreno, pero B convierte la pérdida de conexión directa en aislamiento terrestre total y atribuye a Vialidad faenas no informadas."
+  },
+  {
+   "id": "ood-noticia-07",
+   "ganador": "x",
+   "motivo": "Ambos inventan argumentos de la Fiscalía y quedan cortos, pero A evita especificar el tipo de recurso que B da por confirmado."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "y",
+   "motivo": "A presume ventas y motivos de los asistentes, pero conserva las 23 variedades de Huenchullán donde B habla de un registro e inventa aromas y conversaciones."
+  }
+ ]
+}

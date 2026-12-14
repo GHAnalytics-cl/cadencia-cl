@@ -1,0 +1,228 @@
+{
+ "nombre": "neon",
+ "x": "datos/eval/skill/neon4-v11/salidas.jsonl",
+ "y": "datos/eval/skill/neon4-v2/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "y": 24,
+  "x": 16
+ },
+ "medias": {
+  "x": {
+   "humano": 3.58,
+   "fidelidad": 4.67,
+   "formato": 4.2,
+   "registro": 4.05,
+   "calidad": 3.73
+  },
+  "y": {
+   "humano": 3.38,
+   "fidelidad": 4.75,
+   "formato": 4.88,
+   "registro": 4.15,
+   "calidad": 3.58
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "ganador": "y",
+   "motivo": "B suena a chat chileno real ('al tiro') y es directo; A usa '15 %' y '$200.000', agrega un elogio genérico de Concepción y asume el género de la pareja."
+  },
+  {
+   "id": "chat-02",
+   "ganador": "x",
+   "motivo": "B le habla a Felipe y suena a Slack de equipo ('movemos el pase a producción'); A es correcta pero más plana."
+  },
+  {
+   "id": "chat-03",
+   "ganador": "x",
+   "motivo": "B pesa liquidez y fondo de emergencia antes de recomendar el APV; A recomienda sin matices y suena a ficha de producto."
+  },
+  {
+   "id": "chat-04",
+   "ganador": "x",
+   "motivo": "Las dos corrigen sin pelear; B baja la tensión ofreciendo el desglose y no supone en qué se gasta el resto, aunque abre más formal."
+  },
+  {
+   "id": "chat-05",
+   "ganador": "x",
+   "motivo": "A da un plan realista sin auto (base en Castro, buses a Dalcahue/Achao/Chonchi) y advierte la lluvia; B promete tours e islas 'sin problema' sin respaldo."
+  },
+  {
+   "id": "chat-06",
+   "ganador": "y",
+   "motivo": "Casi iguales; B integra mejor que la multa la decide el juzgado de policía local y suena más a comentario de red."
+  },
+  {
+   "id": "chat-07",
+   "ganador": "y",
+   "motivo": "A tiene voz de dueño de pastelería ('Qué lata', 'al tiro'); B suena a plantilla corporativa de atención al cliente."
+  },
+  {
+   "id": "chat-08",
+   "ganador": "x",
+   "motivo": "B tiene la calidez de una profe con un exalumno y un consejo práctico (hablar con un abogado joven y un profe recién egresado); A abre seco con 'Hola.'."
+  },
+  {
+   "id": "chat-09",
+   "ganador": "x",
+   "motivo": "Ambas aciertan; B suma el dato pertinente de que PHP 7 ya no tiene soporte y un plan de actualización gradual."
+  },
+  {
+   "id": "chat-10",
+   "ganador": "y",
+   "motivo": "A propone que alguien parta a las 19:00 mientras llega; B solo avisa el atraso."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "x",
+   "motivo": "B tiene textura local (Rahue, sector oriente) y la propuesta de perímetros de exclusión; A abusa de muletillas ('Ese reparto no funciona.', 'A mi juicio') y cierra con un 'taco permanente' que no viene al caso."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "x",
+   "motivo": "B argumenta con casos más concretos (aprobaciones por cuatro escritorios) y un dato OCDE de conocimiento general; A cae en el tríptico y en una moraleja final."
+  },
+  {
+   "id": "ood-columna-03",
+   "ganador": "x",
+   "motivo": "B construye una escena más viva y una metáfora chilena ('secar el piso con la llave abierta'), aunque afirma sin respaldo que hay comunas con agendamiento exitoso."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "x",
+   "motivo": "B abre con una imagen potente (cauce muerto frente a paltos verdes) y toma partido sin listar; A ordena la propuesta en 'Primero, Segundo, Tercero'."
+  },
+  {
+   "id": "ood-columna-05",
+   "ganador": "y",
+   "motivo": "B suena más chileno ('al cabro') y responde bien la objeción de la desigualdad; A arriesga un dato ('cuatro de cada diez') y cierra con moraleja."
+  },
+  {
+   "id": "ood-columna-06",
+   "ganador": "y",
+   "motivo": "A cumple la ironía pedida ('firmado por el cielo', 'Lo único raro sería que ocurriera lo contrario'); B se queda en fórmulas ('lo peor de ambos mundos', 'dos extremos igual de estériles')."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "x",
+   "motivo": "A es más concreta en los trámites, como pide el encargo (RS del MDS, Dipres, metodología de evaluación social); B tiene buenos detalles (Teatinos, flete por Argentina) pero mete un párrafo-slogan."
+  },
+  {
+   "id": "ood-columna-08",
+   "ganador": "x",
+   "motivo": "B tiene humor seco logrado (el PDF que pesa dos megas, el cibercafé); A comete un tropiezo ('por ambos lados por un lado'), mete a los bancos entre los servicios públicos y queda corta."
+  },
+  {
+   "id": "ood-correo-01",
+   "ganador": "y",
+   "motivo": "Las dos sirven; B cierra con un natural 'Cualquier duda me escriben' en vez del relleno 'para evitar inconvenientes'."
+  },
+  {
+   "id": "ood-correo-02",
+   "ganador": "y",
+   "motivo": "A es más breve y directa; B agrega fórmulas burocráticas ('oportunamente', 'ha sido suspendida')."
+  },
+  {
+   "id": "ood-correo-03",
+   "ganador": "y",
+   "motivo": "A pide la aprobación directa en la sesión, como manda el encargo; B solo pide 'revisar para someter a aprobación'."
+  },
+  {
+   "id": "ood-correo-04",
+   "ganador": "y",
+   "motivo": "A es fiel y breve; B cambia la dirección ('frente al pasaje') e inventa que la solicitud fue derivada al equipo técnico."
+  },
+  {
+   "id": "ood-correo-05",
+   "ganador": "y",
+   "motivo": "B queda limpia; A tiene un error de sentido ('para enviarnos el documento') y ninguna de las dos se presenta ante un desconocido."
+  },
+  {
+   "id": "ood-editorial-01",
+   "ganador": "y",
+   "motivo": "B termina en la exigencia concreta; A remata con una frase de efecto ('menos discursos y más reglas'), que el encargo prohíbe."
+  },
+  {
+   "id": "ood-editorial-02",
+   "ganador": "x",
+   "motivo": "B argumenta mejor el riesgo de judicialización; A trae el tópico de la 'falsa disyuntiva', un párrafo-slogan y un dato inventado ('dieciocho meses')."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "B es más concreta (SLEP, duplas de jornada completa, licencias docentes); A mete el remate 'Eso no arregla nada.' como frase de efecto."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "y",
+   "motivo": "A tiene anclaje local (Condell, Pedro Montt) y cierra en la exigencia; B abre con el cliché de la 'carrera de obstáculos' y agrega coda."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "y",
+   "motivo": "Muy parejas; A cierra limpio en la exigencia, mientras B, más técnica (fraccionamiento, Mercado Público), termina con una coda 'no X sino Y'."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "x",
+   "motivo": "B desarrolla mejor los cuidados (mujeres sin cotizaciones, desigualdad); A repite la idea con un párrafo-slogan ('No basta con mirar las cotizaciones.')."
+  },
+  {
+   "id": "ood-formato-01",
+   "ganador": "x",
+   "motivo": "Ambas son JSON válido; A es más sobria y fiel, y B dice 'casas' y alarga con 'concretó la entrega'."
+  },
+  {
+   "id": "ood-formato-02",
+   "ganador": "y",
+   "motivo": "B arma una oración más limpia y fiel; A cierra con un gerundio torpe ('prohibiendo la circulación')."
+  },
+  {
+   "id": "ood-formato-03",
+   "ganador": "y",
+   "motivo": "Los dos conteos están bien (55 y 54); B ata la extensión del horario a la PAES, cosa que la pauta no dice, y suena más burocrática."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "y",
+   "motivo": "A está limpia pero queda muy corta (192 de ~300); B cumple el largo aunque rellena repitiendo cifras."
+  },
+  {
+   "id": "ood-noticia-02",
+   "ganador": "y",
+   "motivo": "A no llega al mínimo (195 de 250); B cumple el rango, aunque el último párrafo repite todos los datos."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "y",
+   "motivo": "A cumple el largo pero con relleno circular evidente; B está mejor escrita pero se queda en 196 de ~350, así que gana A por poco."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "y",
+   "motivo": "A queda casi en el rango, aunque repetitiva; B se queda en 170 y mete sin atribución una valoración ('área con alta demanda')."
+  },
+  {
+   "id": "ood-noticia-05",
+   "ganador": "y",
+   "motivo": "A cumple el largo pero rellena e inventa el 'Consultado por el anuncio'; B es limpia pero muy corta (170 de ~300)."
+  },
+  {
+   "id": "ood-noticia-06",
+   "ganador": "y",
+   "motivo": "A no llega al mínimo (180 de 280); B cumple el rango, aunque recicla los mismos datos tres veces."
+  },
+  {
+   "id": "ood-noticia-07",
+   "ganador": "y",
+   "motivo": "A cumple el largo con repeticiones y atribuye un razonamiento al tribunal; B es limpia pero queda en 138 de ~300."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "y",
+   "motivo": "A queda en 164 de 300-400; B cumple con relleno y algo de lírica de suplemento ('de mano en mano')."
+  }
+ ]
+}

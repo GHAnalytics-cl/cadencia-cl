@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20oMLX-10b981?style=flat-square" alt="Apple Silicon MLX + oMLX" />
   <img src="https://img.shields.io/badge/Modelo%20Base-Qwen3.5--9B%20BF16-6366f1?style=flat-square" alt="Qwen3.5-9B BF16" />
   <img src="https://img.shields.io/badge/Corpus-18.775%20textos%20pre--IA-f59e0b?style=flat-square" alt="18.775 textos pre-IA" />
-  <img src="https://img.shields.io/badge/Pytest-72%20passed-22c55e?style=flat-square" alt="72 tests passed" />
+  <img src="https://img.shields.io/badge/Pytest-107%20passed-22c55e?style=flat-square" alt="107 tests passed" />
 </p>
 
 <p align="center">
@@ -30,6 +30,7 @@
 > **Veredicto principal tras 3 iteraciones de entrenamiento, doble auditoría técnica/editorial y juicios ciegos de Claude Opus 5.5:**
 > - **Fine-tuning 9B resuelto (`v3`)**: aislamos la causa raíz del colapso por bucles de v1/v2 (`mlx.optimizers.AdamW` usa `bias_correction=False` por defecto, inflando 3–6,5× el LR efectivo) y eliminamos los atajos del DPO. **`cadencia-cl-9b-v3` bajó los bucles de `16/27 → 0/27`**, subió de **`2,41 → 3,15`** en juicio ciego y superó a `Base Qwen3.5-9B` (`3,12`), manteniendo `MTLD 105,6` y `96,7%` de formato.
 > - **Skill > Fine-Tune 9B por amplio margen**: aun con v3 libre de bucles, **`gemma-4-26B-A4B + SKILL.md v1.1`** ganó **10/10** casos ciegos (`4,42` vs `3,15`, aprobando la puerta editorial estricta en `10/10` casos), y en **modelos Frontier** (`Opus 5.5`, `Sol 6.2`, `Astra 6.3`, `Astra 6.2`, `Neon 4`) la Skill logra **`0,00` IA-ismos/1k** y entra en la distribución estadística de humanos chilenos pre-2022 en Fast-DetectGPT.
+> - **Skill v2 con revisor determinista** ([resultados](docs/skill-v2-resultados.md)): la Skill trae ahora `scripts/revisar.py`, un revisor sin dependencias que pone nota de 0 a 100 al borrador y dice qué corregir. Está calibrado contra prensa chilena real sobre las mismas pautas: aprueba al 87 % de los humanos no vistos y a 0–2 % de la IA sin Skill (AUC ≥ 0,99). En **120 juicios ciegos cruzados** (Opus 5.5, Neon 4 y Gemma-4-26B local, cada uno juzgado por otra familia de modelos), **v2 le gana a v1.1 73–44** (p ≈ 0,009). Sube en humano, registro y fidelidad, y arrasa en el nuevo género chat (24–6).
 
 ---
 
@@ -153,10 +154,20 @@ Más allá de la escritura chilena, este repositorio documenta y resuelve tres p
 La Skill [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md) es independiente del código y funciona en cualquier LLM (Claude, GPT, Gemini, oMLX local):
 
 ```sh
-# Instalar como skill local para tus agentes (Claude Code / Codex / Antigravity)
-mkdir -p ~/.agents/skills/escritura-chilena-humana
-cp skills/escritura-chilena-humana/SKILL.md ~/.agents/skills/escritura-chilena-humana/SKILL.md
+# Instalar como skill local para tus agentes (Claude Code / Codex / Antigravity): copia la carpeta completa
+mkdir -p ~/.agents/skills
+cp -R skills/escritura-chilena-humana ~/.agents/skills/
 ```
+
+Desde la v2 la Skill trae un **revisor determinista** ([`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py)): Python 3 puro, sin dependencias, ~50 ms por texto y mismo resultado en cada corrida. Cualquier agente que pueda ejecutar código lo usa para ponerle nota a su propio borrador y saber qué corregir:
+
+```sh
+python3 skills/escritura-chilena-humana/scripts/revisar.py borrador.md \
+  --genero noticia --min 270 --max 330 --pauta pauta.txt
+# NOTA 91/100  ✔ APROBADO (umbral 80, sin bloqueantes)   → código de salida 0 (1 si hay que corregir)
+```
+
+La nota combina tres cosas: **bloqueantes** (markdown no pedido, voz de asistente, largo fuera de rango, bucles, inglés, JSON inválido), un **catálogo de 122 patrones de LLM** (más 10 de registro no chileno) con consejo accionable (lo que va entre comillas no se castiga) y una **firma estadística** (regresión logística sobre 24 rasgos estilométricos y un léxico calibrado con pares emparejados prensa chilena vs. IA). Con `--pauta` además marca cifras y citas que no están en el encargo. Detalles y validación en [`docs/skill-v2-resultados.md`](docs/skill-v2-resultados.md).
 
 O inyectarla directo al evaluar un modelo servido en oMLX:
 
@@ -175,7 +186,7 @@ uv run python scripts/evaluar_modelo.py \
 
 ```sh
 uv sync --extra dev
-uv run pytest -q   # 72 tests (SlopBench, Scrubber, DPO loss, Gated Delta chunk, bias_correction)
+uv run pytest -q   # 107 tests (SlopBench, Scrubber, DPO loss, Gated Delta chunk, bias_correction, revisor de la Skill)
 ```
 
 <details>
@@ -220,7 +231,7 @@ uv run pytest -q   # 72 tests (SlopBench, Scrubber, DPO loss, Gated Delta chunk,
 | **Corpus y limpieza** | [`recolector.py`](src/cadencia_cl/recolector.py) · [`scrubber.py`](src/cadencia_cl/scrubber.py) · [`manifiesto_recoleccion.json`](datos/manifiesto_recoleccion.json) |
 | **Evaluación y estilo** | [`slopbench.py`](src/cadencia_cl/slopbench.py) · [`evaluar_modelo.py`](scripts/evaluar_modelo.py) · [`ood_prompts.jsonl`](datos/eval/ood_prompts.jsonl) · [`guia-estilo-chileno.md`](docs/guia-estilo-chileno.md) |
 | **Entrenamiento MLX** | [`gated_delta_chunk.py`](src/cadencia_cl/gated_delta_chunk.py) · [`sft_mlx.py`](src/cadencia_cl/sft_mlx.py) · [`dpo_mlx.py`](src/cadencia_cl/dpo_mlx.py) · [`config/`](config/) |
-| **Skill open-source** | [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md) |
+| **Skill open-source** | [`SKILL.md`](skills/escritura-chilena-humana/SKILL.md) · [`revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py) · [`calibrar_revisor.py`](scripts/calibrar_revisor.py) · [`eval_skill.py`](scripts/eval_skill.py) · [`juicio_ciego_ab.py`](scripts/juicio_ciego_ab.py) · [`skill-v2-resultados.md`](docs/skill-v2-resultados.md) |
 | **Reportes y auditorías** | [`resultados-experimento.md`](docs/resultados-experimento.md) · [`auditoria-ciega-v1-opus.md`](docs/auditoria-ciega-v1-opus.md) · [`auditoria-tecnica-v1-astra.md`](docs/auditoria-tecnica-v1-astra.md) · [`auditoria-ciega-final-opus.md`](docs/auditoria-ciega-final-opus.md) · [`auditoria-ciega-v3-opus.json`](docs/auditoria-ciega-v3-opus.json) · [`muestras-para-detectores-web.md`](docs/muestras-para-detectores-web.md) |
 
 ## Higiene de datos y licencia

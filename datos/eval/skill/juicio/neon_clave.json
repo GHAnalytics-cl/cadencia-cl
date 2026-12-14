@@ -1,0 +1,166 @@
+{
+ "x": "datos/eval/skill/neon4-v11/salidas.jsonl",
+ "y": "datos/eval/skill/neon4-v2/salidas.jsonl",
+ "clave": {
+  "chat-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "chat-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "chat-06": {
+   "A": "x",
+   "B": "y"
+  },
+  "chat-07": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-08": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-09": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-10": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-06": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-07": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-08": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-correo-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-05": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-06": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-formato-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-formato-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-formato-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-noticia-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-noticia-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-05": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-06": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-noticia-07": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-08": {
+   "A": "x",
+   "B": "y"
+  }
+ }
+}

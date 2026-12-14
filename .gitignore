@@ -20,3 +20,6 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 *.log
+datos/calibracion/
+datos/eval/skill/*/tmp/
+datos/eval/skill/*-borrador/

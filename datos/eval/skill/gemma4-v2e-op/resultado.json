@@ -1,0 +1,233 @@
+{
+ "resumen": {
+  "etiqueta": "gemma4-v2e-op",
+  "skill": null,
+  "modelo": null,
+  "rondas": 0,
+  "final": {
+   "n": 14,
+   "nota_media": 73.071,
+   "aprobados_pct": 28.6,
+   "prob_humano": 0.374,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": null,
+   "fidelidad_alertas": 0,
+   "slop_medio": 9.94
+  },
+  "por_categoria": {
+   "columna": {
+    "n": 8,
+    "nota_media": 76.25,
+    "aprobados_pct": 37.5,
+    "prob_humano": 0.458,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": null,
+    "fidelidad_alertas": 0,
+    "slop_medio": 10.81
+   },
+   "editorial": {
+    "n": 6,
+    "nota_media": 68.833,
+    "aprobados_pct": 16.7,
+    "prob_humano": 0.263,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": null,
+    "fidelidad_alertas": 0,
+    "slop_medio": 8.77
+   }
+  }
+ },
+ "filas": [
+  {
+   "id": "ood-columna-01",
+   "categoria": "columna",
+   "nota": 88,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.689,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 457,
+   "hechos": null,
+   "slop": 6.2,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-02",
+   "categoria": "columna",
+   "nota": 70,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.25,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 544,
+   "hechos": null,
+   "slop": 9.6,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-03",
+   "categoria": "columna",
+   "nota": 72,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.307,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 476,
+   "hechos": null,
+   "slop": 9.2,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-04",
+   "categoria": "columna",
+   "nota": 70,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.247,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 459,
+   "hechos": null,
+   "slop": 10.5,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-05",
+   "categoria": "columna",
+   "nota": 62,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.243,
+   "bloqueantes": [],
+   "problemas": [
+    "corto",
+    "es_importante_senalar"
+   ],
+   "palabras": 463,
+   "hechos": null,
+   "slop": 17.5,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-06",
+   "categoria": "columna",
+   "nota": 72,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.513,
+   "bloqueantes": [],
+   "problemas": [
+    "no_es_solo_es"
+   ],
+   "palabras": 478,
+   "hechos": null,
+   "slop": 15.1,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-07",
+   "categoria": "columna",
+   "nota": 85,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.625,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 624,
+   "hechos": null,
+   "slop": 10.4,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-08",
+   "categoria": "columna",
+   "nota": 91,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.787,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 520,
+   "hechos": null,
+   "slop": 8.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-01",
+   "categoria": "editorial",
+   "nota": 64,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.097,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 328,
+   "hechos": null,
+   "slop": 9.4,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-02",
+   "categoria": "editorial",
+   "nota": 61,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.032,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 352,
+   "hechos": null,
+   "slop": 8.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-03",
+   "categoria": "editorial",
+   "nota": 72,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.419,
+   "bloqueantes": [],
+   "problemas": [
+    "corto"
+   ],
+   "palabras": 288,
+   "hechos": null,
+   "slop": 8.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-04",
+   "categoria": "editorial",
+   "nota": 58,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.082,
+   "bloqueantes": [],
+   "problemas": [
+    "corto"
+   ],
+   "palabras": 277,
+   "hechos": null,
+   "slop": 10.1,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-05",
+   "categoria": "editorial",
+   "nota": 69,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.226,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 324,
+   "hechos": null,
+   "slop": 8.6,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-06",
+   "categoria": "editorial",
+   "nota": 89,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.723,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 333,
+   "hechos": null,
+   "slop": 7.1,
+   "fidelidad": 0
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "nombre": "gemmaOp",
+ "x": "datos/eval/skill/gemma4-v11-r0/salidas.jsonl",
+ "y": "datos/eval/skill/gemma4-v2e-op/salidas.jsonl",
+ "n": 14,
+ "victorias": {
+  "x": 10,
+  "y": 4
+ },
+ "medias": {
+  "x": {
+   "humano": 2.21,
+   "fidelidad": 2.36,
+   "formato": 4.5,
+   "registro": 2.86,
+   "calidad": 2.57
+  },
+  "y": {
+   "humano": 2.5,
+   "fidelidad": 2.0,
+   "formato": 2.93,
+   "registro": 2.79,
+   "calidad": 2.21
+  }
+ },
+ "detalle": [
+  {
+   "id": "ood-columna-01",
+   "ganador": "x",
+   "motivo": "A se acerca más al largo y explica cómo ajustar la red al crecimiento urbano, aunque inventa la espera en Manuel Rodríguez y las reglas de licitación, mientras B atribuye a los gremios el mando y un móvil único sin sustento."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "x",
+   "motivo": "A cumple el rango y define la productividad pese al arranque estereotipado en el Metro, mientras B queda en 544 palabras y declara nula la producción de quien pierde media jornada."
+  },
+  {
+   "id": "ood-columna-03",
+   "ganador": "x",
+   "motivo": "B concreta la propuesta salarial y llega a 584 palabras, aunque inventa el algoritmo y la escena precisa de Maipú, mientras A apenas llega a 476 y confunde trabajar en ambos sectores con dejar el Cesfam."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "x",
+   "motivo": "A sopesa el empleo local y el consumo humano dentro del rango, aunque se excede con «modelo suicida», mientras B queda en 459 palabras y atribuye al riego que un pueblo dependa de un reparto semanal sin aportar antecedentes."
+  },
+  {
+   "id": "ood-columna-05",
+   "ganador": "x",
+   "motivo": "B vuelve al ejemplo de electricidad para discutir el paso del montaje al diseño, aunque generaliza sobre empleabilidad, mientras A abandona la mecánica, confunde la elección de liceo con los resultados de la PAES y queda en 463 palabras."
+  },
+  {
+   "id": "ood-columna-06",
+   "ganador": "y",
+   "motivo": "A queda corta e inventa detalles domésticos, pero acierta con «la última calle de la última comuna» y habla de allegamiento, mientras B usa «allegación», añade un 60 % sin respaldo y adopta el tono de informe que se pidió evitar."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "y",
+   "motivo": "A aterriza la discusión en la pavimentación de Tierra del Fuego y los costos de traslado, aunque presume cómo se valorizan las obras, mientras B inventa una gestión personal del lunes pasado y nunca identifica el proyecto."
+  },
+  {
+   "id": "ood-columna-08",
+   "ganador": "y",
+   "motivo": "B encuentra algo de humor en tener que demostrar la identidad con la cara impresa y enumera trámites, aunque exagera la obligatoriedad de la clave, mientras A presenta como real la espera de dos horas de un hombre de setenta años."
+  },
+  {
+   "id": "ood-editorial-01",
+   "ganador": "x",
+   "motivo": "B cumple el largo y pide al Gobierno y al Congreso facultades precisas de fiscalización y sanción, aunque amplía el vacío legal descrito, mientras A queda en 328 palabras y atribuye muertes a ese vacío sin antecedentes."
+  },
+  {
+   "id": "ood-editorial-02",
+   "ganador": "x",
+   "motivo": "A mantiene en el cierre la exigencia de unificar criterios con rigor técnico, aunque añade esperas de más de cinco años, mientras B las extiende a décadas y remata con el efectista «cheque en blanco para la negligencia»."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "B explica por qué conocer la historia de cada curso ayuda a intervenir a tiempo y cumple el rango pese al remate efectista y la comparación sin sustento con cualquier expulsión, mientras A se queda en 288 palabras."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "x",
+   "motivo": "A presume operativos semanales pero formula una exigencia verificable al proponer 30 días para entregar el calendario, mientras B inventa lugares de desalojo, atribuye afán de figuración al municipio y apenas llega a 277 palabras."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "x",
+   "motivo": "A cumple el rango y detalla qué compras publicar, aunque sobra la imagen de las cenizas, mientras B queda bajo el mínimo y presenta los convenios marco como vía habitual para eludir el escrutinio sin respaldo."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "y",
+   "motivo": "A vincula la atención domiciliaria con el uso de hospitales y la autonomía urbana, aunque atribuye descoordinación a una imprecisa Secretaría de Planificación, mientras B anuncia una cifra que nunca entrega y da por sentada la dependencia futura."
+  }
+ ]
+}

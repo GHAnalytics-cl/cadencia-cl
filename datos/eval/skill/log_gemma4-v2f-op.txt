@@ -1,0 +1,63 @@
+  ood-columna-02 (3 rondas)
+  ood-columna-01 (3 rondas)
+  ood-columna-03 (3 rondas)
+  ood-columna-04 (3 rondas)
+  ood-columna-06 (3 rondas)
+  ood-columna-05 (3 rondas)
+  ood-columna-07 (3 rondas)
+  ood-columna-08 (3 rondas)
+  ood-editorial-01 (3 rondas)
+  ood-editorial-02 (3 rondas)
+  ood-editorial-03 (3 rondas)
+  ood-editorial-04 (3 rondas)
+  ood-editorial-05 (3 rondas)
+  ood-editorial-06 (3 rondas)
+generación lista en 202s
+{
+ "etiqueta": "gemma4-v2f-op",
+ "skill": "skills/escritura-chilena-humana/SKILL.md",
+ "modelo": "gemma-4-26B-A4B-it-oQ6e-mtp",
+ "rondas": 2,
+ "final": {
+  "n": 14,
+  "nota_media": 72.643,
+  "aprobados_pct": 21.4,
+  "prob_humano": 0.33,
+  "con_bloqueantes_pct": 0.0,
+  "hechos_cobertura": null,
+  "fidelidad_alertas": 0,
+  "slop_medio": 9.49
+ },
+ "borrador": {
+  "n": 14,
+  "nota_media": 51.357,
+  "aprobados_pct": 0.0,
+  "prob_humano": 0.054,
+  "con_bloqueantes_pct": 0.0,
+  "hechos_cobertura": null,
+  "fidelidad_alertas": 4,
+  "slop_medio": 16.19
+ },
+ "por_categoria": {
+  "columna": {
+   "n": 8,
+   "nota_media": 73.75,
+   "aprobados_pct": 25.0,
+   "prob_humano": 0.35,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": null,
+   "fidelidad_alertas": 0,
+   "slop_medio": 9.61
+  },
+  "editorial": {
+   "n": 6,
+   "nota_media": 71.167,
+   "aprobados_pct": 16.7,
+   "prob_humano": 0.302,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": null,
+   "fidelidad_alertas": 0,
+   "slop_medio": 9.32
+  }
+ }
+}

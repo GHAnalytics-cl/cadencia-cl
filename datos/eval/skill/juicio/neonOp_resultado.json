@@ -1,0 +1,98 @@
+{
+ "nombre": "neonOp",
+ "x": "datos/eval/skill/neon4-v11/salidas.jsonl",
+ "y": "datos/eval/skill/neon4-v2e-op/salidas.jsonl",
+ "n": 14,
+ "victorias": {
+  "x": 2,
+  "y": 12
+ },
+ "medias": {
+  "x": {
+   "humano": 3.07,
+   "fidelidad": 4.29,
+   "formato": 4.86,
+   "registro": 3.93,
+   "calidad": 3.43
+  },
+  "y": {
+   "humano": 3.43,
+   "fidelidad": 4.71,
+   "formato": 4.79,
+   "registro": 4.0,
+   "calidad": 3.86
+  }
+ },
+ "detalle": [
+  {
+   "id": "ood-columna-01",
+   "ganador": "x",
+   "motivo": "A tiene una propuesta más precisa (malla regional, pago por kilómetro, horario mínimo) y un cierre más limpio; B se apoya más en la plantilla 'a primera vista / es cierto que / aun así'."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "y",
+   "motivo": "B discute de verdad el contraargumento del ausentismo y las licencias y suena más chileno ('saca la vuelta', 'calentar la silla'); A está bien ordenado pero es más esquemático ('el tercer nudo'). Los dos cierran con moraleja."
+  },
+  {
+   "id": "ood-columna-03",
+   "ganador": "x",
+   "motivo": "B abre con una escena cotidiana concreta y escribe mejor ('secar el piso con la llave abierta'), aunque afirma sin respaldo que hay comunas que eliminaron la fila sin más presupuesto; la escena de A es genérica y queda corta (549 palabras)."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "y",
+   "motivo": "B tiene más anclaje local (La Ligua, Cabildo, ríos Ligua y Petorca, camión aljibe), responde mejor el argumento de la certeza jurídica y toma partido con más claridad; A es correcto pero más genérico."
+  },
+  {
+   "id": "ood-columna-05",
+   "ganador": "y",
+   "motivo": "A desarrolla bien electricidad (certificación SEC) y el contraargumento de la desigualdad; B mete una cifra ('casi cuatro de cada diez'), una hipérbole ('tiza y pizarrón'), un cierre de tres puntos y se dispersa en las tres especialidades."
+  },
+  {
+   "id": "ood-columna-06",
+   "ganador": "y",
+   "motivo": "A logra la ironía pedida ('la cama apenas deja abrir la puerta del clóset', 'espere sentada') con un buen cierre; B tiene buenos momentos ('hipocresía urbana'), pero cambia al tuteo y su cierre resume en vez de cerrar."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "y",
+   "motivo": "A es más concreto y magallánico (Hospital Clínico, Dipres, Teatinos 120, temporada corta de obras, caso convenios); B tiene buena voz en primera persona, pero sus ejemplos son más genéricos."
+  },
+  {
+   "id": "ood-columna-08",
+   "ganador": "y",
+   "motivo": "El humor seco de B es más fino ('en pijama un domingo', 'volver de golpe a 1995', 'carpeta con elástico', 'mismo RUT'); A tiene buenos pasajes, pero afirma 'millones de horas de fila' y cierra con moraleja."
+  },
+  {
+   "id": "ood-editorial-01",
+   "ganador": "y",
+   "motivo": "A sostiene la posición sin fisuras y responde el argumento de la propiedad; B agrega afirmaciones no pedidas ('cada hectárea multiplica la velocidad', 'las forestales suelen mantener franjas') que debilitan la tesis. Los dos cierran con frase de efecto."
+  },
+  {
+   "id": "ood-editorial-02",
+   "ganador": "y",
+   "motivo": "B es más específico (RCA, permisos arqueológicos, concesiones marítimas, desaladoras, examen proporcional al impacto); A es más abstracto y cae en frases hechas ('Un Estado serio evalúa bien y responde a tiempo'). Los dos quedan bajo las 400 palabras."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "y",
+   "motivo": "A entra al tema con más fuerza y argumenta con fluidez; B usa bien 'duplas' y SLEP, pero abre con fórmula vacía ('exige una respuesta seria y sostenida')."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "y",
+   "motivo": "B suena a diario porteño de verdad (Condell, Pedro Montt, Congreso, copamiento, Delegación Presidencial) y separa con claridad a los vendedores vulnerables de las redes; A podría ser de cualquier ciudad. Los dos quedan cortos (~350 palabras)."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "y",
+   "motivo": "B es más concreto (control interno dependiente, cruce de parentescos, respaldos antes del pago) y más chileno ('truchos', 'a dedo'), y responde el contraargumento de la ejecución; A cierra con 'no se recupera con... sino con' y da por existente un proyecto."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "y",
+   "motivo": "A integra un contraargumento razonable (presupuesto estrecho) y articula mejor cuidados, salud y ciudad; B repite la estructura y cierra con frase de efecto, aunque nombra bien a las cuidadoras sin cotizaciones."
+  }
+ ]
+}

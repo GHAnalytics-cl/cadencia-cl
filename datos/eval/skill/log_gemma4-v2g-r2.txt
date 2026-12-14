@@ -1,0 +1,129 @@
+  ood-columna-01 (3 rondas)
+  ood-columna-02 (3 rondas)
+  ood-columna-03 (3 rondas)
+  ood-columna-04 (3 rondas)
+  ood-columna-05 (3 rondas)
+  ood-columna-06 (3 rondas)
+  ood-columna-07 (3 rondas)
+  ood-columna-08 (3 rondas)
+  ood-editorial-01 (3 rondas)
+  ood-editorial-02 (3 rondas)
+  ood-editorial-03 (3 rondas)
+  ood-editorial-04 (3 rondas)
+  ood-editorial-05 (3 rondas)
+  ood-editorial-06 (3 rondas)
+  ood-noticia-01 (3 rondas)
+  ood-noticia-02 (3 rondas)
+  ood-noticia-03 (3 rondas)
+  ood-noticia-04 (3 rondas)
+  ood-noticia-05 (3 rondas)
+  ood-noticia-06 (3 rondas)
+  ood-noticia-07 (3 rondas)
+  ood-correo-01 (1 rondas)
+  ood-correo-02 (1 rondas)
+  ood-noticia-08 (3 rondas)
+  ood-correo-03 (1 rondas)
+  ood-correo-04 (1 rondas)
+  ood-correo-05 (1 rondas)
+  ood-formato-02 (1 rondas)
+  ood-formato-01 (3 rondas)
+  chat-01 (1 rondas)
+  ood-formato-03 (2 rondas)
+  chat-02 (1 rondas)
+  chat-04 (1 rondas)
+  chat-05 (1 rondas)
+  chat-03 (1 rondas)
+  chat-06 (1 rondas)
+  chat-07 (1 rondas)
+  chat-08 (1 rondas)
+  chat-10 (1 rondas)
+  chat-09 (1 rondas)
+generación lista en 387s
+{
+ "etiqueta": "gemma4-v2g-r2",
+ "skill": "skills/escritura-chilena-humana/SKILL.md",
+ "modelo": "gemma-4-26B-A4B-it-oQ6e-mtp",
+ "rondas": 2,
+ "final": {
+  "n": 40,
+  "nota_media": 86.1,
+  "aprobados_pct": 60.0,
+  "prob_humano": 0.623,
+  "con_bloqueantes_pct": 0.0,
+  "hechos_cobertura": 0.888,
+  "fidelidad_alertas": 0,
+  "slop_medio": 8.85
+ },
+ "borrador": {
+  "n": 40,
+  "nota_media": 76.175,
+  "aprobados_pct": 47.5,
+  "prob_humano": 0.474,
+  "con_bloqueantes_pct": 0.0,
+  "hechos_cobertura": 0.893,
+  "fidelidad_alertas": 5,
+  "slop_medio": 11.23
+ },
+ "por_categoria": {
+  "chat": {
+   "n": 10,
+   "nota_media": 99.0,
+   "aprobados_pct": 100.0,
+   "prob_humano": 0.921,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": 0.889,
+   "fidelidad_alertas": 0,
+   "slop_medio": 7.32
+  },
+  "columna": {
+   "n": 8,
+   "nota_media": 76.0,
+   "aprobados_pct": 12.5,
+   "prob_humano": 0.418,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": null,
+   "fidelidad_alertas": 0,
+   "slop_medio": 10.68
+  },
+  "correo": {
+   "n": 5,
+   "nota_media": 99.6,
+   "aprobados_pct": 100.0,
+   "prob_humano": 0.996,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": 0.887,
+   "fidelidad_alertas": 0,
+   "slop_medio": 1.02
+  },
+  "editorial": {
+   "n": 6,
+   "nota_media": 71.0,
+   "aprobados_pct": 16.7,
+   "prob_humano": 0.301,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": null,
+   "fidelidad_alertas": 0,
+   "slop_medio": 11.18
+  },
+  "formato": {
+   "n": 3,
+   "nota_media": 100.0,
+   "aprobados_pct": 100.0,
+   "prob_humano": 0.48,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": 0.833,
+   "fidelidad_alertas": 0,
+   "slop_medio": null
+  },
+  "noticia": {
+   "n": 8,
+   "nota_media": 77.75,
+   "aprobados_pct": 50.0,
+   "prob_humano": 0.516,
+   "con_bloqueantes_pct": 0.0,
+   "hechos_cobertura": 0.908,
+   "fidelidad_alertas": 0,
+   "slop_medio": 12.06
+  }
+ }
+}

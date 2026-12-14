@@ -1,0 +1,62 @@
+{
+ "x": "datos/eval/skill/gemma4-v11-r0/salidas.jsonl",
+ "y": "datos/eval/skill/gemma4-v2e-op/salidas.jsonl",
+ "clave": {
+  "ood-columna-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-05": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-06": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-07": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-08": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-06": {
+   "A": "y",
+   "B": "x"
+  }
+ }
+}
