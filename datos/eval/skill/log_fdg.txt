@@ -1,0 +1,19 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3763.73it/s]
+humano:test                              n= 120 media=+0.124 mediana=+0.167
+neon4-v11                                n=  34 media=-0.103 mediana=+0.020
+neon4-v2f                                n=  33 media=-0.418 mediana=-0.385
+opus55-v11                               n=  34 media=+1.276 mediana=+1.369
+opus55-v2f                               n=  34 media=+1.049 mediana=+1.113
+gemma4-v11-r0                            n=  32 media=+1.996 mediana=+2.019
+gemma4-v2d-r2                            n=  30 media=+2.182 mediana=+2.399
+umbral p90 humano = +1.424
+  neon4-v11                                pasa p90 humano:  97.1%
+  neon4-v2                                 pasa p90 humano: 100.0%
+  opus55-v11                               pasa p90 humano:  52.9%
+  opus55-v2                                pasa p90 humano:  51.5%
+  gemma4-v11-r0                            pasa p90 humano:  40.6%
+  gemma4-v2b-r2                            pasa p90 humano:  32.3%
+  humano:test                              pasa p90 humano:  90.0%
+  neon4-v2f                                pasa p90 humano:  97.0%
+  opus55-v2f                               pasa p90 humano:  61.8%
+  gemma4-v2d-r2                            pasa p90 humano:  23.3%

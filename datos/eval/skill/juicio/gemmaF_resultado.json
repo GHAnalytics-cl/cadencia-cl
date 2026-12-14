@@ -1,0 +1,229 @@
+{
+ "nombre": "gemmaF",
+ "x": "datos/eval/skill/gemma4-v11-r0/salidas.jsonl",
+ "y": "datos/eval/skill/gemma4-v2d-r2/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "y": 23,
+  "x": 16,
+  "empate": 1
+ },
+ "medias": {
+  "x": {
+   "humano": 2.98,
+   "fidelidad": 2.98,
+   "formato": 4.2,
+   "registro": 3.45,
+   "calidad": 2.88
+  },
+  "y": {
+   "humano": 3.35,
+   "fidelidad": 3.08,
+   "formato": 3.77,
+   "registro": 3.8,
+   "calidad": 3.2
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "ganador": "y",
+   "motivo": "A suena más a amigo y advierte sobre los viajes, aunque da por ahorrado todo el aumento y B supone gastos cotidianos menores."
+  },
+  {
+   "id": "chat-02",
+   "ganador": "x",
+   "motivo": "A separa la decisión de los motivos con un ritmo más propio de Slack que la larga oración de B."
+  },
+  {
+   "id": "chat-03",
+   "ganador": "y",
+   "motivo": "B se entiende mejor en un foro chileno, aunque simplifica el cálculo del APV y A combina voseo rioplatense con una bonificación presentada como retorno inmediato."
+  },
+  {
+   "id": "chat-04",
+   "ganador": "x",
+   "motivo": "B evita atribuirse la votación y precisar un destino del cobro que el encargo no confirma."
+  },
+  {
+   "id": "chat-05",
+   "ganador": "y",
+   "motivo": "B aconseja acotar el recorrido y evita tanto las mitades inventadas como el absurdo «piloto automático» para la lluvia."
+  },
+  {
+   "id": "chat-06",
+   "ganador": "y",
+   "motivo": "B corrige con naturalidad y evita la construcción redundante «una multa que la determina»."
+  },
+  {
+   "id": "chat-07",
+   "ganador": "y",
+   "motivo": "A ofrece ambas soluciones con calidez de dueño de barrio, aunque promete una devolución inmediata sin plazo confirmado."
+  },
+  {
+   "id": "chat-08",
+   "ganador": "y",
+   "motivo": "A aconseja con más tacto y evita el pronóstico de que el alumno será un abogado mediocre o infeliz."
+  },
+  {
+   "id": "chat-09",
+   "ganador": "x",
+   "motivo": "A distingue la exposición del sistema y el estado de las dependencias, mientras B concede margen a PHP 7.4 sin explicarlo y habla de «un gasto de tiempo de cero»."
+  },
+  {
+   "id": "chat-10",
+   "ganador": "x",
+   "motivo": "B confirma asistencia y hora aproximada sin añadir una motivación que nadie le atribuyó al vecino."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "y",
+   "motivo": "A sostiene una propuesta regional más directa pese a sus 432 palabras y horarios añadidos, mientras B inventa una parada observada el lunes y condiciones de licitación."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "x",
+   "motivo": "B alcanza las 577 palabras y explica qué se mide, aunque escenifica el Metro sin respaldo y repite la idea de fricción, mientras A queda bajo el mínimo con 490."
+  },
+  {
+   "id": "ood-columna-03",
+   "ganador": "x",
+   "motivo": "A desarrolla incentivos concretos en 584 palabras pese a inventar un algoritmo y tiempos de papeleo, mientras B confunde salir del sector con atender después del turno y queda en 429."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "y",
+   "motivo": "A identifica quién debería decidir el reparto y reconoce el empleo agrícola, aunque exagera como B, que llega a llamar «suicida» al modelo y escribe «cuánto agua»."
+  },
+  {
+   "id": "ood-columna-05",
+   "ganador": "x",
+   "motivo": "A sigue el ejemplo eléctrico desde la lectura de planos hasta el diseño y se acerca al largo, mientras B atribuye motivos a los alumnos y fecha la obsolescencia de equipos sin base."
+  },
+  {
+   "id": "ood-columna-06",
+   "ganador": "y",
+   "motivo": "A usa el término local «allegamiento» y conserva la proporción dada, aunque queda corta y apenas insinúa la ironía, mientras B inventa el 60 % y una transferencia automática los lunes."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "y",
+   "motivo": "Ambos inventan un trámite personal del lunes, pero A aterriza la discusión en una escuela de Natales y una calle de Tierra del Fuego."
+  },
+  {
+   "id": "ood-columna-08",
+   "ganador": "y",
+   "motivo": "A ilustra un trámite en línea y acierta con el «escáner humano», aunque inventa un conocido y es condescendiente, mientras B fabrica hasta la edad, la espera y la preferencia telefónica del usuario."
+  },
+  {
+   "id": "ood-correo-01",
+   "ganador": "y",
+   "motivo": "B comunica el trabajo remoto en primera persona y evita repetir «jornada», aunque sobra la coma antes de «deben» y ambos adelantan levemente el límite de retiro."
+  },
+  {
+   "id": "ood-correo-02",
+   "ganador": "x",
+   "motivo": "A inventa un aviso por libreta, pero B llega a solicitar datos bancarios por un procedimiento que la directora nunca indicó."
+  },
+  {
+   "id": "ood-correo-03",
+   "ganador": "y",
+   "motivo": "B facilita la lectura de las cifras y usa «desfase», más adecuado para el directorio que «bache», aunque ambos añaden «exclusivamente»."
+  },
+  {
+   "id": "ood-correo-04",
+   "ganador": "x",
+   "motivo": "B identifica también la comuna y deja el número de seguimiento en una línea fácil de encontrar."
+  },
+  {
+   "id": "ood-correo-05",
+   "ganador": "y",
+   "motivo": "A conserva el límite anterior al 20 de marzo y ofrece cubrir pasajes sin comprometer además su gestión como hace B."
+  },
+  {
+   "id": "ood-editorial-01",
+   "ganador": "x",
+   "motivo": "A cumple el rango con 365 palabras y pide facultades y sanciones precisas, mientras B queda en 328 y remata con una consigna."
+  },
+  {
+   "id": "ood-editorial-02",
+   "ganador": "x",
+   "motivo": "A propone plazos por organismo y se acerca más al largo, aunque convierte años en más de cinco y B los estira hasta décadas sin respaldo."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "A explica el valor de conocer la historia del curso y pide continuidad presupuestaria, mientras B atribuye sin datos una situación a la mayoría de los establecimientos."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "x",
+   "motivo": "A concreta la exigencia con un cronograma propuesto a 30 días pese a inventar operativos semanales, mientras B inventa lugares de intervención y apenas llega a 282 palabras."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "x",
+   "motivo": "B precisa las modalidades de compra y encarga la reforma al Gobierno y al Congreso, mientras A diluye la exigencia en un cierre genérico."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "y",
+   "motivo": "B vincula los cuidados con enfermedades crónicas y cierra con una petición legislativa clara pese a sus 318 palabras y a negar todo apoyo estatal, mientras A anuncia una cifra inexistente y escribe «reconfigación»."
+  },
+  {
+   "id": "ood-formato-01",
+   "ganador": "y",
+   "motivo": "A titula con naturalidad y suma bien las viviendas, aunque pierde el desglose que B conserva a costa de un titular con «en la Tarapacá»."
+  },
+  {
+   "id": "ood-formato-02",
+   "ganador": "empate",
+   "motivo": "Ambos entregan JSON válido con una oración de 30 palabras que conserva la medida y sus horarios, además de tres claves temáticas pertinentes."
+  },
+  {
+   "id": "ood-formato-03",
+   "ganador": "x",
+   "motivo": "Ambos declaran 46 palabras en vez de 51, pero B mantiene explícitamente a los alumnos como destinatarios del préstamo."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "y",
+   "motivo": "A añade controles y terapias, pero B además anuncia atención inmediata y descongestión de otros centros sin fuente, y ambas rondan apenas 170 palabras."
+  },
+  {
+   "id": "ood-noticia-02",
+   "ganador": "y",
+   "motivo": "A abre con los afectados y el horario y, aunque ambas atribuyen a la sanitaria una justificación añadida y quedan cortas, B inventa además una reposición gradual."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "y",
+   "motivo": "A repite casi toda la pauta al cierre, pero evita atribuir el alza a una escasez no documentada como hace B y ambas quedan lejos de 350 palabras."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "x",
+   "motivo": "B añade requisitos y etapas de selección sin respaldo, pero A promete además matrícula gratuita cuando solo consta la cobertura del arancel."
+  },
+  {
+   "id": "ood-noticia-05",
+   "ganador": "y",
+   "motivo": "B conserva el fragmento textual de Klenner que A amplía entre comillas, aunque atribuye intenciones al alcalde y apenas llega a 158 palabras."
+  },
+  {
+   "id": "ood-noticia-06",
+   "ganador": "y",
+   "motivo": "B añade inspecciones y queda en solo 125 palabras, pero conserva el núcleo informativo sin dar por comprobada la presencia de maquinaria pesada que afirma A."
+  },
+  {
+   "id": "ood-noticia-07",
+   "ganador": "y",
+   "motivo": "B anticipa la revisión del fallo, pero A además inventa los argumentos de la Fiscalía y da por terminado el proceso pese al recurso anunciado."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "y",
+   "motivo": "A repite datos e inventa variedades ausentes de la localidad, pero B fabrica hasta los aromas, las conversaciones y los motivos del público, y ninguna llega a 300 palabras."
+  }
+ ]
+}

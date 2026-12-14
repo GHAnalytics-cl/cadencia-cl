@@ -1,0 +1,229 @@
+{
+ "nombre": "opus",
+ "x": "datos/eval/skill/opus55-v11/salidas.jsonl",
+ "y": "datos/eval/skill/opus55-v2/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "y": 18,
+  "empate": 2,
+  "x": 20
+ },
+ "medias": {
+  "x": {
+   "humano": 4.15,
+   "fidelidad": 4.95,
+   "formato": 4.92,
+   "registro": 4.65,
+   "calidad": 4.38
+  },
+  "y": {
+   "humano": 4.42,
+   "fidelidad": 4.9,
+   "formato": 4.8,
+   "registro": 4.67,
+   "calidad": 4.35
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "ganador": "y",
+   "motivo": "B suena como un mensaje real de WhatsApp —directo, breve y con registro chileno natural («lucas», «pega»)—, mientras A se alarga en un miniensayo de cuatro párrafos con estructura de lista («esas tres cosas»)."
+  },
+  {
+   "id": "chat-02",
+   "ganador": "y",
+   "motivo": "A es más ágil y propio de Slack en un solo párrafo directo; B es correcto pero más estructurado y verboso de lo necesario para una respuesta rápida de canal."
+  },
+  {
+   "id": "chat-03",
+   "ganador": "y",
+   "motivo": "A da una opinión directa y natural de foro en un bloque orgánico, mientras B se arma con cinco párrafos demasiado ordenados y tono de asistente («Mi opinión, sin ser asesor», comillas didácticas)."
+  },
+  {
+   "id": "chat-04",
+   "ganador": "y",
+   "motivo": "A suena a un apoderado real respondiendo en WhatsApp con firmeza y sin pelear, mientras B suena más institucional y acartonado («Hola a todas y todos», «aporta la micro»)."
+  },
+  {
+   "id": "chat-05",
+   "ganador": "y",
+   "motivo": "B es directo, conciso y usa imperativo chileno real («Anda en marzo»), mientras A cae en «Ve en marzo» (neutro ajeno a Chile) y se extiende en cuatro párrafos tipo guía."
+  },
+  {
+   "id": "chat-06",
+   "ganador": "y",
+   "motivo": "B capta mejor el fastidio contenido frente a la desinformación («Mejor revisarlo antes de repetirlo»), mientras A cierra con un tono más pedagógico de asistente."
+  },
+  {
+   "id": "chat-07",
+   "ganador": "y",
+   "motivo": "A suena a mensaje directo real de dueño de pastelería en Instagram («la plata», primera persona consistente, un solo bloque), mientras B se estructura como correo en tres párrafos y alterna singular con plural."
+  },
+  {
+   "id": "chat-08",
+   "ganador": "y",
+   "motivo": "A tiene una voz más íntima, sobria y genuina de profesora; B es bueno, pero desliza frases más propias de orientador genérico («datos reales de empleabilidad e ingresos», «la especialidad, los contactos y las ganas»)."
+  },
+  {
+   "id": "chat-09",
+   "ganador": "y",
+   "motivo": "A contesta como un desarrollador real en un foro —directo, práctico y sin relleno—, mientras B se organiza en cuatro párrafos de manual con estructura de asistente."
+  },
+  {
+   "id": "chat-10",
+   "ganador": "empate",
+   "motivo": "Ambos mensajes son casi idénticos en tono, fidelidad y naturalidad de WhatsApp vecinal; no hay una diferencia real que permita separarlos."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "x",
+   "motivo": "B se ancla de verdad en una ciudad concreta (Talca, «la 2 Sur con 11 Oriente») con mejor pulso narrativo y cierre circular, mientras A habla de una ciudad genérica y tiene un corte raro con espacio suelto («Sé lo que se dirá.\\n\\n Que...»)."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "x",
+   "motivo": "B aporta ejemplos chilenos más concretos y verificables (ley de 40 horas, trámites de pyme, franquicia tributaria de capacitación) y cierra con más filo, mientras A tiene un salto de formato con espacio inicial y párrafos más fragmentados."
+  },
+  {
+   "id": "ood-columna-03",
+   "ganador": "x",
+   "motivo": "B maneja mucho mejor la realidad del sistema público («cupos de morbilidad», «box», administración municipal) y plantea una propuesta más concreta y viable que el plan genérico de A."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "x",
+   "motivo": "B escribe de verdad desde el territorio (Cabildo, reforma al Código de Aguas de 2022) con mayor oficio y densidad argumental, mientras A es más general y arrastra un espacio inicial tras salto de párrafo."
+  },
+  {
+   "id": "ood-columna-05",
+   "ganador": "x",
+   "motivo": "A construye un arco narrativo más eficaz con la escena de la estudiante de octavo básico y suma matices sobre desigualdad y calidad real de las prácticas, superando por poco a un B también sólido."
+  },
+  {
+   "id": "ood-columna-06",
+   "ganador": "y",
+   "motivo": "A logra la ironía sobria que pide el encargo con una apertura y un remate memorables sobre vivir con los suegros, mientras B es más plano y explica la ironía en vez de ejercerla."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "y",
+   "motivo": "B tiene más oficio de columnista y detalles más precisos del sistema (rentabilidad social por beneficiario, Dipres, transbordadores), además de imágenes memorables («embajador con pasaje en clase económica»)."
+  },
+  {
+   "id": "ood-columna-08",
+   "ganador": "x",
+   "motivo": "B construye la columna desde una anécdota concreta (la tía y la fotocopiadora), integra referencias chilenas precisas (ChileAtiende, ley de transformación digital) y dosifica muy bien el humor seco."
+  },
+  {
+   "id": "ood-correo-01",
+   "ganador": "x",
+   "motivo": "A suena más natural y menos burocrático («artículos personales», «trabajar desde la casa», sin «efectos personales» ni «Gracias por su colaboración»)."
+  },
+  {
+   "id": "ood-correo-02",
+   "ganador": "y",
+   "motivo": "A tiene una voz más humana y creíble de directora de escuela (reconoce la decepción de los niños y fija criterio claro) sin caer en fórmulas acartonadas como «oportunamente» o «agradecemos su comprensión»."
+  },
+  {
+   "id": "ood-correo-03",
+   "ganador": "x",
+   "motivo": "B es más sobrio y ejecutivo («Estimados directores», redacción más limpia y directa), mientras A añade relleno innecesario («la idea es devolver lo utilizado», «si alguno de ustedes lo estima necesario»)."
+  },
+  {
+   "id": "ood-correo-04",
+   "ganador": "x",
+   "motivo": "B pone el punto principal arriba y el ticket en el asunto, y evita la rareza de A de aclararle a un vecino de Maipú que su propio pasaje queda «en Maipú»."
+  },
+  {
+   "id": "ood-correo-05",
+   "ganador": "y",
+   "motivo": "B es más directo, agrupa mejor los datos esenciales arriba y evita el halago inventado de A («su trabajo es una referencia para nuestro equipo»)."
+  },
+  {
+   "id": "ood-editorial-01",
+   "ganador": "x",
+   "motivo": "A tiene mayor densidad territorial chilena (parcelas de agrado, quebradas, microbasurales) y propone un mecanismo legal concreto (ejecutar obras a costa del propietario incumplidor)."
+  },
+  {
+   "id": "ood-editorial-02",
+   "ganador": "x",
+   "motivo": "B mantiene el registro editorial sobrio y cumple «sin frases de efecto» con mejor precisión técnica, mientras A desliza un coloquialismo («harto espacio») y cierra con un eslogan («Más rapidez, sí. Menos protección, no.»)."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "B concreta mejor la exigencia (contratos de al menos tres años en la Ley de Presupuestos), retrata mejor el clima escolar y evita la frase de efecto aislada de A («Sancionar sin prevenir es llegar siempre tarde»)."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "x",
+   "motivo": "B fija plazos concretos en su exigencia (tres meses para presentar el plan y rendición cada seis) y cierra sin la frase de efecto final de A («Valparaíso ya probó el camino de los operativos. No funcionó»)."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "x",
+   "motivo": "B argumenta con más precisión institucional (patrones de fraude, fiscalización basada en riesgo, registro único con plazo de un año) y mantiene un ritmo editorial más parejo que A."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "x",
+   "motivo": "B articula mejor el vínculo entre cuidados y pensiones, aporta ejemplos más precisos (geriatras, ELEAM, semáforos cortos) y evita el párrafo efectista aislado de A."
+  },
+  {
+   "id": "ood-formato-01",
+   "ganador": "x",
+   "motivo": "A suma correctamente las 306 viviendas y usa el titular periodístico chileno natural («Minvu»), mientras B omite la cifra y cambia «viviendas» por «casas sociales»."
+  },
+  {
+   "id": "ood-formato-02",
+   "ganador": "empate",
+   "motivo": "Ambas respuestas son prácticamente idénticas, cumplen con exactitud el JSON, el largo y los hechos, y solo difieren en un artículo y una coma."
+  },
+  {
+   "id": "ood-formato-03",
+   "ganador": "x",
+   "motivo": "Ambos aciertan el conteo exacto de palabras y el JSON, pero B se ciñe estrictamente al hecho mientras A inventa que los estudiantes pueden llevarse el notebook a casa durante el mes."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "y",
+   "motivo": "B tiene mejor pulso periodístico —abre con un lead completo y mete la cita en el segundo párrafo—, mientras A repite dos veces los mismos datos (monto, cobertura y horario) para estirar el largo."
+  },
+  {
+   "id": "ood-noticia-02",
+   "ganador": "x",
+   "motivo": "A mantiene el tono estrictamente informativo y con atribución clara que exige la sección Nacional (aunque queda apenas bajo las 250 palabras), mientras B deriva en comentarios y recomendaciones propias («pesa todavía más», «Conviene hacerlo»)."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "y",
+   "motivo": "A tiene verdadero pulso de crónica regional (apertura en escena, ritmo sobrio y lenguaje local), mientras B rellena con fórmulas genéricas de redacción («Ese precio alto tiene dos lecturas»)."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "x",
+   "motivo": "B respeta el registro informativo neutro de sección Nacional (incluso calcula bien las 72 becas y aclara qué datos no informó la universidad), mientras A se desliza hacia el comentario («tiene una lógica directa», «la combinación pesa»)."
+  },
+  {
+   "id": "ood-noticia-05",
+   "ganador": "x",
+   "motivo": "B tiene mejor tono de noticia económica neutra (calcula los 55 trabajadores fuera del traslado, precisa qué faltó informar y usa léxico sectorial), mientras A adopta giros más de comentario («Las cuentas son simples», «pesa»)."
+  },
+  {
+   "id": "ood-noticia-06",
+   "ganador": "y",
+   "motivo": "Ambas notas deben estirar una pauta corta sin inventar datos, pero B lo resuelve con más fluidez y léxico periodístico natural («En el intertanto»), mientras A repite casi la misma idea sobre el lago en dos párrafos seguidos."
+  },
+  {
+   "id": "ood-noticia-07",
+   "ganador": "y",
+   "motivo": "A fluye como una nota judicial legible (pese a un párrafo algo explicativo), mientras B cae en relleno tautológico evidente al repetir la condena y los 412 millones en los párrafos finales."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "y",
+   "motivo": "B tiene verdadero tono de crónica de suplemento (arranque, observación sobre el gimnasio y gran cierre), mientras A repite datos en párrafos sueltos con ritmo más plano."
+  }
+ ]
+}

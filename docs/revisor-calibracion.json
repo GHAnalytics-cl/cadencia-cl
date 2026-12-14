@@ -1,0 +1,432 @@
+{
+ "calibracion": "cl-2026-12",
+ "umbral": 80,
+ "filas": [
+  {
+   "fuente": "HUMANO test (limpio/test)",
+   "n": 563,
+   "nota_media": 92.4,
+   "nota_p50": 96.0,
+   "prob_humano": 0.897,
+   "aprobados_pct": 87.2,
+   "auc_vs_humano_test": 0.499
+  },
+  {
+   "fuente": "HUMANO fit (limpio/valid)",
+   "n": 564,
+   "nota_media": 94.0,
+   "nota_p50": 97.0,
+   "prob_humano": 0.928,
+   "aprobados_pct": 89.5,
+   "auc_vs_humano_test": 0.477
+  },
+  {
+   "fuente": "gen:base-9b-2k",
+   "n": 60,
+   "nota_media": 52.0,
+   "nota_p50": 52.5,
+   "prob_humano": 0.302,
+   "aprobados_pct": 8.3,
+   "auc_vs_humano_test": 0.939
+  },
+  {
+   "fuente": "gen:base-9b-skill",
+   "n": 46,
+   "nota_media": 55.8,
+   "nota_p50": 56.5,
+   "prob_humano": 0.118,
+   "aprobados_pct": 2.2,
+   "auc_vs_humano_test": 0.968
+  },
+  {
+   "fuente": "gen:base-qwen3-8b",
+   "n": 60,
+   "nota_media": 49.1,
+   "nota_p50": 49.0,
+   "prob_humano": 0.288,
+   "aprobados_pct": 5.0,
+   "auc_vs_humano_test": 0.92
+  },
+  {
+   "fuente": "gen:base-qwen35-9b",
+   "n": 127,
+   "nota_media": 56.6,
+   "nota_p50": 58.0,
+   "prob_humano": 0.486,
+   "aprobados_pct": 10.2,
+   "auc_vs_humano_test": 0.823
+  },
+  {
+   "fuente": "gen:cadencia-cl-9b-v3",
+   "n": 126,
+   "nota_media": 59.2,
+   "nota_p50": 60.0,
+   "prob_humano": 0.479,
+   "aprobados_pct": 19.0,
+   "auc_vs_humano_test": 0.828
+  },
+  {
+   "fuente": "gen:cadencia-cl-9b-v3-skill",
+   "n": 19,
+   "nota_media": 58.0,
+   "nota_p50": 60.0,
+   "prob_humano": 0.116,
+   "aprobados_pct": 5.3,
+   "auc_vs_humano_test": 0.982
+  },
+  {
+   "fuente": "gen:dpo-v1",
+   "n": 127,
+   "nota_media": 84.5,
+   "nota_p50": 89.0,
+   "prob_humano": 0.84,
+   "aprobados_pct": 48.0,
+   "auc_vs_humano_test": 0.543
+  },
+  {
+   "fuente": "gen:dpo-v2",
+   "n": 129,
+   "nota_media": 72.8,
+   "nota_p50": 79.0,
+   "prob_humano": 0.642,
+   "aprobados_pct": 39.5,
+   "auc_vs_humano_test": 0.665
+  },
+  {
+   "fuente": "gen:frontier-astra-6-2",
+   "n": 6,
+   "nota_media": 78.3,
+   "nota_p50": 79.0,
+   "prob_humano": 0.475,
+   "aprobados_pct": 50.0,
+   "auc_vs_humano_test": 0.901
+  },
+  {
+   "fuente": "gen:frontier-astra-6-3",
+   "n": 6,
+   "nota_media": 80.8,
+   "nota_p50": 79.5,
+   "prob_humano": 0.519,
+   "aprobados_pct": 50.0,
+   "auc_vs_humano_test": 0.882
+  },
+  {
+   "fuente": "gen:frontier-neon-4",
+   "n": 6,
+   "nota_media": 78.7,
+   "nota_p50": 78.0,
+   "prob_humano": 0.472,
+   "aprobados_pct": 50.0,
+   "auc_vs_humano_test": 0.905
+  },
+  {
+   "fuente": "gen:frontier-opus-5-5",
+   "n": 6,
+   "nota_media": 76.8,
+   "nota_p50": 75.5,
+   "prob_humano": 0.428,
+   "aprobados_pct": 33.3,
+   "auc_vs_humano_test": 0.921
+  },
+  {
+   "fuente": "gen:frontier-sol-6-2",
+   "n": 4,
+   "nota_media": 66.8,
+   "nota_p50": 67.0,
+   "prob_humano": 0.163,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.991
+  },
+  {
+   "fuente": "gen:omlx-gemma4-26b-skill",
+   "n": 58,
+   "nota_media": 59.6,
+   "nota_p50": 57.0,
+   "prob_humano": 0.12,
+   "aprobados_pct": 6.9,
+   "auc_vs_humano_test": 0.981
+  },
+  {
+   "fuente": "gen:omlx-qwen38-27b-v11-t065",
+   "n": 21,
+   "nota_media": 58.4,
+   "nota_p50": 60.0,
+   "prob_humano": 0.061,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.996
+  },
+  {
+   "fuente": "gen:omlx-qwen4-35b-skill",
+   "n": 60,
+   "nota_media": 62.1,
+   "nota_p50": 60.5,
+   "prob_humano": 0.243,
+   "aprobados_pct": 10.0,
+   "auc_vs_humano_test": 0.942
+  },
+  {
+   "fuente": "gen:omlx-qwen4-35b-v11-t060",
+   "n": 24,
+   "nota_media": 64.5,
+   "nota_p50": 63.0,
+   "prob_humano": 0.265,
+   "aprobados_pct": 8.3,
+   "auc_vs_humano_test": 0.934
+  },
+  {
+   "fuente": "gen:omlx-qwen4-35b-v11-t065",
+   "n": 23,
+   "nota_media": 68.3,
+   "nota_p50": 66.0,
+   "prob_humano": 0.301,
+   "aprobados_pct": 13.0,
+   "auc_vs_humano_test": 0.91
+  },
+  {
+   "fuente": "gen:sft-v1",
+   "n": 127,
+   "nota_media": 79.2,
+   "nota_p50": 84.0,
+   "prob_humano": 0.758,
+   "aprobados_pct": 44.1,
+   "auc_vs_humano_test": 0.635
+  },
+  {
+   "fuente": "gen:sft-v2",
+   "n": 126,
+   "nota_media": 70.7,
+   "nota_p50": 75.0,
+   "prob_humano": 0.595,
+   "aprobados_pct": 38.1,
+   "auc_vs_humano_test": 0.702
+  },
+  {
+   "fuente": "gen:sft-v2-skill",
+   "n": 55,
+   "nota_media": 56.8,
+   "nota_p50": 50.0,
+   "prob_humano": 0.382,
+   "aprobados_pct": 16.4,
+   "auc_vs_humano_test": 0.882
+  },
+  {
+   "fuente": "gen:sft-v3-bal-qwen3-8b",
+   "n": 58,
+   "nota_media": 60.2,
+   "nota_p50": 58.5,
+   "prob_humano": 0.451,
+   "aprobados_pct": 19.0,
+   "auc_vs_humano_test": 0.869
+  },
+  {
+   "fuente": "gen:sft-v3-ctrl-qwen3-8b",
+   "n": 56,
+   "nota_media": 66.9,
+   "nota_p50": 67.0,
+   "prob_humano": 0.433,
+   "aprobados_pct": 28.6,
+   "auc_vs_humano_test": 0.849
+  },
+  {
+   "fuente": "test:gemma4-26b-skill11",
+   "n": 49,
+   "nota_media": 53.7,
+   "nota_p50": 54.0,
+   "prob_humano": 0.049,
+   "aprobados_pct": 2.0,
+   "auc_vs_humano_test": 0.997
+  },
+  {
+   "fuente": "test:inkling2-mini",
+   "n": 11,
+   "nota_media": 41.4,
+   "nota_p50": 43.0,
+   "prob_humano": 0.007,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 1.0
+  },
+  {
+   "fuente": "test:qwen4-35b",
+   "n": 10,
+   "nota_media": 31.9,
+   "nota_p50": 34.5,
+   "prob_humano": 0.027,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.999
+  },
+  {
+   "fuente": "test:qwen4-35b-skill11",
+   "n": 12,
+   "nota_media": 52.9,
+   "nota_p50": 51.5,
+   "prob_humano": 0.098,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.992
+  },
+  {
+   "fuente": "train:gemma4-26b",
+   "n": 149,
+   "nota_media": 32.2,
+   "nota_p50": 33.0,
+   "prob_humano": 0.059,
+   "aprobados_pct": 0.7,
+   "auc_vs_humano_test": 0.996
+  },
+  {
+   "fuente": "train:gemma4-26b-skill11",
+   "n": 51,
+   "nota_media": 53.3,
+   "nota_p50": 54.0,
+   "prob_humano": 0.031,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.998
+  },
+  {
+   "fuente": "train:qwen4-35b",
+   "n": 138,
+   "nota_media": 31.2,
+   "nota_p50": 30.5,
+   "prob_humano": 0.061,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.995
+  },
+  {
+   "fuente": "train:qwen4-35b-skill11",
+   "n": 43,
+   "nota_media": 56.4,
+   "nota_p50": 56.0,
+   "prob_humano": 0.084,
+   "aprobados_pct": 4.7,
+   "auc_vs_humano_test": 0.988
+  }
+ ],
+ "bloqueantes_humanos": {
+  "vinetas": 8,
+  "palabras_en_ingles": 2,
+  "firma_o_relleno_web": 15,
+  "bucle": 4,
+  "voz_de_asistente": 1
+ },
+ "problemas_humanos": [
+  [
+   "en_este_contexto",
+   72
+  ],
+  [
+   "gerundio_cola",
+   65
+  ],
+  [
+   "rayas",
+   61
+  ],
+  [
+   "exceso_conectores",
+   25
+  ],
+  [
+   "no_solo_sino_tambien",
+   22
+  ],
+  [
+   "hoy_en_dia",
+   21
+  ],
+  [
+   "titulo_no_pedido",
+   20
+  ],
+  [
+   "en_conclusion",
+   17
+  ],
+  [
+   "staccato",
+   16
+  ],
+  [
+   "hedging",
+   16
+  ],
+  [
+   "crucial",
+   16
+  ],
+  [
+   "recordemos_que",
+   14
+  ],
+  [
+   "en_la_actualidad",
+   12
+  ],
+  [
+   "cadena_abstractos",
+   12
+  ],
+  [
+   "a_mi_juicio",
+   12
+  ],
+  [
+   "sujeto_fantasma",
+   12
+  ],
+  [
+   "cabe_destacar",
+   12
+  ],
+  [
+   "sin_lugar_a_dudas",
+   12
+  ],
+  [
+   "es_importante_senalar",
+   11
+  ],
+  [
+   "anuncia_ironia",
+   11
+  ],
+  [
+   "papel_crucial",
+   10
+  ],
+  [
+   "palabra_en_ingles",
+   10
+  ],
+  [
+   "y_es_que",
+   10
+  ],
+  [
+   "complejidades",
+   9
+  ],
+  [
+   "lexico_peninsular",
+   9
+  ],
+  [
+   "lo_que_reformula",
+   9
+  ],
+  [
+   "enumeracion_ordinal",
+   8
+  ],
+  [
+   "impersonal_burocratico",
+   8
+  ],
+  [
+   "balance_artificial",
+   7
+  ],
+  [
+   "no_es_solo_sino",
+   6
+  ]
+ ]
+}
