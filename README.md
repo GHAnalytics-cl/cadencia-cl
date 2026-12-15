@@ -110,6 +110,7 @@ Validación ciega cruzada sobre los **16 casos difíciles OOD** (`v3` vs `v2`) y
 | **12 profesionales (`v3` vs Base)** | `Neon 4` | `Astra 6.3` | **11** | 1 | **LinkedIn 4–0** · **Comunicados 4–0** · Minutas **3–1** · Fidelidad `2,25 → 3,58` |
 | **12 profesionales (`v3` vs Base)** | `Astra 6.3` | `Neon 4` | 4 | 8 | **LinkedIn 3–1** *(reveló saludo en comunicados y encabezado en minutas → v3.1)* |
 | **Goodhart Gap (`r0 → r4`)** | `Neon 4` | `revisar-cl/3.1.0` | **99,2** (`r2`) | **97,6** (`r4`) | Tope `[p10, p90]` + alertas invierten el gaming; **Red-Team 8/8 (100 %)** |
+| **28 prompts locales (`Gemma` vs `Qwen4`)** | `Gemma-4-26B` *(21 GB)* | `Neon 4` | **22** | 6 | **#1 local indiscutido:** Col **6–0** · Ed **4–0** · Fid **`4,57`** · `96,4 %` aprob. · `0 %` bloq. |
 
 ---
 
@@ -117,7 +118,7 @@ Validación ciega cruzada sobre los **16 casos difíciles OOD** (`v3` vs `v2`) y
 
 1. **Qué usar hoy según tu objetivo**:
    - **Máxima calidad editorial + evasión estadística (API/agente)**: **`Opus 5.5`**, **`Sol 6.2`** o **`Astra 6.3`** con [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md) v2 y su revisor determinista [`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py). Cero IA-ismos detectados (`0,00/1k`), cero bloqueantes y prosa indistinguible de prensa chilena pre-2022.
-   - **100% local y privado en Apple Silicon (oMLX)**: **`gemma-4-26B-A4B + SKILL.md v2`** (con 2 rondas de revisor sube de `74,7 → 87,1`, reduce alertas de fidelidad de `9 → 1` y gana `23–16` en juicio ciego contra v1.1).
+   - **100% local y privado en Apple Silicon (oMLX)**: **`gemma-4-26B-A4B + SKILL.md v3.1`** (`21 GB`, el más rápido). En el barrido local v3.1 sobre 28 prompts (sin GLM) logra **`92,5`** de nota media, **`96,4 %`** de aprobación, **`0 %`** bloqueantes y barre **`22–6`** en juicio ciego a `Qwen4-35B` (`45 GB`), superando también a `Inkling-2-Mini` (`83,1`) y `Qwen3.8-27B` (`80,4`).
    - **Modelo 9B compacto listo en oMLX (`8,9 GB`)**: **`cadencia-cl-9b-v3`** (exportado a 8-bit). Resuelve por completo la degeneración de bucles (`0/27`), mejora en editoriales (`Slop 15,43 → 14,02`) y mantiene `94,1%` en anclas de formato, aunque un LoRA 9B no alcanza la disciplina factual/editorial de un 26B guiado por Skill.
 2. **Por qué la Skill venció al fine-tuning 9B**: la mayor brecha frente a un editor humano chileno no era solo el vocabulario, sino la **disciplina editorial negativa** (no inventar citas/cifras, no poner títulos en negrita no pedidos, no equivocar geografía ni cargos chilenos). Esa disciplina depende fuertemente de la capacidad base del modelo + checklist explícito.
 
