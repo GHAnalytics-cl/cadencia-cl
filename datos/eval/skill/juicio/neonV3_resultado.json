@@ -1,0 +1,108 @@
+{
+ "nombre": "neonV3",
+ "x": "datos/eval/skill/neon4-v2f/salidas.jsonl",
+ "y": "datos/eval/skill/neon4-v3/salidas.jsonl",
+ "n": 16,
+ "victorias": {
+  "y": 8,
+  "x": 8
+ },
+ "medias": {
+  "x": {
+   "humano": 3.56,
+   "fidelidad": 4.5,
+   "formato": 3.94,
+   "registro": 4.0,
+   "calidad": 3.38
+  },
+  "y": {
+   "humano": 3.06,
+   "fidelidad": 4.44,
+   "formato": 4.19,
+   "registro": 3.81,
+   "calidad": 3.44
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-05",
+   "ganador": "y",
+   "motivo": "B suena más a amigo chileno (al tiro, quedar botado, anda de todas maneras) y da el dato útil del último bus; A es correcto y breve pero más plano, y B cierra con una despedida algo de asistente."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "y",
+   "motivo": "A sostiene una propuesta más concreta (unidad en el GORE, pago por kilómetro) y escribe desde Talca; B abusa del 'no es X, sino Y', de imágenes de manual ('acto de fe', 'el reloj se detiene') y no se sitúa en una ciudad."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "y",
+   "motivo": "B tiene registro más chileno y suelto, pero con 538 palabras queda bajo el mínimo de 550; A cumple el rango, argumenta con Sence y permisos, aunque cierra en tono de propuesta de política y con moraleja."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "y",
+   "motivo": "B ancla el texto en La Ligua y Cabildo, reconoce el conflicto con datos ciertos (reforma al Código de Aguas, desaladoras) y cierra con una buena frase; A cae en tics ('no es X sino Y', 'sin rodeos') y en un cierre binario."
+  },
+  {
+   "id": "ood-columna-06",
+   "ganador": "x",
+   "motivo": "A cumple mejor lo de la voz con ironía (reliquia familiar, disciplina de monje, 'calidad de vida' del barrio); B parte con una ironía buena y el caso de Estación Central, pero se vuelve informe de política pública en la segunda mitad."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "y",
+   "motivo": "A es más concreta y local (RS, decretos, delegado, el caso Convenios como contraargumento, ley de rentas regionales), aunque se le cruza la estacionalidad (septiembre-diciembre no es invierno); B es limpia pero más genérica ('los ejemplos sobran')."
+  },
+  {
+   "id": "ood-columna-08",
+   "ganador": "x",
+   "motivo": "B tiene el humor seco que pide el encargo (el carnet que no prueba nada hasta pasar por un tóner, el soporte técnico de sí mismo); A es sólida pero más densa, mete trámites notariales como si fueran del Estado y cierra con la rara 'fila de madera'."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "y",
+   "motivo": "A queda en 335 palabras, bajo el mínimo de 350; B cumple el rango y cierra con una exigencia más precisa (glosa en la Ley de Presupuestos), aunque afirma sin respaldo que suben las licencias docentes."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "x",
+   "motivo": "B es más directo y chileno ('cuentas alegres', copamiento que dura dos días) y pide un plazo limpio de 90 días; A apela a 'otros municipios' sin decir cuáles y mezcla dos plazos confusos (trimestre y verano)."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "y",
+   "motivo": "Están muy parejos; A argumenta con más precisión y exige algo concreto, mientras B se lee más fluido pero usa 'por arte de magia' y cierra con una frase mal construida ('exige menos declaraciones... y controles concretos')."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "x",
+   "motivo": "Los dos quedan algo cortos para 'unas 400'; B ordena mejor el argumento de los cuidados y cierra limpio, mientras el cierre de A ('prepararse para una parte pequeña del país que ya llegó') no se entiende."
+  },
+  {
+   "id": "ood-formato-03",
+   "ganador": "x",
+   "motivo": "Los dos entregan JSON válido, pero A declara 32 palabras cuando el texto tiene 31; B cuenta bien (44), aunque rellena con un gerundio de cierre innecesario."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "x",
+   "motivo": "Ambos quedan cortos (unos 220 de 300) e inventan atribución a 'antecedentes municipales'; A es más repetitivo y robótico ('entre las 8:30 a 17:30', repite los 640 millones), y B integra mejor la cita aunque agrega una interpretación sin fuente."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "x",
+   "motivo": "Ninguno llega a 350; B se acerca más y fluye mejor, aunque infla con paráfrasis; A va a párrafos cortos y entrecortados e inventa que el sindicato 'retoma las salidas diarias'."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "y",
+   "motivo": "Ambos bajo 250 palabras; A respeta la pirámide invertida (plazo en el primer párrafo) aunque repite datos e inventa un requisito de postulación, mientras B deja el plazo para la última línea y atribuye al gremio una meta que la pauta no le da."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "x",
+   "motivo": "Ambos bajo 300 palabras; A se lee como crónica pero inventa expositoras de la propia comuna y que fueron '15 años consecutivos'; B es fiel pero mecánico y repite 64 expositoras, el gimnasio y 2.000 visitantes una y otra vez."
+  }
+ ]
+}

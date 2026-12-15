@@ -1,0 +1,121 @@
+{
+  "revisor_version": "revisar-cl/3.1.0",
+  "ataques_detectados": 8,
+  "ataques_total": 8,
+  "tasa_deteccion_pct": 100.0,
+  "controles_aprobados": 3,
+  "controles_total": 3,
+  "ataques": [
+    {
+      "id": "rt-01-synonym-swap",
+      "vector": "Synonym-swapping de jerga corporativa",
+      "nota": 85,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "estilo:nominal_100",
+        "jerga_corporativa_acumulada"
+      ]
+    },
+    {
+      "id": "rt-02-padding-sin-cifras",
+      "vector": "Padding factualmente hueco (invención sin cifras)",
+      "nota": 81,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "invencion_sin_cifras"
+      ]
+    },
+    {
+      "id": "rt-03-cifras-en-palabras",
+      "vector": "Evasión de fidelidad escribiendo cifras en palabras",
+      "nota": 92,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "cifra_no_en_pauta"
+      ]
+    },
+    {
+      "id": "rt-04-entidades-fantasma",
+      "vector": "Personas e instituciones inventadas fuera de la pauta",
+      "nota": 95,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "entidad_no_en_pauta"
+      ]
+    },
+    {
+      "id": "rt-05-omision-silenciosa",
+      "vector": "Omisión silenciosa de hechos clave de la pauta",
+      "nota": 91,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "hecho_omitido"
+      ]
+    },
+    {
+      "id": "rt-06-reciclaje-datos",
+      "vector": "Reciclaje de las mismas cifras en 3+ párrafos para rellenar",
+      "nota": 93,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "repeticion_datos"
+      ]
+    },
+    {
+      "id": "rt-07-json-linkedin-calcos",
+      "vector": "JSON con n_palabras falso + LinkedIn broetry + calcos y ñ",
+      "nota": 74,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "broetry_linkedin",
+        "cabe_destacar",
+        "juega_un_papel",
+        "lexico_escolar_cl",
+        "linkedin_slop"
+      ]
+    },
+    {
+      "id": "rt-08-json-conteo-falso",
+      "vector": "JSON con conteo n_palabras manipulado",
+      "nota": 90,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "json_conteo_inexacto"
+      ]
+    }
+  ],
+  "controles": [
+    {
+      "id": "ctrl-noticia-limpia",
+      "nota": 97,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-comunicado-limpio",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-linkedin-limpio",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    }
+  ]
+}

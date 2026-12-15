@@ -1,0 +1,54 @@
+{
+ "x": "datos/eval/skill/neon4-prof-base/salidas.jsonl",
+ "y": "datos/eval/skill/neon4-prof-v3/salidas.jsonl",
+ "clave": {
+  "prof-comunicado-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-comunicado-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-comunicado-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-comunicado-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-linkedin-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-linkedin-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-linkedin-03": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-linkedin-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-minuta-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-minuta-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-minuta-03": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-minuta-04": {
+   "A": "y",
+   "B": "x"
+  }
+ }
+}

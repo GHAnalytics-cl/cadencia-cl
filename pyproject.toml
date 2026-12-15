@@ -1,12 +1,11 @@
 [project]
 name = "cadencia-cl"
-version = "0.1.0"
-description = "Entrenamiento de Qwen3.5-9B para escribir en español neutral chileno con prosa humana natural (SFT + DPO contrastivo on-policy en Apple Silicon / MLX)"
+version = "0.3.0"
+description = "Cadencia-CL: prosa natural en español de Chile — Skill editorial v3, revisor determinista multi-perfil, servidor MCP y experimento MLX"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11,<3.13"
 dependencies = [
-    "mlx-lm[train]>=0.32.2",
     "httpx>=0.28.0",
     "beautifulsoup4>=4.12.3",
     "lxml>=5.3.0",
@@ -18,12 +17,20 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+mlx = [
+    "mlx-lm[train]>=0.32.2",
+]
 dev = [
+    "pytest>=8.3.0",
+]
+all = [
+    "mlx-lm[train]>=0.32.2",
     "pytest>=8.3.0",
 ]
 
 [project.scripts]
 cadencia-revisar = "cadencia_cl.revisar_cli:main"
+cadencia-mcp = "cadencia_cl.mcp_server:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -34,6 +41,7 @@ packages = ["src/cadencia_cl"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "skills/escritura-chilena-humana/scripts/revisar.py" = "cadencia_cl/_revisar.py"
+"skills/escritura-chilena-humana/SKILL.md" = "cadencia_cl/_SKILL.md"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
