@@ -56,7 +56,8 @@ def genero_de(p: dict[str, Any]) -> str:
     cat = p.get("categoria", "")
     if cat == "formato":
         return "auto"
-    return cat if cat in ("noticia", "columna", "editorial", "correo", "chat", "reescritura") else "auto"
+    validos = ("noticia", "columna", "editorial", "correo", "chat", "reescritura", "linkedin", "minuta", "comunicado")
+    return cat if cat in validos else "auto"
 
 
 def rango_skill(p: dict[str, Any]) -> tuple[int | None, int | None]:
@@ -82,12 +83,13 @@ def rango_skill(p: dict[str, Any]) -> tuple[int | None, int | None]:
 def revisar_salida(rv, p: dict[str, Any], texto: str) -> dict[str, Any]:
     res = p.get("restricciones", {})
     es_json = bool(res.get("formato_json"))
+    perm_md = bool(res.get("permitir_markdown", False))
     r = rv.revisar(texto, genero=genero_de(p), min_palabras=res.get("min_palabras"), max_palabras=res.get("max_palabras"),
-                   pauta=p["user"], formato="json" if es_json else None)
+                   pauta=p["user"], permitir_markdown=perm_md, formato="json" if es_json else None)
     hechos = res.get("hechos_obligatorios") or []
     t = plegar(texto)
     cobertura = sum(1 for h in hechos if plegar(str(h)) in t) / len(hechos) if hechos else None
-    slop = analizar_texto(texto, permitir_markdown=False)["slop_index"] if not es_json else None
+    slop = analizar_texto(texto, permitir_markdown=perm_md)["slop_index"] if not es_json else None
     return {"nota": r["nota"], "veredicto": r["veredicto"], "prob_humano": r["prob_humano"],
             "bloqueantes": [b["tipo"] for b in r["bloqueantes"]],
             "problemas": [x["tipo"] for x in r["problemas"]], "palabras": r["palabras"],
@@ -102,7 +104,8 @@ def informe_texto(rv, p: dict[str, Any], texto: str) -> str:
     res = p.get("restricciones", {})
     lo, hi = rango_skill(p) if LARGO_SKILL else (res.get("min_palabras"), res.get("max_palabras"))
     r = rv.revisar(texto, genero=genero_de(p), min_palabras=lo, max_palabras=hi,
-                   pauta=p["user"], formato="json" if res.get("formato_json") else None)
+                   pauta=p["user"], permitir_markdown=bool(res.get("permitir_markdown", False)),
+                   formato="json" if res.get("formato_json") else None)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         rv._imprimir(r)

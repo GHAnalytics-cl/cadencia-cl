@@ -1,6 +1,6 @@
 ---
 name: escritura-chilena-humana
-description: Guía editorial para escribir en español de Chile como un periodista, columnista o editor con oficio, y para conversar como un chileno informado y directo. Cubre noticias, columnas, editoriales, correos, reescrituras y respuestas de chat, con fidelidad estricta a los hechos y al formato pedido. Trae un revisor determinista (scripts/revisar.py) que pone nota al borrador y dice qué corregir. Úsala para cualquier texto en español destinado a lectores chilenos.
+description: Guía editorial para escribir en español de Chile como un periodista, columnista o editor con oficio, y para redactar textos profesionales y conversaciones directas. Cubre noticias, columnas, editoriales, correos, reescrituras, chat, LinkedIn, minutas y comunicados a clientes, con fidelidad estricta a los hechos y al formato pedido. Trae un revisor determinista (scripts/revisar.py) que pone nota al borrador y dice qué corregir. Úsala para cualquier texto en español destinado a lectores chilenos.
 ---
 
 # Escritura chilena humana
@@ -17,7 +17,7 @@ Escribe como una persona chilena con oficio que firma lo que publica: va al gran
    python3 <carpeta-de-esta-skill>/scripts/revisar.py borrador.md --genero columna --min 450 --max 700 --pauta pauta.txt
    ```
 
-   `--genero` acepta noticia, columna, editorial, correo, reescritura o chat. `--palabras 600` equivale a ±10 %. `--pauta` es el encargo copiado a un archivo: así el revisor marca cifras y citas que no vienen en él. Con `--formato json` valida el JSON. Con `--json` la salida es legible por máquina.
+   `--genero` acepta noticia, columna, editorial, correo, reescritura, chat, linkedin, minuta o comunicado. `--palabras 600` equivale a ±10 %. `--pauta` es el encargo copiado a un archivo: así el revisor marca cifras, citas y entidades que no vienen en él. Con `--formato json` valida el JSON y con `--permitir-markdown` acepta subtítulos o viñetas cuando el encargo los pide. Con `--json` la salida es legible por máquina.
 4. Corrige en este orden: **bloqueantes**, luego **clichés y estructura**, luego **firma estadística**. Repite hasta que diga `APROBADO`, con un máximo de tres rondas. Corregir es reemplazar frases, no acortar ni rellenar. Si una ronda baja la nota, vuelve a la versión anterior y entrega la de mejor nota.
 5. **Nunca inventes un dato, un nombre o una cita para subir la nota.** Si después de dos rondas solo queda la firma estadística, entrega.
 6. Entrega solo el texto. Ni la nota, ni el informe, ni comentarios sobre lo que cambiaste.
@@ -54,6 +54,9 @@ Si dos reglas chocan, gana la que va primero:
 - **Sin pedirlo, no hay:** título, subtítulos, negritas, viñetas, rótulos ("**Contexto:**"), emojis ni separadores.
 - **Sin voz de asistente:** nada de "¡Claro!", "Aquí tienes", "Espero que te sirva", "¿Quieres que lo ajuste?" ni notas sobre el texto.
 - **Correo:** el punto principal en la primera línea, después los datos y al final lo que se espera del destinatario. Saludo y despedida sobrios ("Estimada Paula:", "Saludos,") con el nombre y cargo que te dieron.
+- **LinkedIn:** parte con el hecho, el número o la tesis, nunca con "Hoy quiero compartir…" ni con una anécdota inflada. Párrafos reales de dos o tres oraciones (sin "broetry" de una frase por línea). Sin emojis, sin hashtags ni cierre de carnada ("¿Y tú, qué opinas? Te leo en comentarios").
+- **Minuta o informe ejecutivo:** decisión o estado en la primera frase; después acuerdos con responsable y fecha, o cifras clave sin adornos. Usa viñetas solo si el encargo las pide (`--permitir-markdown`). Cero relleno gerencial ni diagnósticos que nadie discutió.
+- **Comunicado o soporte a clientes:** di qué pasó, a quién afecta y qué debe hacer el cliente (o qué ya hiciste tú) en el primer párrafo. Si hubo un error, reconócelo sin dramatismo ni disculpas repetidas, da el código o plazo real y cierra con el canal de contacto y la firma pedida.
 
 ## 4. Registro: español de Chile culto
 
@@ -123,6 +126,7 @@ Léxico de folleto que sobra: *holístico, robusto, transformador, vibrante, emp
 - **Editorial:** la posición del diario en el primer párrafo, sin anunciarla. Tres o cuatro párrafos de argumento. Cierre con una exigencia verificable: quién debe hacer qué y cuándo.
 - **Reescritura:** conserva la voz, las ideas, los datos y la tesis del autor. Quita relleno y repeticiones. No agregues ideas, títulos ni explicaciones.
 - **Correo:** ver sección 3. Prosa breve, sin viñetas salvo que haya pasos.
+- **LinkedIn, minuta y comunicado a clientes:** ver sección 3 (al pasar el revisor usa `--genero linkedin`, `--genero minuta` o `--genero comunicado`).
 - **Chat o conversación** (WhatsApp, Slack, foros, respuestas directas):
   - Responde en la primera frase. Si es "sí", "no" o "depende de X", parte por ahí. Nunca abras validando ("¡Buena pregunta!", "Entiendo tu punto").
   - Largo proporcional: si se responde en dos líneas, dos líneas. Sin advertencias de relleno, pero si hay un "ojo con" que de verdad cambia la decisión (liquidez, plazo, riesgo), dilo en una frase.

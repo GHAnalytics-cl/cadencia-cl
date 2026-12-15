@@ -416,3 +416,30 @@ def test_guia_estilo_existe_y_limpia() -> None:
     guia = (RAIZ / "docs" / "guia-estilo-chileno.md").read_text(encoding="utf-8")
     assert detectar_unicode_invisible(guia)["total"] == 0
     assert "Rúbrica" in guia or "rúbrica" in guia
+
+
+def test_catalogo_slopbench_detecta_patrones_con_ene() -> None:
+    texto = (
+        "Cabe señalar que la comuna avanza. Es importante señalar que esto importa. "
+        "Vale la pena señalar el cambio. El municipio desempeña un papel central. "
+        "En los últimos años, la ciudad ha transformado su centro."
+    )
+    r = analizar_texto(texto)
+    ids = set(r["conteo_por_patron"])
+    assert {
+        "cabe_destacar",
+        "es_importante_senalar",
+        "vale_la_pena_destacar",
+        "juega_un_papel",
+        "en_los_ultimos_anos_transformado",
+    } <= ids
+
+
+def test_profesional_prompts_sin_unicode_invisible_ni_slop() -> None:
+    prof = RAIZ / "datos" / "eval" / "profesional_prompts.jsonl"
+    crudo = prof.read_text(encoding="utf-8")
+    assert detectar_unicode_invisible(crudo)["total"] == 0
+    filas = [json.loads(linea) for linea in crudo.splitlines() if linea.strip()]
+    assert len(filas) == 12
+    indices = [analizar_texto(f["user"])["slop_index"] for f in filas]
+    assert statistics.fmean(indices) < 15

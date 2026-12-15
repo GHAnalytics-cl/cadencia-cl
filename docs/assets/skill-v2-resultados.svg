@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Resultados Skill v2: juicio ciego cruzado y calibración del revisor determinista">
+  <rect width="1200" height="460" rx="14" fill="#0d1321"/>
+
+  <!-- Left Panel: Cross-family blind A/B judgment -->
+  <rect x="20" y="20" width="565" height="420" rx="12" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="44" y="50" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">JUICIO CIEGO CRUZADO (120 CASOS · OTRA FAMILIA JUZGA)</text>
+  <text x="44" y="76" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="700">Skill v2 vs v1.1: 73–44 (62 %, p ≈ 0,009)</text>
+
+  <!-- Legend -->
+  <rect x="44" y="92" width="10" height="10" rx="2" fill="#34d399"/>
+  <text x="60" y="101" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Gana Skill v2</text>
+  <rect x="152" y="92" width="10" height="10" rx="2" fill="#64748b"/>
+  <text x="168" y="101" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Empate</text>
+  <rect x="228" y="92" width="10" height="10" rx="2" fill="#f87171"/>
+  <text x="244" y="101" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Gana v1.1</text>
+
+  <!-- Row 1: Opus 5.5 (26 / 2 / 12 of 40) -> 260px total: 169 / 13 / 78 -->
+  <text x="44" y="140" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700">Opus 5.5 (agente)</text>
+  <text x="44" y="156" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Juez: Neon 4 · hum 3,85→4,47</text>
+  <rect x="225" y="128" width="260" height="22" rx="5" fill="#0b1220"/>
+  <rect x="225" y="128" width="169" height="22" rx="5" fill="#34d399"/>
+  <rect x="394" y="128" width="13" height="22" fill="#64748b"/>
+  <rect x="407" y="128" width="78" height="22" rx="4" fill="#f87171"/>
+  <text x="498" y="144" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700">26–12</text>
+
+  <!-- Row 2: Neon 4 (24 / 0 / 16 of 40) -> 156 / 0 / 104 -->
+  <text x="44" y="198" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700">Neon 4 (agente)</text>
+  <text x="44" y="214" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Juez: Opus 5.5 · fid 3,95→4,20</text>
+  <rect x="225" y="186" width="260" height="22" rx="5" fill="#0b1220"/>
+  <rect x="225" y="186" width="156" height="22" rx="5" fill="#38bdf8"/>
+  <rect x="381" y="186" width="104" height="22" rx="4" fill="#f87171"/>
+  <text x="498" y="202" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700">24–16</text>
+
+  <!-- Row 3: Gemma-4-26B (23 / 1 / 16 of 40) -> 150 / 6 / 104 -->
+  <text x="44" y="256" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700">Gemma-4-26B (oMLX)</text>
+  <text x="44" y="272" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Juez: Astra 6.3 · reg 3,45→3,80</text>
+  <rect x="225" y="244" width="260" height="22" rx="5" fill="#0b1220"/>
+  <rect x="225" y="244" width="150" height="22" rx="5" fill="#2dd4bf"/>
+  <rect x="375" y="244" width="6" height="22" fill="#64748b"/>
+  <rect x="381" y="244" width="104" height="22" rx="4" fill="#f87171"/>
+  <text x="498" y="260" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700">23–16</text>
+
+  <!-- Row 4: Total (73 / 3 / 44 of 120) -> 158 / 7 / 95 -->
+  <line x1="44" y1="292" x2="560" y2="292" stroke="#1e293b"/>
+  <text x="44" y="320" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700">Total (3 familias)</text>
+  <text x="44" y="336" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700">62,4 % de casos decididos</text>
+  <rect x="225" y="308" width="260" height="24" rx="5" fill="#0b1220"/>
+  <rect x="225" y="308" width="158" height="24" rx="5" fill="#34d399"/>
+  <rect x="383" y="308" width="7" height="24" fill="#64748b"/>
+  <rect x="390" y="308" width="95" height="24" rx="4" fill="#f87171"/>
+  <text x="498" y="325" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700">73–44</text>
+
+  <!-- Genre breakdown pills -->
+  <rect x="44" y="356" width="516" height="44" rx="8" fill="#0b1220" stroke="#1e293b"/>
+  <text x="58" y="374" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8">POR GÉNERO (v2–v1.1)</text>
+  <text x="58" y="391" fill="#e2e8f0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5">Chat 24–6 · Columna 15–9 · Correo 11–4 · Noticia 12–12 · Ed 8–10</text>
+  <text x="44" y="423" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">v2 gana en los 3 escritores (2 frontier + 1 local) y arrasa en el nuevo género Chat.</text>
+
+  <!-- Right Panel: Deterministic Reviewer Calibration & Auto-correction -->
+  <rect x="605" y="20" width="575" height="420" rx="12" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="629" y="50" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">REVISOR DETERMINISTA revisar.py (NOTA 0–100 · UMBRAL 80)</text>
+  <text x="629" y="76" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="700">Prensa chilena no vista vs IA (AUC ≥ 0,99)</text>
+
+  <!-- Threshold marker at x = 805 + 220*0.80 = 981 -->
+  <line x1="981" y1="96" x2="981" y2="386" stroke="#334155" stroke-dasharray="4 4" stroke-width="1.2"/>
+  <text x="974" y="92" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" text-anchor="end">umbral 80</text>
+
+  <!-- Bar width = 220px = 100 pts -->
+  <text x="629" y="116" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">Opus 5.5 + v2 (revisor)</text>
+  <rect x="805" y="104" width="220" height="16" rx="4" fill="#0b1220"/>
+  <rect x="805" y="104" width="215" height="16" rx="4" fill="#34d399"/>
+  <text x="1035" y="116" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">97.8</text>
+  <text x="1080" y="116" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">100 % · 0 bloq</text>
+
+  <text x="629" y="150" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">Neon 4 + v2 (revisor)</text>
+  <rect x="805" y="138" width="220" height="16" rx="4" fill="#0b1220"/>
+  <rect x="805" y="138" width="213" height="16" rx="4" fill="#38bdf8"/>
+  <text x="1035" y="150" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">96.8</text>
+  <text x="1080" y="150" fill="#38bdf8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">100 % · 0 bloq</text>
+
+  <text x="629" y="184" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">Humanos test (n=563)</text>
+  <rect x="805" y="172" width="220" height="16" rx="4" fill="#0b1220"/>
+  <rect x="805" y="172" width="205" height="16" rx="4" fill="#fbbf24"/>
+  <text x="1035" y="184" fill="#fbbf24" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">93.1</text>
+  <text x="1080" y="184" fill="#fbbf24" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">88,3 % aprueba</text>
+
+  <text x="629" y="218" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">Gemma-26B + v2 (2 r.)</text>
+  <rect x="805" y="206" width="220" height="16" rx="4" fill="#0b1220"/>
+  <rect x="805" y="206" width="192" height="16" rx="4" fill="#2dd4bf"/>
+  <text x="1035" y="218" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">87.1</text>
+  <text x="1080" y="218" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">67,5 % · 1 fid</text>
+
+  <text x="629" y="252" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5">Gemma-26B + v1.1 (test)</text>
+  <rect x="805" y="240" width="220" height="16" rx="4" fill="#0b1220"/>
+  <rect x="805" y="240" width="117" height="16" rx="4" fill="#818cf8"/>
+  <text x="1035" y="252" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">53.4</text>
+  <text x="1080" y="252" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">AUC 0,997</text>
+
+  <text x="629" y="286" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5">Qwen4-35B + v1.1 (test)</text>
+  <rect x="805" y="274" width="220" height="16" rx="4" fill="#0b1220"/>
+  <rect x="805" y="274" width="117" height="16" rx="4" fill="#818cf8"/>
+  <text x="1035" y="286" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">53.0</text>
+  <text x="1080" y="286" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">AUC 0,993</text>
+
+  <text x="629" y="320" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5">Inkling-2-Mini (test)</text>
+  <rect x="805" y="308" width="220" height="16" rx="4" fill="#0b1220"/>
+  <rect x="805" y="308" width="90" height="16" rx="4" fill="#f87171"/>
+  <text x="1035" y="320" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">41.1</text>
+  <text x="1080" y="320" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">AUC 1,000</text>
+
+  <text x="629" y="354" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5">Qwen4-35B sin Skill</text>
+  <rect x="805" y="342" width="220" height="16" rx="4" fill="#0b1220"/>
+  <rect x="805" y="342" width="69" height="16" rx="4" fill="#f87171"/>
+  <text x="1035" y="354" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700">31.3</text>
+  <text x="1080" y="354" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">AUC 1,000</text>
+
+  <line x1="629" y1="395" x2="1156" y2="395" stroke="#1e293b"/>
+  <text x="629" y="423" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">Python 3 stdlib (~50 ms/texto), 0 deps · 125 patrones + firma v2.1 (sin sesgo temático) + fidelidad.</text>
+</svg>

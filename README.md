@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20oMLX-10b981?style=flat-square" alt="Apple Silicon MLX + oMLX" />
   <img src="https://img.shields.io/badge/Modelo%20Base-Qwen3.5--9B%20BF16-6366f1?style=flat-square" alt="Qwen3.5-9B BF16" />
   <img src="https://img.shields.io/badge/Corpus-18.775%20textos%20pre--IA-f59e0b?style=flat-square" alt="18.775 textos pre-IA" />
-  <img src="https://img.shields.io/badge/Pytest-107%20passed-22c55e?style=flat-square" alt="107 tests passed" />
+  <img src="https://img.shields.io/badge/Pytest-117%20passed-22c55e?style=flat-square" alt="117 tests passed" />
 </p>
 
 <p align="center">
@@ -30,11 +30,15 @@
 > **Veredicto principal tras 3 iteraciones de entrenamiento, doble auditoría técnica/editorial y juicios ciegos de Claude Opus 5.5:**
 > - **Fine-tuning 9B resuelto (`v3`)**: aislamos la causa raíz del colapso por bucles de v1/v2 (`mlx.optimizers.AdamW` usa `bias_correction=False` por defecto, inflando 3–6,5× el LR efectivo) y eliminamos los atajos del DPO. **`cadencia-cl-9b-v3` bajó los bucles de `16/27 → 0/27`**, subió de **`2,41 → 3,15`** en juicio ciego y superó a `Base Qwen3.5-9B` (`3,12`), manteniendo `MTLD 105,6` y `96,7%` de formato.
 > - **Skill > Fine-Tune 9B por amplio margen**: aun con v3 libre de bucles, **`gemma-4-26B-A4B + SKILL.md v1.1`** ganó **10/10** casos ciegos (`4,42` vs `3,15`, aprobando la puerta editorial estricta en `10/10` casos), y en **modelos Frontier** (`Opus 5.5`, `Sol 6.2`, `Astra 6.3`, `Astra 6.2`, `Neon 4`) la Skill logra **`0,00` IA-ismos/1k** y entra en la distribución estadística de humanos chilenos pre-2022 en Fast-DetectGPT.
-> - **Skill v2 con revisor determinista** ([resultados](docs/skill-v2-resultados.md)): la Skill trae ahora `scripts/revisar.py`, un revisor sin dependencias que pone nota de 0 a 100 al borrador y dice qué corregir. Está calibrado contra prensa chilena real sobre las mismas pautas: aprueba al 87 % de los humanos no vistos y a 0–2 % de la IA sin Skill (AUC ≥ 0,99). En **120 juicios ciegos cruzados** (Opus 5.5, Neon 4 y Gemma-4-26B local, cada uno juzgado por otra familia de modelos), **v2 le gana a v1.1 73–44** (p ≈ 0,009). Sube en humano, registro y fidelidad, y arrasa en el nuevo género chat (24–6).
+> - **Skill v2.1 con revisor determinista** ([resultados](docs/skill-v2-resultados.md)): la Skill trae [`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py) (`revisar-cl/2.1.0`), un revisor Python 3 sin dependencias que pone nota de 0 a 100 al borrador, verifica cifras (en dígitos y palabras), citas y entidades contra `--pauta`, y dice qué corregir. Calibrado contra prensa chilena real sin sesgo temático: aprueba al **88,3 %** de los humanos no vistos (`93,1` de nota media) y a `0–2 %` de la IA sin Skill (**AUC 0,993–1,000**). En **120 juicios ciegos cruzados** (Opus 5.5, Neon 4 y Gemma-4-26B local, juzgados por otra familia), **v2 le gana a v1.1 73–44** (`p ≈ 0,009`) y arrasa en Chat (`24–6`). Ahora cubre también **LinkedIn**, **minutas ejecutivas** y **comunicados a clientes**.
 
 ---
 
 ## Resultados visuales
+
+<p align="center">
+  <img src="docs/assets/skill-v2-resultados.svg" alt="Resultados Skill v2: juicio ciego cruzado 73-44 y calibración del revisor determinista" width="100%" />
+</p>
 
 <p align="center">
   <img src="docs/assets/evolucion-9b-vs-skill.svg" alt="Juicio ciego Opus 5.5 y SlopBench-CL OOD" width="100%" />
@@ -75,13 +79,24 @@ Comparación con `low` effort en Frontier y sampling curado en oMLX, medida cont
 | `Qwen4-35B + Skill` *(oMLX `t=0,65`)* | 8,09 | 0,83 | 0,497 | 97,5 | 0,00 | 30/30 | 92,8% | 0 | -0,65 *(-0,77 a `t=0,60`)* | 28,6% *(fugas CJK/leyes)* |
 | **`Gemma4-26B + Skill`** *(oMLX `t=0,85`)* | 11,36 | 1,02 | 0,405 | 74,7 | 0,00 | **30/30** | 90,7% | **0** | +0,99 | 14,3% *(único local PASS)* |
 
+### Frente 3 — Skill v2 + revisor determinista (`revisar.py`) en 120 juicios ciegos cruzados
+
+Evaluación A/B ciega sobre 40 prompts (`30 OOD + 10 chat`), juzgada siempre por otra familia de modelos ([detalle completo](docs/skill-v2-resultados.md)):
+
+| Escritor | Juez (otra familia) | Gana v2 | Gana v1.1 | Empate | Humano (1–5) | Fidelidad | Registro CL | Nota revisor v2 |
+|---|---|---:|---:|---:|---|---|---|---:|
+| **`Opus 5.5` (agente)** | `Neon 4` | **26** | 12 | 2 | 3,85 → **4,47** | 4,78 → **4,85** | 4,65 → **4,90** | **97,8** (`100%`) |
+| **`Neon 4` (agente)** | `Opus 5.5` | **24** | 16 | 0 | 3,62 → 3,67 | 3,95 → **4,20** | 3,90 → **4,15** | **96,8** (`100%`) |
+| **`Gemma-4-26B` (oMLX)** | `Astra 6.3` | **23** | 16 | 1 | 2,98 → **3,35** | 2,98 → 3,08 | 3,45 → **3,80** | **87,1** (`67,5%`) |
+| **Total** | | **73** | **44** | **3** | **62,4 % decididos** | *p ≈ 0,009* | **Chat 24–6** | *Humanos test: 93,1* |
+
 ---
 
 ## Conclusiones clave
 
 1. **Qué usar hoy según tu objetivo**:
-   - **Máxima calidad editorial + evasión estadística (API/agente)**: **`Opus 5.5`**, **`Sol 6.2`** o **`Astra 6.3`** con [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md). Cero IA-ismos detectados (`0,00/1k`), 100% de fidelidad factual y estadística indistinguishable de prensa chilena pre-2022.
-   - **100% local y privado en Apple Silicon (oMLX)**: **`gemma-4-26B-A4B + SKILL.md v1.1`**. Único modelo local que aprobó la puerta editorial en `10/10` casos ciegos (`Fidelidad 4,80`, `Limpieza 4,70`, `Registro CL 4,40`, cero fugas de idiomas).
+   - **Máxima calidad editorial + evasión estadística (API/agente)**: **`Opus 5.5`**, **`Sol 6.2`** o **`Astra 6.3`** con [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md) v2 y su revisor determinista [`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py). Cero IA-ismos detectados (`0,00/1k`), cero bloqueantes y prosa indistinguible de prensa chilena pre-2022.
+   - **100% local y privado en Apple Silicon (oMLX)**: **`gemma-4-26B-A4B + SKILL.md v2`** (con 2 rondas de revisor sube de `74,7 → 87,1`, reduce alertas de fidelidad de `9 → 1` y gana `23–16` en juicio ciego contra v1.1).
    - **Modelo 9B compacto listo en oMLX (`8,9 GB`)**: **`cadencia-cl-9b-v3`** (exportado a 8-bit). Resuelve por completo la degeneración de bucles (`0/27`), mejora en editoriales (`Slop 15,43 → 14,02`) y mantiene `94,1%` en anclas de formato, aunque un LoRA 9B no alcanza la disciplina factual/editorial de un 26B guiado por Skill.
 2. **Por qué la Skill venció al fine-tuning 9B**: la mayor brecha frente a un editor humano chileno no era solo el vocabulario, sino la **disciplina editorial negativa** (no inventar citas/cifras, no poner títulos en negrita no pedidos, no equivocar geografía ni cargos chilenos). Esa disciplina depende fuertemente de la capacidad base del modelo + checklist explícito.
 
@@ -129,10 +144,10 @@ flowchart LR
     D --> E["DPO v3.2 On-Policy<br/>rpo_alpha=0,35 · anti-bucle mínimo"]
     E --> F["cadencia-cl-9b-v3<br/>8-bit oMLX (8,9 GB · 0/27 bucles)"]
 
-    S["SKILL.md v1.1<br/>94 líneas editoriales"] --> G["Local oMLX 26B–35B<br/>Gemma4-26B · Qwen4-35B"]
+    S["SKILL.md v2.1 + revisar.py<br/>125 patrones · firma · fidelidad"] --> G["Local oMLX 26B–35B<br/>Gemma4-26B · Qwen4-35B"]
     S --> H["Frontier Models<br/>Opus 5.5 · Sol 6.2 · Astra 6.3 · Neon 4"]
 
-    F --> V["Evaluación Multi-Gate<br/>SlopBench-CL · Fast-DetectGPT · Juicio Ciego Opus 5.5"]
+    F --> V["Evaluación Multi-Gate<br/>SlopBench-CL · Fast-DetectGPT · Juicios Ciegos Cruzados"]
     G --> V
     H --> V
 ```
@@ -159,15 +174,17 @@ mkdir -p ~/.agents/skills
 cp -R skills/escritura-chilena-humana ~/.agents/skills/
 ```
 
-Desde la v2 la Skill trae un **revisor determinista** ([`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py)): Python 3 puro, sin dependencias, ~50 ms por texto y mismo resultado en cada corrida. Cualquier agente que pueda ejecutar código lo usa para ponerle nota a su propio borrador y saber qué corregir:
+Desde la v2 la Skill trae un **revisor determinista** ([`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py), `revisar-cl/2.1.0`): Python 3 puro, sin dependencias, ~50 ms por texto y mismo resultado en cada corrida. Cualquier agente que pueda ejecutar código lo usa para ponerle nota a su propio borrador y saber qué corregir (o desde el repo como CLI `uv run cadencia-revisar`):
 
 ```sh
 python3 skills/escritura-chilena-humana/scripts/revisar.py borrador.md \
   --genero noticia --min 270 --max 330 --pauta pauta.txt
+# O vía CLI del paquete:
+uv run cadencia-revisar borrador.md --genero linkedin --palabras 200
 # NOTA 91/100  ✔ APROBADO (umbral 80, sin bloqueantes)   → código de salida 0 (1 si hay que corregir)
 ```
 
-La nota combina tres cosas: **bloqueantes** (markdown no pedido, voz de asistente, largo fuera de rango, bucles, inglés, JSON inválido), un **catálogo de 122 patrones de LLM** (más 10 de registro no chileno) con consejo accionable (lo que va entre comillas no se castiga) y una **firma estadística** (regresión logística sobre 24 rasgos estilométricos y un léxico calibrado con pares emparejados prensa chilena vs. IA). Con `--pauta` además marca cifras y citas que no están en el encargo. Detalles y validación en [`docs/skill-v2-resultados.md`](docs/skill-v2-resultados.md).
+La nota combina tres cosas: **bloqueantes** (markdown no pedido, voz de asistente, largo fuera de rango, bucles, inglés, JSON inválido), un **catálogo de 125 patrones de LLM** (más 10 de registro no chileno y detector de *broetry* en LinkedIn) con consejo accionable (lo que va entre comillas no se castiga) y una **firma estadística** (regresión logística sobre 24 rasgos estilométricos y un léxico de 75 palabras libre de sesgo temático). Con `--pauta` además marca cifras (en dígitos o palabras), citas y entidades inventadas que no están en el encargo. Soporta `--genero` para `noticia`, `columna`, `editorial`, `correo`, `reescritura`, `chat`, `linkedin`, `minuta` y `comunicado`. Detalles y validación en [`docs/skill-v2-resultados.md`](docs/skill-v2-resultados.md).
 
 O inyectarla directo al evaluar un modelo servido en oMLX:
 
@@ -186,7 +203,7 @@ uv run python scripts/evaluar_modelo.py \
 
 ```sh
 uv sync --extra dev
-uv run pytest -q   # 107 tests (SlopBench, Scrubber, DPO loss, Gated Delta chunk, bias_correction, revisor de la Skill)
+uv run --extra dev pytest -q   # 117 tests (SlopBench, Scrubber, DPO loss, Gated Delta chunk, bias_correction, revisor v2.1, anti-fuga)
 ```
 
 <details>
@@ -229,9 +246,9 @@ uv run pytest -q   # 107 tests (SlopBench, Scrubber, DPO loss, Gated Delta chunk
 | Área | Archivos |
 |---|---|
 | **Corpus y limpieza** | [`recolector.py`](src/cadencia_cl/recolector.py) · [`scrubber.py`](src/cadencia_cl/scrubber.py) · [`manifiesto_recoleccion.json`](datos/manifiesto_recoleccion.json) |
-| **Evaluación y estilo** | [`slopbench.py`](src/cadencia_cl/slopbench.py) · [`evaluar_modelo.py`](scripts/evaluar_modelo.py) · [`ood_prompts.jsonl`](datos/eval/ood_prompts.jsonl) · [`guia-estilo-chileno.md`](docs/guia-estilo-chileno.md) |
+| **Evaluación y estilo** | [`slopbench.py`](src/cadencia_cl/slopbench.py) · [`evaluar_modelo.py`](scripts/evaluar_modelo.py) · [`ood_prompts.jsonl`](datos/eval/ood_prompts.jsonl) · [`chat_prompts.jsonl`](datos/eval/chat_prompts.jsonl) · [`profesional_prompts.jsonl`](datos/eval/profesional_prompts.jsonl) · [`guia-estilo-chileno.md`](docs/guia-estilo-chileno.md) |
 | **Entrenamiento MLX** | [`gated_delta_chunk.py`](src/cadencia_cl/gated_delta_chunk.py) · [`sft_mlx.py`](src/cadencia_cl/sft_mlx.py) · [`dpo_mlx.py`](src/cadencia_cl/dpo_mlx.py) · [`config/`](config/) |
-| **Skill open-source** | [`SKILL.md`](skills/escritura-chilena-humana/SKILL.md) · [`revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py) · [`calibrar_revisor.py`](scripts/calibrar_revisor.py) · [`eval_skill.py`](scripts/eval_skill.py) · [`juicio_ciego_ab.py`](scripts/juicio_ciego_ab.py) · [`skill-v2-resultados.md`](docs/skill-v2-resultados.md) |
+| **Skill open-source** | [`SKILL.md`](skills/escritura-chilena-humana/SKILL.md) · [`revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py) · [`revisar_cli.py`](src/cadencia_cl/revisar_cli.py) · [`calibrar_revisor.py`](scripts/calibrar_revisor.py) · [`eval_skill.py`](scripts/eval_skill.py) · [`juicio_ciego_ab.py`](scripts/juicio_ciego_ab.py) · [`skill-v2-resultados.md`](docs/skill-v2-resultados.md) · [`ci.yml`](.github/workflows/ci.yml) |
 | **Reportes y auditorías** | [`resultados-experimento.md`](docs/resultados-experimento.md) · [`auditoria-ciega-v1-opus.md`](docs/auditoria-ciega-v1-opus.md) · [`auditoria-tecnica-v1-astra.md`](docs/auditoria-tecnica-v1-astra.md) · [`auditoria-ciega-final-opus.md`](docs/auditoria-ciega-final-opus.md) · [`auditoria-ciega-v3-opus.json`](docs/auditoria-ciega-v3-opus.json) · [`muestras-para-detectores-web.md`](docs/muestras-para-detectores-web.md) |
 
 ## Higiene de datos y licencia

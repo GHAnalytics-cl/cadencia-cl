@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    name: Tests sin MLX y verificación de la Skill
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv y Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verificar que revisar.py funciona solo con biblioteca estándar
+        run: |
+          python3 skills/escritura-chilena-humana/scripts/revisar.py --help
+          printf '%s\n' "La Municipalidad de Ovalle abrió el lunes un nuevo centro comunitario. Atenderá de lunes a viernes." \
+            | python3 skills/escritura-chilena-humana/scripts/revisar.py - --json > /dev/null
+
+      - name: Correr suite de tests (revisor, scrubber, SlopBench-CL y anti-fuga)
+        env:
+          PYTHONPATH: src
+        run: |
+          uv run --no-project \
+            --with pytest \
+            --with beautifulsoup4 \
+            --with lxml \
+            --with pyyaml \
+            --with datasketch \
+            --with numpy \
+            pytest -q tests/test_revisor.py tests/test_scrubber.py tests/test_slopbench.py
