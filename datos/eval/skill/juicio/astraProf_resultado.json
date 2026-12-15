@@ -1,0 +1,88 @@
+{
+ "nombre": "astraProf",
+ "x": "datos/eval/skill/astra63-prof-base/salidas.jsonl",
+ "y": "datos/eval/skill/astra63-prof-v3/salidas.jsonl",
+ "n": 12,
+ "victorias": {
+  "x": 8,
+  "y": 4
+ },
+ "medias": {
+  "x": {
+   "humano": 3.92,
+   "fidelidad": 5.0,
+   "formato": 5.0,
+   "registro": 4.58,
+   "calidad": 4.17
+  },
+  "y": {
+   "humano": 3.92,
+   "fidelidad": 5.0,
+   "formato": 4.83,
+   "registro": 4.17,
+   "calidad": 3.83
+  }
+ },
+ "detalle": [
+  {
+   "id": "prof-comunicado-01",
+   "ganador": "x",
+   "motivo": "Ambos son fieles y claros, pero A suena más a comunicado masivo real de empresa en Chile por el saludo inicial, el trato en plural y un cierre menos redundante."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "ganador": "x",
+   "motivo": "B saluda, pide disculpas sin rodeos y cierra con una salida práctica de seguimiento, mientras A entra sin saludo y rellena explicando una obviedad sobre los dos cobros."
+  },
+  {
+   "id": "prof-comunicado-03",
+   "ganador": "x",
+   "motivo": "A presenta la mudanza en un orden más claro y cordial para pacientes con saludo y trato plural, mientras B entra seco y repite la idea del traslado entre el primer y segundo párrafo."
+  },
+  {
+   "id": "prof-comunicado-04",
+   "ganador": "y",
+   "motivo": "Aunque A ordena mejor dirección y horario, B abre de inmediato con la confirmación del cambio sin costo, usa un tono de taller más natural y evita el relleno final de plantilla."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "ganador": "y",
+   "motivo": "B tiene pulso real de operaciones con el contraste entre la hoja de ruta y quien espera el paquete, mientras A se autoetiqueta como gerente de operaciones y suena más plano."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "ganador": "x",
+   "motivo": "Ambos defienden bien la postura, pero B tiene un arranque más incisivo, español chileno más suelto y firmeza en presente en vez del tono condicional del cierre de A."
+  },
+  {
+   "id": "prof-linkedin-03",
+   "ganador": "y",
+   "motivo": "Los dos evitan la moraleja y muestran criterio técnico, pero B se siente más genuino y anclado en la realidad de planta en Curicó con la plata parada en la repisa y la espera de repuestos."
+  },
+  {
+   "id": "prof-linkedin-04",
+   "ganador": "y",
+   "motivo": "A ilustra el cuello de botella con el ejemplo realísimo del contador y el correo, mientras B resulta más esquemático al final y redunda al llamar curioso que el dato estuviera en el SII."
+  },
+  {
+   "id": "prof-minuta-01",
+   "ganador": "x",
+   "motivo": "Ambos estiran con tautologías para llegar a las 140 palabras, pero A al menos conserva estructura de minuta ejecutiva y no mete las aclaraciones escolares ni el inicio narrativo de B."
+  },
+  {
+   "id": "prof-minuta-02",
+   "ganador": "x",
+   "motivo": "B organiza mejor la nota ejecutiva sin duplicar la solicitud de aprobación y aporta una cautela financiera razonable, mientras A explica al directorio cómo se divide la inversión por el ahorro."
+  },
+  {
+   "id": "prof-minuta-03",
+   "ganador": "x",
+   "motivo": "A incluye título de minuta, sintetiza la duración exacta de 50 minutos y explica el certificado TLS con mayor limpieza, mientras B omite encabezado y repite tres veces intentar en una frase."
+  },
+  {
+   "id": "prof-minuta-04",
+   "ganador": "x",
+   "motivo": "A mantiene un orden causa-efecto claro y suma cifras derivadas verificables útiles para el control de obra, mientras B salta a la nueva fecha antes del motivo y rellena con obviedades."
+  }
+ ]
+}

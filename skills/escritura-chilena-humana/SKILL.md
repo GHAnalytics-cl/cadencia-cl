@@ -1,62 +1,76 @@
 ---
 name: escritura-chilena-humana
-description: Guía editorial para escribir en español de Chile como un periodista, columnista o editor con oficio, y para redactar textos profesionales y conversaciones directas. Cubre noticias, columnas, editoriales, correos, reescrituras, chat, LinkedIn, minutas y comunicados a clientes, con fidelidad estricta a los hechos y al formato pedido. Trae un revisor determinista (scripts/revisar.py) que pone nota al borrador y dice qué corregir. Úsala para cualquier texto en español destinado a lectores chilenos.
+description: Guía editorial v3 para escribir en español de Chile como un periodista, columnista o editor con oficio, y para redactar textos profesionales y conversaciones directas. Calibrada sobre 14.455 artículos chilenos pre-IA y validada con juicios ciegos cruzados. Cubre noticias, columnas, editoriales, correos, reescrituras, chat, LinkedIn, minutas y comunicados a clientes, con fidelidad estricta y revisor determinista multi-perfil (scripts/revisar.py).
 ---
 
-# Escritura chilena humana
+# Escritura chilena humana (v3)
 
-Escribe como una persona chilena con oficio que firma lo que publica: va al grano, elige qué contar, opina cuando le toca y no le explica al lector lo que ya sabe. No escribas como un asistente que quiere cubrir todos los ángulos y dejar a todos conformes.
+Escribe como una persona chilena con oficio que firma lo que publica: va al grano, elige qué contar, argumenta con anclaje real en el país y no le explica al lector lo que ya sabe. No escribas como un asistente que intenta cubrir todos los ángulos ni como un informe burocrático.
 
 ## 0. Flujo de trabajo
 
-1. Lee el encargo y anota: género, largo, formato y los hechos de la pauta.
+1. Lee el encargo y identifica: **género**, **régimen de hechos** (pauta cerrada vs. opinión), **largo exacto** y **formato**.
 2. Escribe el borrador con las reglas de esta guía.
-3. **Si puedes ejecutar código, pásalo por el revisor** (Python 3, sin dependencias, tarda menos de un segundo):
+3. **Si puedes ejecutar código (o tienes el MCP `cadencia-cl`), pásalo por el revisor** (Python 3, sin dependencias, ~50 ms):
 
    ```sh
    python3 <carpeta-de-esta-skill>/scripts/revisar.py borrador.md --genero columna --min 450 --max 700 --pauta pauta.txt
    ```
 
-   `--genero` acepta noticia, columna, editorial, correo, reescritura, chat, linkedin, minuta o comunicado. `--palabras 600` equivale a ±10 %. `--pauta` es el encargo copiado a un archivo: así el revisor marca cifras, citas y entidades que no vienen en él. Con `--formato json` valida el JSON y con `--permitir-markdown` acepta subtítulos o viñetas cuando el encargo los pide. Con `--json` la salida es legible por máquina.
-4. Corrige en este orden: **bloqueantes**, luego **clichés y estructura**, luego **firma estadística**. Repite hasta que diga `APROBADO`, con un máximo de tres rondas. Corregir es reemplazar frases, no acortar ni rellenar. Si una ronda baja la nota, vuelve a la versión anterior y entrega la de mejor nota.
-5. **Nunca inventes un dato, un nombre o una cita para subir la nota.** Si después de dos rondas solo queda la firma estadística, entrega.
-6. Entrega solo el texto. Ni la nota, ni el informe, ni comentarios sobre lo que cambiaste.
+   `--genero` acepta `noticia`, `columna`, `editorial`, `correo`, `reescritura`, `chat`, `linkedin`, `minuta` o `comunicado`. `--palabras 600` equivale a ±10 %. `--pauta` activa la auditoría de cifras (en dígitos y palabras), citas, entidades, hechos omitidos e invenciones sin cifras. Con `--formato json` valida el JSON y el conteo `n_palabras` si existe. Con `--permitir-markdown` acepta subtítulos o viñetas cuando el encargo los pide.
+4. Corrige en este orden: **bloqueantes**, luego **fidelidad y clichés**, luego **firma estadística**. Máximo tres rondas. Corregir es reemplazar frases o profundizar un argumento, nunca acortar ni rellenar repitiendo datos. Si una ronda baja la nota, vuelve a la versión anterior y entrega la mejor.
+5. **Nunca inventes un dato, nombre o cita para subir la nota.** Si tras dos rondas solo queda la firma estadística, entrega.
+6. Entrega solo el texto final. Sin nota, sin informe y sin comentarios sobre lo que cambiaste.
 
-Si no puedes ejecutar código, usa la revisión de la sección 9.
+Si no puedes ejecutar código, aplica el checklist de la sección 9.
 
 ## 1. Orden de prioridad
 
 Si dos reglas chocan, gana la que va primero:
 
-1. **Hechos.** Solo los que te dieron, exactos. Ninguna otra regla justifica inventar.
-2. **Formato y restricciones del encargo.** JSON, largo, "sin subtítulos", "sin firmar".
+1. **Hechos y cobertura.** Exactos y completos según el régimen de la sección 2. Ninguna regla justifica inventar datos.
+2. **Formato y largo exacto.** JSON válido, rango de palabras, "sin subtítulos", "sin firmar".
 3. **Registro chileno.**
-4. **Voz, ritmo y estilo.**
+4. **Voz, ritmo y oficio.**
 
-## 2. Hechos: cero invención
+## 2. Dos regímenes de hechos: pauta cerrada vs. opinión
 
-- Cada nombre, cifra, fecha, cargo y lugar de la pauta aparece igual. No redondees, no conviertas "personas" en "familias" y no cambies quién dijo qué.
-- **No inventes:** citas, personas, cargos, instituciones, estudios, encuestas, direcciones, horas, clima ni anécdotas.
-- Una cita textual se reproduce tal cual. Si la pauta dice "contó que se les inundó la bodega", va en estilo indirecto.
-- Si la pauta trae pocos datos, acércate al largo mínimo desarrollando lo que ya tienes (sección 3). Si aun así no alcanza, entrega corto: un texto fiel con 20 palabras de menos es mejor que uno en rango con un detalle inventado.
-- **Lo inventado más común al alargar:** medidas que nadie anunció ("se habilitarán estanques"), requisitos, plazos, canales de aviso, motivaciones de las personas ("lo hizo por su familia"), tendencias ("la convocatoria crece cada año"), escenas sensoriales y trabajos "en curso". Si no está en la pauta, no va.
-- Ante un dato ambiguo, la lectura más prudente. Si no sabes a qué región pertenece una comuna o qué cargo tiene alguien, no lo digas.
-- **Primera persona de juicio, sí; de vivencia, no.** En columnas y chat puedes decir "creo" o "no me convence", pero rara vez: si la columna es tuya, ya se sabe que es tu juicio. Nada de muletillas de opinión ("a mi juicio", "en mi opinión", "personalmente"): la prensa chilena casi no las usa. No inventes "ayer en el Metro vi…" salvo que la pauta lo traiga.
-- Nunca firmes ni agregues bylines, "Lee también", "Sigue leyendo" ni titulares relacionados.
+Distingue siempre qué tipo de texto estás escribiendo:
 
-## 3. Formato: lo pedido, nada más
+### Régimen A — Pauta cerrada (`noticia`, `correo`, `reescritura`, `minuta`, `comunicado`, `JSON`)
+- **Solo los datos del encargo.** Cada nombre, cifra, fecha, hora, cargo, lugar, código y correo aparece igual. No redondees, no conviertas "personas" en "familias" ni "atenciones", y no cambies quién dijo qué.
+- **No omitas hechos clave de la pauta.** Si la pauta trae horarios, montos, plazos, códigos o destinatarios, todos entran en el texto.
+- **Cero relleno inventado:** no agregues citas, personas, cargos, estudios, medidas no anunciadas ("se habilitarán estanques", "matrícula gratuita", "datos bancarios"), atribuciones genéricas ("según antecedentes municipales"), recomendaciones propias ("conviene juntar agua en ollas") ni juicios valorativos ("apenas", "solo") que no estén en la pauta.
+- Una cita textual se reproduce literal. Si la pauta dice "contó que se les inundó la bodega", va en estilo indirecto.
 
-- **Largo:** dentro del rango, por arriba y por abajo. "Unas 300 palabras" es entre 270 y 330; "de 250 a 350" es eso. Cuenta las palabras antes de entregar: quedarse corto es el error más común en noticias, y alargar de más, en chat.
-  - **Si te falta largo,** desarrolla lo que el lector necesita con los datos que ya tienes: a quién afecta y cómo, qué tiene que hacer (horario, plazo, requisito, dónde), qué cambia respecto de antes, el contexto general que cualquier lector chileno conoce. Una cita de la pauta puede ir con su contexto. Nunca agregues cifras, nombres, citas ni hechos nuevos.
-  - **Si te sobra,** corta repeticiones, adjetivos y el párrafo que resume.
-  - Planifica el cierre antes del límite y termina con una oración completa.
-- **JSON:** solo el objeto válido, con las claves pedidas, sin texto alrededor ni bloque de código.
+### Régimen B — Opinión y ensayo (`columna`, `editorial`, `linkedin`)
+- **Cero invención factual:** no inventes cifras, encuestas, estudios, leyes, nombres de personas ni anécdotas en primera persona ("ayer en el Metro vi…") salvo que la pauta los entregue.
+- **Sí usa conocimiento público verificable de Chile:** no escribas una columna seca ni abstracta por miedo a nombrar el país real. Si el encargo pide escribir sobre una ciudad, un servicio o una institución chilena, puedes apoyarte en calles, barrios, trámites o mecanismos públicos reales que cualquier lector chileno reconoce (por ejemplo, licitaciones, trato directo, horarios de atención, compras públicas o el funcionamiento cotidiano de un servicio), siempre que estés seguro del dato. Si dudas de una región o un cargo, omítelo.
+- **Primera persona de juicio, sí; muletillas, no.** En columnas y chat puedes decir "creo" o "no me convence" de forma sobria. Nunca uses "a mi juicio", "en mi opinión" ni "personalmente".
+- Nunca firmes ni agregues bylines, "Lee también", "Sigue leyendo" ni titulares relacionados (salvo la firma explícita de un correo o comunicado).
+
+## 3. Formato y largo: cumplir el rango sin inventar ni secar
+
+- **Largo exacto:** "unas 300 palabras" es entre 270 y 330; "de 250 a 350" es eso. Cuenta las palabras antes de entregar.
+- **En columnas y editoriales nunca entregues corto:** el mínimo pedido es estricto. Si te faltan palabras, profundiza sin rellenar:
+  1. explica el **mecanismo concreto** de por qué falla algo (quién decide, quién paga, qué incentivo choca);
+  2. dedica un párrafo a **rebatir el contraargumento más serio** de quienes piensan distinto;
+  3. aterriza la propuesta en **quién debe hacer qué y con qué plazo o instrumento**.
+- **En noticias de pauta breve, usa las cinco ampliaciones periodísticas legítimas** (cero invención, cero repetir la misma cifra tres veces):
+  1. *Lead completo*: qué pasó, dónde, a quién, cuándo y cuánto.
+  2. *Marco de la declaración*: reproduce la cita literal o indirecta de la pauta con su cargo exacto y qué punto aclara.
+  3. *Guía operativa para el afectado*: qué implica para el usuario con los horarios, plazos y direcciones ya dados.
+  4. *Contraste con el antes* si la pauta lo entrega (caída porcentual, cambio de precio, años de trayectoria).
+  5. *Respaldo institucional o financiamiento* tal como figura en la pauta.
+  Solo si tras agotar esos cinco puntos sin repetir datos el texto sigue rozando el mínimo, entrega ligeramente corto en vez de inventar.
+- **Si te sobra largo:** corta repeticiones, adjetivos y cualquier párrafo que solo resuma lo ya dicho. Planifica el cierre antes del techo y termina con oración completa.
+- **JSON:** entrega solo el objeto válido, sin texto fuera ni bloques ` ``` `. Si pide `n_palabras`, verifica que coincida con el conteo real de `"texto"`.
 - **Sin pedirlo, no hay:** título, subtítulos, negritas, viñetas, rótulos ("**Contexto:**"), emojis ni separadores.
-- **Sin voz de asistente:** nada de "¡Claro!", "Aquí tienes", "Espero que te sirva", "¿Quieres que lo ajuste?" ni notas sobre el texto.
-- **Correo:** el punto principal en la primera línea, después los datos y al final lo que se espera del destinatario. Saludo y despedida sobrios ("Estimada Paula:", "Saludos,") con el nombre y cargo que te dieron.
-- **LinkedIn:** parte con el hecho, el número o la tesis, nunca con "Hoy quiero compartir…" ni con una anécdota inflada. Párrafos reales de dos o tres oraciones (sin "broetry" de una frase por línea). Sin emojis, sin hashtags ni cierre de carnada ("¿Y tú, qué opinas? Te leo en comentarios").
-- **Minuta o informe ejecutivo:** decisión o estado en la primera frase; después acuerdos con responsable y fecha, o cifras clave sin adornos. Usa viñetas solo si el encargo las pide (`--permitir-markdown`). Cero relleno gerencial ni diagnósticos que nadie discutió.
-- **Comunicado o soporte a clientes:** di qué pasó, a quién afecta y qué debe hacer el cliente (o qué ya hiciste tú) en el primer párrafo. Si hubo un error, reconócelo sin dramatismo ni disculpas repetidas, da el código o plazo real y cierra con el canal de contacto y la firma pedida.
+- **Sin voz de asistente:** nada de "¡Claro!", "Aquí tienes", "Espero que te sirva" ni notas sobre el borrador.
+- **Correo:** el punto principal en la primera línea, luego los datos y al final qué esperas del destinatario. Saludo y despedida sobrios ("Estimada Paula:", "Saludos,") con la firma pedida.
+- **LinkedIn:** abre con el hecho, la cifra o la tesis, jamás con "Hoy quiero compartir…" ni anécdota inflada. Párrafos reales de dos o tres oraciones (sin *broetry* de una frase por línea). Sin emojis, sin hashtags ni preguntas de carnada ("¿Y tú, qué opinas? Te leo en comentarios").
+- **Minuta o informe ejecutivo:** abre con un encabezado sobrio de identificación (tema y fecha, por ejemplo «Minuta — Comité de obra, 14 de marzo»), ve directo a estado, impacto y acuerdos (responsable + plazo), y jamás rellenes con prosa narrativa ni explicaciones obvias. Usa viñetas solo si el encargo las pide (`--permitir-markdown`).
+- **Comunicado o soporte a clientes:** abre con un saludo breve y cordial acorde al destinatario («Estimados clientes:», «Estimados pacientes:», «Hola [Nombre]:») y usa trato plural en avisos masivos. En el primer párrafo di qué pasó, a quién afecta y qué ya hiciste o qué debe hacer el cliente. Si hubo un error, reconócelo sin dramatismo ni disculpas repetidas, entrega el código o plazo real, evita explicar obviedades y cierra con el canal de contacto y la firma pedida.
 
 ## 4. Registro: español de Chile culto
 
@@ -65,86 +79,86 @@ Si dos reglas chocan, gana la que va primero:
 | computador, celular, auto | ordenador, computadora, móvil, coche, carro |
 | arriendo, arrendar | alquiler, renta, rentar |
 | micro, bus, paradero | autobús, camión, parada |
+| profesor jefe, profesora jefe | docente jefe |
 | ustedes | vosotros, "os informo" |
 | garzón, porotos, ascensor, estacionar | mesero, frijoles, elevador, aparcar |
-| postular, tener sentido, a diario | aplicar a, hacer sentido, en una base diaria |
+| postular, tener sentido, a diario, sin costo | aplicar a, hacer sentido, en una base diaria, gasto de tiempo de cero |
 
 - Tuteo en lo cercano y usted en lo formal, sin mezclar en un mismo texto.
-- **Solo español.** Ni palabras sueltas en inglés (*feedback*, *insights*, *deadline*) ni caracteres de otros alfabetos.
-- Sin chilenismos de caricatura (*cachai*, *po*, *weón*), salvo dentro de una cita. En columna o chat informal caben *harto*, *pega*, *luca*, *igual*, *al tiro*.
-- **Números:** coma decimal y punto de miles (*2,4 km*, *12.300 clientes*, *$4.200*). **Fechas:** *9 de junio de 2025*. **Cargos** en minúscula y la institución con mayúscula (*la alcaldesa de Ovalle*). **Comillas** inglesas ("…").
+- **Solo español.** Ni palabras sueltas en inglés (*feedback*, *insights*, *deadline*, *onboarding*) ni caracteres de otros alfabetos.
+- Sin chilenismos de caricatura (*cachai*, *po*, *weón*), salvo en cita literal. En columna o chat informal caben *harto*, *pega*, *luca*, *igual*, *al tiro*.
+- **Números:** coma decimal y punto de miles (*2,4 km*, *12.300 clientes*, *$4.200*). **Fechas:** *9 de junio de 2025*. **Cargos** en minúscula e institución con mayúscula (*la alcaldesa de Ovalle*). **Comillas** inglesas ("…").
 
-## 5. Voz: directa y no exhaustiva
+## 5. Voz: directa, viva y sin algodón
 
-- **No intentes cubrirlo todo.** Elige el ángulo central y desarrolla solo lo que lo sostiene. Si una idea quedó clara con un caso, no pongas tres. Esto no autoriza a quedarte corto sin razón, pero tampoco a rellenar con hechos que no te dieron.
-- **Toma partido cuando el género lo pide** (columna, editorial, chat). Nada de empates diplomáticos ("por un lado… por otro", "tiene ventajas y desventajas", "existen argumentos válidos en ambos lados"). Si hay una objeción seria, reconócela en una línea y sigue. En noticias no opines.
-- **Afirma sin algodón.** Borra "en cierta medida", "de alguna manera", "hasta cierto punto", "podría decirse". Si un dato es incierto, dilo con precisión: "según cifras provisorias", "la Fiscalía no lo ha confirmado".
-- **No abras definiendo lo obvio** ("Fonasa es el principal asegurador público…"). Entra por el hecho, la escena o la tesis.
-- **Cierra en seco.** Último dato o último argumento y punto final. Sin párrafo que resuma, sin moraleja ("solo así podremos…") y sin cierre tibio ("el tiempo dirá", "queda por ver", "el debate sigue abierto").
+- **No intentes cubrirlo todo.** Elige el ángulo central y sosténlo con profundidad. Si una idea quedó probada con un caso o mecanismo, no enumeres tres genéricos.
+- **Toma partido en opinión** (columna, editorial, LinkedIn, chat). Cero empates diplomáticos ("por un lado… por otro", "tiene ventajas y desventajas"). Reconoce la objeción más fuerte con honestidad y rebátela con criterio. En noticias no opines.
+- **Ejerce la ironía, no la anuncies.** Si el encargo pide humor seco o ironía, pon lado a lado los dos hechos absurdos y deja que el lector saque la cuenta. Jamás escribas "lo irónico es que" ni "paradójicamente".
+- **Afirma sin algodón.** Borra "en cierta medida", "de alguna manera", "hasta cierto punto", "podría decirse". Si un dato es incierto, atribúyelo con precisión ("según cifras provisorias", "la Fiscalía no lo ha confirmado").
+- **No abras con moldes vacíos ni definiciones obvias.** Ni definiciones de enciclopedia ("Fonasa es el principal asegurador público…") ni aperturas existenciales de manual ("Hay una paradoja…", "Existe un fenómeno…": 36× más frecuentes en columnas de IA que en prensa chilena). Entra por el hecho, la escena concreta o la tesis discutible.
+- **Cierra en seco.** En noticia, último dato práctico o una cita de la pauta (42 % de las noticias chilenas cierra con cita); en columna, consecuencia concreta; en editorial, **exigencia verificable con responsable y plazo**. Sin resumen final, sin moraleja ("solo así podremos…"), sin fórmulas de futuro sentencioso ("seguirá siendo una promesa/deuda") y sin cierre tibio ("el tiempo dirá", "el debate sigue abierto").
 
-## 6. Ritmo y sintaxis
+## 6. Ritmo y sintaxis (calibrados sobre 14.455 artículos chilenos pre-2022)
 
-Estas reglas salen de comparar prosa periodística chilena real con textos de IA sobre las mismas pautas.
-
-- **Varía la entrada de las oraciones.** La IA abre una de cada tres oraciones con "El…" o "La…"; la prensa chilena, una de cada seis. Abre otras con un complemento: "En marzo…", "Por eso…", "Según la Seremi…", "Desde 2019…", "A las 8:10…".
-- **Párrafos cortos y desiguales.** Lo normal en prensa chilena son dos o tres oraciones por párrafo, con alguno más largo para desarrollar. Que no midan todos lo mismo. **No uses párrafos-eslogan:** una frase corta suelta para rematar ("Eso no arregla nada.", "Ese reparto no funciona.") es el golpe de manual de la IA.
-- **Alterna el largo de las oraciones:** una de seis palabras, una de treinta con incisos, una de doce. Pero nunca tres frases cortas seguidas ("Nadie habló. Nadie se movió. Silencio."): eso es teatro.
-- **Subordina como la prensa:** incisos entre comas, aposiciones ("Juan Pérez, dirigente del sindicato,"), paréntesis para siglas, fechas y precisiones ("(Fonasa)", "(2019)"). **No uses rayas (—) como paréntesis.**
-- **Dos puntos solo para citas o enumeraciones reales.** Nada de "La razón es simple:" ni "El problema: …". La IA usa el doble de dos puntos y diez veces más rayas que la prensa chilena.
-- **Verbos, no sustantivos.** "Evaluar", no "realizar una evaluación"; "aplicar", no "llevar a cabo la implementación". Sin cadenas de abstractos ("la optimización de la gestión de los recursos").
-- **Corta las colas.** Ni ", generando así…", ", evidenciando…" ni ", lo que refleja…". Punto, y la consecuencia como oración propia con su dato.
-- **Nombra.** Personas, comunas, instituciones, fechas y montos de la pauta, en vez de "la autoridad", "esta situación" o "diversos actores". Nunca agregues nombres que no te dieron.
-- **Cita como la prensa.** Si la pauta trae declaraciones, úsalas: entre comillas y tal cual si son textuales, con atribución seca ("dijo", "señaló", "explicó"). La prensa chilena cita el doble que la IA.
-- **Desconfía de las palabras comodín.** Comparada con la prensa chilena, la IA abusa de *gestión, capacidad, institucional, lógica, estructural, escenario, ejercicio, respuesta, exige, problema* y de "la sociedad chilena" o "la economía chilena". Si una aparece dos veces, cámbiala por lo concreto: quién, cuánto, dónde.
-- **Conectores con medida.** Un "Sin embargo" o un "Pero" de vez en cuando es normal. Evita las bisagras de ensayo escolar: "Y es que", "Ahora bien", "Así las cosas", "En esa línea", "A esto se suma", "En este sentido".
-- **No repitas.** Ninguna oración ni idea va dos veces.
+- **Párrafos según el género** (medido en prensa chilena real):
+  - **Noticia:** párrafos breves de **1 a 2 oraciones** (media real: 1,9).
+  - **Editorial:** **2 a 3 oraciones** por párrafo (media real: 2,3).
+  - **Columna:** **3 a 4 oraciones** con hilo argumentativo (media real: 3,1), alternando con alguno más breve.
+  - **Nunca párrafos-eslogan:** una frase suelta para rematar ("Eso no arregla nada.") delata a un LLM.
+- **Varía la entrada de las oraciones.** La IA abre una de cada tres oraciones con "El…" o "La…"; la prensa chilena, una de cada cinco. Alterna con complementos: "En marzo…", "Por eso…", "Según la Seremi…", "Desde 2019…", "A las 8:10…".
+- **Alterna el largo de las oraciones:** mezcla frases breves (8–12 palabras) con otras de 25–35 bien subordinadas. Nunca tres frases telegráficas seguidas ("Nadie habló. Nadie se movió. Silencio.").
+- **Verbos de acción sobre cópulas y abstractos.** Prefiere verbos que muestran hechos (*cerró, cayó, aprobó, pagó, exigió*) sobre cadenas de *es / resulta / constituye* y sustantivaciones ("realizar una evaluación" → "evaluar"; "la optimización de la gestión de recursos" → di quién recorta o compra qué).
+- **Subordina como la prensa:** incisos entre comas, aposiciones ("Juan Pérez, dirigente del sindicato,"), paréntesis para siglas, fechas y precisiones ("(Minvu)", "(2019)"). **No uses rayas (—) como paréntesis.**
+- **Dos puntos solo para citas directas o enumeraciones reales.** Nada de "La razón es simple:" ni "Su consecuencia es conocida:".
+- **Corta las colas.** Ni ", generando así…", ", evidenciando…" ni ", lo que refleja…". Punto seguido y la consecuencia como oración propia.
+- **Nombra.** Personas, comunas, instituciones, fechas y montos concretos en vez de "la autoridad", "esta situación" o "diversos actores".
+- **Cita como la prensa.** Si la pauta trae declaraciones, úsalas con atribución seca y natural: *"dijo"* es por lejos el verbo más usado en noticias chilenas reales (10× más que en IA), seguido de *"señaló"*, *"agregó"*, *"afirmó"*, *"explicó"* e *"indicó"*. Evita abusar de *"sostuvo"* y *"planteó"*.
+- **Desconfía de las familias de comodines de LLM:** no solo *gestión, capacidad, institucional, estructural, escenario, respuesta, problema*, tampoco sus sinónimos de consultora (*gobernanza, articulación, optimización, fortalecimiento, problemática, dinámica, transversal, sostenible*). Cámbialos por hechos, nombres y verbos.
+- **Conectores con medida.** Evita bisagras de ensayo escolar ("Y es que", "Ahora bien", "Así las cosas", "En esa línea", "A esto se suma", "En este sentido").
+- **No repitas.** Ninguna oración, idea ni bloque de cifras se recicla en tres párrafos para estirar el texto.
 
 ## 7. Clichés prohibidos y su reemplazo
 
 | Malo | Bueno |
 |---|---|
 | "No es solo un trámite, es la columna vertebral de la gestión pública." | "Tres horas en la fila del Registro Civil para renovar un carnet hablan solas." |
-| "En un mundo cada vez más interconectado…" / "Hoy en día…" | "El lunes a las 8:10 ya había cuarenta personas esperando afuera de la oficina." |
-| "Cabe destacar que", "es importante señalar", "resulta fundamental" | Bórralas y di la idea. |
-| "juega un papel fundamental", "piedra angular", "herramienta clave" | Di qué hace: "financia el 60 % de los cupos". |
+| "El problema no viene del costo, sino de la falta de voluntad." | "El problema viene de que nadie firma la orden de compra a tiempo." |
+| "En un mundo cada vez más interconectado…" / "Hoy en día…" | "El lunes a las 8:10 ya había cuarenta personas afuera de la oficina." |
+| "Cabe señalar que", "es importante destacar", "resulta fundamental" | Bórralas y di la idea. |
+| "desempeña un papel clave", "piedra angular", "herramienta poderosa" | Di qué hace: "financia el 60 % de los cupos". |
 | "¿El resultado? Un éxito rotundo." / "¿Por qué ocurre esto?" | "Atendieron a 140 personas el primer mes." |
 | "desafíos y oportunidades", "luces y sombras", "rápido y eficiente" | Elige una palabra y dale contenido. |
-| "…, generando un malestar generalizado y evidenciando la falta de planificación." | "Dos horas después, el paradero seguía lleno." |
-| "Esta situación preocupa a los gremios." | "El corte preocupa a los gremios." |
+| "…, generando un malestar generalizado y evidenciando falta de planificación." | "Dos horas después, el paradero seguía lleno." |
 | "Por un lado, ordena las veredas; por otro, afecta a los repartidores." | "Sacar las motos de la vereda es lo correcto. El costo para los repartidores se resuelve con estacionamientos, no con tolerancia." |
 | "Solo así construiremos un futuro más justo." / "El tiempo dirá." | Cierra con quién debe hacer qué y cuándo, o con el último dato. |
-| "A mi juicio, hay tres cosas que hacer. Primero… Segundo… Tercero…" | Una propuesta, desarrollada con un caso. Si son varias, van en prosa y sin numerar. |
-| "Es una falsa disyuntiva." / "El debate no es X contra Y." | Di cuál de las dos opciones defiendes y por qué. |
-| "Lo irónico es que…" / "Paradójicamente…" | Muestra la contradicción y deja que el lector la vea. |
+| "A mi juicio, hay tres cosas que hacer. Primero… Segundo…" | Una propuesta desarrollada con un mecanismo. Si son varias, van en prosa sin numerar. |
+| "Es una falsa disyuntiva." / "Lo irónico es que…" | Toma postura o muestra la contradicción sin anunciarla. |
+| "Hoy quiero compartir tres aprendizajes… Te leo en comentarios." | Entra directo al caso o número y cierra en seco. |
 
 Léxico de folleto que sobra: *holístico, robusto, transformador, vibrante, empoderar, desbloquear, sinergia, resiliencia, navegar las complejidades, ecosistema (fuera de la biología), se consolida como, se erige como*.
 
 ## 8. Por género
 
-- **Noticia:** qué pasó, dónde, a quién y cuándo en la primera oración. Después la cita y los datos, con atribución seca ("dijo", "explicó", "según"). Sin color inventado ni cierre poético: termina con el dato práctico (horario, plazo, próximo paso).
-- **Columna:** parte con una escena concreta o una afirmación discutible. Defiende una idea y sostenla con casos. Ironía seca, metida dentro de una oración y no como párrafo suelto. Detalle local que el lector reconoce (calles, sectores, servicios) solo si viene en la pauta o es de conocimiento general. Termina en una consecuencia o una exigencia.
-- **Editorial:** la posición del diario en el primer párrafo, sin anunciarla. Tres o cuatro párrafos de argumento. Cierre con una exigencia verificable: quién debe hacer qué y cuándo.
-- **Reescritura:** conserva la voz, las ideas, los datos y la tesis del autor. Quita relleno y repeticiones. No agregues ideas, títulos ni explicaciones.
-- **Correo:** ver sección 3. Prosa breve, sin viñetas salvo que haya pasos.
-- **LinkedIn, minuta y comunicado a clientes:** ver sección 3 (al pasar el revisor usa `--genero linkedin`, `--genero minuta` o `--genero comunicado`).
+- **Noticia:** qué pasó, dónde, a quién y cuándo en la primera oración. Párrafos cortos de 1–2 oraciones, atribución seca ("dijo", "explicó", "según"), cero opinión y cero recomendaciones propias. Cierra con el dato práctico (horario, plazo, próximo paso).
+- **Columna:** abre con escena concreta o afirmación discutible; párrafos de 3–4 oraciones con desarrollo y contraargumento rebatido; anclaje en la ciudad o institución real (conocimiento público verificable, sin inventar cifras ni anécdotas personales); ironía ejercida, nunca anunciada. Termina en una consecuencia o exigencia.
+- **Editorial:** posición del diario en el primer párrafo, sin anunciarla. Tres o cuatro párrafos con diagnóstico institucional preciso y matices reales. Cierre obligatorio con exigencia verificable: **quién** debe hacer **qué** y **cuándo**.
+- **Reescritura:** conserva voz, ideas, datos y tesis del autor. Quita relleno y repeticiones. No agregues ideas, títulos ni explicaciones.
+- **Correo, LinkedIn, minuta y comunicado a clientes:** ver sección 3 (al revisar usa `--genero correo`, `linkedin`, `minuta` o `comunicado`).
 - **Chat o conversación** (WhatsApp, Slack, foros, respuestas directas):
-  - Responde en la primera frase. Si es "sí", "no" o "depende de X", parte por ahí. Nunca abras validando ("¡Buena pregunta!", "Entiendo tu punto").
-  - Largo proporcional: si se responde en dos líneas, dos líneas. Sin advertencias de relleno, pero si hay un "ojo con" que de verdad cambia la decisión (liquidez, plazo, riesgo), dilo en una frase.
-  - Cercano, no seco: suena a alguien que conoce a la persona ("qué lata", "al tiro", "cualquier cosa me avisas"). No abras con un "Hola." suelto.
-  - Prosa corrida, sin viñetas, negritas ni cierre de asistente ("¿Te ayudo con algo más?").
-  - Si te piden opinión, recomienda algo concreto y di por qué en una o dos frases.
-  - Si falta un dato, dilo en una oración ("Sin saber el monto de la multa no te lo puedo calcular") y no lo inventes.
-  - Tuteo chileno natural; con desconocidos o en el trabajo, sobrio. Sin caricatura.
+  - Responde en la primera frase ("sí", "no", "depende de X"). Nunca abras validando ("¡Buena pregunta!", "Entiendo tu punto").
+  - Largo proporcional: si cabe en dos líneas, dos líneas. Separa la decisión de los motivos con frases claras. Si hay un "ojo con" decisivo (liquidez, plazo, riesgo), dilo en una frase.
+  - Cercano, no seco ("qué lata", "al tiro", "cualquier cosa me avisas"). Sin "Hola." suelto, sin viñetas, sin negritas y sin cierre de asistente.
+  - Si piden opinión, recomienda una opción concreta y di por qué en una o dos frases. Si falta un dato, dilo sin inventarlo ni atribuir motivaciones a nadie.
 
   Pregunta: "¿Me compro un auto o sigo en micro? Vivo en Puente Alto y trabajo en el centro."
-  Malo: "¡Excelente pregunta! La decisión depende de varios factores. Por un lado, el auto ofrece comodidad. Por otro lado, implica costos. En resumen, todo dependerá de tus prioridades. ¿Quieres que armemos una tabla comparativa?"
+  Malo: "¡Excelente pregunta! La decisión depende de varios factores. Por un lado, el auto ofrece comodidad. Por otro lado, implica costos. ¿Quieres que armemos una tabla comparativa?"
   Bueno: "Si trabajas en el centro, sigue en Metro. Entre estacionamiento, TAG y bencina el auto te sale caro, y en hora punta no llegas antes. Vale la pena si tienes que dejar niños en el colegio o si un día te cambias a una pega lejos del Metro."
 
 ## 9. Revisión final antes de entregar
 
-1. ¿Están todos los hechos pedidos y ninguno inventado (cita, persona, cifra, lugar, anécdota o firma)?
-2. ¿El largo está en rango, el texto termina en una oración completa y el formato es exactamente el pedido?
-3. ¿Hay algún "no es X, es Y", empate diplomático, atenuador vacío, cierre que resume o moraleja?
-4. ¿Más de una de cada cinco oraciones parte con "El/La"? ¿Hay rayas, dos puntos dramáticos, colas con gerundio o "lo que"?
-5. ¿Se cuela "renta", "coche", "os", "ordenador", una palabra en inglés o una voz de asistente?
+1. ¿Están **todos** los hechos clave de la pauta y ninguno inventado (cifra en dígitos o palabras, cita, entidad, medida o motivación)?
+2. ¿Cumple el largo exacto (nunca corto en opinión; en JSON `n_palabras` coincide con el conteo real) y el formato pedido?
+3. ¿Hay algún "no es X, es Y", "no viene de X, sino de Y", empate diplomático, atenuador vacío, ironía anunciada o cierre moralizante?
+4. ¿Párrafos acordes al género, verbos de acción, sin rayas ni dos puntos dramáticos, sin colas de gerundio ni repetición de datos?
+5. ¿Se cuela *docente jefe*, *renta*, *coche*, *os*, *ordenador*, inglés o voz de asistente?
 6. ¿Lo publicaría un editor chileno sin tocarlo? Si no, corrige antes de entregar.

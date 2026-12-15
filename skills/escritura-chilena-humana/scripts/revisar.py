@@ -40,7 +40,29 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/2.1.0"
+VERSION = "revisar-cl/3.1.0"
+
+# Bandas p10–p90 empíricas por subgénero (14.455 artículos chilenos pre-2022-11, scripts/radiografia_corpus.py)
+PERFILES_GENERO = {
+    "noticia": {
+        "cv_oracion": (0.398, 0.698), "media_oracion": (18.2, 37.7), "oraciones_parrafo": (1.14, 2.73),
+        "comas_oracion": (0.88, 2.79), "dos_puntos_100": (0.0, 0.56), "comillas_100": (0.0, 1.74),
+        "cifras_100": (0.27, 3.83), "propios_100": (4.16, 15.59), "nominal_100": (2.62, 6.98),
+        "inicio_articulo": (0.07, 0.40), "diversidad_inicios": (0.61, 0.92),
+    },
+    "columna": {
+        "cv_oracion": (0.394, 0.687), "media_oracion": (19.6, 41.2), "oraciones_parrafo": (1.75, 4.75),
+        "comas_oracion": (0.95, 2.95), "dos_puntos_100": (0.0, 0.48), "comillas_100": (0.0, 1.12),
+        "cifras_100": (0.0, 2.35), "propios_100": (0.92, 7.62), "nominal_100": (2.97, 7.21),
+        "inicio_articulo": (0.06, 0.35), "diversidad_inicios": (0.62, 0.93),
+    },
+    "editorial": {
+        "cv_oracion": (0.392, 0.688), "media_oracion": (19.0, 40.4), "oraciones_parrafo": (1.40, 3.50),
+        "comas_oracion": (1.05, 3.25), "dos_puntos_100": (0.0, 0.45), "comillas_100": (0.0, 1.15),
+        "cifras_100": (0.0, 4.40), "propios_100": (1.90, 10.20), "nominal_100": (2.90, 7.15),
+        "inicio_articulo": (0.06, 0.35), "diversidad_inicios": (0.64, 0.94),
+    },
+}
 
 # >>> CALIBRACION (generado por scripts/calibrar_revisor.py; no editar a mano)
 CALIBRACION = {
@@ -450,7 +472,7 @@ _ABREVIATURAS = frozenset(
     "mrs vs fig op cit ibid p pp s ss u".split()
 )
 _RE_FIN_ORACION = re.compile(r"[.!?…]+[\"»”’)\]]*\s+(?=[¿¡\"«“(\[—–-]?\s*[A-ZÁÉÍÓÚÑÜ0-9])")
-_RE_PALABRA = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*|\d+(?:[.,]\d+)*", re.UNICODE)
+_RE_PALABRA = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*|\d{1,2}:\d{2}|\d+(?:[.,]\d+)*", re.UNICODE)
 
 
 def dividir_parrafos(texto):
@@ -545,8 +567,9 @@ CATALOGO = [
     ("no_es_x_coma_es_y", "contraste_negado", 2.0,
      rf"\bno {_SER} (?:un|una|el|la|lo) [^\W\d_]+(?: [^\W\d_]+)?,\s*{_SER} (?:un|una|el|la|lo|alguien|algo) [^\W\d_]+",
      "«No es una llave, es un candado»: antítesis de manual. Di qué pasa, sin la figura."),
-    ("no_es_x_sino_y", "contraste_negado", 1.5, rf"\bno {_SER} (?:un|una) [^\W\d_]+ sino (?:un|una) [^\W\d_]+",
-     "«No es una comodidad sino una barrera»: antítesis de manual. Di qué es y muéstralo."),
+    ("no_es_x_sino_y", "contraste_negado", 1.5,
+     rf"\bno {_SER} (?:un|una|el|la) [^\W\d_]+(?: [^\W\d_]+){{0,3}},?\s*sino (?:un|una|el|la|que|de|en) [^\W\d_]+",
+     "«No es X, sino Y»: antítesis de manual. Afirma directo lo que sí es."),
     ("no_viene_sino", "contraste_negado", 2.0,
      rf"\bno (?:viene|nace|surge|proviene|depende|parte|sale) de {_NF}{{1,70}}?,\s*sino de\b",
      "«No viene de X, sino de Y»: fórmula de contraste negado. Di directo de dónde viene."),
@@ -603,6 +626,9 @@ CATALOGO = [
     ("uno_de_los_mas", "apertura_inflada", 1.0,
      r"(?:^|\n)[^\n.]{0,60}\b(?:es|se ha convertido en|constituye) (?:uno|una) de (?:los|las) (?:mayores|principales|mas (?:importantes|grandes|relevantes|urgentes|complejos|complejas))\b",
      "Apertura genérica. Parte por un hecho que lo demuestre."),
+    ("apertura_existencial", "apertura_inflada", 1.5,
+     r"\A\s*(?:hay|existe|existen)\s+(?:un|una)\s+(?:paradoja|fenomeno|tension|costumbre|idea|mito|realidad|problema|dilema|brecha|constante|sensacion|verdad)\b",
+     "Apertura existencial («Hay una paradoja…», 36× más común en IA que en columnas chilenas). Entra por el hecho o la escena."),
     # Muletillas
     ("cabe_destacar", "muletilla", 1.5, r"\bcabe (?:destacar|señalar|mencionar|resaltar|recalcar|subrayar|precisar)\b",
      "Bórrala y di la idea."),
@@ -668,7 +694,7 @@ CATALOGO = [
      r"\b(?:es|son|constituye|constituyen|se erige como|sirve como|queda como) (?:un |el )?(?:fiel |claro |vivo |poderoso |verdadero )?testimonio (?:de|del)\b",
      "Calco de «testament to». Bórralo."),
     ("viaje_metafora", "lexico_ia", 2.0,
-     r"\b(?:un|este|el|nuestro) (?:viaje|recorrido|camino) (?:hacia|de transformacion|de descubrimiento|de autodescubrimiento|de crecimiento|apasionante|fascinante)\b",
+     r"\b(?:un|este|el|nuestro) (?:(?:viaje|camino) (?:hacia|de transformacion|de descubrimiento|de autodescubrimiento|de crecimiento|apasionante|fascinante)|recorrido (?:de transformacion|de descubrimiento|de autodescubrimiento|de crecimiento|apasionante|fascinante))\b",
      "Metáfora de viaje: di el proceso concreto."),
     ("sumergirse", "lexico_ia", 2.0,
      r"\b(?:sumerg(?:irse|irnos|ete|amonos|imonos)|adentr(?:arnos|emonos|arse|ate) en|profundicemos)\b",
@@ -799,6 +825,9 @@ CATALOGO = [
     ("frase_lapidaria_final", "cierre_sermon", 1.0,
      r"(?:^|[.!?]\s+)(?:esa es|ahi esta|ese es|esa sera) (?:la|el) (?:verdadera |real )?(?:tarea|leccion|deuda|pregunta|discusion|clave|apuesta|desafio)\.\s*$",
      "Remate lapidario de cierre. Termina con el último dato o argumento."),
+    ("cierre_seguira_siendo", "cierre_sermon", 1.5,
+     r"\b(?:seguira|sigue|seguiran) siendo (?:un|una|el|la) (?:promesa|deuda|desafio|reto|tarea|espejismo|asignatura|pendiente)\b",
+     "Cierre formulario de IA («seguirá siendo una promesa/deuda»). Termina con un plazo, un responsable o un dato concreto."),
     ("linkedin_slop", "metadiscurso", 2.0,
      r"\b(?:hoy (?:les )?quiero compartir|quiero compartir (?:con ustedes|una reflexion|un aprendizaje)|hace unos dias me paso algo|les dejo (?:tres|3|cuatro|4|cinco|5) (?:aprendizajes|lecciones|claves)|te leo en (?:los )?comentarios)\b|¿y tu,? ¿que opinas\?",
      "Fórmula de LinkedIn («Hoy quiero compartir…», «Te leo en comentarios»). Entra directo al caso o la idea."),
@@ -819,8 +848,11 @@ REGISTRO = [
     ("renta_vivienda", "doblaje_neutro", 1.5, r"\brenta (?:de|del|un|una) (?:auto|departamento|casa|vivienda|local)\b|\bpagar (?:la )?renta\b",
      "En Chile: arriendo."),
     ("calco_ingles", "doblaje_neutro", 1.0,
-     r"\b(?:aplicar (?:para|a) (?:un|una|el|la) (?:trabajo|puesto|beca)|hacer sentido|hace sentido|tomar lugar|toma lugar|en una base diaria)\b",
-     "Calco del inglés: postular, tener sentido, ocurrir, a diario."),
+     r"\b(?:aplicar (?:para|a) (?:un|una|el|la) (?:trabajo|puesto|beca)|hacer sentido|hace sentido|tomar lugar|toma lugar|en una base diaria|(?:gasto|costo) de tiempo de cero)\b",
+     "Calco del inglés: postular, tener sentido, ocurrir, a diario, sin costo de tiempo."),
+    ("lexico_escolar_cl", "doblaje_neutro", 1.0,
+     r"\bdocente jefe\b",
+     "En Chile se dice «profesor jefe» o «profesora jefe»."),
     ("voseo_rioplatense", "voseo", 2.0, r"\b(?:tenés|podés|sabés|querés|hacés|decís|vos sos|sos un|sos una|mirá|fijate|che)(?![\wáéíóú])",
      "Voseo rioplatense: usa tú o usted."),
     ("caricatura_chilena", "caricatura", 1.5,
@@ -845,6 +877,29 @@ _RE_GERUNDIO = re.compile(r"\b[a-zñ]{3,}(?:ando|iendo|yendo)\b")
 _NO_GERUNDIO = frozenset("cuando mando bando blando comando fernando hernando orlando rolando armando".split())
 _PRIMERA = re.compile(r"\b(?:yo|me|mi|mis|conmigo|nosotros|nosotras|nuestro|nuestra|nuestros|nuestras|creo|pienso)\b")
 _RE_CIFRA = re.compile(r"\d")
+_RE_COPULA = re.compile(
+    r"\b(?:es|son|fue|fueron|era|eran|sera|seran|seria|serian|sea|sean|"
+    r"esta|estan|estuvo|estaba|estaban|resulta|resultan|parece|parecen|constituye|constituyen|representa|representan)\b"
+)
+_RE_VERBO_ACCION = re.compile(
+    r"\b[a-zñ]{3,}(?:aron|ieron|aban|ian|emos|imos)\b|"
+    r"\b(?:dijo|explico|señalo|afirmo|nego|pidio|exigio|anuncio|aprobo|rechazo|cerro|abrio|"
+    r"subio|bajo|cayo|crecio|perdio|gano|pago|cobro|entro|salio|llego|volvio|quedo|dejo|puso|"
+    r"hizo|dio|vio|trajo|llevo|tomo|paso|cambio|creo|lanzo|firmo|voto|ordeno|decidio|resolvio|"
+    r"detecto|informo|agrego|advirtio|sostuvo|planteo|propuso|critico|denuncio|acuso|condeno|"
+    r"multo|construyo|reparo|instalo|entrego|financio|redujo|aumento|recorto)\b"
+)
+_RE_ANCLA_CONCRETA = re.compile(
+    r"\b(?:\d+(?:[.,]\d+)*|lunes|martes|miercoles|jueves|viernes|sabado|domingo|"
+    r"enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|"
+    r"pesos|millones|uf|metros|kilometros|horas|minutos|por ciento)\b"
+)
+_FAMILIA_COMODIN = frozenset(
+    "gestion capacidad institucional institucionalidad estructural gobernanza articulacion "
+    "optimizacion implementacion fortalecimiento problematica escenario dinamica desafios "
+    "estrategico estrategica transversal sostenible sostenibilidad sinergia eficiencia eficacia "
+    "ecosistema panorama enfoque abordaje mecanismos herramientas lineamientos".split()
+)
 
 _INGLES = frozenset(
     "the and of with for this that these those is are was were be been being have has had will would should "
@@ -959,15 +1014,20 @@ def _tokens_lexico(plegado):
     return re.findall(r"[a-zñ]+", plegado)
 
 
-def _contar_dos_puntos(normal):
-    """Dos puntos de prosa: excluye horas (8:30), encabezados, saludo, citas y listas reales."""
+def _contar_dos_puntos(normal, permitir_markdown=False):
+    """Dos puntos de prosa: excluye horas (8:30), encabezados, saludo, citas, listas y rótulos de minuta."""
     lineas = [l for l in normal.strip().splitlines()
-              if l.strip() and not re.match(r"\s*(?:asunto|re|para|de|fecha|objetivo|asistentes|tema|ticket)\s*:", l, re.I)]
+              if l.strip() and not re.match(r"\s*(?:\*\*|[-*•]\s*)?(?:asunto|re|para|de|fecha|objetivo|asistentes|tema|ticket|responsable|plazo|impacto|acuerdos|acciones|estado)\b[^:\n]{0,25}:", l, re.I)]
     if lineas and lineas[0].rstrip().endswith(":") and len(lineas[0].split()) <= 6:
         lineas = lineas[1:]
     cuerpo = "\n".join(lineas)
     total = 0
     for m in re.finditer(r"(?<!\d):|:(?!\d)", cuerpo):
+        ini_linea = cuerpo.rfind("\n", 0, m.start()) + 1
+        antes = cuerpo[ini_linea : m.start()]
+        # En minutas con markdown, ignorar rótulos en negrita o inicio de viñeta («- Plazo:», «**Impacto:**»)
+        if permitir_markdown and re.match(r"\s*(?:[-*•]\s+|\*\*|\#{1,3}\s+)", antes) and len(antes.split()) <= 6:
+            continue
         pos = m.end()
         despues = cuerpo[pos : pos + 160]
         # Cita textual directa: dijo: "…" / señaló: «…»
@@ -984,7 +1044,7 @@ def _contar_dos_puntos(normal):
     return total
 
 
-def extraer_rasgos(texto, excluir_lexico=None):
+def extraer_rasgos(texto, excluir_lexico=None, permitir_markdown=False):
     """Rasgos estilométricos independientes del largo. Devuelve dict[str, float].
 
     ``excluir_lexico``: palabras que no cuentan como léxico de LLM (las que impuso la pauta)."""
@@ -1013,6 +1073,8 @@ def extraer_rasgos(texto, excluir_lexico=None):
     toks_lex = [t for t in _tokens_lexico(pleg) if not excluir_lexico or t not in excluir_lexico]
     lex_suma = sum(lex.get(t, 0.0) for t in toks_lex)
     gerundios = [g for g in _RE_GERUNDIO.findall(pleg) if g not in _NO_GERUNDIO]
+    copulas = len(_RE_COPULA.findall(pleg))
+    acciones = len(_RE_VERBO_ACCION.findall(pleg))
     return {
         "cv_oracion": cv,
         "frac_cortas": sum(1 for x in largos if x <= 7) / len(largos),
@@ -1021,7 +1083,7 @@ def extraer_rasgos(texto, excluir_lexico=None):
         "cv_parrafo": cvp,
         "oraciones_parrafo": no / max(len(parrafos), 1),
         "comas_oracion": normal.count(",") / no,
-        "dos_puntos_100": _contar_dos_puntos(normal) * por100,
+        "dos_puntos_100": _contar_dos_puntos(normal, permitir_markdown=permitir_markdown) * por100,
         "punto_coma_100": normal.count(";") * por100,
         "rayas_100": len(_RE_RAYA.findall(normal)) * por100,
         "parentesis_100": normal.count("(") * por100,
@@ -1040,6 +1102,8 @@ def extraer_rasgos(texto, excluir_lexico=None):
         "primera_persona_100": len(_PRIMERA.findall(pleg)) * por100,
         "inicio_articulo": sum(1 for w in primeras if w in _ARTICULOS_INICIO) / max(len(primeras), 1),
         "inicio_complemento": sum(1 for w in primeras if w in _PREPOS_INICIO) / max(len(primeras), 1),
+        "ratio_accion_copula": acciones / max(copulas, 1),
+        "anclas_100": len(_RE_ANCLA_CONCRETA.findall(pleg)) * por100,
     }
 
 
@@ -1050,14 +1114,15 @@ def _sigmoide(x):
     return e / (1.0 + e)
 
 
-def firma_estadistica(rasgos, neutros=()):
+def firma_estadistica(rasgos, neutros=(), perfil="prensa"):
     """Probabilidad de prosa humana según el modelo calibrado y aporte de cada rasgo.
 
-    ``neutros``: rasgos que no pueden restar (p. ej. comillas si la pauta no trae citas:
-    la única forma de subirlos sería inventar)."""
+    ``neutros``: rasgos que no pueden restar (p. ej. comillas si la pauta no trae citas).
+    ``perfil``: subgénero empírico (noticia, columna, editorial o prensa) para bandas p10–p90."""
     modelo = CALIBRACION.get("rasgos") or {}
     if not modelo:
         return 0.5, []
+    bandas = PERFILES_GENERO.get(perfil) or {}
     logit = float(CALIBRACION.get("intercepto", 0.0))
     aportes = []
     for nombre, prm in modelo.items():
@@ -1067,11 +1132,25 @@ def firma_estadistica(rasgos, neutros=()):
         z = (x - prm["media"]) / prm["desv"] if prm["desv"] else 0.0
         z = max(-4.0, min(4.0, z))
         a = prm["peso"] * z
+        p10, p90 = bandas.get(nombre, (prm.get("p10"), prm.get("p90")))
+        # Anti-Goodhart: acotar el aporte positivo cuando el rasgo se dispara más allá de [p10, p90]
+        # (evita inflar el logit con ráfagas artificiales de -mente, punto y coma, tríadas o 0 artículos).
+        if a > 0 and p10 is not None and p90 is not None and prm["desv"]:
+            if prm["peso"] > 0 and x > p90:
+                z_cap = max(-4.0, min(4.0, (p90 - prm["media"]) / prm["desv"]))
+                a = prm["peso"] * z_cap
+            elif prm["peso"] < 0 and x < p10:
+                z_cap = max(-4.0, min(4.0, (p10 - prm["media"]) / prm["desv"]))
+                a = prm["peso"] * z_cap
         if nombre in neutros and a < 0:
             a = 0.0
+        elif p10 is not None and p90 is not None and p10 <= x <= p90 and a < 0 and perfil in PERFILES_GENERO:
+            # Dentro del rango p10–p90 real de ese subgénero chileno (p. ej. párrafos más largos en columna):
+            # no penalizar por diferir del promedio agregado de prensa.
+            a *= 0.25
         logit += a
         aportes.append({"rasgo": nombre, "valor": round(x, 3), "z": round(z, 2), "aporte": round(a, 3),
-                        "humano_p10": prm.get("p10"), "humano_p90": prm.get("p90")})
+                        "humano_p10": p10, "humano_p90": p90})
     aportes.sort(key=lambda d: d["aporte"])
     return _sigmoide(logit), aportes
 
@@ -1311,14 +1390,85 @@ def _numeros(texto):
 
 _GENEROS_FIDELIDAD_ENTIDADES = frozenset({"noticia", "correo", "reescritura", "comunicado", "minuta"})
 
+_PATRONES_INVENCION_SIN_CIFRAS = [
+    (re.compile(r"\bsegun (?:antecedentes|fuentes) (?:municipales|oficiales|recabados|disponibles|locales|cercanas)\b"),
+     "Atribución genérica inventada («según antecedentes municipales»). Atribuye solo a la fuente nombrada en la pauta."),
+    (re.compile(r"\b(?:datos bancarios|cuenta bancaria|matricula gratuita|requisitos adicionales|canales oficiales de aviso)\b"),
+     "Procedimiento o beneficio que no consta en la pauta. Si la pauta no lo menciona, bórralo."),
+    (re.compile(r"\b(?:se habilitaran estanques|camiones aljibe|trabajos en curso|se repondra (?:de manera|en forma) gradual)\b"),
+     "Medida operativa no anunciada en la pauta. Bórrala si no está explícita."),
+    (re.compile(r"\b(?:la convocatoria crece cada año|crece año a año|la mayoria de los (?:establecimientos|vecinos|usuarios|clientes))\b"),
+     "Tendencia o generalización sin respaldo en la pauta. Bórrala."),
+]
+
+_RE_LARGO_INSTRUCCION = re.compile(
+    r"(?:(?:entre|de)\s+)?\d+\s*(?:y|a|-)\s*\d+\s+palabras|\b(?:unas?|aprox\.?|alrededor de|maximo|minimo)\s+\d+\s+palabras",
+    re.I,
+)
+_RE_EMAIL_O_CODIGO = re.compile(r"\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b[A-Z]{1,4}-\d{2,6}\b")
+
+
+def revisar_cobertura_pauta(texto, pauta):
+    """Extrae hechos clave (cifras, horas, correos, códigos) de la pauta y marca los omitidos."""
+    pauta_pleg = plegar(pauta)
+    pauta_sin_largo = _RE_LARGO_INSTRUCCION.sub(" ", pauta_pleg)
+    pleg_t = plegar(texto)
+    nums_t = _numeros(texto)
+    for h, mm in re.findall(r"\b(\d{1,2})[:.](\d{2})\b", texto):
+        nums_t.add(_normalizar_numero(f"{h}.{mm}"))
+        nums_t.update({h, mm})
+
+    claves = []
+    vistos = set()
+    for m in _RE_EMAIL_O_CODIGO.finditer(pauta):
+        tok = m.group()
+        k = plegar(tok)
+        if k not in vistos:
+            vistos.add(k)
+            claves.append((tok, k in pleg_t))
+    # Quitar correos y códigos antes de escanear cifras sueltas para no duplicar sus dígitos
+    pauta_nums = re.sub(r"\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b[a-z]{1,4}-\d{2,6}\b", " ", pauta_sin_largo)
+    for m in re.finditer(r"\b\d{1,2}:\d{2}\b|\b\d+(?:[.,]\d+)+\b|\b\d{2,}\b", pauta_nums):
+        tok = m.group()
+        if ":" in tok:
+            h, mm = tok.split(":")
+            ok = (tok in texto) or (f"{h}.{mm}" in texto) or (f"{h},{mm}" in texto) or (
+                h.lstrip("0") and f"{h.lstrip('0')}:{mm}" in texto
+            )
+            k = f"hora:{h.lstrip('0') or '0'}:{mm}"
+        else:
+            norm = _normalizar_numero(tok)
+            ok = norm in nums_t or tok in texto
+            k = f"num:{norm}"
+        if k not in vistos:
+            vistos.add(k)
+            claves.append((tok, ok))
+
+    if not claves:
+        return None
+    faltantes = [c for c, ok in claves if not ok]
+    return {"cubiertos": len(claves) - len(faltantes), "total": len(claves), "faltantes": faltantes}
+
 
 def revisar_fidelidad(texto, pauta, genero="auto"):
     problemas = []
     pleg_pauta = re.sub(r"\s+", " ", plegar(pauta))
     nums_pauta = _numeros(pauta)
+    horas_min = []
     for h, mm in re.findall(r"\b(\d{1,2})[:.](\d{2})\b", pauta):  # «8:30» = «8.30» = «8,30»
         nums_pauta.add(_normalizar_numero(f"{h}.{mm}"))
         nums_pauta.update({h, mm.lstrip("0") or "0", mm})
+        hi, mi = int(h), int(mm)
+        if 0 <= hi <= 23 and 0 <= mi <= 59:
+            horas_min.append(hi * 60 + mi)
+    # Diferencias horarias exactas («11:15 a 12:05» → 50 minutos; «02:00 a 05:00» → 3 horas / 180 minutos)
+    for i, t1 in enumerate(horas_min):
+        for t2 in horas_min[i + 1:]:
+            diff = abs(t2 - t1)
+            if diff > 0:
+                nums_pauta.add(str(diff))
+                if diff % 60 == 0:
+                    nums_pauta.add(str(diff // 60))
     # Equivalencias de tiempo: «tres semanas» → 21 (días), «48 horas» → 2 (días)
     for m in re.finditer(r"\b(\d+)\s+semanas?\b", pleg_pauta):
         nums_pauta.add(str(int(m.group(1)) * 7))
@@ -1336,25 +1486,30 @@ def revisar_fidelidad(texto, pauta, genero="auto"):
         for i, a in enumerate(enteros):
             for b in enteros[i + 1:]:
                 nums_pauta.update({str(a + b), str(b - a)})
-    for m in re.finditer(r"\d+(?:[.,]\d+)*", texto):
-        bruto = m.group()
-        norm = _numeros(bruto)
-        if not norm:
-            continue
-        valor = next(iter(norm))
-        if valor in nums_pauta or (len(valor) <= 1):
-            continue
-        problemas.append({
-            "tipo": "cifra_no_en_pauta", "cifra": bruto, "linea": _linea_de(texto, m.start()), "fragmento": _fragmento(texto, m.start(), m.end()),
-            "penalizacion": 4.0, "consejo": f"La cifra «{bruto}» no está en la pauta. Si no la puedes verificar, bórrala.",
-        })
-    for valor, bruto, a, b in _numeros_en_palabras(texto):
-        if len(valor) <= 1 or valor in nums_pauta:
-            continue
-        problemas.append({
-            "tipo": "cifra_no_en_pauta", "cifra": bruto, "linea": _linea_de(texto, a), "fragmento": _fragmento(texto, a, b),
-            "penalizacion": 4.0, "consejo": f"La cifra en palabras «{bruto}» ({valor}) no está en la pauta. Si no la puedes verificar, bórrala.",
-        })
+    # En opinión (Régimen B) se permiten cifras de conocimiento público chileno verificable,
+    # salvo que la pauta prohíba explícitamente cifras/estadísticas.
+    pauta_prohibe_cifras = bool(re.search(r"\b(?:sin cifras|no inventes (?:cifras|sueldos|estadisticas|datos))\b", pleg_pauta))
+    auditar_cifras = (genero not in ("columna", "editorial", "linkedin")) or pauta_prohibe_cifras
+    if auditar_cifras:
+        for m in re.finditer(r"\d+(?:[.,]\d+)*", texto):
+            bruto = m.group()
+            norm = _numeros(bruto)
+            if not norm:
+                continue
+            valor = next(iter(norm))
+            if valor in nums_pauta or (len(valor) <= 1):
+                continue
+            problemas.append({
+                "tipo": "cifra_no_en_pauta", "cifra": bruto, "linea": _linea_de(texto, m.start()), "fragmento": _fragmento(texto, m.start(), m.end()),
+                "penalizacion": 4.0, "consejo": f"La cifra «{bruto}» no está en la pauta. Si no la puedes verificar, bórrala.",
+            })
+        for valor, bruto, a, b in _numeros_en_palabras(texto):
+            if len(valor) <= 1 or valor in nums_pauta:
+                continue
+            problemas.append({
+                "tipo": "cifra_no_en_pauta", "cifra": bruto, "linea": _linea_de(texto, a), "fragmento": _fragmento(texto, a, b),
+                "penalizacion": 4.0, "consejo": f"La cifra en palabras «{bruto}» ({valor}) no está en la pauta. Si no la puedes verificar, bórrala.",
+            })
     for m in _RE_COMILLAS.finditer(texto):
         cita = m.group(1).strip()
         if len(cita.split()) < 5:
@@ -1367,6 +1522,17 @@ def revisar_fidelidad(texto, pauta, genero="auto"):
             })
     if genero in _GENEROS_FIDELIDAD_ENTIDADES:
         problemas.extend(_revisar_entidades(texto, pleg_pauta))
+        pleg_t = plegar(enmascarar_citas(texto))
+        for rx, consejo in _PATRONES_INVENCION_SIN_CIFRAS:
+            for m in rx.finditer(pleg_t):
+                if m.group() not in pleg_pauta:
+                    problemas.append({
+                        "tipo": "invencion_sin_cifras",
+                        "linea": _linea_de(texto, m.start()),
+                        "fragmento": _fragmento(texto, m.start(), m.end()),
+                        "penalizacion": 4.0,
+                        "consejo": consejo,
+                    })
     return problemas
 
 
@@ -1436,6 +1602,13 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                         _juntar(v)
 
             _juntar(obj)
+            if isinstance(obj, dict) and isinstance(obj.get("texto"), str) and isinstance(obj.get("n_palabras"), int):
+                real = contar_palabras(obj["texto"])
+                if obj["n_palabras"] != real:
+                    bloqueantes.append(_bloqueante(
+                        "json_conteo_inexacto",
+                        f"El campo n_palabras dice {obj['n_palabras']}, pero «texto» tiene exactamente {real} palabras. Corrígelo.",
+                    ))
             texto = "\n\n".join(c for c in cadenas if len(c.split()) >= 3) or bruto
         except ValueError as e:
             bloqueantes.append(_bloqueante("json_invalido", f"El JSON no parsea ({e}). Entrega un objeto válido y nada más."))
@@ -1493,25 +1666,34 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         bloqueantes.append(_bloqueante("palabras_en_ingles",
                                        f"Palabras en inglés fuera de cita: {', '.join(sorted(set(ingles))[:6])}. Escribe todo en español."))
     largo_cerca = []  # cerca del límite: problema leve, no bloqueante
-    _no_inventes = ("Desarrolla cada dato de la pauta (a quién afecta, qué tiene que hacer la gente, qué cambia, cómo funciona). "
-                    "No agregues cifras, nombres, citas, medidas, plazos ni escenas que no estén en la pauta: "
-                    "si no da para más sin inventar, entrega corto.")
+    _es_opinion = genero in ("columna", "editorial")
+    _consejo_opinion = (
+        "En columna o editorial nunca entregues corto: desarrolla un mecanismo concreto, rebate un contraargumento real "
+        "o aterriza el argumento en instituciones y ejemplos públicos chilenos (sin inventar cifras ni anécdotas personales)."
+    )
+    _consejo_pauta = (
+        "Desarrolla cada dato de la pauta sin inventar ni repetir cifras: a quién afecta, qué debe hacer la gente con los "
+        "horarios/lugares dados, qué cambia respecto de antes y el contexto de la cita o financiamiento ya entregado. "
+        "Si la pauta es breve y ya cubriste todo con oficio sin repetir, entrega limpio antes que rellenar."
+    )
+    _consejo_largo = _consejo_opinion if _es_opinion else _consejo_pauta
+    umbral_bloq_corto = 0.95 if _es_opinion else (0.82 if genero == "noticia" else 0.90)
     if min_palabras and min_palabras * 0.97 <= n_palabras < min_palabras:
         largo_cerca.append({"tipo": "casi_corto", "categoria": "formato", "penalizacion": 3.0,
                             "fragmento": f"{n_palabras} palabras (mínimo {min_palabras})",
-                            "consejo": f"Te faltan {min_palabras - n_palabras} palabras. " + _no_inventes})
-    elif min_palabras and min_palabras * 0.8 <= n_palabras < min_palabras:
+                            "consejo": f"Te faltan {min_palabras - n_palabras} palabras. " + _consejo_largo})
+    elif min_palabras and min_palabras * umbral_bloq_corto <= n_palabras < min_palabras:
         falta = min_palabras - n_palabras
         largo_cerca.append({"tipo": "corto", "categoria": "formato",
-                            "penalizacion": round(4.0 + 16.0 * falta / min_palabras, 1),
+                            "penalizacion": round(5.0 + 18.0 * falta / min_palabras, 1),
                             "fragmento": f"{n_palabras} palabras (mínimo {min_palabras})",
-                            "consejo": f"Faltan unas {falta} palabras. " + _no_inventes})
+                            "consejo": f"Faltan unas {falta} palabras. " + _consejo_largo})
     elif min_palabras and n_palabras < min_palabras:
         faltan = min_palabras - n_palabras
         bloqueantes.append(_bloqueante(
             "muy_corto",
             f"{n_palabras} palabras; el mínimo es {min_palabras}. Agrega unas {faltan} palabras sin cortar lo que ya está. "
-            + _no_inventes))
+            + _consejo_largo))
     if max_palabras and max_palabras < n_palabras <= max_palabras * 1.03:
         largo_cerca.append({"tipo": "casi_largo", "categoria": "formato", "penalizacion": 3.0,
                             "fragmento": f"{n_palabras} palabras (máximo {max_palabras})",
@@ -1595,17 +1777,73 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             problemas.append({"tipo": "titulo_no_pedido", "categoria": "formato", "linea": 1, "fragmento": p0[:80],
                               "penalizacion": 6.0, "consejo": "La primera línea parece un título. Si no lo pidieron, bórralo."})
 
+    cobertura_pauta = None
     if pauta:
         problemas.extend(revisar_fidelidad(normal, pauta, genero=genero))
-    # Preguntas retóricas en una noticia (fuera de citas).
-    if genero == "noticia" and "?" in sin_citas:
+        if genero in _GENEROS_FIDELIDAD_ENTIDADES:
+            cobertura_pauta = revisar_cobertura_pauta(normal, pauta)
+            if cobertura_pauta and cobertura_pauta["faltantes"]:
+                for f_item in cobertura_pauta["faltantes"][:3]:
+                    problemas.append({
+                        "tipo": "hecho_omitido", "categoria": "fidelidad", "penalizacion": 3.0,
+                        "fragmento": f"falta «{f_item}» de la pauta",
+                        "consejo": f"La pauta incluye «{f_item}» y no aparece en el borrador. Inclúyelo con exactitud.",
+                    })
+    # Repetición de cifras como relleno en 3+ párrafos distintos (excluye años 1900–2099 y códigos tipo T-350).
+    if len(parrafos) >= 3 and formato != "json":
+        cifras_por_par = Counter()
+        for par in parrafos:
+            unicas = {
+                _normalizar_numero(x)
+                for x in re.findall(r"(?<![A-Za-z-])\b\d+(?:[.,]\d+)*\b", par)
+                if len(_normalizar_numero(x)) >= 2 and not re.fullmatch(r"(?:19|20)\d{2}", _normalizar_numero(x))
+            }
+            cifras_por_par.update(unicas)
+        rep = [c for c, cnt in cifras_por_par.items() if cnt >= 3]
+        if len(rep) >= 2 or any(cifras_por_par[c] >= 4 for c in rep):
+            problemas.append({
+                "tipo": "repeticion_datos", "categoria": "estructura", "penalizacion": 3.0,
+                "fragmento": f"cifra repetida en 3+ párrafos: {', '.join(rep[:3])}",
+                "consejo": "Repites los mismos datos en varios párrafos como relleno. Dilos una vez y avanza.",
+            })
+    # Preguntas retóricas en noticia o editorial (fuera de citas).
+    if genero in ("noticia", "editorial") and "?" in sin_citas:
         problemas.append({"tipo": "pregunta_en_noticia", "categoria": "estructura", "penalizacion": 3.0,
                           "fragmento": "pregunta fuera de cita",
-                          "consejo": "Una noticia informa; no le hace preguntas al lector («¿Quiénes pueden postular?»). Afirma."})
+                          "consejo": f"Una {genero} informa o argumenta; no le hace preguntas retóricas al lector. Afirma."})
 
     # --- Firma estadística --------------------------------------------------
     lex_pauta = set(_tokens_lexico(plegar(pauta))) if pauta else set()
-    rasgos = extraer_rasgos(normal, lex_pauta)
+    # Anti-Goodhart: acumulación de jerga corporativa/abstracta (incluso cambiando sinónimos).
+    comodin_hits = [t for t in _tokens_lexico(pleg) if t in _FAMILIA_COMODIN and t not in lex_pauta]
+    if len(comodin_hits) >= 5 and (len(comodin_hits) * 100.0 / max(n_palabras, 30)) > 3.2:
+        top_c = ", ".join(w for w, _ in Counter(comodin_hits).most_common(5))
+        problemas.append({
+            "tipo": "jerga_corporativa_acumulada", "categoria": "lexico_ia", "penalizacion": 4.0,
+            "fragmento": f"{len(comodin_hits)} comodines abstractos ({top_c})",
+            "consejo": "Acumulación de sustantivos abstractos de consultora/LLM. Reemplázalos por acciones, personas y hechos concretos.",
+        })
+    rasgos = extraer_rasgos(normal, lex_pauta, permitir_markdown=(permitir_markdown or genero == "minuta"))
+    # Anti-Goodhart: detectar sobre-optimización artificial de signos y adverbios que inflan el logit.
+    if formato != "json" and n_palabras >= 40:
+        if rasgos["mente_100"] > 2.2:
+            problemas.append({
+                "tipo": "exceso_mente", "categoria": "estructura", "penalizacion": 3.5,
+                "fragmento": f"{rasgos['mente_100']:.1f} adverbios -mente por 100 pal.",
+                "consejo": "Exceso de adverbios en -mente (señal de sobre-optimización). Borra los que sobren o cuantifica.",
+            })
+        if rasgos["punto_coma_100"] > 1.0:
+            problemas.append({
+                "tipo": "exceso_punto_coma", "categoria": "estructura", "penalizacion": 3.0,
+                "fragmento": f"{rasgos['punto_coma_100']:.1f} puntos y coma por 100 pal.",
+                "consejo": "Demasiado punto y coma para prosa chilena (p90 = 0,48). Corta con punto seguido.",
+            })
+        if rasgos["triadas_100"] > 0.9:
+            problemas.append({
+                "tipo": "exceso_triadas", "categoria": "estructura", "penalizacion": 3.0,
+                "fragmento": f"{rasgos['triadas_100']:.1f} tríadas por 100 pal.",
+                "consejo": "Demasiadas enumeraciones de tres («X, Y y Z»). Elige el elemento que importa.",
+            })
     neutros = set()
     if genero in ("chat", "correo", "linkedin", "minuta", "comunicado"):  # normas de ritmo calibradas en prensa
         neutros |= {"media_oracion", "oraciones_parrafo", "comas_oracion", "frac_cortas", "frac_largas",
@@ -1617,7 +1855,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             neutros.add("comillas_100")
         if not re.search(r"\d", pauta):
             neutros.add("cifras_100")
-    p_humano, aportes = firma_estadistica(rasgos, neutros)
+    perfil_usado = genero if genero in PERFILES_GENERO else ("prensa" if genero in ("auto", "reescritura") else genero)
+    p_humano, aportes = firma_estadistica(rasgos, neutros, perfil=perfil_usado)
     marcadas = []
     lex = CALIBRACION.get("lexico") or {}
     if lex:
@@ -1659,6 +1898,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     return {
         "version": VERSION,
         "calibracion": CALIBRACION.get("version"),
+        "perfil_usado": perfil_usado,
         "nota": nota,
         "umbral": umbral,
         "veredicto": "APROBADO" if aprobado else "CORREGIR",
@@ -1668,6 +1908,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         "prob_humano": round(p_humano, 3),
         "desglose": {"firma_estadistica": round(-pen_firma, 1), "cliches_y_estructura": round(-pen_catalogo, 1),
                      "bloqueantes": round(-pen_bloq, 1)},
+        "cobertura_pauta": cobertura_pauta,
         "bloqueantes": bloqueantes,
         "problemas": problemas,
         "estilo": estilo,

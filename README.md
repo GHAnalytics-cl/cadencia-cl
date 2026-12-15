@@ -7,7 +7,8 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20oMLX-10b981?style=flat-square" alt="Apple Silicon MLX + oMLX" />
   <img src="https://img.shields.io/badge/Modelo%20Base-Qwen3.5--9B%20BF16-6366f1?style=flat-square" alt="Qwen3.5-9B BF16" />
   <img src="https://img.shields.io/badge/Corpus-18.775%20textos%20pre--IA-f59e0b?style=flat-square" alt="18.775 textos pre-IA" />
-  <img src="https://img.shields.io/badge/Pytest-117%20passed-22c55e?style=flat-square" alt="117 tests passed" />
+  <img src="https://img.shields.io/badge/Pytest-123%20passed-22c55e?style=flat-square" alt="123 tests passed" />
+  <img src="https://img.shields.io/badge/MCP-cadencia--mcp%20(stdlib)-38bdf8?style=flat-square" alt="MCP server stdlib" />
 </p>
 
 <p align="center">
@@ -30,11 +31,19 @@
 > **Veredicto principal tras 3 iteraciones de entrenamiento, doble auditoría técnica/editorial y juicios ciegos de Claude Opus 5.5:**
 > - **Fine-tuning 9B resuelto (`v3`)**: aislamos la causa raíz del colapso por bucles de v1/v2 (`mlx.optimizers.AdamW` usa `bias_correction=False` por defecto, inflando 3–6,5× el LR efectivo) y eliminamos los atajos del DPO. **`cadencia-cl-9b-v3` bajó los bucles de `16/27 → 0/27`**, subió de **`2,41 → 3,15`** en juicio ciego y superó a `Base Qwen3.5-9B` (`3,12`), manteniendo `MTLD 105,6` y `96,7%` de formato.
 > - **Skill > Fine-Tune 9B por amplio margen**: aun con v3 libre de bucles, **`gemma-4-26B-A4B + SKILL.md v1.1`** ganó **10/10** casos ciegos (`4,42` vs `3,15`, aprobando la puerta editorial estricta en `10/10` casos), y en **modelos Frontier** (`Opus 5.5`, `Sol 6.2`, `Astra 6.3`, `Astra 6.2`, `Neon 4`) la Skill logra **`0,00` IA-ismos/1k** y entra en la distribución estadística de humanos chilenos pre-2022 en Fast-DetectGPT.
-> - **Skill v2.1 con revisor determinista** ([resultados](docs/skill-v2-resultados.md)): la Skill trae [`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py) (`revisar-cl/2.1.0`), un revisor Python 3 sin dependencias que pone nota de 0 a 100 al borrador, verifica cifras (en dígitos y palabras), citas y entidades contra `--pauta`, y dice qué corregir. Calibrado contra prensa chilena real sin sesgo temático: aprueba al **88,3 %** de los humanos no vistos (`93,1` de nota media) y a `0–2 %` de la IA sin Skill (**AUC 0,993–1,000**). En **120 juicios ciegos cruzados** (Opus 5.5, Neon 4 y Gemma-4-26B local, juzgados por otra familia), **v2 le gana a v1.1 73–44** (`p ≈ 0,009`) y arrasa en Chat (`24–6`). Ahora cubre también **LinkedIn**, **minutas ejecutivas** y **comunicados a clientes**.
+> - **Skill v3 + Revisor v3.1 multi-perfil y anti-Goodhart** ([resultados v3](docs/skill-v3-resultados.md) · [anatomía del corpus](docs/anatomia-prosa-chilena.md) · [Goodhart Gap](docs/goodhart-gap-experimento.md)): tras radiografiar **14.455 artículos chilenos pre-2022 (8,15 M palabras)** y auditar las 44 derrotas de v2, `SKILL.md` v3 separa **pauta cerrada vs. opinión** y [`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py) (`revisar-cl/3.1.0`) incorpora **perfiles empíricos por subgénero**, detector de **omisiones**, **invenciones sin cifras**, **verificación exacta de JSON** y **freno anti-Goodhart** (invierte la curva de gaming `r2 99,2 > r4 97,6`, con **8/8** en Red-Team adversarial). En **56 nuevos juicios ciegos cruzados** (Opus 5.5, Astra 6.3, Neon 4), **v3 gana 14–6 en opinión** sobre v2 (Opus editoriales **4–0**, fidelidad **5,00/5,00**; Neon columnas **4–2**) y arrasa en el nuevo benchmark profesional chileno (**Neon 11–1**, **LinkedIn 7–1**). Incluye servidor **MCP cero dependencias (`cadencia-mcp`)** y **Studio visual HTML (`--html`)**.
 
 ---
 
 ## Resultados visuales
+
+<p align="center">
+  <img src="docs/assets/skill-v3-resultados.svg" alt="Resultados Skill v3: juicio ciego cruzado en opinión y profesional + cierre del Goodhart Gap" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/radiografia-prensa-cl.svg" alt="Radiografía estilométrica de 14.455 artículos chilenos pre-2022 por subgénero y medio" width="100%" />
+</p>
 
 <p align="center">
   <img src="docs/assets/skill-v2-resultados.svg" alt="Resultados Skill v2: juicio ciego cruzado 73-44 y calibración del revisor determinista" width="100%" />
@@ -90,6 +99,18 @@ Evaluación A/B ciega sobre 40 prompts (`30 OOD + 10 chat`), juzgada siempre por
 | **`Gemma-4-26B` (oMLX)** | `Astra 6.3` | **23** | 16 | 1 | 2,98 → **3,35** | 2,98 → 3,08 | 3,45 → **3,80** | **87,1** (`67,5%`) |
 | **Total** | | **73** | **44** | **3** | **62,4 % decididos** | *p ≈ 0,009* | **Chat 24–6** | *Humanos test: 93,1* |
 
+### Frente 4 — Skill v3 + Revisor v3.1 (Opinión, Géneros Profesionales y Cierre del Goodhart Gap)
+
+Validación ciega cruzada sobre los **16 casos difíciles OOD** (`v3` vs `v2`) y el nuevo pack de **12 prompts profesionales chilenos** (`LinkedIn`, `minuta`, `comunicado` — `v3` vs baseline sin Skill), detalle completo en [`docs/skill-v3-resultados.md`](docs/skill-v3-resultados.md):
+
+| Evaluación ciega | Escritor | Juez | Gana v3 | Rival | Destacado por género / métrica |
+|---|---|---|---:|---:|---|
+| **16 difíciles OOD (`v3` vs `v2`)** | `Opus 5.5` | `Neon 4` | **10** | 6 | **Editoriales 4–0** · Columnas **4–2** · Fidelidad **5,00/5,00** · Registro `4,69` |
+| **16 difíciles OOD (`v3` vs `v2`)** | `Neon 4` | `Opus 5.5` | **8** | 8 | Revierte debilidad histórica: **Columnas 4–2** · Chat **1–0** |
+| **12 profesionales (`v3` vs Base)** | `Neon 4` | `Astra 6.3` | **11** | 1 | **LinkedIn 4–0** · **Comunicados 4–0** · Minutas **3–1** · Fidelidad `2,25 → 3,58` |
+| **12 profesionales (`v3` vs Base)** | `Astra 6.3` | `Neon 4` | 4 | 8 | **LinkedIn 3–1** *(reveló saludo en comunicados y encabezado en minutas → v3.1)* |
+| **Goodhart Gap (`r0 → r4`)** | `Neon 4` | `revisar-cl/3.1.0` | **99,2** (`r2`) | **97,6** (`r4`) | Tope `[p10, p90]` + alertas invierten el gaming; **Red-Team 8/8 (100 %)** |
+
 ---
 
 ## Conclusiones clave
@@ -144,7 +165,7 @@ flowchart LR
     D --> E["DPO v3.2 On-Policy<br/>rpo_alpha=0,35 · anti-bucle mínimo"]
     E --> F["cadencia-cl-9b-v3<br/>8-bit oMLX (8,9 GB · 0/27 bucles)"]
 
-    S["SKILL.md v2.1 + revisar.py<br/>125 patrones · firma · fidelidad"] --> G["Local oMLX 26B–35B<br/>Gemma4-26B · Qwen4-35B"]
+    S["SKILL.md v3.1 + revisar.py<br/>Perfiles CL · anti-Goodhart · MCP"] --> G["Local oMLX 26B–35B<br/>Gemma4-26B · Qwen4-35B"]
     S --> H["Frontier Models<br/>Opus 5.5 · Sol 6.2 · Astra 6.3 · Neon 4"]
 
     F --> V["Evaluación Multi-Gate<br/>SlopBench-CL · Fast-DetectGPT · Juicios Ciegos Cruzados"]
@@ -169,22 +190,25 @@ Más allá de la escritura chilena, este repositorio documenta y resuelve tres p
 La Skill [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md) es independiente del código y funciona en cualquier LLM (Claude, GPT, Gemini, oMLX local):
 
 ```sh
-# Instalar como skill local para tus agentes (Claude Code / Codex / Antigravity): copia la carpeta completa
-mkdir -p ~/.agents/skills
-cp -R skills/escritura-chilena-humana ~/.agents/skills/
+# Instalar en todos tus agentes locales (Claude Code / Codex / Cursor / Antigravity) e imprimir config MCP:
+python3 scripts/instalar_skill.py --todos --imprimir-mcp
 ```
 
-Desde la v2 la Skill trae un **revisor determinista** ([`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py), `revisar-cl/2.1.0`): Python 3 puro, sin dependencias, ~50 ms por texto y mismo resultado en cada corrida. Cualquier agente que pueda ejecutar código lo usa para ponerle nota a su propio borrador y saber qué corregir (o desde el repo como CLI `uv run cadencia-revisar`):
+Desde la v3 la Skill trae **revisor determinista multi-perfil** ([`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py), `revisar-cl/3.1.0`), **servidor MCP cero dependencias (`cadencia-mcp`)** y **Studio visual interactivo (`--html`)**. Python 3 puro (~50 ms por texto):
 
 ```sh
 python3 skills/escritura-chilena-humana/scripts/revisar.py borrador.md \
   --genero noticia --min 270 --max 330 --pauta pauta.txt
-# O vía CLI del paquete:
-uv run cadencia-revisar borrador.md --genero linkedin --palabras 200
+
+# O vía CLI con informe visual interactivo (mapa de calor + curva de burstiness + percentiles CL):
+uv run cadencia-revisar borrador.md --genero columna --palabras 600 --html informe.html
+
+# O como servidor MCP stdio para Claude Code, Codex, Cursor, Antigravity y T3 Code (cero deps):
+python3 -m cadencia_cl.mcp_server
 # NOTA 91/100  ✔ APROBADO (umbral 80, sin bloqueantes)   → código de salida 0 (1 si hay que corregir)
 ```
 
-La nota combina tres cosas: **bloqueantes** (markdown no pedido, voz de asistente, largo fuera de rango, bucles, inglés, JSON inválido), un **catálogo de 125 patrones de LLM** (más 10 de registro no chileno y detector de *broetry* en LinkedIn) con consejo accionable (lo que va entre comillas no se castiga) y una **firma estadística** (regresión logística sobre 24 rasgos estilométricos y un léxico de 75 palabras libre de sesgo temático). Con `--pauta` además marca cifras (en dígitos o palabras), citas y entidades inventadas que no están en el encargo. Soporta `--genero` para `noticia`, `columna`, `editorial`, `correo`, `reescritura`, `chat`, `linkedin`, `minuta` y `comunicado`. Detalles y validación en [`docs/skill-v2-resultados.md`](docs/skill-v2-resultados.md).
+La nota combina cuatro capas: **bloqueantes** (markdown no pedido, voz de asistente, largo fuera de rango según género, conteo `n_palabras` exacto en JSON, bucles, inglés), un **catálogo de 127 patrones de LLM** (incluyendo aperturas existenciales 36× y cierres *"seguirá siendo una promesa"* descubiertos en el corpus + 11 de registro chileno + *broetry* en LinkedIn), **auditoría de fidelidad y omisiones** (`--pauta`: cifras en dígitos/palabras, intervalos horarios, citas, entidades, hechos omitidos e invenciones sin cifras) y una **firma estadística anti-Goodhart** con bandas `p10–p90` empíricas por subgénero (`noticia`, `columna`, `editorial`) calibradas sobre **14.455 artículos chilenos pre-2022**. Soporta `--genero` para `noticia`, `columna`, `editorial`, `correo`, `reescritura`, `chat`, `linkedin`, `minuta` y `comunicado`. Detalles en [`docs/skill-v3-resultados.md`](docs/skill-v3-resultados.md) y [`docs/anatomia-prosa-chilena.md`](docs/anatomia-prosa-chilena.md).
 
 O inyectarla directo al evaluar un modelo servido en oMLX:
 
@@ -202,8 +226,13 @@ uv run python scripts/evaluar_modelo.py \
 ## Reproducir el experimento
 
 ```sh
+# Instalación universal (Linux / macOS / Windows — sin exigir Apple Silicon):
 uv sync --extra dev
-uv run --extra dev pytest -q   # 117 tests (SlopBench, Scrubber, DPO loss, Gated Delta chunk, bias_correction, revisor v2.1, anti-fuga)
+# Para entrenamiento/fine-tuning MLX en Apple Silicon, agrega --extra mlx:
+# uv sync --extra all
+
+uv run --extra dev pytest -q   # 123 tests (SlopBench, Scrubber, MLX, revisor v3.1, MCP, Studio HTML, Red-Team, anti-fuga)
+python3 scripts/redteam_revisor.py   # 8/8 ataques adversariales detectados · 3/3 controles humanos
 ```
 
 <details>
@@ -248,8 +277,8 @@ uv run --extra dev pytest -q   # 117 tests (SlopBench, Scrubber, DPO loss, Gated
 | **Corpus y limpieza** | [`recolector.py`](src/cadencia_cl/recolector.py) · [`scrubber.py`](src/cadencia_cl/scrubber.py) · [`manifiesto_recoleccion.json`](datos/manifiesto_recoleccion.json) |
 | **Evaluación y estilo** | [`slopbench.py`](src/cadencia_cl/slopbench.py) · [`evaluar_modelo.py`](scripts/evaluar_modelo.py) · [`ood_prompts.jsonl`](datos/eval/ood_prompts.jsonl) · [`chat_prompts.jsonl`](datos/eval/chat_prompts.jsonl) · [`profesional_prompts.jsonl`](datos/eval/profesional_prompts.jsonl) · [`guia-estilo-chileno.md`](docs/guia-estilo-chileno.md) |
 | **Entrenamiento MLX** | [`gated_delta_chunk.py`](src/cadencia_cl/gated_delta_chunk.py) · [`sft_mlx.py`](src/cadencia_cl/sft_mlx.py) · [`dpo_mlx.py`](src/cadencia_cl/dpo_mlx.py) · [`config/`](config/) |
-| **Skill open-source** | [`SKILL.md`](skills/escritura-chilena-humana/SKILL.md) · [`revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py) · [`revisar_cli.py`](src/cadencia_cl/revisar_cli.py) · [`calibrar_revisor.py`](scripts/calibrar_revisor.py) · [`eval_skill.py`](scripts/eval_skill.py) · [`juicio_ciego_ab.py`](scripts/juicio_ciego_ab.py) · [`skill-v2-resultados.md`](docs/skill-v2-resultados.md) · [`ci.yml`](.github/workflows/ci.yml) |
-| **Reportes y auditorías** | [`resultados-experimento.md`](docs/resultados-experimento.md) · [`auditoria-ciega-v1-opus.md`](docs/auditoria-ciega-v1-opus.md) · [`auditoria-tecnica-v1-astra.md`](docs/auditoria-tecnica-v1-astra.md) · [`auditoria-ciega-final-opus.md`](docs/auditoria-ciega-final-opus.md) · [`auditoria-ciega-v3-opus.json`](docs/auditoria-ciega-v3-opus.json) · [`muestras-para-detectores-web.md`](docs/muestras-para-detectores-web.md) |
+| **Skill, MCP y Studio** | [`SKILL.md`](skills/escritura-chilena-humana/SKILL.md) · [`revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py) · [`revisar_cli.py`](src/cadencia_cl/revisar_cli.py) · [`mcp_server.py`](src/cadencia_cl/mcp_server.py) · [`studio_html.py`](src/cadencia_cl/studio_html.py) · [`instalar_skill.py`](scripts/instalar_skill.py) · [`redteam_revisor.py`](scripts/redteam_revisor.py) · [`radiografia_corpus.py`](scripts/radiografia_corpus.py) · [`ci.yml`](.github/workflows/ci.yml) |
+| **Reportes y ciencia** | [`skill-v3-resultados.md`](docs/skill-v3-resultados.md) · [`anatomia-prosa-chilena.md`](docs/anatomia-prosa-chilena.md) · [`goodhart-gap-experimento.md`](docs/goodhart-gap-experimento.md) · [`skill-v2-resultados.md`](docs/skill-v2-resultados.md) · [`resultados-experimento.md`](docs/resultados-experimento.md) · [`auditoria-ciega-final-opus.md`](docs/auditoria-ciega-final-opus.md) |
 
 ## Higiene de datos y licencia
 

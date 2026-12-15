@@ -118,3 +118,21 @@ Para cada sistema se informa el promedio por criterio, el promedio global y la t
 - **Al curar el corpus:** un texto humano con varios patrones de la sección 3 no entra como `chosen`, aunque sea anterior a 2022. La prensa también tiene muletillas.
 - **Al escribir prompts:** los prompts de evaluación no deben modelar el estilo que queremos erradicar. Un prompt lleno de "cabe destacar" invita a responder igual.
 - **Al juzgar:** el juez lee primero el prompt completo, después ambos textos enteros, y recién entonces puntúa. No se premia el largo ni se castiga la brevedad si el prompt no fija extensión.
+
+---
+
+## 6. Radiografía empírica de la prosa chilena pre-IA (14.455 artículos)
+
+Al medir con [`scripts/radiografia_corpus.py`](../scripts/radiografia_corpus.py) todos los textos del corpus estrictamente previos a noviembre de 2022 (`n = 14.455`, resultado completo en [`radiografia-corpus-cl.json`](radiografia-corpus-cl.json)), queda claro que **no existe una sola cadencia chilena**, sino perfiles bien diferenciados por subgénero:
+
+| Rasgo medido (media real) | Noticia (`7.820`) | Editorial (`1.251`) | Columna (`8.682`) | Ensayo (`1.022`) | Implicación editorial |
+|---|---:|---:|---:|---:|---|
+| **Oraciones / párrafo** | **1,87** | 2,34 | **3,10** | 2,46 | La noticia trabaja en párrafos breves (1–2); la columna desarrolla en párrafos de 3–4. |
+| **Palabras / oración** | 27,4 | 29,0 | 29,6 | **22,5** | Oraciones largas con subordinadas, alternadas con frases cortas (`CV 0,54–0,62`). |
+| **Comillas / 100 pal.** | **0,84** | 0,41 | 0,39 | 0,65 | La noticia cita más del doble que una columna o editorial. |
+| **Nombres propios / 100p** | **9,51** | 5,62 | 3,83 | **10,45** | La prensa informativa ancla personas, lugares e instituciones en casi cada línea. |
+| **Ratio acción / cópula** | **1,50** | **1,40** | 0,89 | 0,95 | Noticias y editoriales prefieren verbos de acción sobre *ser/estar/resultar*. |
+| **Anclas concretas / 100p** | 2,43 | 2,60 | 1,20 | **4,16** | Fechas, montos, días y unidades aterrizan el texto. |
+| **Dos puntos / 100 pal.** | 0,22 | 0,15 | 0,16 | 0,65 | Casi nunca se usan dos puntos dramáticos fuera de citas o listas. |
+
+Por medio, **CIPER Chile** (`n = 327`) marca el techo de ritmo y concreción (`CV 0,704`, media `18,5` palabras/oración, `7,91` anclas/100p y `0,96` comillas/100p), seguido por **Ex-Ante** (`n = 1.964`, `CV 0,604`, `24,2` palabras/oración, menor tasa de nominalizaciones de todo el corpus: `4,15/100p` y ratio acción/cópula `1,42`). Desde `revisar-cl/3.0.0`, estas bandas empíricas `p10–p90` viven dentro de `PERFILES_GENERO` para evaluar cada género contra su referencia real.

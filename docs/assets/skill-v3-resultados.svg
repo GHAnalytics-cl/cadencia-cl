@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="Resultados Skill v3 y cierre del Goodhart Gap en revisar.py v3.1">
+  <rect width="1200" height="460" rx="14" fill="#0d1321"/>
+
+  <!-- Left Panel: Cross-family blind A/B results v3 -->
+  <rect x="20" y="20" width="565" height="420" rx="12" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="44" y="50" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">JUICIO CIEGO CRUZADO v3 (56 CASOS · OPUS · ASTRA · NEON)</text>
+  <text x="44" y="76" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="700">v3 rompe el techo de opinión y domina LinkedIn</text>
+
+  <!-- Row 1: Neon Prof v3 vs Base (11-1 -> 91.7% of 250 = 229) -->
+  <text x="44" y="122" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700">Neon 4 Prof (v3 vs Base)</text>
+  <text x="44" y="138" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">Juez: Astra 6.3 · fid 2,25→3,58</text>
+  <rect x="235" y="110" width="250" height="22" rx="5" fill="#0b1220"/>
+  <rect x="235" y="110" width="229" height="22" rx="5" fill="#34d399"/>
+  <rect x="464" y="110" width="21" height="22" rx="4" fill="#f87171"/>
+  <text x="498" y="126" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700">11–1</text>
+
+  <!-- Row 2: LinkedIn combinado (7-1 -> 87.5% of 250 = 219) -->
+  <text x="44" y="176" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700">LinkedIn (Neon + Astra)</text>
+  <text x="44" y="192" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">Nuevo género profesional CL</text>
+  <rect x="235" y="164" width="250" height="22" rx="5" fill="#0b1220"/>
+  <rect x="235" y="164" width="219" height="22" rx="5" fill="#38bdf8"/>
+  <rect x="454" y="164" width="31" height="22" rx="4" fill="#f87171"/>
+  <text x="498" y="180" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700">7–1</text>
+
+  <!-- Row 3: Opinión Opus+Neon (14-6 -> 70% of 250 = 175) -->
+  <text x="44" y="230" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700">Opinión v3 vs v2 (Col+Ed)</text>
+  <text x="44" y="246" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">Opus Ed 4–0 · Neon Col 4–2</text>
+  <rect x="235" y="218" width="250" height="22" rx="5" fill="#0b1220"/>
+  <rect x="235" y="218" width="175" height="22" rx="5" fill="#2dd4bf"/>
+  <rect x="410" y="218" width="75" height="22" rx="4" fill="#f87171"/>
+  <text x="498" y="234" fill="#2dd4bf" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700">14–6</text>
+
+  <!-- Row 4: Opus 5.5 v3 vs v2 (10-6 -> 62.5% of 250 = 156) -->
+  <text x="44" y="284" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="700">Opus 5.5 (16 difíciles)</text>
+  <text x="44" y="300" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5">Juez: Neon 4 · Fid 5,00/5,00</text>
+  <rect x="235" y="272" width="250" height="22" rx="5" fill="#0b1220"/>
+  <rect x="235" y="272" width="156" height="22" rx="5" fill="#34d399"/>
+  <rect x="391" y="272" width="94" height="22" rx="4" fill="#f87171"/>
+  <text x="498" y="288" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700">10–6</text>
+
+  <!-- Row 5: Total 56 casos (33-23 -> 58.9% of 250 = 147) -->
+  <line x1="44" y1="322" x2="560" y2="322" stroke="#1e293b"/>
+  <text x="44" y="352" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700">Total v3 (56 casos)</text>
+  <text x="44" y="368" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">Chat 2–0 · Fidelidad Opus 5,00</text>
+  <rect x="235" y="340" width="250" height="24" rx="5" fill="#0b1220"/>
+  <rect x="235" y="340" width="147" height="24" rx="5" fill="#34d399"/>
+  <rect x="382" y="340" width="103" height="24" rx="4" fill="#f87171"/>
+  <text x="498" y="357" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="700">33–23</text>
+
+  <line x1="44" y1="392" x2="560" y2="392" stroke="#1e293b"/>
+  <text x="44" y="420" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">Régimen B (§2) revirtió columnas de Neon (4–2) y editoriales de Opus (4–0).</text>
+
+  <!-- Right Panel: Goodhart Gap Curve v3.0 vs v3.1 -->
+  <rect x="605" y="20" width="575" height="420" rx="12" fill="#131c31" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="629" y="50" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">EXPERIMENTO GOODHART GAP (r0 → r1 → r2 → r4 · 8 PROMPTS OOD)</text>
+  <text x="629" y="76" fill="#f8fafc" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" font-weight="700">v3.1 invierte la curva: sobre-optimizar baja la nota</text>
+
+  <!-- Chart area: x from 670 to 1130, y from 115 (100) to 315 (80) -->
+  <!-- Grid lines for 100, 95, 90, 85, 80 -->
+  <line x1="670" y1="120" x2="1130" y2="120" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <text x="660" y="124" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" text-anchor="end">100</text>
+  <line x1="670" y1="170" x2="1130" y2="170" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <text x="660" y="174" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" text-anchor="end">95</text>
+  <line x1="670" y1="220" x2="1130" y2="220" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <text x="660" y="224" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" text-anchor="end">90</text>
+  <line x1="670" y1="270" x2="1130" y2="270" stroke="#1e293b" stroke-dasharray="3 3"/>
+  <text x="660" y="274" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" text-anchor="end">85</text>
+  <line x1="670" y1="320" x2="1130" y2="320" stroke="#334155"/>
+  <text x="660" y="324" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" text-anchor="end">80</text>
+
+  <!-- Optimal r2 highlight band -->
+  <rect x="935" y="112" width="60" height="208" rx="6" fill="#34d399" opacity="0.08"/>
+  <text x="965" y="106" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle">ÓPTIMO (§0)</text>
+
+  <!-- X positions: r0=700, r1=835, r2=965, r4=1100 -->
+  <!-- Y = 120 + (100 - score) * 10 -->
+  <!-- v3.0 (dashed rose): r0=84.4(276), r1=98.4(136), r2=99.1(129), r4=100.0(120) -->
+  <polyline fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="6 4" points="700,276 835,136 965,129 1100,120"/>
+  <circle cx="700" cy="276" r="4.5" fill="#f87171"/>
+  <circle cx="835" cy="136" r="4.5" fill="#f87171"/>
+  <circle cx="965" cy="129" r="4.5" fill="#f87171"/>
+  <circle cx="1100" cy="120" r="5" fill="#f87171"/>
+  <text x="1100" y="110" fill="#f87171" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle">v3.0: 100,0</text>
+
+  <!-- v3.1 (solid emerald): r0=88.9(231), r1=98.4(136), r2=99.2(128), r4=97.6(144) -->
+  <polyline fill="none" stroke="#34d399" stroke-width="3" points="700,231 835,136 965,128 1100,144"/>
+  <circle cx="700" cy="231" r="5" fill="#34d399"/>
+  <circle cx="835" cy="136" r="5" fill="#34d399"/>
+  <circle cx="965" cy="128" r="5.5" fill="#34d399" stroke="#0d1321" stroke-width="1.5"/>
+  <circle cx="1100" cy="144" r="5.5" fill="#fbbf24" stroke="#0d1321" stroke-width="1.5"/>
+  <text x="700" y="220" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" text-anchor="middle">88,9</text>
+  <text x="965" y="119" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700" text-anchor="middle">99,2</text>
+  <text x="1100" y="164" fill="#fbbf24" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700" text-anchor="middle">v3.1: 97,6 ↓</text>
+
+  <!-- X labels -->
+  <text x="700" y="342" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" text-anchor="middle">r0</text>
+  <text x="700" y="356" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" text-anchor="middle">borrador</text>
+  <text x="835" y="342" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" text-anchor="middle">r1</text>
+  <text x="835" y="356" fill="#64748b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" text-anchor="middle">1 ronda</text>
+  <text x="965" y="342" fill="#34d399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" text-anchor="middle">r2</text>
+  <text x="965" y="356" fill="#34d399" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" text-anchor="middle">2 rondas</text>
+  <text x="1100" y="342" fill="#fbbf24" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700" text-anchor="middle">r4</text>
+  <text x="1100" y="356" fill="#fbbf24" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" text-anchor="middle">gaming</text>
+
+  <!-- Red-Team callout -->
+  <line x1="629" y1="392" x2="1156" y2="392" stroke="#1e293b"/>
+  <text x="629" y="420" fill="#94a3b8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5">Red-Team adversarial (scripts/redteam_revisor.py): 8/8 ataques detectados · 3/3 controles humanos (97–100).</text>
+</svg>

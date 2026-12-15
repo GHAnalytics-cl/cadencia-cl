@@ -30,8 +30,9 @@ def leer(ruta):
 def preparar(args):
     DIR.mkdir(parents=True, exist_ok=True)
     prompts = {}
-    for r in ("datos/eval/ood_prompts.jsonl", "datos/eval/chat_prompts.jsonl"):
-        prompts.update(leer(RAIZ / r))
+    for r in ("datos/eval/ood_prompts.jsonl", "datos/eval/chat_prompts.jsonl", "datos/eval/profesional_prompts.jsonl"):
+        if (RAIZ / r).is_file():
+            prompts.update(leer(RAIZ / r))
     x, y = leer(args.x), leer(args.y)
     rng = random.Random(args.semilla)
     paquete, clave = [], {}

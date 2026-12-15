@@ -1,0 +1,88 @@
+{
+ "nombre": "neonProf",
+ "x": "datos/eval/skill/neon4-prof-base/salidas.jsonl",
+ "y": "datos/eval/skill/neon4-prof-v3/salidas.jsonl",
+ "n": 12,
+ "victorias": {
+  "y": 11,
+  "x": 1
+ },
+ "medias": {
+  "x": {
+   "humano": 3.0,
+   "fidelidad": 2.25,
+   "formato": 5.0,
+   "registro": 3.5,
+   "calidad": 2.67
+  },
+  "y": {
+   "humano": 3.42,
+   "fidelidad": 3.58,
+   "formato": 4.75,
+   "registro": 3.83,
+   "calidad": 3.33
+  }
+ },
+ "detalle": [
+  {
+   "id": "prof-comunicado-01",
+   "ganador": "y",
+   "motivo": "A explica antes la interrupción y qué hacer con los borradores, mientras B atribuye a la mantención un objetivo técnico que nadie informó."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "ganador": "y",
+   "motivo": "B confirma enseguida el error y la devolución sin asegurar, como hace A, que la suscripción sigue activa."
+  },
+  {
+   "id": "prof-comunicado-03",
+   "ganador": "y",
+   "motivo": "A repite la nueva dirección donde el paciente debe presentarse y evita inventar hasta qué viernes atenderá la consulta antigua."
+  },
+  {
+   "id": "prof-comunicado-04",
+   "ganador": "y",
+   "motivo": "A comunica con claridad la cobertura y el plazo, mientras B promete atención sin reserva previa sin tener ese dato."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "ganador": "y",
+   "motivo": "B abre con el resultado y explica el recorrido del furgón con soltura, aunque agrega detalles de operación y A incluso inventa el trimestre de medición."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "ganador": "y",
+   "motivo": "B muestra qué permite observar el trabajo en vivo y se hace cargo del costo de contratar mal, mientras A atribuye a la empresa una mejora sin respaldo en la aceptación de ofertas."
+  },
+  {
+   "id": "prof-linkedin-03",
+   "ganador": "y",
+   "motivo": "B desliza una moraleja pese a la prohibición, pero preserva mejor los hechos que A, que inventa tres días de retraso, un protocolo diario y mayores volúmenes de fruta."
+  },
+  {
+   "id": "prof-linkedin-04",
+   "ganador": "y",
+   "motivo": "A pone al frente los dos resultados comprobables, mientras B abre con una tasa de abandono de casi la mitad que el encargo nunca entregó."
+  },
+  {
+   "id": "prof-minuta-01",
+   "ganador": "y",
+   "motivo": "B conserva los tres acuerdos y sus plazos, mientras A convierte la revisión de tarifas en una renegociación y agrega informes de avance."
+  },
+  {
+   "id": "prof-minuta-02",
+   "ganador": "y",
+   "motivo": "B presenta la inversión y el retorno de inmediato y evita inventar el desglose del presupuesto, aunque añade otra frase después de pedir la aprobación."
+  },
+  {
+   "id": "prof-minuta-03",
+   "ganador": "x",
+   "motivo": "A traduce el corte a 50 minutos y deja visibles el responsable y el plazo, aunque da por hecho el reemplazo del certificado y B llega a asegurar que el riesgo quedará cubierto."
+  },
+  {
+   "id": "prof-minuta-04",
+   "ganador": "y",
+   "motivo": "A explica la demora con más claridad, aunque da por suficiente el presupuesto restante y B además afirma sin respaldo que los focos operan y las instalaciones están certificadas."
+  }
+ ]
+}

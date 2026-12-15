@@ -186,7 +186,7 @@ def test_sin_citas_en_pauta_no_se_castiga_no_citar(rv):
 def test_muy_corto_dice_cuanto_falta(rv):
     r = rv.revisar(HUMANO, min_palabras=2000, max_palabras=2400)
     b = [b for b in r["bloqueantes"] if b["tipo"] == "muy_corto"][0]
-    assert "Agrega unas" in b["consejo"] and "no da para más" in b["consejo"]
+    assert "Agrega unas" in b["consejo"] and "sin inventar" in b["consejo"]
 
 
 def test_saludo_y_asunto_no_son_dos_puntos(rv):
@@ -214,9 +214,12 @@ def test_antitesis_con_coma_y_pregunta_en_noticia(rv):
 
 def test_corto_fiel_no_bloquea(rv):
     n = rv.contar_palabras(HUMANO)
-    r = rv.revisar(HUMANO, min_palabras=int(n / 0.85))
-    assert "muy_corto" not in {b["tipo"] for b in r["bloqueantes"]}
-    assert "corto" in {p["tipo"] for p in r["problemas"]}
+    # En noticia (90-97 %) es problema graduado, no bloqueante; en columna (<95 %) sí bloquea.
+    r_not = rv.revisar(HUMANO, genero="noticia", min_palabras=int(n / 0.93))
+    assert "muy_corto" not in {b["tipo"] for b in r_not["bloqueantes"]}
+    assert "corto" in {p["tipo"] for p in r_not["problemas"]}
+    r_col = rv.revisar(HUMANO, genero="columna", min_palabras=int(n / 0.90))
+    assert "muy_corto" in {b["tipo"] for b in r_col["bloqueantes"]}
 
 
 def test_muletillas_de_columna(rv):
@@ -382,3 +385,53 @@ def test_cli_entrypoint_cadencia_revisar(tmp_path):
     f.write_text(HUMANO, encoding="utf-8")
     rc = revisar_cli.main([str(f), "--json"])
     assert rc == 0
+
+
+def test_v3_perfiles_y_json_conteo_exacto(rv):
+    r_col = rv.revisar(HUMANO, genero="columna")
+    r_not = rv.revisar(HUMANO, genero="noticia")
+    assert r_col["perfil_usado"] == "columna"
+    assert r_not["perfil_usado"] == "noticia"
+    assert "ratio_accion_copula" in r_not["rasgos"] and "anclas_100" in r_not["rasgos"]
+
+    mal_json = '{"texto": "La biblioteca abrirá hasta las 21:00 en febrero.", "n_palabras": 20}'
+    r_bad = rv.revisar(mal_json, formato="json")
+    assert "json_conteo_inexacto" in {b["tipo"] for b in r_bad["bloqueantes"]}
+
+    # "21:00" cuenta como 1 palabra (8 palabras en total, no 9).
+    ok_json = '{"texto": "La biblioteca abrirá hasta las 21:00 en febrero.", "n_palabras": 8}'
+    r_ok = rv.revisar(ok_json, formato="json")
+    assert "json_conteo_inexacto" not in {b["tipo"] for b in r_ok["bloqueantes"]}
+
+
+def test_v31_regimen_b_duracion_horaria_y_anti_goodhart(rv):
+    # Duración entre horas: 11:15 a 12:05 = 50 minutos, no es invención; rango "(140 a 220 palabras)" no es hecho omitido.
+    pauta = "Minuta (140 a 220 palabras, máximo 220 palabras). Caída del martes 4 de agosto entre 11:15 y 12:05."
+    texto = "Minuta — Incidente 4 de agosto\n\nEl portal cayó 50 minutos entre las 11:15 y las 12:05 del 4 de agosto."
+    r = rv.revisar(texto, genero="minuta", pauta=pauta)
+    tipos = {p["tipo"] for p in r["problemas"]}
+    assert "cifra_no_en_pauta" not in tipos
+    assert "hecho_omitido" not in tipos
+
+    # Régimen B (columna/editorial) permite datos públicos verificables sin castigar cifra_no_en_pauta.
+    col = "La ley de 40 horas y las 345 municipalidades de Chile muestran que la productividad requiere otra gestión."
+    r_col = rv.revisar(col, genero="columna", pauta="Escribe una columna sobre productividad en Chile.")
+    assert "cifra_no_en_pauta" not in {p["tipo"] for p in r_col["problemas"]}
+
+    # Nuevos patrones empíricos de la monografía (36x apertura existencial, cierre "seguirá siendo una promesa").
+    m_ia = (
+        "Hay una paradoja evidente en el transporte regional. El sistema no es una prioridad real, sino un gasto olvidado. "
+        "Al final, el metro seguirá siendo una promesa."
+    )
+    tipos_ia = {p["tipo"] for p in rv.revisar(m_ia, genero="columna")["problemas"]}
+    assert {"apertura_existencial", "no_es_x_sino_y", "cierre_seguira_siendo"} <= tipos_ia
+
+    # Anti-Goodhart: ráfaga artificial de -mente y punto y coma dispara alertas.
+    gaming = (
+        "Ciertamente el proyecto avanza rápidamente; claramente nadie espera demoras; "
+        "completamente seguro el equipo trabaja eficientemente; prácticamente todo cierra hoy; "
+        "específicamente los plazos, metas y horarios siguen firmes, claros y ordenados. "
+        "Finalmente los contratos, obras y pagos quedaron listos; igualmente el centro abrió."
+    )
+    tipos_g = {p["tipo"] for p in rv.revisar(gaming, genero="columna")["problemas"]}
+    assert {"exceso_mente", "exceso_punto_coma"} <= tipos_g

@@ -1,0 +1,70 @@
+{
+ "x": "datos/eval/skill/neon4-v2f/salidas.jsonl",
+ "y": "datos/eval/skill/neon4-v3/salidas.jsonl",
+ "clave": {
+  "chat-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-06": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-07": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-08": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-03": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-05": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-06": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-formato-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-08": {
+   "A": "x",
+   "B": "y"
+  }
+ }
+}
