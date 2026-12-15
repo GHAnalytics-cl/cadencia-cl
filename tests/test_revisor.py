@@ -229,3 +229,156 @@ def test_muletillas_de_columna(rv):
 def test_chilenismos_no_son_peninsulares(rv):
     r = rv.revisar("Los trabajadores del frigorífico pasan con coches de guagua por la vereda rota de la calle Maipú.")
     assert "lexico_peninsular" not in {p["tipo"] for p in r["problemas"]}
+
+
+def test_regex_con_ene_y_sin_tildes_en_catalogo(rv):
+    """Ninguna regex plegada debe tener tildes sueltas ni perder matches por escribir n en vez de ñ."""
+    import re as _re
+
+    for pid, cat, _w, rx, _c in rv.CATALOGO + rv.REGISTRO:
+        if cat == "voseo":
+            continue
+        assert not _re.search(r"[áéíóúüÁÉÍÓÚÜ]", rx), f"{pid} tiene tilde tras plegar(): {rx}"
+
+    casos = [
+        ("Cabe señalar que el proyecto avanza.", "cabe_destacar"),
+        ("Es importante señalar que esto cambia todo.", "es_importante_senalar"),
+        ("Vale la pena señalar el impacto real.", "vale_la_pena_destacar"),
+        ("El municipio desempeña un papel central.", "juega_un_papel"),
+        ("En los últimos años, la ciudad ha transformado su centro.", "ultimos_anos_transformado"),
+        ("Es válido señalar que faltan recursos.", "concesion_diplomatica"),
+    ]
+    for frase, esperado in casos:
+        tipos = {p["tipo"] for p in rv.revisar(frase)["problemas"]}
+        assert esperado in tipos, f"Falló {esperado} en: {frase!r} (obtenido: {tipos})"
+
+
+def test_nuevos_contrastes_y_dos_puntos_dramaticos(rv):
+    t = (
+        "El problema no viene de los proveedores, sino de la gerencia. "
+        "El trámite no es más riguroso; solo es más lento. "
+        "Su consecuencia es conocida: nadie entrega a tiempo."
+    )
+    tipos = {p["tipo"] for p in rv.revisar(t)["problemas"]}
+    assert {"no_viene_sino", "no_es_mas_solo_es", "dos_puntos_dramaticos"} <= tipos
+
+
+def test_dos_puntos_legitimos_en_citas_y_listas_no_suman(rv):
+    cita = 'La alcaldesa dijo: "No vamos a cerrar el recinto".'
+    lista_linea = "Hay tres alternativas disponibles: reparar el techo, cambiar el piso o trasladar la oficina."
+    lista_bloque = "Acuerdos tomados:\n- Migrar las cuentas.\n- Revisar tarifas."
+    assert rv.extraer_rasgos(cita)["dos_puntos_100"] == 0
+    assert rv.extraer_rasgos(lista_linea)["dos_puntos_100"] == 0
+    assert rv.extraer_rasgos(lista_bloque)["dos_puntos_100"] == 0
+
+
+def test_cifras_en_palabras_contra_pauta(rv):
+    pauta = "La ruta mide 3.000 metros y cerró durante tres semanas."
+    ok = rv.revisar("La ruta mide tres mil metros y estuvo cerrada veintiún días.", pauta=pauta)
+    assert not [p for p in ok["problemas"] if p["tipo"] == "cifra_no_en_pauta"]
+
+    malo = rv.revisar("La ruta mide cinco mil metros y afectó a cincuenta familias.", pauta=pauta)
+    cifras = [p["cifra"] for p in malo["problemas"] if p["tipo"] == "cifra_no_en_pauta"]
+    assert "cinco mil" in cifras and "cincuenta" in cifras
+
+
+def test_entidades_inventadas_contra_pauta(rv):
+    pauta = "La Municipalidad de Chillán inauguró un centro en villa Los Volcanes. Habló Carolina Fuentealba."
+    ok = rv.revisar(
+        "Será la Municipalidad de Chillán la que opere el centro en villa Los Volcanes, explicó Carolina Fuentealba.",
+        genero="noticia",
+        pauta=pauta,
+    )
+    assert not [p for p in ok["problemas"] if p["tipo"] == "entidad_no_en_pauta"]
+
+    malo = rv.revisar(
+        "El centro de villa Los Volcanes fue diseñado junto a Pedro Tapia y la Fundación Futuro Austral.",
+        genero="noticia",
+        pauta=pauta,
+    )
+    entidades = [p["entidad"] for p in malo["problemas"] if p["tipo"] == "entidad_no_en_pauta"]
+    assert any("Pedro Tapia" in e for e in entidades)
+    assert any("Futuro Austral" in e for e in entidades)
+
+
+def test_generos_profesionales_linkedin_minuta_comunicado(rv):
+    broetry = (
+        "Hoy quiero compartir un aprendizaje clave.\n\n"
+        "Ayer fallamos en un despacho.\n\n"
+        "Nadie buscó culpables.\n\n"
+        "Cambiamos el horario.\n\n"
+        "Bajaron los reclamos.\n\n"
+        "¿Y tú, qué opinas? Te leo en comentarios."
+    )
+    r_li = rv.revisar(broetry, genero="linkedin")
+    tipos_li = {p["tipo"] for p in r_li["problemas"]}
+    assert "linkedin_slop" in tipos_li
+    assert "broetry_linkedin" in tipos_li
+
+    minuta = (
+        "Minuta comité comercial (12 de noviembre)\n\n"
+        "Acuerdos:\n"
+        "- Migrar 140 cuentas heredadas antes del 20 de diciembre (Rodrigo Salgado).\n"
+        "- Revisar tarifas con Chilexpress hasta el 25 de noviembre (Marcela Pinto)."
+    )
+    pauta_m = "Reunión 12 de noviembre: migrar 140 cuentas antes del 20 de diciembre (Rodrigo Salgado) y revisar Chilexpress al 25 de noviembre (Marcela Pinto)."
+    r_min = rv.revisar(minuta, genero="minuta", pauta=pauta_m, permitir_markdown=True)
+    assert not r_min["bloqueantes"]
+
+    comunicado = (
+        "Estimado cliente:\n\n"
+        "El domingo 24 de mayo realizaremos una mantención entre las 02:00 y las 05:00 horas. "
+        "Durante esa ventana no se podrán emitir boletas ni facturas electrónicas, pero los borradores guardados no se pierden. "
+        "Si necesitas ayuda, escribe a soporte@facturaclaro.cl.\n\n"
+        "Saludos,\n"
+        "Equipo de Operaciones, FacturaClaro"
+    )
+    pauta_c = "Mantención domingo 24 de mayo de 02:00 a 05:00, sin emitir boletas ni facturas, borradores no se pierden, soporte@facturaclaro.cl, firma Equipo de Operaciones, FacturaClaro."
+    r_com = rv.revisar(comunicado, genero="comunicado", pauta=pauta_c)
+    assert not r_com["bloqueantes"]
+    assert r_com["veredicto"] == "APROBADO"
+
+
+def test_skill_sin_fugas_5gramas_y_pack_profesional_valido(rv):
+    """SKILL.md no debe compartir 5-gramas con los prompts de evaluación, y el pack profesional debe ser válido."""
+    raiz = Path(__file__).resolve().parents[1]
+    skill_txt = (raiz / "skills/escritura-chilena-humana/SKILL.md").read_text(encoding="utf-8")
+    toks_skill = rv.tokenizar(rv.plegar(skill_txt))
+    ng_skill = {tuple(toks_skill[i : i + 5]) for i in range(len(toks_skill) - 4)}
+
+    eval_files = [
+        raiz / "datos/eval/ood_prompts.jsonl",
+        raiz / "datos/eval/chat_prompts.jsonl",
+        raiz / "datos/eval/profesional_prompts.jsonl",
+    ]
+    for ruta in eval_files:
+        for linea in ruta.read_text(encoding="utf-8").splitlines():
+            if not linea.strip():
+                continue
+            row = json.loads(linea)
+            toks_u = rv.tokenizar(rv.plegar(row["user"]))
+            ng_u = {tuple(toks_u[i : i + 5]) for i in range(len(toks_u) - 4)}
+            solape = ng_skill & ng_u
+            assert not solape, f"Fuga de 5-grama entre SKILL.md y {ruta.name} ({row['id']}): {solape}"
+
+    prof_rows = [
+        json.loads(l)
+        for l in (raiz / "datos/eval/profesional_prompts.jsonl").read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
+    assert len(prof_rows) == 12
+    assert len({r["id"] for r in prof_rows}) == 12
+    assert {r["categoria"] for r in prof_rows} == {"linkedin", "minuta", "comunicado"}
+    for r in prof_rows:
+        u_pleg = rv.plegar(r["user"])
+        for h in r["restricciones"].get("hechos_obligatorios", []):
+            assert rv.plegar(h) in u_pleg, f"Hecho obligatorio {h!r} ausente del prompt {r['id']}"
+
+
+def test_cli_entrypoint_cadencia_revisar(tmp_path):
+    from cadencia_cl import revisar_cli
+
+    f = tmp_path / "muestra.md"
+    f.write_text(HUMANO, encoding="utf-8")
+    rc = revisar_cli.main([str(f), "--json"])
+    assert rc == 0

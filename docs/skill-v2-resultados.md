@@ -161,6 +161,18 @@ La Skill **no mueve de forma consistente** un detector de probabilidad de tokens
 - Muestras pequeñas por género (5 a 10 casos). El total de 120 comparaciones sí es significativo, pero las cifras por género son indicativas.
 - Los briefs de las corridas frontier v2 final reforzaron explícitamente "hechos primero", la misma regla que ya trae la Skill. Las corridas v1.1 frontier son de la sesión anterior, sin revisor.
 
+## Actualización v2.1 (`revisar-cl/2.1.0`, calibración `cl-2026-12-v21`)
+
+Mejoras sobre la v2 inicial (sin costo de inferencia ni entrenamiento adicional):
+
+- **Corrección de la `ñ` en el catálogo:** `plegar()` conserva la `ñ`, pero 6 regex del catálogo en `revisar.py` (y 5 en `slopbench.py`) escribían `senalar`, `desempena` y `anos`, dejando pasar *«cabe señalar»*, *«es importante señalar»*, *«desempeña un papel»* y *«en los últimos años… ha transformado»*. Se corrigió y quedó cubierto por test de regresión.
+- **Fidelidad ampliada (`--pauta`):**
+  - Verificación de **cifras escritas en palabras** (*«tres mil»*, *«cincuenta»*, *«dos millones»*) y equivalencias simples de tiempo (*«tres semanas»* ↔ `21` días).
+  - Detector de **entidades/nombres propios compuestos ausentes de la pauta** (`entidad_no_en_pauta`) para géneros acotados (`noticia`, `correo`, `reescritura`, `comunicado`, `minuta`).
+- **Nuevos patrones y menos falsos positivos en dos puntos:** se agregaron `no_viene_sino`, `no_es_mas_solo_es`, `linkedin_slop` y las variantes *«Su consecuencia es conocida:»*; `_contar_dos_puntos` ahora excluye citas directas (`dijo: "…"`), listas en bloque (`:\n- …`) y enumeraciones reales en línea (`: A, B y C`).
+- **Léxico limpio sin fugas temáticas:** se excluyeron del log-odds palabras de coyuntura 2021–2022 (`vacunas`, `elecciones`, `candidatos`, `presidente`) y sustantivos de materia legítima (`politica`, `chilena`, `crisis`). En test held-out (`n = 563`), los **humanos suben a 93,1 y 88,3 % de aprobación** (antes 92,4 y 87,2 %) y el AUC frente a IA sube en todo el tablero (`0,993–1,000` en test y `0,940–1,000` en frontier v1.1).
+- **Nuevos géneros profesionales chilenos:** se incorporaron `--genero linkedin` (con detección de `linkedin_slop` y `broetry_linkedin`), `--genero minuta` y `--genero comunicado`, junto al pack de 12 prompts [`datos/eval/profesional_prompts.jsonl`](../datos/eval/profesional_prompts.jsonl) y validación anti-fuga de 5-gramas en CI.
+
 ## Reproducir
 
 ```sh

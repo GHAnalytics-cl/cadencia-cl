@@ -43,6 +43,22 @@ muy mas menos tan tanto ya aun todavia tambien ademas asi solo bien mal casi sie
 todo toda todos todas otro otra otros otras mismo misma mismos mismas cada cualquier algun alguno alguna algunos
 algunas varios varias mucho mucha muchos muchas poco poca pocos pocas parte vez veces no si
 """.split())
+# Palabras temáticas o de coyuntura (p. ej. pandemia/elecciones 2021-2022 o sustantivos de
+# materia legítima): no son tics de estilo y filtran sesgo temático del corpus de calibración.
+TEMATICAS = frozenset("""
+vacuna vacunas pandemia covid virus contagios cuarentena
+eleccion elecciones candidato candidatos candidata candidatas presidente presidenta presidencial
+constitucion constitucional convencion plebiscito congreso senado diputados parlamento voto votos
+politica politico politicos politicas gobierno estado pais paises nacion nacional
+chilena chileno chilenas chilenos chile santiago
+crisis economia economico economica economicos reforma reformas ley leyes proyecto proyectos
+salud educacion vivienda trabajo empleo seguridad delincuencia migracion pensiones
+empresa empresas mercado mercados banco industria sector sectores
+personas persona gente mujeres hombres familias familia jovenes niños adultos
+abogado abogada director directora ministro ministra alcalde alcaldesa
+encuesta encuestas libro libros medio medios prensa diario diarios
+año años mes meses dia dias semana semanas decada decadas tiempo siglo
+""".split())
 RUTA_REVISOR = RAIZ / "skills/escritura-chilena-humana/scripts/revisar.py"
 
 
@@ -97,9 +113,9 @@ def textos_humanos(ruta):
     return [limpiar_humano(r["texto"]) for r in leer_jsonl(ruta) if len(r["texto"].split()) >= 120]
 
 
-def textos_ia(patron):
+def textos_ia(patron, raiz=RAIZ):
     salida = []
-    for ruta in sorted(glob.glob(str(RAIZ / patron))):
+    for ruta in sorted(glob.glob(str(raiz / patron))):
         for r in leer_jsonl(ruta):
             t = r.get("texto") or r.get("output") or ""
             if len(t.split()) >= 120:
@@ -169,18 +185,20 @@ def auc(pos, neg):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--escribir", action="store_true")
+    ap.add_argument("--datos-raiz", type=Path, default=RAIZ, help="raíz donde vive datos/ (útil desde worktrees)")
     ap.add_argument("--l2", type=float, default=8.0)
     ap.add_argument("--lexico-max", type=int, default=400)
     ap.add_argument("--excluir", default="primera_persona_100,cv_parrafo", help="rasgos a excluir, separados por coma")
     args = ap.parse_args()
+    datos_raiz = args.datos_raiz.resolve()
 
     rv = cargar_revisor()
     rv.CALIBRACION = {"version": "tmp", "intercepto": 0.0, "rasgos": {}, "lexico": {}, "patrones": {}, "umbral_aprobado": 75}
 
-    hum_train = textos_humanos(RAIZ / "datos/limpio/valid.jsonl")
-    hum_test = textos_humanos(RAIZ / "datos/limpio/test.jsonl")
-    ia_train = textos_ia("datos/calibracion/ia/train_*.jsonl")
-    ia_test = textos_ia("datos/calibracion/ia/test_*.jsonl")
+    hum_train = textos_humanos(datos_raiz / "datos/limpio/valid.jsonl")
+    hum_test = textos_humanos(datos_raiz / "datos/limpio/test.jsonl")
+    ia_train = textos_ia("datos/calibracion/ia/train_*.jsonl", raiz=datos_raiz)
+    ia_test = textos_ia("datos/calibracion/ia/test_*.jsonl", raiz=datos_raiz)
     print(f"humano train {len(hum_train)} test {len(hum_test)} · IA train {len(ia_train)} test {len(ia_test)}")
 
     # Léxico sobre la mitad del train (para no sobreajustar el peso del rasgo léxico).
@@ -191,7 +209,7 @@ def main():
     rng.shuffle(idx_a)
     # Léxico con pares emparejados (mismo brief): humano original vs texto IA, mitad A del train.
     filas_ia = []
-    for ruta in sorted(glob.glob(str(RAIZ / "datos/calibracion/ia/train_*.jsonl"))):
+    for ruta in sorted(glob.glob(str(datos_raiz / "datos/calibracion/ia/train_*.jsonl"))):
         filas_ia += [r for r in leer_jsonl(ruta) if len(r["texto"].split()) >= 120]
     ids_brief = sorted({r["id"] for r in filas_ia})
     rng_b = random.Random(5)
@@ -200,7 +218,7 @@ def main():
     lex_a = [r["texto"] for r in filas_ia if r["id"] in mitad_lex]
     lex_h = list({r["id"]: limpiar_humano(r["humano"]) for r in filas_ia if r["id"] in mitad_lex}.values())
     z = log_odds(lex_a, lex_h, rv, min_docs=8)
-    # Fuera nombres propios: palabras que aparecen con mayúscula inicial más de la mitad de las veces.
+    # Fuera nombres propios, funcionales y palabras temáticas de coyuntura.
     mayus, total_w = Counter(), Counter()
     for t in lex_a + lex_h:
         for w in re.findall(r"[^\W\d_]+", t):
@@ -208,7 +226,7 @@ def main():
             total_w[k] += 1
             if w[0].isupper():
                 mayus[k] += 1
-    z = {w: v for w, v in z.items() if mayus[w] <= 0.5 * total_w[w] and w not in FUNCIONALES}
+    z = {w: v for w, v in z.items() if mayus[w] <= 0.5 * total_w[w] and w not in FUNCIONALES and w not in TEMATICAS}
     print(f"léxico: {len(lex_a)} textos IA vs {len(lex_h)} humanos emparejados")
     candidatos = sorted(((w, s) for w, s in z.items() if abs(s) >= 3.0), key=lambda t: -abs(t[1]))[: args.lexico_max]
     lexico = {w: round(max(-3.0, min(3.0, s / 3.0)), 3) for w, s in candidatos}
@@ -217,7 +235,7 @@ def main():
     rv.CALIBRACION["lexico"] = lexico
 
     # Patrones que aparecieron al aplicar la Skill (juicio ciego): raros en humanos y en IA sin Skill.
-    INDUCIDOS_POR_SKILL = {"a_mi_juicio", "falsa_disyuntiva"}
+    INDUCIDOS_POR_SKILL = {"a_mi_juicio", "falsa_disyuntiva", "linkedin_slop"}
     # Factores por patrón del catálogo: lift = tasa de documentos con el patrón en IA / en humanos.
     def tasas(textos):
         c = Counter()
@@ -230,7 +248,7 @@ def main():
 
     ia_patrones = [t for _, t in ia_train]
     for nombre in ("base-qwen35-9b", "base-9b-2k", "base-qwen3-8b"):
-        for ruta in glob.glob(str(RAIZ / f"datos/eval/generaciones/{nombre}/test_outputs.jsonl")):
+        for ruta in glob.glob(str(datos_raiz / f"datos/eval/generaciones/{nombre}/test_outputs.jsonl")):
             ia_patrones += [r.get("output", "") for r in leer_jsonl(ruta) if len(r.get("output", "").split()) >= 120]
     th, ta = tasas(hum_train), tasas(ia_patrones)
     ia_train_n = len(ia_patrones)
@@ -279,7 +297,7 @@ def main():
                      "p10": round(float(p10[j]), 3), "p90": round(float(p90[j]), 3)}
     print("\npesos:", {k: v["peso"] for k, v in sorted(rasgos.items(), key=lambda t: -abs(t[1]["peso"]))})
 
-    rv.CALIBRACION.update({"version": "cl-2026-12", "intercepto": round(float(b), 4), "rasgos": rasgos})
+    rv.CALIBRACION.update({"version": "cl-2026-12-v21", "intercepto": round(float(b), 4), "rasgos": rasgos})
 
     # Validación con el revisor completo (nota final, sin restricciones de largo).
     def notas(textos):
@@ -292,7 +310,7 @@ def main():
         por_fuente["test:" + m].append(t)
     for m, t in ia_train:
         por_fuente["train:" + m].append(t)
-    for ruta in sorted(glob.glob(str(RAIZ / "datos/eval/generaciones/*/*.jsonl"))):
+    for ruta in sorted(glob.glob(str(datos_raiz / "datos/eval/generaciones/*/*.jsonl"))):
         if "auditoria" in ruta:
             continue
         nombre = Path(ruta).parent.name

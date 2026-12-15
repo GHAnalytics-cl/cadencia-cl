@@ -40,204 +40,196 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/2.0.0"
+VERSION = "revisar-cl/2.1.0"
 
 # >>> CALIBRACION (generado por scripts/calibrar_revisor.py; no editar a mano)
 CALIBRACION = {
- "version": "cl-2026-12",
- "intercepto": 4.2421,
+ "version": "cl-2026-12-v21",
+ "intercepto": 4.4994,
  "rasgos": {
   "cv_oracion": {
    "media": 0.5468,
    "desv": 0.1258,
-   "peso": 0.7064,
+   "peso": 0.6227,
    "p10": 0.404,
    "p90": 0.697
   },
   "frac_cortas": {
    "media": 0.0895,
    "desv": 0.1064,
-   "peso": 0.042,
+   "peso": 0.0342,
    "p10": 0.0,
    "p90": 0.214
   },
   "frac_largas": {
    "media": 0.295,
    "desv": 0.1928,
-   "peso": -0.0339,
+   "peso": -0.0499,
    "p10": 0.069,
    "p90": 0.571
   },
   "media_oracion": {
    "media": 28.2434,
    "desv": 8.995,
-   "peso": 0.0893,
+   "peso": 0.0524,
    "p10": 18.726,
    "p90": 39.301
   },
   "oraciones_parrafo": {
    "media": 2.4086,
    "desv": 1.1384,
-   "peso": -0.3499,
+   "peso": -0.3618,
    "p10": 1.25,
    "p90": 3.879
   },
   "comas_oracion": {
    "media": 1.8094,
    "desv": 0.8244,
-   "peso": 0.4063,
+   "peso": 0.4535,
    "p10": 0.911,
    "p90": 2.85
   },
   "dos_puntos_100": {
-   "media": 0.3105,
-   "desv": 0.5165,
-   "peso": -0.9761,
+   "media": 0.2062,
+   "desv": 0.4445,
+   "peso": -0.9484,
    "p10": 0.0,
-   "p90": 0.738
+   "p90": 0.541
   },
   "punto_coma_100": {
    "media": 0.1566,
    "desv": 0.35,
-   "peso": 0.325,
+   "peso": 0.3092,
    "p10": 0.0,
    "p90": 0.476
   },
   "rayas_100": {
    "media": 0.053,
    "desv": 0.1894,
-   "peso": -0.6152,
+   "peso": -0.5845,
    "p10": 0.0,
    "p90": 0.142
   },
   "parentesis_100": {
    "media": 0.4718,
    "desv": 0.9145,
-   "peso": 0.3608,
+   "peso": 0.2905,
    "p10": 0.0,
    "p90": 1.074
   },
   "comillas_100": {
    "media": 0.5708,
    "desv": 0.6272,
-   "peso": 0.6893,
+   "peso": 0.3654,
    "p10": 0.0,
    "p90": 1.425
   },
   "preguntas_100": {
    "media": 0.1491,
    "desv": 0.3009,
-   "peso": 0.3842,
+   "peso": 0.3954,
    "p10": 0.0,
    "p90": 0.537
   },
   "mattr": {
    "media": 0.7978,
    "desv": 0.0253,
-   "peso": 0.0119,
+   "peso": -0.0999,
    "p10": 0.767,
    "p90": 0.827
   },
   "mente_100": {
    "media": 0.5561,
    "desv": 0.4266,
-   "peso": 0.3913,
+   "peso": 0.3787,
    "p10": 0.0,
    "p90": 1.131
   },
   "nominal_100": {
    "media": 4.8236,
    "desv": 1.7392,
-   "peso": -0.3908,
+   "peso": -0.3134,
    "p10": 2.837,
    "p90": 6.953
   },
   "gerundio_100": {
    "media": 0.4558,
    "desv": 0.3994,
-   "peso": 0.0808,
+   "peso": 0.1457,
    "p10": 0.0,
    "p90": 1.0
   },
   "conectores_inicio": {
    "media": 0.0557,
    "desv": 0.073,
-   "peso": 0.2404,
+   "peso": 0.293,
    "p10": 0.0,
    "p90": 0.159
   },
   "triadas_100": {
    "media": 0.1902,
    "desv": 0.2625,
-   "peso": 0.4328,
+   "peso": 0.3833,
    "p10": 0.0,
    "p90": 0.473
   },
   "cifras_100": {
    "media": 1.5119,
    "desv": 1.8303,
-   "peso": 0.1933,
+   "peso": 0.1866,
    "p10": 0.0,
    "p90": 3.277
   },
   "propios_100": {
    "media": 6.943,
    "desv": 5.5328,
-   "peso": 0.0559,
+   "peso": 0.3097,
    "p10": 1.558,
    "p90": 14.016
   },
   "diversidad_inicios": {
    "media": 0.7699,
    "desv": 0.1216,
-   "peso": 0.7406,
+   "peso": 0.7145,
    "p10": 0.614,
    "p90": 0.933
   },
   "lexico_ia": {
-   "media": -2.0596,
-   "desv": 1.8044,
-   "peso": -1.405,
-   "p10": -4.201,
-   "p90": -0.045
+   "media": -1.3888,
+   "desv": 1.2625,
+   "peso": -1.6261,
+   "p10": -2.928,
+   "p90": -0.003
   },
   "inicio_articulo": {
    "media": 0.2125,
    "desv": 0.1203,
-   "peso": -0.5851,
+   "peso": -0.6757,
    "p10": 0.071,
    "p90": 0.368
   },
   "inicio_complemento": {
    "media": 0.2339,
    "desv": 0.1257,
-   "peso": -0.0667,
+   "peso": -0.1114,
    "p10": 0.08,
    "p90": 0.4
   }
  },
  "lexico": {
-  "politica": 2.26,
-  "personas": -1.902,
   "gestion": 1.879,
   "importante": -1.879,
   "capacidad": 1.872,
-  "presidente": -1.847,
   "tema": -1.817,
   "dijo": -1.71,
   "mayor": -1.704,
   "tenemos": -1.634,
   "creo": -1.612,
   "institucional": 1.56,
-  "vacunas": -1.521,
   "completamente": -1.503,
-  "chilena": 1.425,
   "seria": -1.422,
   "cierto": -1.388,
-  "crisis": 1.382,
   "efectos": -1.363,
-  "año": -1.362,
-  "candidatos": -1.357,
   "señalo": -1.337,
   "situacion": -1.335,
   "problema": 1.33,
@@ -277,38 +269,28 @@ CALIBRACION = {
   "respuesta": 1.119,
   "reglas": 1.118,
   "van": -1.103,
-  "tiempo": -1.096,
   "nosotros": -1.096,
   "parece": 1.095,
-  "abogado": -1.094,
-  "mujeres": -1.094,
   "queda": 1.093,
   "bastante": -1.09,
   "exige": 1.088,
   "llamado": -1.082,
   "medidas": -1.081,
-  "director": -1.075,
   "pregunta": 1.058,
   "conocer": -1.055,
-  "encuestas": -1.055,
   "pleno": -1.054,
   "deja": 1.044,
   "publica": 1.041,
   "sentido": -1.037,
   "intento": 1.037,
   "necesita": 1.037,
-  "decadas": 1.035,
   "ocasion": -1.034,
   "mejores": -1.034,
   "principales": -1.034,
-  "elecciones": -1.034,
   "duda": -1.033,
-  "proyecto": -1.031,
   "dicho": -1.022,
   "temas": -1.022,
-  "libros": -1.022,
   "nueva": -1.017,
-  "persona": -1.011,
   "aca": -1.009
  },
  "patrones": {
@@ -318,6 +300,8 @@ CALIBRACION = {
   "no_es_x_es_y": 1.5,
   "no_es_x_coma_es_y": 1.29,
   "no_es_x_sino_y": 1.0,
+  "no_viene_sino": 1.0,
+  "no_es_mas_solo_es": 1.0,
   "anuncia_ironia": 0.96,
   "a_mi_juicio": 1.0,
   "falsa_disyuntiva": 1.0,
@@ -340,7 +324,7 @@ CALIBRACION = {
   "ultimos_anos_transformado": 1.0,
   "uno_de_los_mas": 1.0,
   "cabe_destacar": 0.25,
-  "es_importante_senalar": 0.55,
+  "es_importante_senalar": 0.63,
   "resulta_fundamental": 1.0,
   "vale_la_pena_destacar": 1.0,
   "sin_lugar_a_dudas": 0.25,
@@ -419,7 +403,7 @@ CALIBRACION = {
   "tarea_de_todos": 1.0,
   "gerundio_cola": 0.9,
   "lo_que_reformula": 0.88,
-  "dos_puntos_dramaticos": 0.59,
+  "dos_puntos_dramaticos": 0.71,
   "desde_hasta": 1.0,
   "cadena_abstractos": 0.27,
   "perifrasis_nominal": 1.0,
@@ -433,7 +417,8 @@ CALIBRACION = {
   "anuncio_estructura": 1.04,
   "cierre_tibio": 1.0,
   "pregunta_puente": 1.12,
-  "frase_lapidaria_final": 1.0
+  "frase_lapidaria_final": 1.0,
+  "linkedin_slop": 1.0
  },
  "umbral_aprobado": 80
 }
@@ -562,6 +547,12 @@ CATALOGO = [
      "«No es una llave, es un candado»: antítesis de manual. Di qué pasa, sin la figura."),
     ("no_es_x_sino_y", "contraste_negado", 1.5, rf"\bno {_SER} (?:un|una) [^\W\d_]+ sino (?:un|una) [^\W\d_]+",
      "«No es una comodidad sino una barrera»: antítesis de manual. Di qué es y muéstralo."),
+    ("no_viene_sino", "contraste_negado", 2.0,
+     rf"\bno (?:viene|nace|surge|proviene|depende|parte|sale) de {_NF}{{1,70}}?,\s*sino de\b",
+     "«No viene de X, sino de Y»: fórmula de contraste negado. Di directo de dónde viene."),
+    ("no_es_mas_solo_es", "contraste_negado", 2.0,
+     rf"\bno (?:es|son|resulta|parece) mas [a-zñ]{{3,}}{_NF}{{0,40}}?[;,]\s*(?:solo|simplemente|apenas) (?:es|son) mas [a-zñ]{{3,}}\b",
+     "«No es más X; solo es más Y»: antítesis de manual. Di el efecto concreto."),
     ("anuncia_ironia", "muletilla", 1.5, r"\blo (?:ironico|paradojico) (?:es|resulta) que\b|\bparadojicamente\b|\bironicamente\b",
      "Anunciar la ironía la mata. Muestra la contradicción sin rotularla."),
     ("a_mi_juicio", "muletilla", 1.5, r"\b(?:a mi juicio|en mi opinion|desde mi punto de vista|personalmente,? (?:creo|pienso))\b",
@@ -607,21 +598,21 @@ CATALOGO = [
     ("vivimos_en", "apertura_inflada", 2.0, r"\bvivimos (?:en )?(?:un mundo|una epoca|tiempos|una era)\b",
      "Borra el diagnóstico de época."),
     ("ultimos_anos_transformado", "apertura_inflada", 1.5,
-     r"\ben (?:los ultimos|las ultimas) (?:anos|decadas),? (?:el|la|los|las) [a-zñ ]{1,40}?(?:ha|han) (?:experimentado|transformado|evolucionado)",
+     r"\ben (?:los ultimos|las ultimas) (?:años|decadas),? (?:el|la|los|las) [a-zñ ]{1,40}?(?:ha|han) (?:experimentado|transformado|evolucionado)",
      "Da el año y el cambio concreto."),
     ("uno_de_los_mas", "apertura_inflada", 1.0,
      r"(?:^|\n)[^\n.]{0,60}\b(?:es|se ha convertido en|constituye) (?:uno|una) de (?:los|las) (?:mayores|principales|mas (?:importantes|grandes|relevantes|urgentes|complejos|complejas))\b",
      "Apertura genérica. Parte por un hecho que lo demuestre."),
     # Muletillas
-    ("cabe_destacar", "muletilla", 1.5, r"\bcabe (?:destacar|senalar|mencionar|resaltar|recalcar|subrayar|precisar)\b",
+    ("cabe_destacar", "muletilla", 1.5, r"\bcabe (?:destacar|señalar|mencionar|resaltar|recalcar|subrayar|precisar)\b",
      "Bórrala y di la idea."),
     ("es_importante_senalar", "muletilla", 2.5,
-     r"\bes (?:importante|fundamental|crucial|esencial|clave|necesario|vital|relevante|imprescindible) (?:destacar|senalar|mencionar|tener en cuenta|recordar|considerar|subrayar|reconocer|entender|comprender|resaltar|notar|enfatizar)\b",
+     r"\bes (?:importante|fundamental|crucial|esencial|clave|necesario|vital|relevante|imprescindible) (?:destacar|señalar|mencionar|tener en cuenta|recordar|considerar|subrayar|reconocer|entender|comprender|resaltar|notar|enfatizar)\b",
      "Borra el anuncio («es importante señalar») y di la idea."),
     ("resulta_fundamental", "muletilla", 2.0,
      r"\bresulta (?:fundamental|crucial|esencial|clave|imprescindible|vital|indispensable)\b",
      "Di qué pasa si no se hace; eso muestra la importancia."),
-    ("vale_la_pena_destacar", "muletilla", 2.0, r"\bvale la pena (?:destacar|mencionar|senalar|resaltar|recordar)\b",
+    ("vale_la_pena_destacar", "muletilla", 2.0, r"\bvale la pena (?:destacar|mencionar|señalar|resaltar|recordar)\b",
      "Bórrala y di la idea."),
     ("sin_lugar_a_dudas", "muletilla", 1.5,
      r"\b(?:sin lugar a (?:dudas|duda)|sin duda alguna|no cabe (?:la menor )?duda(?: de)? que)\b",
@@ -633,7 +624,7 @@ CATALOGO = [
     ("papel_crucial", "muletilla", 2.0,
      r"\b(?:un|el|su) (?:papel|rol) (?:crucial|fundamental|clave|vital|esencial|preponderante|protagonico|determinante|central|primordial)\b",
      "Di qué hace exactamente (financia, decide, atiende…)."),
-    ("juega_un_papel", "muletilla", 2.0, r"\b(?:juega|juegan|jugara|desempena|desempenan) un (?:papel|rol)\b",
+    ("juega_un_papel", "muletilla", 2.0, r"\b(?:juega|juegan|jugara|desempeña|desempeñan) un (?:papel|rol)\b",
      "Di qué hace exactamente."),
     ("en_este_contexto", "muletilla", 0.75, r"\ben (?:este|ese|dicho) (?:contexto|sentido|marco|escenario)\b",
      "Conector vacío: bórralo."),
@@ -764,8 +755,8 @@ CATALOGO = [
      r",\s+lo (?:que|cual)\s+(?:demuestra|refleja|evidencia|sugiere|plantea|revela|confirma|obliga a|se traduce|deja en (?:claro|evidencia)|pone en (?:duda|jaque|evidencia)|implica|supone|genera|abre la puerta|habla de)\b",
      "Coda «, lo que refleja…»: borra la interpretación o hazla oración aparte con un dato."),
     ("dos_puntos_dramaticos", "sintaxis", 2.0,
-     r"(?:^|[.\n]\s*)(?:el problema|el diagnostico|la clave|la conclusion|el resultado|la verdad|el punto|el dilema|la paradoja|la realidad|el desafio|el mensaje|lo cierto|lo grave|lo curioso|la respuesta|la razon|la leccion)(?:\s+[a-zñ]+){0,3}\s+(?:es|era|fue|parece|resulta)\s+(?:simple|clara?|evidente|sencilla?|uno|una|otro|otra|incomoda?|obvia?|contundente|directa?|doble)\s*:",
-     "Dos puntos dramáticos («La razón es simple:»). Di la razón de frente."),
+     r"(?:^|[.\n]\s*)(?:(?:el|la|su|lo) )?(?:problema|diagnostico|clave|conclusion|resultado|verdad|punto|dilema|paradoja|realidad|desafio|mensaje|cierto|grave|curioso|respuesta|razon|leccion|consecuencia|efecto|trampa|salida)(?:\s+[a-zñ]+){0,3}\s+(?:es|era|fue|parece|resulta)\s+(?:simple|clara?|evidente|sencilla?|uno|una|otro|otra|incomoda?|obvia?|contundente|directa?|doble|conocida?|sabida?|previsible|inevitable|(?:siempre )?la misma)\s*:",
+     "Dos puntos dramáticos («La razón es simple:», «Su consecuencia es conocida:»). Di el punto de frente."),
     ("desde_hasta", "sintaxis", 1.0,
      r"\bdesde (?:el|la|los|las|un|una)?\s*[a-zñ]{3,}(?:\s+[a-zñ]{2,}){0,3}\s+hasta (?:el|la|los|las|un|una)?\s*[a-zñ]{3,}(?:\s+[a-zñ]{2,}){0,3},?\s*pasando por\b",
      "Rango de relleno «desde X hasta Y, pasando por Z». Nombra el caso que importa."),
@@ -785,7 +776,7 @@ CATALOGO = [
      r"\bpor un lado\b[^.\n]{5,180}\bpor (?:el )?otro(?: lado)?\b|\b(?:tiene|presenta|conlleva) (?:tanto )?(?:ventajas|beneficios) (?:como|y) (?:desventajas|costos|riesgos)\b|\bexisten (?:argumentos|opiniones) (?:validos|divididas)\b",
      "Empate diplomático. En opinión toma partido; reconoce la objeción en una línea y sigue."),
     ("concesion_diplomatica", "postura", 1.5,
-     r"\b(?:nadie niega que|si bien es comprensible|es justo reconocer que|sin animo de|sin pretender|conviene aclarar que|es valido (?:reconocer|senalar) que)\b",
+     r"\b(?:nadie niega que|si bien es comprensible|es justo reconocer que|sin animo de|sin pretender|conviene aclarar que|es valido (?:reconocer|señalar) que)\b",
      "Disclaimer preventivo. Ve directo a tu punto."),
     ("doblete", "lexico_ia", 1.5,
      r"\b(?:riesgos y beneficios|beneficios y riesgos|avances y retrocesos|aciertos y errores|eficiencia y eficacia|rapida? y eficiente|rapida? y efectiva?|clara? y transparente|real y concreta?|profundo y duradero|solido y sostenible|etico y responsable)\b",
@@ -808,6 +799,9 @@ CATALOGO = [
     ("frase_lapidaria_final", "cierre_sermon", 1.0,
      r"(?:^|[.!?]\s+)(?:esa es|ahi esta|ese es|esa sera) (?:la|el) (?:verdadera |real )?(?:tarea|leccion|deuda|pregunta|discusion|clave|apuesta|desafio)\.\s*$",
      "Remate lapidario de cierre. Termina con el último dato o argumento."),
+    ("linkedin_slop", "metadiscurso", 2.0,
+     r"\b(?:hoy (?:les )?quiero compartir|quiero compartir (?:con ustedes|una reflexion|un aprendizaje)|hace unos dias me paso algo|les dejo (?:tres|3|cuatro|4|cinco|5) (?:aprendizajes|lecciones|claves)|te leo en (?:los )?comentarios)\b|¿y tu,? ¿que opinas\?",
+     "Fórmula de LinkedIn («Hoy quiero compartir…», «Te leo en comentarios»). Entra directo al caso o la idea."),
 ]
 
 REGISTRO = [
@@ -966,12 +960,28 @@ def _tokens_lexico(plegado):
 
 
 def _contar_dos_puntos(normal):
-    """Dos puntos de prosa: sin horas («8:30»), sin «Asunto:» y sin saludo de correo («Estimada Paula:»)."""
+    """Dos puntos de prosa: excluye horas (8:30), encabezados, saludo, citas y listas reales."""
     lineas = [l for l in normal.strip().splitlines()
-              if l.strip() and not re.match(r"\s*(?:asunto|re|para|de)\s*:", l, re.I)]
+              if l.strip() and not re.match(r"\s*(?:asunto|re|para|de|fecha|objetivo|asistentes|tema|ticket)\s*:", l, re.I)]
     if lineas and lineas[0].rstrip().endswith(":") and len(lineas[0].split()) <= 6:
         lineas = lineas[1:]
-    return len(re.findall(r"(?<!\d):|:(?!\d)", "\n".join(lineas)))
+    cuerpo = "\n".join(lineas)
+    total = 0
+    for m in re.finditer(r"(?<!\d):|:(?!\d)", cuerpo):
+        pos = m.end()
+        despues = cuerpo[pos : pos + 160]
+        # Cita textual directa: dijo: "…" / señaló: «…»
+        if re.match(r"\s*[\"«“]", despues):
+            continue
+        # Lista en bloque: :\n- item / :\n1. item
+        if re.match(r"[ \t]*\n\s*(?:[-*•▪◦]|\d{1,2}[.)])\s+\S", despues):
+            continue
+        # Enumeración real en línea (al menos 3 elementos: A, B y C)
+        linea_resto = despues.split("\n", 1)[0].split(".", 1)[0]
+        if re.search(r",\s*[^,]{2,60}\s+(?:y|e|o|u)\s+\S", linea_resto):
+            continue
+        total += 1
+    return total
 
 
 def extraer_rasgos(texto, excluir_lexico=None):
@@ -1070,6 +1080,209 @@ def firma_estadistica(rasgos, neutros=()):
 # Fidelidad contra la pauta
 # ---------------------------------------------------------------------------
 
+_UNIDADES_ES = {
+    "un": 1, "uno": 1, "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5,
+    "seis": 6, "siete": 7, "ocho": 8, "nueve": 9,
+}
+_ESPECIALES_ES = {
+    "diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15,
+    "dieciseis": 16, "diecisiete": 17, "dieciocho": 18, "diecinueve": 19,
+    "veinte": 20, "veintiun": 21, "veintiuno": 21, "veintiuna": 21, "veintidos": 22,
+    "veintitres": 23, "veinticuatro": 24, "veinticinco": 25, "veintiseis": 26,
+    "veintisiete": 27, "veintiocho": 28, "veintinueve": 29,
+}
+_DECENAS_ES = {
+    "treinta": 30, "cuarenta": 40, "cincuenta": 50, "sesenta": 60,
+    "setenta": 70, "ochenta": 80, "noventa": 90,
+}
+_CENTENAS_ES = {
+    "cien": 100, "ciento": 100, "doscientos": 200, "doscientas": 200,
+    "trescientos": 300, "trescientas": 300, "cuatrocientos": 400, "cuatrocientas": 400,
+    "quinientos": 500, "quinientas": 500, "seiscientos": 600, "seiscientas": 600,
+    "setecientos": 700, "setecientas": 700, "ochocientos": 800, "ochocientas": 800,
+    "novecientos": 900, "novecientas": 900,
+}
+_PALABRAS_NUM = (
+    set(_UNIDADES_ES) | set(_ESPECIALES_ES) | set(_DECENAS_ES) | set(_CENTENAS_ES)
+    | {"mil", "millon", "millones", "medio"}
+)
+_RE_TOKEN_POS = re.compile(r"[a-zñ]+")
+
+
+def _parsear_bloque_num(toks):
+    """Convierte una secuencia de palabras numéricas plegadas a entero, o None si no es cifra válida."""
+    if not toks:
+        return None
+    if toks == ["medio", "millon"]:
+        return 500_000
+    if "medio" in toks:
+        return None
+    # Evitar solo "un"/"una" o artículos sueltos; números <10 sí se parsean aquí y se filtran fuera.
+    if len(toks) == 1 and toks[0] in ("un", "una", "uno"):
+        return None
+    total = 0
+    actual = 0
+    usado = False
+    i = 0
+    while i < len(toks):
+        w = toks[i]
+        if w == "y":
+            if i == 0 or i == len(toks) - 1 or toks[i - 1] not in _DECENAS_ES or toks[i + 1] not in _UNIDADES_ES:
+                return None
+            i += 1
+            continue
+        if w in _CENTENAS_ES:
+            if w == "cien" and i + 1 < len(toks) and toks[i + 1] not in ("mil", "millon", "millones"):
+                return None
+            actual += _CENTENAS_ES[w]
+            usado = True
+        elif w in _DECENAS_ES:
+            actual += _DECENAS_ES[w]
+            usado = True
+        elif w in _ESPECIALES_ES:
+            actual += _ESPECIALES_ES[w]
+            usado = True
+        elif w in _UNIDADES_ES:
+            actual += _UNIDADES_ES[w]
+            usado = True
+        elif w == "mil":
+            actual = (actual or 1) * 1000
+            total += actual
+            actual = 0
+            usado = True
+        elif w in ("millon", "millones"):
+            if actual == 0:
+                return None
+            total += actual * 1_000_000
+            actual = 0
+            usado = True
+        else:
+            return None
+        i += 1
+    return (total + actual) if usado else None
+
+
+def _numeros_en_palabras(texto):
+    """Encuentra cifras escritas en palabras en ``texto``: lista de (valor_str, bruto, ini, fin)."""
+    pleg = plegar(texto)
+    toks = [(m.group(), m.start(), m.end()) for m in _RE_TOKEN_POS.finditer(pleg)]
+    salida = []
+    i = 0
+    n = len(toks)
+    while i < n:
+        w, ini, fin = toks[i]
+        if w not in _PALABRAS_NUM:
+            i += 1
+            continue
+        # Recoger secuencia contigua de palabras numéricas (y conector "y" entre decena y unidad).
+        j = i
+        while j < n:
+            wj = toks[j][0]
+            if j > i and re.search(r"[,.;:!?\n]", texto[toks[j - 1][2] : toks[j][1]]):
+                break
+            if wj in _PALABRAS_NUM:
+                j += 1
+            elif wj == "y" and j > i and toks[j - 1][0] in _DECENAS_ES and j + 1 < n and toks[j + 1][0] in _UNIDADES_ES:
+                j += 1
+            else:
+                break
+        palabras = [toks[k][0] for k in range(i, j)]
+        # Si parte con "un"/"una" sin multiplicador ("un dos" o "una sola"), avanzar.
+        if palabras and palabras[0] in ("un", "una") and not any(x in ("mil", "millon", "millones") for x in palabras):
+            i += 1
+            continue
+        val = _parsear_bloque_num(palabras)
+        if val is not None:
+            a, b = toks[i][1], toks[j - 1][2]
+            salida.append((str(val), texto[a:b], a, b))
+            i = j
+        else:
+            i += 1
+    return salida
+
+
+_INICIO_ORACION_COMUN = frozenset(
+    "el la los las en un una unos unas por para con sin sobre entre hasta desde tras ante segun durante "
+    "mientras aunque pero ademas tambien solo ayer hoy mañana ahora luego despues antes si no ni que quien "
+    "quienes esta este estas estos ese esa esos esas su sus mi mis nuestro nuestra todos todas cada otro otra "
+    "estimado estimada estimados estimadas hola buenos buenas saludos atentamente asunto de fecha objetivo "
+    "resumen acuerdos pendientes equipo cliente quienes aqui alli donde cuando como porque".split()
+)
+_PREFIJOS_ENTIDAD = frozenset(
+    "municipalidad municipio ministerio seremi secretaria ministerial gobierno servicio hospital clinica universidad instituto "
+    "escuela colegio liceo corte tribunal juzgado direccion subsecretaria superintendencia oficina unidad "
+    "area equipo equipos gerencia comite consejo centro calle avenida pasaje villa poblacion sector comuna region "
+    "provincia ciudad lago rio ruta caleta feria parque plaza museo biblioteca banco asociacion sindicato "
+    "fundacion corporacion cooperativa empresa compania compañía agencia camara junta club don doña sr sra "
+    "dr dra san santa santo general nacional regional metropolitana metropolitano publico publica chile "
+    "chilena chileno norte sur este oeste central nuevo nueva alto alta bajo baja puerto cuarto tercer "
+    "segundo primero quinto sexto septimo octavo noveno decimo oral penal apelaciones trabajo salud vivienda "
+    "educacion transportes hacienda interior energia medio ambiente obras publicas".split()
+)
+_ENTIDADES_COMUNES_CL = frozenset(
+    "clave unica registro civil impuestos internos diario oficial poder judicial ministerio publico "
+    "carabineros contraloria banco central tesoreria fonasa isapre senapred conaf sernac onemi vialidad "
+    "junaeb metro santiago fiestas patrias semana santa año nuevo lunes martes miercoles jueves viernes "
+    "sabado domingo enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre "
+    "chile valparaiso concepcion antofagasta temuco valdivia serena arica iquique copiapo talca chillan "
+    "osorno puerto montt coyhaique punta arenas rancagua curico linares ovalle quilpue viña del mar".split()
+)
+_RE_ENTIDAD = re.compile(
+    r"\b([A-ZÁÉÍÓÚÑ][a-záéíóúñü]{2,}(?:(?:\s+(?:de|del|la|las|los|y|en|al)){0,2}\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñü]{2,}){1,4})\b"
+)
+
+
+def _revisar_entidades(texto, pleg_pauta):
+    """Detecta nombres propios compuestos (personas, instituciones, lugares) ausentes de la pauta."""
+    problemas = []
+    vistas = set()
+    sin_citas = enmascarar_citas(texto)
+    for m in _RE_ENTIDAD.finditer(sin_citas):
+        bruto = m.group(1)
+        # Si está al inicio de oración/línea y la primera palabra es común ("Según Carlos Méndez"), recortarla.
+        previo = sin_citas[max(0, m.start() - 3) : m.start()]
+        al_inicio = m.start() == 0 or bool(re.search(r"[.!?\n]\s*$", previo))
+        partes = bruto.split()
+        if al_inicio and plegar(partes[0]) in _INICIO_ORACION_COMUN:
+            partes = partes[1:]
+            # Quitar conectores que queden al frente ("de", "la"...)
+            while partes and partes[0][0].islower():
+                partes = partes[1:]
+            if sum(1 for p in partes if p[0].isupper()) < 2:
+                continue
+        elif al_inicio:
+            # Al inicio de oración la primera palabra lleva mayúscula por gramática: si el resto ya está
+            # en la pauta o es genérico («Será la Corte de Apelaciones», «Equipos de Vialidad»), no alertar.
+            resto_cap = [plegar(p) for p in partes[1:] if p[0].isupper() and len(p) >= 3]
+            if resto_cap and all(
+                t in _PREFIJOS_ENTIDAD or t in _ENTIDADES_COMUNES_CL or re.search(rf"\b{re.escape(t)}\b", pleg_pauta)
+                for t in resto_cap
+            ):
+                continue
+        entidad = " ".join(partes)
+        ent_pleg = plegar(entidad)
+        if ent_pleg in vistas or ent_pleg in pleg_pauta:
+            continue
+        toks_cap = [plegar(p) for p in partes if p[0].isupper() and len(p) >= 3]
+        distintivos = [t for t in toks_cap if t not in _PREFIJOS_ENTIDAD and t not in _ENTIDADES_COMUNES_CL]
+        if not distintivos:
+            continue
+        ausentes = [t for t in distintivos if not re.search(rf"\b{re.escape(t)}\b", pleg_pauta)]
+        # Exigir que todos los tokens distintivos falten en la pauta (evita falsos positivos por variantes)
+        # o que sea un nombre de 2 palabras donde el apellido falta.
+        es_nombre_persona = len(toks_cap) == 2 and len(distintivos) == 2
+        if len(ausentes) == len(distintivos) or (es_nombre_persona and distintivos[-1] in ausentes):
+            vistas.add(ent_pleg)
+            problemas.append({
+                "tipo": "entidad_no_en_pauta",
+                "entidad": entidad,
+                "linea": _linea_de(texto, m.start()),
+                "fragmento": _fragmento(texto, m.start(), m.end()),
+                "penalizacion": 3.5,
+                "consejo": f"La entidad «{entidad}» no aparece en la pauta. Si es un dato o nombre inventado, bórralo.",
+            })
+    return problemas
+
 
 def _normalizar_numero(bruto):
     limpio = re.sub(r"[.,](?=\d{3}(?:\D|$))", "", bruto).replace(",", ".")
@@ -1091,16 +1304,27 @@ def _numeros(texto):
                 salida.add(str(int(round(float(base) * factor))))
             except ValueError:
                 pass
+    for val, _bruto, _a, _b in _numeros_en_palabras(texto):
+        salida.add(val)
     return salida
 
 
-def revisar_fidelidad(texto, pauta):
+_GENEROS_FIDELIDAD_ENTIDADES = frozenset({"noticia", "correo", "reescritura", "comunicado", "minuta"})
+
+
+def revisar_fidelidad(texto, pauta, genero="auto"):
     problemas = []
     pleg_pauta = re.sub(r"\s+", " ", plegar(pauta))
     nums_pauta = _numeros(pauta)
     for h, mm in re.findall(r"\b(\d{1,2})[:.](\d{2})\b", pauta):  # «8:30» = «8.30» = «8,30»
         nums_pauta.add(_normalizar_numero(f"{h}.{mm}"))
         nums_pauta.update({h, mm.lstrip("0") or "0", mm})
+    # Equivalencias de tiempo: «tres semanas» → 21 (días), «48 horas» → 2 (días)
+    for m in re.finditer(r"\b(\d+)\s+semanas?\b", pleg_pauta):
+        nums_pauta.add(str(int(m.group(1)) * 7))
+    for val, _b, _a, b_fin in _numeros_en_palabras(pauta):
+        if re.match(r"\s+semanas?\b", plegar(pauta[b_fin : b_fin + 12])):
+            nums_pauta.add(str(int(val) * 7))
     enteros = sorted({int(n) for n in nums_pauta if n.isdigit()})
     for pct in re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:%|por ciento)", pauta):  # «60 % de 120» → 72
         try:
@@ -1124,6 +1348,13 @@ def revisar_fidelidad(texto, pauta):
             "tipo": "cifra_no_en_pauta", "cifra": bruto, "linea": _linea_de(texto, m.start()), "fragmento": _fragmento(texto, m.start(), m.end()),
             "penalizacion": 4.0, "consejo": f"La cifra «{bruto}» no está en la pauta. Si no la puedes verificar, bórrala.",
         })
+    for valor, bruto, a, b in _numeros_en_palabras(texto):
+        if len(valor) <= 1 or valor in nums_pauta:
+            continue
+        problemas.append({
+            "tipo": "cifra_no_en_pauta", "cifra": bruto, "linea": _linea_de(texto, a), "fragmento": _fragmento(texto, a, b),
+            "penalizacion": 4.0, "consejo": f"La cifra en palabras «{bruto}» ({valor}) no está en la pauta. Si no la puedes verificar, bórrala.",
+        })
     for m in _RE_COMILLAS.finditer(texto):
         cita = m.group(1).strip()
         if len(cita.split()) < 5:
@@ -1134,6 +1365,8 @@ def revisar_fidelidad(texto, pauta):
                 "penalizacion": 6.0,
                 "consejo": "Cita textual que no aparece literal en la pauta: cópiala exacta o pásala a estilo indirecto.",
             })
+    if genero in _GENEROS_FIDELIDAD_ENTIDADES:
+        problemas.extend(_revisar_entidades(texto, pleg_pauta))
     return problemas
 
 
@@ -1239,7 +1472,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                                        "Voz de asistente («Aquí tienes», «Espero que te sirva», notas o conteos). Entrega solo el texto.",
                                        normal, m.start(), m.end()))
     m = _RE_FIRMA.search(normal)
-    if m and genero != "correo":
+    if m and genero not in ("correo", "comunicado"):
         bloqueantes.append(_bloqueante("firma_o_relleno_web", "Firma, byline o «Lee también» no pedidos: bórralos.",
                                        normal, m.start(), m.end()))
     m = _RE_OTRO_ALFABETO.search(normal)
@@ -1286,7 +1519,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     elif max_palabras and n_palabras > max_palabras:
         bloqueantes.append(_bloqueante("muy_largo", f"{n_palabras} palabras; el máximo es {max_palabras}. Corta repeticiones y relleno."))
     final = normal.rstrip()
-    if genero in ("correo", "chat"):
+    if genero in ("correo", "chat", "comunicado"):
         final = parrafos_firma(final) or final
     if final and formato != "json" and final[-1] not in ".!?…»\"”)":
         bloqueantes.append(_bloqueante("termina_cortado", "El texto no termina en una oración completa.", normal,
@@ -1344,19 +1577,26 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         corta = len(tokenizar(o)) <= 6 and o.rstrip()[-1:] in ".!?…"
         racha = racha + 1 if corta else 0
         peor = max(peor, racha)
-    if peor >= 3 and genero not in ("chat", "correo"):
+    if peor >= 3 and genero not in ("chat", "correo", "minuta"):
         problemas.append({"tipo": "staccato", "categoria": "estructura", "penalizacion": 4.0,
                           "fragmento": f"{peor} oraciones cortas seguidas",
                           "consejo": "Tres frases cortas seguidas («Nadie habló. Nadie se movió.») es teatro de LinkedIn. Une dos."})
-    # Título suelto en la primera línea (sin markdown), salvo correo.
-    if parrafos and genero != "correo" and formato != "json":
+    # Broetry de LinkedIn: mayoría de párrafos de una sola oración corta.
+    if genero == "linkedin" and len(parrafos) >= 5:
+        cortos_1 = sum(1 for p in parrafos if len(dividir_oraciones(p)) == 1 and len(tokenizar(p)) <= 12)
+        if cortos_1 / len(parrafos) >= 0.65:
+            problemas.append({"tipo": "broetry_linkedin", "categoria": "estructura", "penalizacion": 4.0,
+                              "fragmento": f"{cortos_1} de {len(parrafos)} párrafos son de una línea",
+                              "consejo": "Demasiados párrafos de una línea («broetry» de LinkedIn). Agrupa en párrafos de 2 o 3 oraciones."})
+    # Título suelto en la primera línea (sin markdown), salvo correo/minuta/comunicado.
+    if parrafos and genero not in ("correo", "minuta", "comunicado") and formato != "json":
         p0 = parrafos[0]
         if "\n" not in p0 and len(p0.split()) <= 14 and p0[-1:] not in ".!?…»\"”:" and len(parrafos) > 1:
             problemas.append({"tipo": "titulo_no_pedido", "categoria": "formato", "linea": 1, "fragmento": p0[:80],
                               "penalizacion": 6.0, "consejo": "La primera línea parece un título. Si no lo pidieron, bórralo."})
 
     if pauta:
-        problemas.extend(revisar_fidelidad(normal, pauta))
+        problemas.extend(revisar_fidelidad(normal, pauta, genero=genero))
     # Preguntas retóricas en una noticia (fuera de citas).
     if genero == "noticia" and "?" in sin_citas:
         problemas.append({"tipo": "pregunta_en_noticia", "categoria": "estructura", "penalizacion": 3.0,
@@ -1367,9 +1607,11 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     lex_pauta = set(_tokens_lexico(plegar(pauta))) if pauta else set()
     rasgos = extraer_rasgos(normal, lex_pauta)
     neutros = set()
-    if genero in ("chat", "correo"):  # normas de ritmo calibradas en prensa: no aplican a chat ni correo
+    if genero in ("chat", "correo", "linkedin", "minuta", "comunicado"):  # normas de ritmo calibradas en prensa
         neutros |= {"media_oracion", "oraciones_parrafo", "comas_oracion", "frac_cortas", "frac_largas",
                     "cv_parrafo", "cv_oracion", "punto_coma_100", "parentesis_100", "propios_100"}
+    if genero in ("linkedin", "minuta", "comunicado"):
+        neutros.add("comillas_100")
     if pauta:
         if not _RE_COMILLAS.search(pauta) and not re.search(r"[\"“”«»]", pauta):
             neutros.add("comillas_100")
@@ -1475,7 +1717,7 @@ def _imprimir(r, detalle=False):
 def main(argv=None):
     p = argparse.ArgumentParser(description="Revisor determinista de prosa en español de Chile (Skill escritura-chilena-humana).")
     p.add_argument("archivo", help="Ruta del texto, o - para leer de stdin")
-    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "correo", "reescritura", "chat"])
+    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado"])
     p.add_argument("--palabras", type=int, help="Largo pedido; acepta ±10 %%")
     p.add_argument("--min", type=int, dest="minimo")
     p.add_argument("--max", type=int, dest="maximo")
