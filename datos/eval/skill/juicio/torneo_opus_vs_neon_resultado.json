@@ -1,0 +1,148 @@
+{
+ "nombre": "torneo_opus_vs_neon",
+ "x": "datos/eval/skill/torneo-opus55-v4/salidas.jsonl",
+ "y": "datos/eval/skill/torneo-neon4-v4/salidas.jsonl",
+ "n": 24,
+ "victorias": {
+  "y": 8,
+  "x": 16
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 3.46,
+   "formato": 4.38,
+   "registro": 4.54,
+   "humano": 3.83,
+   "calidad": 3.58
+  },
+  "y": {
+   "fidelidad": 3.12,
+   "formato": 4.54,
+   "registro": 3.83,
+   "humano": 3.29,
+   "calidad": 3.21
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "ganador": "y",
+   "motivo": "B pone el acuerdo de pareja al centro y recuerda la garantía, mientras A da por pagada la mudanza en pocos meses sin conocer su costo."
+  },
+  {
+   "id": "chat-03",
+   "ganador": "x",
+   "motivo": "B explica qué se pierde en liquidez al prepagar y ordena las opciones, aunque presupone un crédito en UF y confunde la bonificación con rentabilidad garantizada."
+  },
+  {
+   "id": "chat-05",
+   "ganador": "x",
+   "motivo": "A arma un recorrido sencillo en micro desde Castro y habla como un amigo, mientras B alarga la respuesta y da por hecha una baja de frecuencias en marzo."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "x",
+   "motivo": "A usa el cruce de Talca a Maule para explicar por qué debe planificar la región y precisa quién contrata, paga y responde por el servicio."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "x",
+   "motivo": "A sigue el problema desde el ascenso del buen vendedor hasta la evaluación del jefe, mientras B atribuye a las empresas un uso oportunista de la franquicia sin sustento."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "x",
+   "motivo": "A muestra cómo la fiscalización protege también al regante autorizado y da voz a los comités rurales, aunque el reparto de culpas final debilita su postura."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "x",
+   "motivo": "B sigue el trámite de un gimnasio fueguino y propone transferir la evaluación de obras menores, mientras A exagera al exigir visa de Hacienda para cualquier gasto."
+  },
+  {
+   "id": "ood-correo-01",
+   "ganador": "y",
+   "motivo": "B comunica cierre, teletrabajo y hora límite de retiro sin agregar instrucciones innecesarias sobre reuniones."
+  },
+  {
+   "id": "ood-correo-02",
+   "ganador": "y",
+   "motivo": "A resuelve la suspensión y el reembolso con mayor brevedad, aunque ambos comprometen avisos posteriores que la pauta no especifica."
+  },
+  {
+   "id": "ood-correo-04",
+   "ganador": "y",
+   "motivo": "B circunscribe la falla a la luminaria reclamada, mientras A da por hecho que todo el pasaje quedó sin luz."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "A explica cómo la rotación interrumpe el vínculo con las familias y cierra con una exigencia fiscalizable, mientras B atribuye agresiones a bandas y trastornos sin respaldo."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "x",
+   "motivo": "B explica por qué importa el flujo de compradores y exige fechas por sector, aunque la frase «venden porteños […] a migrantes» confunde a vendedores y clientes."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "x",
+   "motivo": "A precisa qué debe publicar cada municipio y en qué plazo, mientras B presenta el fraccionamiento como margen de acción del alcalde y remata con una frase de efecto."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "x",
+   "motivo": "B conecta los ascensores detenidos de Valparaíso con la pérdida de autonomía y explica quién paga hoy los cuidados sin atribuirle una postura a Hacienda."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "y",
+   "motivo": "A se acerca más al largo y repite menos datos, aunque inventa la administración municipal y B extiende la cobertura al resto de Chillán sin respaldo."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "x",
+   "motivo": "B conserva el precio sin inferir un efecto sobre la oferta como hace A, aunque repite el zarpe y queda en 244 de las 350 palabras pedidas."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "y",
+   "motivo": "B entra en el rango con 270 palabras y A queda en 226, aunque B convierte la aspiración del rector en criterio central compartido con el gremio."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "y",
+   "motivo": "A confunde el aniversario de la feria con el comunal, pero B inventa la exhibición de las 23 variedades y la rutina de cultivo de Huenchullán, y ninguno llega a 300 palabras."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "ganador": "x",
+   "motivo": "A explica cuándo se podrán emitir los borradores y B sugiere que también se bloqueará el ingreso, una restricción ausente de la pauta."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "ganador": "x",
+   "motivo": "B reconoce de entrada que el cliente tiene razón y asume el doble cobro en lenguaje directo, aunque ambos prometen una revisión inmediata adicional."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "ganador": "x",
+   "motivo": "A explica mejor cómo el aviso evita un viaje perdido, aunque añade una reprogramación antes de cargar y B inventa la dotación sin cambios y resultados en la primera semana."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "ganador": "x",
+   "motivo": "B distingue la paciencia del criterio técnico y cuestiona qué aporta cada ronda, mientras A presenta como hecho que su empresa ya descartó ese modelo."
+  },
+  {
+   "id": "prof-minuta-01",
+   "ganador": "y",
+   "motivo": "B conserva el plazo anterior al 20 de diciembre, mientras A lo contradice en el calendario y deduce de un silencio que nadie quedó a cargo del seguimiento."
+  },
+  {
+   "id": "prof-minuta-03",
+   "ganador": "x",
+   "motivo": "A explica el certificado en términos de conexión segura, aunque supone la acción aún abierta, mientras B lo describe erróneamente como un permiso para cobrar."
+  }
+ ]
+}

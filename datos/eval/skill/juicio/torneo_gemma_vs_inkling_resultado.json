@@ -1,0 +1,148 @@
+{
+ "nombre": "torneo_gemma_vs_inkling",
+ "x": "datos/eval/skill/torneo-gemma4-26b-v4/salidas.jsonl",
+ "y": "datos/eval/skill/torneo-inkling2-mini-v4/salidas.jsonl",
+ "n": 24,
+ "victorias": {
+  "x": 18,
+  "y": 6
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 4.42,
+   "formato": 4.17,
+   "registro": 4.58,
+   "humano": 4.04,
+   "calidad": 3.96
+  },
+  "y": {
+   "fidelidad": 4.38,
+   "formato": 4.71,
+   "registro": 3.54,
+   "humano": 2.79,
+   "calidad": 2.92
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "ganador": "x",
+   "motivo": "A suena a un amigo chileno real en WhatsApp con consejo práctico y léxico natural, mientras B mete el anglicismo 'break-even', usa notación de fórmula y patina con la aritmética del ahorro."
+  },
+  {
+   "id": "chat-03",
+   "ganador": "x",
+   "motivo": "A responde con voz creíble de foro financiero chileno y maneja bien el Régimen A del APV sin inventar cifras, mientras B cuela un voseo argentino ('Dejá'), incluye un disclaimer de IA y argumenta al revés sobre tasas bajas."
+  },
+  {
+   "id": "chat-05",
+   "ganador": "x",
+   "motivo": "B opina sin rodeos con conocimiento real de Chiloé (Castro, Ancud, micros, verano repleto) y tono natural salvo 'la terminal', mientras A suena esquemático y confunde la logística local hablando de reservar 'ferry/colectivo'."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "x",
+   "motivo": "A domina el registro chileno ('la micro', Gobiernos Regionales, plan regulador) y defiende una propuesta concreta, mientras B repite 'el micro/los micros' y abusa de contrastes de IA con una idea vaga."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "x",
+   "motivo": "B sostiene una prosa de columnista nacional mucho más natural y concreta (Registro Civil, cultura de la presencia), mientras A encadena bloques mecánicos repitiendo el molde 'no es X, es Y'."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "x",
+   "motivo": "B tiene anclaje territorial exacto en Petorca (camión aljibe, La Ligua, paltas, DGA, derechos de aprovechamiento) y equilibrio sin panfleto, mientras A suena genérico y habla de 'concesiones' y 'camión de agua'."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "x",
+   "motivo": "A mantiene mejor pulso de columna y aterriza el choque entre licitaciones en Santiago y el invierno magallánico, mientras B abre con errores gramaticales ('cuánto plata', falta un 'que') y gira en círculos sobre la misma idea."
+  },
+  {
+   "id": "ood-correo-01",
+   "ganador": "x",
+   "motivo": "A acierta mejor el registro de jefatura de administración ('Estimado equipo:') con redacción limpia y natural, mientras B usa 'Estimados compañeros' y calca casi frase por frase el encargo."
+  },
+  {
+   "id": "ood-correo-02",
+   "ganador": "y",
+   "motivo": "A respeta estrictamente los hechos del encargo pese a omitir '4° básico B' en el saludo, mientras B inventa un procedimiento de transferencia bancaria y un plazo ('a más tardar este viernes') inexistentes en la pauta."
+  },
+  {
+   "id": "ood-correo-04",
+   "ganador": "y",
+   "motivo": "Ambos cumplen los datos y la sobriedad, pero A pone la disculpa y la fecha arriba sin rodeos y mantiene persona consistente, mientras B abre con la fórmula 'Le escribo en relación a' y mezcla singular con plural."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "Aunque ambos quedan levemente bajo las 350 palabras, B entrega un editorial chileno limpio y bien dirigido al Mineduc, mientras A falla con 'estudiantes que deserto' y una exigencia más esquemática."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "x",
+   "motivo": "B suena a editorial real de un diario porteño con anclaje en calle Condell y Plaza Sotomayor y mejor cadencia, mientras A resulta más rígido e introduce el dato arbitrario 'Desde 2019'."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "x",
+   "motivo": "Aunque B queda corto de palabras (317 vs 350-450), mantiene precisión institucional chilena y tono publicable, mientras A comete el desliz rioplatense de llamar 'intendente' a los alcaldes y abusa de moldes mecánicos."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "y",
+   "motivo": "B evita la jerga tecnocrática de A y su desliz sobre 'estacionar', escribe con voz más humana y cierra con una exigencia mejor articulada entre Desarrollo Social, Salud y Vivienda."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "y",
+   "motivo": "Aunque A infla la nota repitiendo datos y glosando la cita como relleno, se atiene estrictamente a la pauta y se acerca al largo pedido, mientras B queda muy corto e inventa hechos falsos o no dados ('zona sur de la comuna', 'descongestionar')."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "y",
+   "motivo": "B cumple el largo de la crónica (335 palabras) y mantiene fidelidad estricta a la pauta pese a cierta reiteración final, mientras A queda demasiado corto (223 palabras) y añade inferencias de relleno."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "x",
+   "motivo": "A queda muy corto y agrega dos inferencias atribuidas fuera de la pauta, pero es una nota legible; B solo logra entrar en el rango de palabras repitiendo los mismos hechos tres veces en bucle, lo que lo hace impublicable."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "x",
+   "motivo": "Aunque B queda algo bajo las 300 palabras y agrega color no dado ('la convocatoria creció'), logra una crónica cálida y bien ubicada en La Araucanía, mientras A también extrapola y repite frases literales con moldes de IA."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "ganador": "x",
+   "motivo": "Ambos cumplen todos los datos y el rango de palabras, pero B fluye limpio y listo para enviar, mientras A mete dos oraciones redundantes seguidas sobre planificar las emisiones del domingo."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "ganador": "y",
+   "motivo": "A responde directo, sobrio y humano con todos los datos exactos, mientras B abre con la fórmula 'Le escribo en relación a' y suena más a plantilla estándar de soporte."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "ganador": "x",
+   "motivo": "B cumple el rango de palabras con una voz muy creíble de operaciones en terreno en Pudahuel (pese a agregar 'en los últimos tres meses'), mientras A queda corto y tropieza con repeticiones y frases confusas."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "ganador": "x",
+   "motivo": "Ambos cumplen el formato y toman postura clara, pero B argumenta con mayor limpieza y precisión de cofundadora B2B, mientras A presenta pequeños tropiezos de redacción ('prueba que no paga', 'alguien con prisa', 'tratarlos... pagarlo')."
+  },
+  {
+   "id": "prof-minuta-01",
+   "ganador": "x",
+   "motivo": "Aunque B queda bajo las 140 palabras y usa una sola sección, es una minuta ejecutiva real y accionable, mientras A filtra el prompt al documento ('en la pauta') y rellena repitiendo los acuerdos."
+  },
+  {
+   "id": "prof-minuta-03",
+   "ganador": "x",
+   "motivo": "B queda 20 palabras bajo el mínimo, pero comunica el incidente con claridad ejecutiva para gerencia no técnica, mientras A incluye un cierre ilógico de relleno sobre reportar de nuevo si el certificado volviera a expirar antes del 15 de agosto."
+  }
+ ]
+}

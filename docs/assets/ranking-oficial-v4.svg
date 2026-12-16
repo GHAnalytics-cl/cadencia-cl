@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="740" viewBox="0 0 1160 740" role="img" aria-label="Ranking oficial Cadencia-CL v4.0">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#111827"/></linearGradient>
+  <linearGradient id="barF" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+  <linearGradient id="barL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient>
+  <linearGradient id="barLo" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+</defs>
+<rect width="1160" height="740" rx="18" fill="url(#bg)"/>
+<text x="36" y="46" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="24" font-weight="800">Cadencia-CL v4.0 — Ranking Oficial Cabeza a Cabeza</text>
+<text x="36" y="72" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Torneo ciego cruzado (Escritor ≠ Juez) · 24 prompts estratificados en 8 géneros chilenos · 240 veredictos ciegos · revisar-cl/4.0.0</text>
+<rect x="36" y="92" width="260" height="82" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="36" y="92" width="260" height="4" rx="2" fill="#38bdf8"/>
+<text x="50" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Profesionales (Astra + Neon)</text>
+<text x="50" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800">19–5</text>
+<text x="50" y="163" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">Astra v4b 8–4 · Minutas 0–4 → 3–1</text>
+<rect x="312" y="92" width="260" height="82" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="312" y="92" width="260" height="4" rx="2" fill="#10b981"/>
+<text x="326" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Red-Team &amp; Goodhart v4</text>
+<text x="326" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800">15/15 · 0/8</text>
+<text x="326" y="163" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">100 % ataques · 5/5 controles en 100</text>
+<rect x="588" y="92" width="260" height="82" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="588" y="92" width="260" height="4" rx="2" fill="#a78bfa"/>
+<text x="602" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Calibración Humanos (n=563)</text>
+<text x="602" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800">93.2 · 88.1%</text>
+<text x="602" y="163" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">AUC test IA sin Skill = 1,000</text>
+<rect x="864" y="92" width="260" height="82" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="864" y="92" width="260" height="4" rx="2" fill="#f59e0b"/>
+<text x="878" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Puente Frontier ↔ Local</text>
+<text x="878" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800">24–0</text>
+<text x="878" y="163" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">Neon 4 vs Gemma-4-26B (juez Opus)</text>
+<rect x="36" y="192" width="690" height="516" rx="14" fill="#162032" stroke="#334155" stroke-width="1"/>
+<text x="56" y="222" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">LIGA FRONTIER (API · Round-Robin 72 veredictos ciegos)</text>
+<text x="470" y="222" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">VICTORIAS</text>
+<text x="556" y="222" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">FID / REG / HUM</text>
+<text x="662" y="222" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">SLOP↓</text>
+<text x="56" y="256" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">#1 Claude Opus 5.5</text>
+<text x="56" y="272" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">API · Revisor v4: 99.1 (100% aprob.)</text>
+<rect x="230" y="246" width="230" height="18" rx="6" fill="#0f172a"/>
+<rect x="230" y="246" width="148" height="18" rx="6" fill="url(#barF)"/>
+<text x="470" y="260" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">31–17 (65%)</text>
+<text x="556" y="260" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">4.17 / 4.68 / 3.89</text>
+<text x="664" y="260" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">7.08</text>
+<text x="56" y="310" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">#2 GPT 6.3 Astra</text>
+<text x="56" y="326" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">API · Revisor v4: 99.5 (100% aprob.)</text>
+<rect x="230" y="300" width="230" height="18" rx="6" fill="#0f172a"/>
+<rect x="230" y="300" width="119" height="18" rx="6" fill="url(#barF)"/>
+<text x="470" y="314" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">25–23 (52%)</text>
+<text x="556" y="314" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">4.92 / 4.58 / 3.90</text>
+<text x="664" y="314" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">8.62</text>
+<text x="56" y="364" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">#3 Gemini 4 Neon</text>
+<text x="56" y="380" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">API · Revisor v4: 100.0 (100% aprob.)</text>
+<rect x="230" y="354" width="230" height="18" rx="6" fill="#0f172a"/>
+<rect x="230" y="354" width="76" height="18" rx="6" fill="url(#barF)"/>
+<text x="470" y="368" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">16–32 (33%)</text>
+<text x="556" y="368" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">3.60 / 3.96 / 3.11</text>
+<text x="664" y="368" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">8.12</text>
+<line x1="56" y1="412" x2="706" y2="412" stroke="#334155" stroke-dasharray="4 4"/>
+<text x="56" y="440" fill="#10b981" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">LIGA 100 % LOCAL EN APPLE SILICON (oMLX · Round-Robin 144 veredictos · sin GLM)</text>
+<text x="56" y="474" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">L#1 Gemma-4-26B-A4B</text>
+<text x="56" y="490" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">21 GB · Revisor v4: 94.7 (96% aprob.)</text>
+<rect x="230" y="464" width="230" height="18" rx="6" fill="#0f172a"/>
+<rect x="230" y="464" width="178" height="18" rx="6" fill="url(#barL)"/>
+<text x="470" y="478" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">56–16 (78%)</text>
+<text x="556" y="478" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">4.51 / 4.48 / 3.99</text>
+<text x="664" y="478" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">7.43</text>
+<text x="56" y="532" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">L#2 Inkling-2-Mini</text>
+<text x="56" y="548" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">17 GB · Revisor v4: 85.5 (67% aprob.)</text>
+<rect x="230" y="522" width="230" height="18" rx="6" fill="#0f172a"/>
+<rect x="230" y="522" width="124" height="18" rx="6" fill="url(#barLo)"/>
+<text x="470" y="536" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">39–32 (54%)</text>
+<text x="556" y="536" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">4.51 / 3.70 / 2.99</text>
+<text x="664" y="536" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">8.25</text>
+<text x="56" y="590" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">L#3 Qwen3.8-27B</text>
+<text x="56" y="606" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">16 GB · Revisor v4: 89.4 (71% aprob.)</text>
+<rect x="230" y="580" width="230" height="18" rx="6" fill="#0f172a"/>
+<rect x="230" y="580" width="92" height="18" rx="6" fill="url(#barLo)"/>
+<text x="470" y="594" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">29–42 (40%)</text>
+<text x="556" y="594" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">3.29 / 3.71 / 3.50</text>
+<text x="664" y="594" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">6.92</text>
+<text x="56" y="648" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">L#4 Qwen4-35B-A3B</text>
+<text x="56" y="664" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">45 GB · Revisor v4: 94.7 (96% aprob.)</text>
+<rect x="230" y="638" width="230" height="18" rx="6" fill="#0f172a"/>
+<rect x="230" y="638" width="60" height="18" rx="6" fill="url(#barLo)"/>
+<text x="470" y="652" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">19–53 (26%)</text>
+<text x="556" y="652" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">3.01 / 3.20 / 3.42</text>
+<text x="664" y="652" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">7.71</text>
+<rect x="744" y="192" width="380" height="516" rx="14" fill="#162032" stroke="#334155" stroke-width="1"/>
+<text x="764" y="222" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14.5" font-weight="700">Veredicto por caso de uso (Skill v4)</text>
+<rect x="764" y="240" width="340" height="104" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="764" y="240" width="5" height="104" rx="2" fill="#38bdf8"/>
+<text x="780" y="260" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">MEJOR GENERAL (FRONTIER)</text>
+<text x="780" y="280" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Claude Opus 5.5 + Skill v4</text>
+<text x="780" y="298" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">31–17 (65%) · SlopBench 7,08 (#1)</text>
+<text x="780" y="314" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">Domina chat (3–0), noticias (3–1), LinkedIn,</text>
+<text x="780" y="330" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">minutas y comunicados frente a Astra.</text>
+<rect x="764" y="356" width="340" height="104" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="764" y="356" width="5" height="104" rx="2" fill="#818cf8"/>
+<text x="780" y="376" fill="#818cf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">MEJOR OPINIÓN Y FIDELIDAD</text>
+<text x="780" y="396" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">GPT 6.3 Astra + Skill v4</text>
+<text x="780" y="414" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">25–23 (52%) · Fidelidad 4,92/5 (#1)</text>
+<text x="780" y="430" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">Barre 7–1 a Opus en opinión (4–0 columnas,</text>
+<text x="780" y="446" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">3–1 editoriales). Prof v4b: 8–4 vs Base.</text>
+<rect x="764" y="472" width="340" height="104" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="764" y="472" width="5" height="104" rx="2" fill="#10b981"/>
+<text x="780" y="492" fill="#10b981" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">MEJOR 100 % LOCAL PRIVADO</text>
+<text x="780" y="512" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Gemma-4-26B-A4B (21 GB)</text>
+<text x="780" y="530" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">56–16 (78%) en round-robin 6/6: 18–6 Inkling,</text>
+<text x="780" y="546" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">19–5 Qwen3.8 y 19–5 Qwen4. Registro 4,48,</text>
+<text x="780" y="562" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">SlopBench 7,43 y 0 alertas de fidelidad.</text>
+<rect x="764" y="588" width="340" height="104" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="764" y="588" width="5" height="104" rx="2" fill="#f59e0b"/>
+<text x="780" y="608" fill="#f59e0b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5">SORPRESA Y ALERTA LOCAL</text>
+<text x="780" y="628" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Inkling #2 (39–32) · Qwen4 #4 (19–53)</text>
+<text x="780" y="646" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">Inkling-2-Mini (17 GB) logra 4,51 en fidelidad</text>
+<text x="780" y="662" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">y vence 19–5 a Qwen4-35B (45 GB), que cae</text>
+<text x="780" y="678" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2">por fugas al inglés pese a 94,7 en revisor.</text>
+</svg>

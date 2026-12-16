@@ -29,7 +29,7 @@ from cadencia_cl.revisar_cli import _cargar_revisor
 from cadencia_cl.studio_html import generar_html_informe
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "cadencia-cl", "version": "3.0.0"}
+SERVER_INFO = {"name": "cadencia-cl", "version": "4.0.0"}
 
 GENEROS = [
     "auto", "noticia", "columna", "editorial", "correo",
@@ -177,6 +177,7 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
         fid = [
             p for p in r["problemas"]
             if p["tipo"] in ("cifra_no_en_pauta", "cita_no_en_pauta", "entidad_no_en_pauta",
+                             "sigla_no_en_pauta", "distorsion_hecho",
                              "invencion_sin_cifras", "hecho_omitido", "repeticion_datos")
         ]
         return {

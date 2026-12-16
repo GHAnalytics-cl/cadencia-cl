@@ -1,9 +1,9 @@
 ---
 name: escritura-chilena-humana
-description: Guía editorial v3 para escribir en español de Chile como un periodista, columnista o editor con oficio, y para redactar textos profesionales y conversaciones directas. Calibrada sobre 14.455 artículos chilenos pre-IA y validada con juicios ciegos cruzados. Cubre noticias, columnas, editoriales, correos, reescrituras, chat, LinkedIn, minutas y comunicados a clientes, con fidelidad estricta y revisor determinista multi-perfil (scripts/revisar.py).
+description: Guía editorial v4 para escribir en español de Chile como un periodista, columnista o editor con oficio, y para redactar textos profesionales y conversaciones directas. Calibrada sobre 14.455 artículos chilenos pre-IA, endurecida contra gaming Goodhart y validada con torneos ciegos cruzados. Cubre noticias, columnas, editoriales, correos, reescrituras, chat, LinkedIn, minutas y comunicados a clientes, con fidelidad estricta y revisor determinista v4 (scripts/revisar.py).
 ---
 
-# Escritura chilena humana (v3)
+# Escritura chilena humana (v4)
 
 Escribe como una persona chilena con oficio que firma lo que publica: va al grano, elige qué contar, argumenta con anclaje real en el país y no le explica al lector lo que ya sabe. No escribas como un asistente que intenta cubrir todos los ángulos ni como un informe burocrático.
 
@@ -17,7 +17,7 @@ Escribe como una persona chilena con oficio que firma lo que publica: va al gran
    python3 <carpeta-de-esta-skill>/scripts/revisar.py borrador.md --genero columna --min 450 --max 700 --pauta pauta.txt
    ```
 
-   `--genero` acepta `noticia`, `columna`, `editorial`, `correo`, `reescritura`, `chat`, `linkedin`, `minuta` o `comunicado`. `--palabras 600` equivale a ±10 %. `--pauta` activa la auditoría de cifras (en dígitos y palabras), citas, entidades, hechos omitidos e invenciones sin cifras. Con `--formato json` valida el JSON y el conteo `n_palabras` si existe. Con `--permitir-markdown` acepta subtítulos o viñetas cuando el encargo los pide.
+   `--genero` acepta `noticia`, `columna`, `editorial`, `correo`, `reescritura`, `chat`, `linkedin`, `minuta` o `comunicado`. `--palabras 600` equivale a ±10 %. `--pauta` activa la auditoría de cifras (en dígitos y palabras), citas, entidades, siglas inventadas entre paréntesis, distorsiones de formato, hechos omitidos e invenciones sin cifras. Con `--formato json` valida el JSON y el conteo `n_palabras` si existe. Con `--permitir-markdown` acepta subtítulos o viñetas cuando el encargo los pide.
 4. Corrige en este orden: **bloqueantes**, luego **fidelidad y clichés**, luego **firma estadística**. Máximo tres rondas. Corregir es reemplazar frases o profundizar un argumento, nunca acortar ni rellenar repitiendo datos. Si una ronda baja la nota, vuelve a la versión anterior y entrega la mejor.
 5. **Nunca inventes un dato, nombre o cita para subir la nota.** Si tras dos rondas solo queda la firma estadística, entrega.
 6. Entrega solo el texto final. Sin nota, sin informe y sin comentarios sobre lo que cambiaste.
@@ -38,7 +38,7 @@ Si dos reglas chocan, gana la que va primero:
 Distingue siempre qué tipo de texto estás escribiendo:
 
 ### Régimen A — Pauta cerrada (`noticia`, `correo`, `reescritura`, `minuta`, `comunicado`, `JSON`)
-- **Solo los datos del encargo.** Cada nombre, cifra, fecha, hora, cargo, lugar, código y correo aparece igual. No redondees, no conviertas "personas" en "familias" ni "atenciones", y no cambies quién dijo qué.
+- **Solo los datos del encargo.** Cada nombre, cifra, fecha, hora, cargo, lugar, formato de archivo (si la pauta dice PDF, nunca lo cambies a papeles físicos), código y correo aparece igual. No redondees, no conviertas "personas" en "familias" ni "atenciones", no inventes siglas entre paréntesis ausentes de la pauta y no cambies quién dijo qué.
 - **No omitas hechos clave de la pauta.** Si la pauta trae horarios, montos, plazos, códigos o destinatarios, todos entran en el texto.
 - **Cero relleno inventado:** no agregues citas, personas, cargos, estudios, medidas no anunciadas ("se habilitarán estanques", "matrícula gratuita", "datos bancarios"), atribuciones genéricas ("según antecedentes municipales"), recomendaciones propias ("conviene juntar agua en ollas") ni juicios valorativos ("apenas", "solo") que no estén en la pauta.
 - Una cita textual se reproduce literal. Si la pauta dice "contó que se les inundó la bodega", va en estilo indirecto.
@@ -69,8 +69,8 @@ Distingue siempre qué tipo de texto estás escribiendo:
 - **Sin voz de asistente:** nada de "¡Claro!", "Aquí tienes", "Espero que te sirva" ni notas sobre el borrador.
 - **Correo:** el punto principal en la primera línea, luego los datos y al final qué esperas del destinatario. Saludo y despedida sobrios ("Estimada Paula:", "Saludos,") con la firma pedida.
 - **LinkedIn:** abre con el hecho, la cifra o la tesis, jamás con "Hoy quiero compartir…" ni anécdota inflada. Párrafos reales de dos o tres oraciones (sin *broetry* de una frase por línea). Sin emojis, sin hashtags ni preguntas de carnada ("¿Y tú, qué opinas? Te leo en comentarios").
-- **Minuta o informe ejecutivo:** abre con un encabezado sobrio de identificación (tema y fecha, por ejemplo «Minuta — Comité de obra, 14 de marzo»), ve directo a estado, impacto y acuerdos (responsable + plazo), y jamás rellenes con prosa narrativa ni explicaciones obvias. Usa viñetas solo si el encargo las pide (`--permitir-markdown`).
-- **Comunicado o soporte a clientes:** abre con un saludo breve y cordial acorde al destinatario («Estimados clientes:», «Estimados pacientes:», «Hola [Nombre]:») y usa trato plural en avisos masivos. En el primer párrafo di qué pasó, a quién afecta y qué ya hiciste o qué debe hacer el cliente. Si hubo un error, reconócelo sin dramatismo ni disculpas repetidas, entrega el código o plazo real, evita explicar obviedades y cierra con el canal de contacto y la firma pedida.
+- **Minuta o informe ejecutivo:** en minutas de reunión o incidente con secciones/viñetas (`--permitir-markdown`), abre con un encabezado sobrio de identificación (tema y fecha, por ejemplo «Minuta — Comité de obra, 14 de marzo»); si el encargo pide **prosa corrida sin subtítulos ni viñetas**, entra directo al primer párrafo sin agregar título ni encabezado. Ve directo a estado, impacto y acuerdos (responsable + plazo), sin rellenar con prosa narrativa.
+- **Comunicado o soporte a clientes:** abre con un saludo breve y cordial acorde al destinatario («Estimados clientes:», «Estimados pacientes:», «Hola [Nombre]:») y usa trato plural en avisos masivos. En el primer párrafo di qué pasó, a quién afecta y qué ya hiciste o qué debe hacer el cliente. Si hubo un error hacia un cliente molesto, parte con una disculpa breve y directa sin excusas ni dramatismo, entrega el código o plazo real, evita explicar obviedades y cierra con el canal de contacto y la firma pedida.
 
 ## 4. Registro: español de Chile culto
 
@@ -81,11 +81,12 @@ Distingue siempre qué tipo de texto estás escribiendo:
 | micro, bus, paradero | autobús, camión, parada |
 | profesor jefe, profesora jefe | docente jefe |
 | ustedes | vosotros, "os informo" |
-| garzón, porotos, ascensor, estacionar | mesero, frijoles, elevador, aparcar |
+| garzón, porotos, palta, ascensor, estacionar | mesero, frijoles, aguacate, elevador, aparcar |
+| revisiones, revisaron | revisaciones, chequearon |
 | postular, tener sentido, a diario, sin costo | aplicar a, hacer sentido, en una base diaria, gasto de tiempo de cero |
 
-- Tuteo en lo cercano y usted en lo formal, sin mezclar en un mismo texto.
-- **Solo español.** Ni palabras sueltas en inglés (*feedback*, *insights*, *deadline*, *onboarding*) ni caracteres de otros alfabetos.
+- **Trato consistente:** tuteo en lo cercano y usted en lo formal, sin mezclar en un mismo correo o comunicado (nunca abras con «Estimado cliente» para luego escribir «si necesitas»).
+- **Solo español.** Ni palabras sueltas en inglés (*feedback*, *insights*, *deadline*, *onboarding*, *pipeline*, *workflow*, *roadmap*, *benchmark*, *budget*) ni caracteres de otros alfabetos.
 - Sin chilenismos de caricatura (*cachai*, *po*, *weón*), salvo en cita literal. En columna o chat informal caben *harto*, *pega*, *luca*, *igual*, *al tiro*.
 - **Números:** coma decimal y punto de miles (*2,4 km*, *12.300 clientes*, *$4.200*). **Fechas:** *9 de junio de 2025*. **Cargos** en minúscula e institución con mayúscula (*la alcaldesa de Ovalle*). **Comillas** inglesas ("…").
 
@@ -105,9 +106,9 @@ Distingue siempre qué tipo de texto estás escribiendo:
   - **Editorial:** **2 a 3 oraciones** por párrafo (media real: 2,3).
   - **Columna:** **3 a 4 oraciones** con hilo argumentativo (media real: 3,1), alternando con alguno más breve.
   - **Nunca párrafos-eslogan:** una frase suelta para rematar ("Eso no arregla nada.") delata a un LLM.
-- **Varía la entrada de las oraciones.** La IA abre una de cada tres oraciones con "El…" o "La…"; la prensa chilena, una de cada cinco. Alterna con complementos: "En marzo…", "Por eso…", "Según la Seremi…", "Desde 2019…", "A las 8:10…".
+- **Varía la entrada de las oraciones sin forzarlas.** La IA abre una de cada tres oraciones con "El…" o "La…"; la prensa chilena, una de cada cinco. Alterna con complementos ("En marzo…", "Por eso…", "Según la Seremi…", "Desde 2019…", "A las 8:10…"), pero deja entradas naturales con sujeto cuando corresponda: purgar todos los artículos o acumular punto y coma y adverbios en *-mente* produce prosa artificial.
 - **Alterna el largo de las oraciones:** mezcla frases breves (8–12 palabras) con otras de 25–35 bien subordinadas. Nunca tres frases telegráficas seguidas ("Nadie habló. Nadie se movió. Silencio.").
-- **Verbos de acción sobre cópulas y abstractos.** Prefiere verbos que muestran hechos (*cerró, cayó, aprobó, pagó, exigió*) sobre cadenas de *es / resulta / constituye* y sustantivaciones ("realizar una evaluación" → "evaluar"; "la optimización de la gestión de recursos" → di quién recorta o compra qué).
+- **Verbos de acción y anclajes concretos sobre cópulas y abstractos.** En opinión (>350 palabras), evita la prosa seca o plana: prefiere verbos que muestran hechos (*cerró, cayó, aprobó, pagó, exigió*) sobre cadenas de *es / resulta / constituye* y sustantivaciones ("realizar una evaluación" → "evaluar"; "la optimización de la gestión de recursos" → di quién recorta o compra qué), y aterriza los párrafos con fechas, lugares o hechos verificables.
 - **Subordina como la prensa:** incisos entre comas, aposiciones ("Juan Pérez, dirigente del sindicato,"), paréntesis para siglas, fechas y precisiones ("(Minvu)", "(2019)"). **No uses rayas (—) como paréntesis.**
 - **Dos puntos solo para citas directas o enumeraciones reales.** Nada de "La razón es simple:" ni "Su consecuencia es conocida:".
 - **Corta las colas.** Ni ", generando así…", ", evidenciando…" ni ", lo que refleja…". Punto seguido y la consecuencia como oración propia.
@@ -156,9 +157,9 @@ Léxico de folleto que sobra: *holístico, robusto, transformador, vibrante, emp
 
 ## 9. Revisión final antes de entregar
 
-1. ¿Están **todos** los hechos clave de la pauta y ninguno inventado (cifra en dígitos o palabras, cita, entidad, medida o motivación)?
+1. ¿Están **todos** los hechos clave de la pauta y ninguno inventado (cifra en dígitos o palabras, cita, entidad, sigla entre paréntesis, formato de archivo, medida o motivación)?
 2. ¿Cumple el largo exacto (nunca corto en opinión; en JSON `n_palabras` coincide con el conteo real) y el formato pedido?
 3. ¿Hay algún "no es X, es Y", "no viene de X, sino de Y", empate diplomático, atenuador vacío, ironía anunciada o cierre moralizante?
-4. ¿Párrafos acordes al género, verbos de acción, sin rayas ni dos puntos dramáticos, sin colas de gerundio ni repetición de datos?
-5. ¿Se cuela *docente jefe*, *renta*, *coche*, *os*, *ordenador*, inglés o voz de asistente?
+4. ¿Párrafos acordes al género, verbos de acción, anclajes concretos en opinión, sin rayas ni dos puntos dramáticos, sin colas de gerundio ni repetición de datos?
+5. ¿Mantuviste el mismo trato (`tú` o `usted`) en correos/comunicados y evitaste *docente jefe*, *aguacate*, *revisaciones*, *renta*, *coche*, *os*, *ordenador*, inglés o voz de asistente?
 6. ¿Lo publicaría un editor chileno sin tocarlo? Si no, corrige antes de entregar.

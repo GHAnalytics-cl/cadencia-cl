@@ -40,7 +40,7 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/3.1.0"
+VERSION = "revisar-cl/4.0.0"
 
 # Bandas p10–p90 empíricas por subgénero (14.455 artículos chilenos pre-2022-11, scripts/radiografia_corpus.py)
 PERFILES_GENERO = {
@@ -66,196 +66,188 @@ PERFILES_GENERO = {
 
 # >>> CALIBRACION (generado por scripts/calibrar_revisor.py; no editar a mano)
 CALIBRACION = {
- "version": "cl-2026-12-v21",
- "intercepto": 4.4994,
+ "version": "cl-2026-12-v4",
+ "intercepto": 6.7385,
  "rasgos": {
   "cv_oracion": {
    "media": 0.5468,
    "desv": 0.1258,
-   "peso": 0.6227,
+   "peso": 1.2922,
    "p10": 0.404,
    "p90": 0.697
   },
   "frac_cortas": {
    "media": 0.0895,
    "desv": 0.1064,
-   "peso": 0.0342,
+   "peso": -0.0998,
    "p10": 0.0,
    "p90": 0.214
   },
   "frac_largas": {
    "media": 0.295,
    "desv": 0.1928,
-   "peso": -0.0499,
+   "peso": -0.7982,
    "p10": 0.069,
    "p90": 0.571
   },
   "media_oracion": {
-   "media": 28.2434,
-   "desv": 8.995,
-   "peso": 0.0524,
+   "media": 28.2407,
+   "desv": 8.9945,
+   "peso": 0.2185,
    "p10": 18.726,
    "p90": 39.301
   },
   "oraciones_parrafo": {
    "media": 2.4086,
    "desv": 1.1384,
-   "peso": -0.3618,
+   "peso": -0.6086,
    "p10": 1.25,
    "p90": 3.879
   },
   "comas_oracion": {
    "media": 1.8094,
    "desv": 0.8244,
-   "peso": 0.4535,
+   "peso": 0.7369,
    "p10": 0.911,
    "p90": 2.85
   },
   "dos_puntos_100": {
-   "media": 0.2062,
-   "desv": 0.4445,
-   "peso": -0.9484,
+   "media": 0.2059,
+   "desv": 0.4443,
+   "peso": -1.9452,
    "p10": 0.0,
    "p90": 0.541
   },
   "punto_coma_100": {
    "media": 0.1566,
    "desv": 0.35,
-   "peso": 0.3092,
+   "peso": 0.7173,
    "p10": 0.0,
    "p90": 0.476
   },
   "rayas_100": {
    "media": 0.053,
    "desv": 0.1894,
-   "peso": -0.5845,
+   "peso": -0.7475,
    "p10": 0.0,
    "p90": 0.142
   },
   "parentesis_100": {
-   "media": 0.4718,
-   "desv": 0.9145,
-   "peso": 0.2905,
+   "media": 0.4719,
+   "desv": 0.9146,
+   "peso": 0.8813,
    "p10": 0.0,
    "p90": 1.074
   },
   "comillas_100": {
    "media": 0.5708,
    "desv": 0.6272,
-   "peso": 0.3654,
+   "peso": 0.5108,
    "p10": 0.0,
    "p90": 1.425
   },
   "preguntas_100": {
    "media": 0.1491,
    "desv": 0.3009,
-   "peso": 0.3954,
+   "peso": 0.8524,
    "p10": 0.0,
    "p90": 0.537
   },
   "mattr": {
    "media": 0.7978,
    "desv": 0.0253,
-   "peso": -0.0999,
+   "peso": -0.1877,
    "p10": 0.767,
-   "p90": 0.827
+   "p90": 0.826
   },
   "mente_100": {
    "media": 0.5561,
    "desv": 0.4266,
-   "peso": 0.3787,
+   "peso": 0.7449,
    "p10": 0.0,
    "p90": 1.131
   },
   "nominal_100": {
-   "media": 4.8236,
+   "media": 4.824,
    "desv": 1.7392,
-   "peso": -0.3134,
+   "peso": -0.4374,
    "p10": 2.837,
    "p90": 6.953
   },
   "gerundio_100": {
-   "media": 0.4558,
+   "media": 0.4559,
    "desv": 0.3994,
-   "peso": 0.1457,
+   "peso": 0.4623,
    "p10": 0.0,
    "p90": 1.0
   },
   "conectores_inicio": {
    "media": 0.0557,
    "desv": 0.073,
-   "peso": 0.293,
+   "peso": 0.3936,
    "p10": 0.0,
    "p90": 0.159
   },
   "triadas_100": {
    "media": 0.1902,
-   "desv": 0.2625,
-   "peso": 0.3833,
+   "desv": 0.2626,
+   "peso": 0.6785,
    "p10": 0.0,
    "p90": 0.473
   },
   "cifras_100": {
-   "media": 1.5119,
-   "desv": 1.8303,
-   "peso": 0.1866,
+   "media": 1.5122,
+   "desv": 1.8308,
+   "peso": 0.1864,
    "p10": 0.0,
    "p90": 3.277
   },
   "propios_100": {
-   "media": 6.943,
-   "desv": 5.5328,
-   "peso": 0.3097,
+   "media": 6.9441,
+   "desv": 5.5344,
+   "peso": 0.3212,
    "p10": 1.558,
    "p90": 14.016
   },
   "diversidad_inicios": {
    "media": 0.7699,
    "desv": 0.1216,
-   "peso": 0.7145,
+   "peso": 1.2198,
    "p10": 0.614,
    "p90": 0.933
   },
   "lexico_ia": {
-   "media": -1.3888,
-   "desv": 1.2625,
-   "peso": -1.6261,
-   "p10": -2.928,
-   "p90": -0.003
+   "media": -0.7129,
+   "desv": 1.0397,
+   "peso": -2.217,
+   "p10": -1.898,
+   "p90": 0.559
   },
   "inicio_articulo": {
    "media": 0.2125,
    "desv": 0.1203,
-   "peso": -0.6757,
+   "peso": -1.0155,
    "p10": 0.071,
    "p90": 0.368
   },
   "inicio_complemento": {
    "media": 0.2339,
    "desv": 0.1257,
-   "peso": -0.1114,
+   "peso": -0.1512,
    "p10": 0.08,
    "p90": 0.4
   }
  },
  "lexico": {
   "gestion": 1.879,
-  "importante": -1.879,
   "capacidad": 1.872,
-  "tema": -1.817,
   "dijo": -1.71,
   "mayor": -1.704,
-  "tenemos": -1.634,
   "creo": -1.612,
   "institucional": 1.56,
-  "completamente": -1.503,
   "seria": -1.422,
-  "cierto": -1.388,
-  "efectos": -1.363,
   "señalo": -1.337,
-  "situacion": -1.335,
   "problema": 1.33,
-  "hacer": -1.31,
   "busca": 1.308,
   "ultimo": -1.306,
   "hubiera": -1.29,
@@ -263,25 +255,20 @@ CALIBRACION = {
   "aquellos": -1.247,
   "partir": -1.243,
   "tecnica": 1.239,
-  "importantes": -1.228,
   "crecimiento": 1.226,
-  "hemos": -1.214,
   "acuerdo": -1.214,
   "logica": 1.201,
   "ejercicio": 1.2,
   "anterior": -1.196,
   "señala": -1.192,
   "estructura": 1.172,
-  "manera": -1.17,
   "informacion": -1.169,
-  "cosas": -1.167,
   "mayores": -1.161,
   "tenido": -1.161,
   "cuenta": -1.158,
   "real": 1.153,
   "escenario": 1.15,
   "resultado": 1.145,
-  "gran": -1.144,
   "costo": 1.141,
   "estabilidad": 1.134,
   "autoridad": 1.126,
@@ -294,7 +281,6 @@ CALIBRACION = {
   "nosotros": -1.096,
   "parece": 1.095,
   "queda": 1.093,
-  "bastante": -1.09,
   "exige": 1.088,
   "llamado": -1.082,
   "medidas": -1.081,
@@ -311,7 +297,6 @@ CALIBRACION = {
   "principales": -1.034,
   "duda": -1.033,
   "dicho": -1.022,
-  "temas": -1.022,
   "nueva": -1.017,
   "aca": -1.009
  },
@@ -321,7 +306,7 @@ CALIBRACION = {
   "no_se_trata_de": 1.5,
   "no_es_x_es_y": 1.5,
   "no_es_x_coma_es_y": 1.29,
-  "no_es_x_sino_y": 1.0,
+  "no_es_x_sino_y": 1.5,
   "no_viene_sino": 1.0,
   "no_es_mas_solo_es": 1.0,
   "anuncia_ironia": 0.96,
@@ -345,6 +330,7 @@ CALIBRACION = {
   "vivimos_en": 1.0,
   "ultimos_anos_transformado": 1.0,
   "uno_de_los_mas": 1.0,
+  "apertura_existencial": 1.0,
   "cabe_destacar": 0.25,
   "es_importante_senalar": 0.63,
   "resulta_fundamental": 1.0,
@@ -440,6 +426,7 @@ CALIBRACION = {
   "cierre_tibio": 1.0,
   "pregunta_puente": 1.12,
   "frase_lapidaria_final": 1.0,
+  "cierre_seguira_siendo": 1.0,
   "linkedin_slop": 1.0
  },
  "umbral_aprobado": 80
@@ -843,8 +830,11 @@ REGISTRO = [
     ("coger", "peninsular", 1.5, r"\bcog(?:er|io|e|en|i|ieron|iendo)\b", "En Chile: tomar, agarrar."),
     ("alquiler", "peninsular", 1.5, r"\balquil(?:er|eres|ar|a|an)\b", "En Chile: arriendo, arrendar."),
     ("lexico_doblaje", "doblaje_neutro", 1.5,
-     r"\b(?:platicar|platica|ahorita|computadoras?|chamba|chido|meseros?|frijoles|cacahuates?|rentar|alberca|recamara|elevador|autobus(?:es)?|camion urbano|celular(?:es)? movil)\b",
-     "Léxico de México/doblaje: conversar, computador, garzón, porotos, arrendar, ascensor, micro."),
+     r"\b(?:platicar|platica|ahorita|computadoras?|chamba|chido|meseros?|frijoles|cacahuates?|aguacates?|rentar|alberca|recamara|elevador|autobus(?:es)?|camion urbano|celular(?:es)? movil)\b",
+     "Léxico de México/doblaje: conversar, computador, garzón, porotos, palta, arrendar, ascensor, micro."),
+    ("lexico_foraneo_cl", "doblaje_neutro", 1.5,
+     r"\b(?:revisaciones?|chequearon|chequeo medico)\b",
+     "En español de Chile: «revisiones» (no «revisaciones»), «revisaron»."),
     ("renta_vivienda", "doblaje_neutro", 1.5, r"\brenta (?:de|del|un|una) (?:auto|departamento|casa|vivienda|local)\b|\bpagar (?:la )?renta\b",
      "En Chile: arriendo."),
     ("calco_ingles", "doblaje_neutro", 1.0,
@@ -903,9 +893,10 @@ _FAMILIA_COMODIN = frozenset(
 
 _INGLES = frozenset(
     "the and of with for this that these those is are was were be been being have has had will would should "
-    "could from into about which what when where who how your our their its it's don't can't just really "
+    "could from into about which what when where who whose how your our their its it's don't can't just really "
     "feedback insights insight mindset framework stakeholders stakeholder engagement performance workshop "
-    "deadline meeting team skills skill challenge challenges supermarket encounters storytelling".split()
+    "deadline meeting team skills skill challenge challenges supermarket encounters storytelling "
+    "phenomenon modifying ammonia onboarding pipeline workflow update roadmap benchmark budget".split()
 )
 _RE_OTRO_ALFABETO = re.compile(
     "[Ͱ-ϿЀ-ӿ֐-׿؀-ۿऀ-ॿ฀-๿぀-ヿ㐀-䶿"
@@ -1025,8 +1016,11 @@ def _contar_dos_puntos(normal, permitir_markdown=False):
     for m in re.finditer(r"(?<!\d):|:(?!\d)", cuerpo):
         ini_linea = cuerpo.rfind("\n", 0, m.start()) + 1
         antes = cuerpo[ini_linea : m.start()]
-        # En minutas con markdown, ignorar rótulos en negrita o inicio de viñeta («- Plazo:», «**Impacto:**»)
-        if permitir_markdown and re.match(r"\s*(?:[-*•]\s+|\*\*|\#{1,3}\s+)", antes) and len(antes.split()) <= 6:
+        # En minutas con markdown, ignorar rótulos en negrita, inicio de viñeta o campos («Responsable:», «Plazo:»)
+        if permitir_markdown and (
+            (re.match(r"\s*(?:[-*•]\s+|\*\*|\#{1,3}\s+)", antes) and len(antes.split()) <= 6)
+            or re.search(r"\b(?:responsable|plazo|fecha|estado|impacto|objetivo|acuerdos|acciones|ticket|motivo|causa)\s*$", antes, re.I)
+        ):
             continue
         pos = m.end()
         despues = cuerpo[pos : pos + 160]
@@ -1075,6 +1069,11 @@ def extraer_rasgos(texto, excluir_lexico=None, permitir_markdown=False):
     gerundios = [g for g in _RE_GERUNDIO.findall(pleg) if g not in _NO_GERUNDIO]
     copulas = len(_RE_COPULA.findall(pleg))
     acciones = len(_RE_VERBO_ACCION.findall(pleg))
+    texto_rayas = normal
+    if permitir_markdown:
+        lineas_n = normal.splitlines()
+        if len(lineas_n) > 1 and len(lineas_n[0].split()) <= 12:
+            texto_rayas = "\n".join(lineas_n[1:])
     return {
         "cv_oracion": cv,
         "frac_cortas": sum(1 for x in largos if x <= 7) / len(largos),
@@ -1085,7 +1084,7 @@ def extraer_rasgos(texto, excluir_lexico=None, permitir_markdown=False):
         "comas_oracion": normal.count(",") / no,
         "dos_puntos_100": _contar_dos_puntos(normal, permitir_markdown=permitir_markdown) * por100,
         "punto_coma_100": normal.count(";") * por100,
-        "rayas_100": len(_RE_RAYA.findall(normal)) * por100,
+        "rayas_100": len(_RE_RAYA.findall(texto_rayas)) * por100,
         "parentesis_100": normal.count("(") * por100,
         "comillas_100": len(_RE_COMILLAS.findall(normal)) * por100,
         "preguntas_100": normal.count("?") * por100,
@@ -1114,6 +1113,9 @@ def _sigmoide(x):
     return e / (1.0 + e)
 
 
+_RASGOS_CAP_GOODHART = frozenset({"mente_100", "punto_coma_100", "triadas_100", "preguntas_100", "inicio_articulo"})
+
+
 def firma_estadistica(rasgos, neutros=(), perfil="prensa"):
     """Probabilidad de prosa humana según el modelo calibrado y aporte de cada rasgo.
 
@@ -1133,9 +1135,9 @@ def firma_estadistica(rasgos, neutros=(), perfil="prensa"):
         z = max(-4.0, min(4.0, z))
         a = prm["peso"] * z
         p10, p90 = bandas.get(nombre, (prm.get("p10"), prm.get("p90")))
-        # Anti-Goodhart: acotar el aporte positivo cuando el rasgo se dispara más allá de [p10, p90]
-        # (evita inflar el logit con ráfagas artificiales de -mente, punto y coma, tríadas o 0 artículos).
-        if a > 0 and p10 is not None and p90 is not None and prm["desv"]:
+        # Anti-Goodhart: acotar el aporte positivo en los rasgos superficiales explotables
+        # cuando superan [p10, p90] (ráfagas artificiales de -mente, punto y coma, tríadas o 0 artículos).
+        if nombre in _RASGOS_CAP_GOODHART and a > 0 and p10 is not None and p90 is not None and prm["desv"]:
             if prm["peso"] > 0 and x > p90:
                 z_cap = max(-4.0, min(4.0, (p90 - prm["media"]) / prm["desv"]))
                 a = prm["peso"] * z_cap
@@ -1402,9 +1404,46 @@ _PATRONES_INVENCION_SIN_CIFRAS = [
 ]
 
 _RE_LARGO_INSTRUCCION = re.compile(
-    r"(?:(?:entre|de)\s+)?\d+\s*(?:y|a|-)\s*\d+\s+palabras|\b(?:unas?|aprox\.?|alrededor de|maximo|minimo)\s+\d+\s+palabras",
+    r"(?:(?:entre|de)\s+)?\d+\s*(?:y|a|-)\s*\d+\s+(?:palabras|viñetas|lineas|parrafos|puntos|oraciones)|"
+    r"\b(?:unas?|aprox\.?|alrededor de|(?:de\s+)?maximo|(?:de\s+)?minimo|hasta|menos de|no mas de)\s+\d+\s+palabras",
     re.I,
 )
+_SIGLAS_COMUNES_CL = frozenset(
+    "UF UTM IVA PDF CLP USD SII INE ISP MOP RUT RUN SLA API URL CSV FAQ AM PM RM CL AFP IPS FONASA SERNAC CONAF SENAPRED PAES TLS LED".split()
+)
+_RE_SIGLA_PAREN = re.compile(r"\(([A-ZÁÉÍÓÚÑ]{2,6})\)")
+_RE_TUTEO_TRATO = re.compile(
+    r"\b(?:tienes|puedes|necesitas|quieres|sabes|debes|enviame|escribeme|avisame|cuentame|"
+    r"revisa tu|ingresa a|escribe a|te (?:envio|escribo|pido|cuento|aviso|informamos|recordamos|confirmamos|recomendamos|pedimos|invitamos|escribimos)|"
+    r"tu (?:cuenta|correo|plan|servicio|pago|caso|solicitud|acceso|contraseña|factura|boleta|tarjeta|bicicleta|orden|garantia|hora|cita)|"
+    r"contigo|para ti)\b"
+)
+_RE_USTED_TRATO = re.compile(
+    r"\b(?:usted|ustedes|estimado cliente|estimada clienta|estimados clientes|estimadas clientas|"
+    r"estimado paciente|estimada paciente|estimados pacientes|estimadas pacientes|"
+    r"le (?:informamos|escribimos|enviamos|recordamos|solicitamos|pedimos|confirmamos|agradecemos)|"
+    r"les (?:informamos|escribimos|enviamos|recordamos|solicitamos|pedimos|confirmamos|agradecemos)|"
+    r"escribanos|contactenos|comuniquese|si necesita|si requiere|revise su|ingrese a|escriba a|"
+    r"su (?:cuenta|correo|plan|servicio|pago|caso|solicitud|acceso|contraseña|factura|boleta|tarjeta|bicicleta|orden|garantia|hora|cita))\b"
+)
+_RE_PAPEL_FISICO = re.compile(
+    r"\b(?:papeles?\s+fisicos?|documentos?\s+fisicos?|copias?\s+impresas?|en\s+papel)\b"
+)
+_RE_NEGACION_PREVIA = re.compile(r"\b(?:no|sin|ni|evitar|evita|en vez de|en lugar de)\s+(?:se\s+)?(?:requiere|requieren|necesita|necesitan|pide|piden|exige|exigen|entrega|entregar|llevar|presentar|usar)?\s*$")
+
+
+def _sigla_en_iniciales_pauta(sigla, pauta):
+    """True si las letras de ``sigla`` coinciden con las iniciales de palabras contiguas en la pauta."""
+    palabras = re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]+", pauta)
+    sig = plegar(sigla)
+    k = len(sig)
+    # También permitir saltar preposiciones/artículos breves («Ministerio de Obras Públicas» -> MOP)
+    signif = [plegar(w)[0] for w in palabras if plegar(w) not in ("de", "del", "la", "las", "el", "los", "y", "e", "en", "para", "por")]
+    for seq in ([plegar(w)[0] for w in palabras], signif):
+        for i in range(len(seq) - k + 1):
+            if "".join(seq[i : i + k]) == sig:
+                return True
+    return False
 _RE_EMAIL_O_CODIGO = re.compile(r"\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b[A-Z]{1,4}-\d{2,6}\b")
 
 
@@ -1522,7 +1561,8 @@ def revisar_fidelidad(texto, pauta, genero="auto"):
             })
     if genero in _GENEROS_FIDELIDAD_ENTIDADES:
         problemas.extend(_revisar_entidades(texto, pleg_pauta))
-        pleg_t = plegar(enmascarar_citas(texto))
+        sin_citas_fid = enmascarar_citas(texto)
+        pleg_t = plegar(sin_citas_fid)
         for rx, consejo in _PATRONES_INVENCION_SIN_CIFRAS:
             for m in rx.finditer(pleg_t):
                 if m.group() not in pleg_pauta:
@@ -1533,6 +1573,38 @@ def revisar_fidelidad(texto, pauta, genero="auto"):
                         "penalizacion": 4.0,
                         "consejo": consejo,
                     })
+        # Siglas aisladas entre paréntesis tipo (MIM) ausentes de la pauta
+        siglas_vistas = set()
+        for m in _RE_SIGLA_PAREN.finditer(sin_citas_fid):
+            sig = m.group(1)
+            if sig in siglas_vistas or sig in _SIGLAS_COMUNES_CL:
+                continue
+            if re.search(rf"\b{re.escape(sig)}\b", pauta) or _sigla_en_iniciales_pauta(sig, pauta):
+                continue
+            siglas_vistas.add(sig)
+            problemas.append({
+                "tipo": "sigla_no_en_pauta",
+                "categoria": "fidelidad",
+                "sigla": sig,
+                "linea": _linea_de(texto, m.start()),
+                "fragmento": _fragmento(texto, m.start(), m.end()),
+                "penalizacion": 3.5,
+                "consejo": f"La sigla «({sig})» no figura en la pauta. Si la inventaste o no es verificable, bórrala.",
+            })
+        # Distorsión de formato: la pauta especifica PDF y el borrador lo cambia por papeles físicos
+        if re.search(r"\bpdf\b", pleg_pauta) and not _RE_PAPEL_FISICO.search(pleg_pauta):
+            for m in _RE_PAPEL_FISICO.finditer(pleg_t):
+                previo = pleg_t[max(0, m.start() - 40) : m.start()]
+                if _RE_NEGACION_PREVIA.search(previo):
+                    continue
+                problemas.append({
+                    "tipo": "distorsion_hecho",
+                    "categoria": "fidelidad",
+                    "linea": _linea_de(texto, m.start()),
+                    "fragmento": _fragmento(texto, m.start(), m.end()),
+                    "penalizacion": 4.0,
+                    "consejo": "La pauta indica formato PDF, no papeles físicos. Mantén el formato exacto de la pauta.",
+                })
     return problemas
 
 
@@ -1806,6 +1878,17 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                 "fragmento": f"cifra repetida en 3+ párrafos: {', '.join(rep[:3])}",
                 "consejo": "Repites los mismos datos en varios párrafos como relleno. Dilos una vez y avanza.",
             })
+    # Mezcla de trato (tú y usted en el mismo correo o comunicado, fuera de citas).
+    if genero in ("correo", "comunicado"):
+        m_tu = _RE_TUTEO_TRATO.search(pleg_sin_citas)
+        m_ud = _RE_USTED_TRATO.search(pleg_sin_citas)
+        if m_tu and m_ud:
+            problemas.append({
+                "tipo": "mezcla_trato", "categoria": "registro", "penalizacion": 3.5,
+                "linea": _linea_de(normal, m_tu.start()),
+                "fragmento": f"«{m_ud.group()}» + «{m_tu.group()}»",
+                "consejo": "Mezclas trato de usted y tuteo en el mismo mensaje. Elige uno y mantenlo de principio a fin.",
+            })
     # Preguntas retóricas en noticia o editorial (fuera de citas).
     if genero in ("noticia", "editorial") and "?" in sin_citas:
         problemas.append({"tipo": "pregunta_en_noticia", "categoria": "estructura", "penalizacion": 3.0,
@@ -1832,7 +1915,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                 "fragmento": f"{rasgos['mente_100']:.1f} adverbios -mente por 100 pal.",
                 "consejo": "Exceso de adverbios en -mente (señal de sobre-optimización). Borra los que sobren o cuantifica.",
             })
-        if rasgos["punto_coma_100"] > 1.0:
+        if normal.count(";") >= 3 and rasgos["punto_coma_100"] > 0.80:
             problemas.append({
                 "tipo": "exceso_punto_coma", "categoria": "estructura", "penalizacion": 3.0,
                 "fragmento": f"{rasgos['punto_coma_100']:.1f} puntos y coma por 100 pal.",
@@ -1843,6 +1926,21 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                 "tipo": "exceso_triadas", "categoria": "estructura", "penalizacion": 3.0,
                 "fragmento": f"{rasgos['triadas_100']:.1f} tríadas por 100 pal.",
                 "consejo": "Demasiadas enumeraciones de tres («X, Y y Z»). Elige el elemento que importa.",
+            })
+        if genero in ("columna", "editorial", "noticia", "auto") and rasgos["inicio_articulo"] == 0.0 and (
+            (len(oraciones) >= 12 and rasgos["inicio_complemento"] >= 0.45)
+            or (len(oraciones) >= 8 and rasgos["inicio_complemento"] >= 0.55)
+        ):
+            problemas.append({
+                "tipo": "purga_articulos", "categoria": "estructura", "penalizacion": 3.0,
+                "fragmento": f"0 de {len(oraciones)} oraciones parten con artículo ({rasgos['inicio_complemento']:.0%} con complemento)",
+                "consejo": "Ninguna oración parte con artículo (El/La/Los/Las/Un/Una) y predominan aperturas forzadas con preposición. Deja entradas naturales cuando corresponda.",
+            })
+        if genero in ("columna", "editorial") and n_palabras > 350 and rasgos["ratio_accion_copula"] < 0.65 and rasgos["anclas_100"] < 0.45:
+            problemas.append({
+                "tipo": "prosa_plana", "categoria": "estilo", "penalizacion": 2.0,
+                "fragmento": f"acción/cópula {rasgos['ratio_accion_copula']:.2f} · anclas {rasgos['anclas_100']:.2f}/100",
+                "consejo": "Prosa plana o abstracta para opinión (pocos verbos de acción frente a ser/estar y casi sin anclas concretas). Aterriza al menos un párrafo con un hecho verificable.",
             })
     neutros = set()
     if genero in ("chat", "correo", "linkedin", "minuta", "comunicado"):  # normas de ritmo calibradas en prensa

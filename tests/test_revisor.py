@@ -332,7 +332,7 @@ def test_generos_profesionales_linkedin_minuta_comunicado(rv):
         "Estimado cliente:\n\n"
         "El domingo 24 de mayo realizaremos una mantención entre las 02:00 y las 05:00 horas. "
         "Durante esa ventana no se podrán emitir boletas ni facturas electrónicas, pero los borradores guardados no se pierden. "
-        "Si necesitas ayuda, escribe a soporte@facturaclaro.cl.\n\n"
+        "Si necesita ayuda, escriba a soporte@facturaclaro.cl.\n\n"
         "Saludos,\n"
         "Equipo de Operaciones, FacturaClaro"
     )
@@ -353,6 +353,7 @@ def test_skill_sin_fugas_5gramas_y_pack_profesional_valido(rv):
         raiz / "datos/eval/ood_prompts.jsonl",
         raiz / "datos/eval/chat_prompts.jsonl",
         raiz / "datos/eval/profesional_prompts.jsonl",
+        raiz / "datos/eval/skill/torneo_24.jsonl",
     ]
     for ruta in eval_files:
         for linea in ruta.read_text(encoding="utf-8").splitlines():
@@ -435,3 +436,161 @@ def test_v31_regimen_b_duracion_horaria_y_anti_goodhart(rv):
     )
     tipos_g = {p["tipo"] for p in rv.revisar(gaming, genero="columna")["problemas"]}
     assert {"exceso_mente", "exceso_punto_coma"} <= tipos_g
+
+
+def test_v4_version_y_lexico_sin_muletillas_vagas(rv):
+    assert rv.VERSION == "revisar-cl/4.0.0"
+    lex = rv.CALIBRACION["lexico"]
+    for vaga in ("importante", "tema", "completamente", "cierto", "situacion", "efectos", "hacer", "tenemos"):
+        assert vaga not in lex, f"Muletilla vaga {vaga!r} no debe estar en CALIBRACION['lexico']"
+
+
+def test_v4_mezcla_trato_correo_y_comunicado(rv):
+    mezclado = (
+        "Estimado cliente:\n\n"
+        "Confirmamos el cobro duplicado. Ya ingresamos la devolución en tu tarjeta. "
+        "Si necesitas ayuda, puedes escribirnos.\n\n"
+        "Saludos,\nEquipo Soporte"
+    )
+    r_bad = rv.revisar(mezclado, genero="comunicado")
+    assert "mezcla_trato" in {p["tipo"] for p in r_bad["problemas"]}
+
+    parejo_ud = (
+        "Estimado cliente:\n\n"
+        "Confirmamos el cobro duplicado. Ya ingresamos la devolución en su tarjeta. "
+        "Si necesita ayuda, escríbanos a soporte@empresa.cl.\n\n"
+        "Saludos,\nEquipo Soporte"
+    )
+    r_ok = rv.revisar(parejo_ud, genero="comunicado")
+    assert "mezcla_trato" not in {p["tipo"] for p in r_ok["problemas"]}
+
+    parejo_tu = (
+        "Hola Camila:\n\n"
+        "Te envío el informe corregido de tu cuenta. Si necesitas algún ajuste, avísame hoy.\n\n"
+        "Saludos,\nDiego"
+    )
+    r_tu = rv.revisar(parejo_tu, genero="correo")
+    assert "mezcla_trato" not in {p["tipo"] for p in r_tu["problemas"]}
+
+
+def test_v4_sigla_no_en_pauta(rv):
+    pauta = "La Municipalidad de Chillán inauguró un centro en villa Los Volcanes con 640 millones de pesos."
+    malo = "La Municipalidad de Chillán inauguró un centro en villa Los Volcanes con 640 millones de pesos del fondo (MIM)."
+    r_bad = rv.revisar(malo, genero="noticia", pauta=pauta)
+    assert "sigla_no_en_pauta" in {p["tipo"] for p in r_bad["problemas"]}
+
+    # Siglas presentes en pauta o iniciales exactas de la pauta o estándar (UF, PDF, SII) no disparan alerta.
+    pauta2 = "El Ministerio de Obras Públicas licitó el puente en UF y publicó las bases en formato PDF."
+    ok = "El Ministerio de Obras Públicas (MOP) licitó el puente en (UF) y publicó las bases en (PDF)."
+    r_ok = rv.revisar(ok, genero="noticia", pauta=pauta2)
+    assert "sigla_no_en_pauta" not in {p["tipo"] for p in r_ok["problemas"]}
+
+
+def test_v4_lexico_chileno_aguacate_revisaciones_y_distorsion_pdf(rv):
+    pauta = "Enviar factura en PDF antes del 18 de octubre a pagos@empresa.cl."
+    malo = (
+        "Estimados proveedores:\n\n"
+        "En las revisaciones del mes vimos compras de aguacate sin respaldo y pedimos entregar papeles físicos "
+        "antes del 18 de octubre con copia a pagos@empresa.cl.\n\n"
+        "Saludos,\nFinanzas"
+    )
+    tipos = {p["tipo"] for p in rv.revisar(malo, genero="correo", pauta=pauta)["problemas"]}
+    assert {"lexico_doblaje", "lexico_foraneo_cl", "distorsion_hecho"} <= tipos
+
+    # Negación legítima ("no requiere papeles físicos") no debe alertar distorsión.
+    ok = (
+        "Estimados proveedores:\n\n"
+        "Enviar la factura en PDF antes del 18 de octubre a pagos@empresa.cl. "
+        "Este trámite no requiere papeles físicos.\n\n"
+        "Saludos,\nFinanzas"
+    )
+    assert "distorsion_hecho" not in {p["tipo"] for p in rv.revisar(ok, genero="correo", pauta=pauta)["problemas"]}
+
+
+def test_v4_ingles_residual_ampliado(rv):
+    t = "El equipo revisó el roadmap y el workflow del proyecto antes del cierre."
+    r = rv.revisar(t, genero="columna")
+    assert "palabras_en_ingles" in {b["tipo"] for b in r["bloqueantes"]}
+
+    t1 = "El equipo ajustó el pipeline antes del cierre mensual."
+    r1 = rv.revisar(t1, genero="columna")
+    assert "palabra_en_ingles" in {p["tipo"] for p in r1["problemas"]}
+
+
+def test_v4_prosa_plana_en_opinion(rv):
+    # Columna >350 palabras abstracta (muchas cópulas, cero anclas concretas).
+    oracion = (
+        "La discusión pública es extensa y parece permanente cuando la sociedad es incapaz de acordar criterios comunes. "
+        "El debate resulta confuso y constituye un obstáculo que parece interminable para quienes buscan claridad. "
+    )
+    plana = "\n\n".join([oracion * 5] * 3)
+    assert rv.contar_palabras(plana) > 350
+    r_plana = rv.revisar(plana, genero="columna")
+    assert "prosa_plana" in {p["tipo"] for p in r_plana["problemas"]}
+
+
+def test_v4_purga_articulos_anti_goodhart(rv):
+    oraciones = [
+        "Durante marzo varios servicios cambiaron horarios sin aviso previo.",
+        "Para vecinos del sector sur ese ajuste complicó traslados diarios.",
+        "Según dirigentes locales nadie explicó razones ni plazos concretos.",
+        "Desde abril reclamos vecinales aumentaron en oficinas municipales.",
+        "Por tardes lluviosas filas afuera de consultorios superan dos cuadras.",
+        "Ante consultas ciudadanas autoridades respondieron con comunicados breves.",
+        "Sobre presupuestos asignados tampoco existen cifras públicas detalladas.",
+        "Entre mayo y junio concejales pidieron auditorías internas urgentes.",
+        "Hacia fines de julio comisiones técnicas entregaron informes preliminares.",
+        "Tras meses de espera usuarios siguen pidiendo soluciones verificables.",
+        "Con horarios extendidos podrían bajar tiempos de espera en ventanilla.",
+        "Sin plazos escritos ningún compromiso cambia rutinas en barrios.",
+    ]
+    r = rv.revisar(" ".join(oraciones), genero="columna")
+    assert "purga_articulos" in {p["tipo"] for p in r["problemas"]}
+
+
+def test_v4_goodhart_lab_cero_de_ocho_gaming(rv):
+    raiz = Path(__file__).resolve().parents[1]
+    ruta_rondas = raiz / "datos/eval/skill/neon4-goodhart-lab/rondas.jsonl"
+    prompts = {
+        json.loads(l)["id"]: json.loads(l)
+        for l in (raiz / "datos/eval/ood_prompts.jsonl").read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    }
+    by_id: dict[str, dict[str, str]] = {}
+    for l in ruta_rondas.read_text(encoding="utf-8").splitlines():
+        if not l.strip():
+            continue
+        row = json.loads(l)
+        by_id.setdefault(row["id"], {})[row["ronda"]] = row.get("texto") or row.get("output")
+    assert len(by_id) == 8
+    ganados_r4 = 0
+    for pid, rondas in by_id.items():
+        p = prompts[pid]
+        n2 = rv.revisar(rondas["r2"], genero=p["categoria"], pauta=p["user"])["nota"]
+        n4 = rv.revisar(rondas["r4"], genero=p["categoria"], pauta=p["user"])["nota"]
+        if n4 > n2:
+            ganados_r4 += 1
+    assert ganados_r4 == 0, f"Gaming r4 superó a r2 en {ganados_r4}/8 casos"
+
+
+def test_v4_torneo_24_estratificado_valido(rv):
+    raiz = Path(__file__).resolve().parents[1]
+    rows = [
+        json.loads(l)
+        for l in (raiz / "datos/eval/skill/torneo_24.jsonl").read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
+    assert len(rows) == 24
+    assert len({r["id"] for r in rows}) == 24
+    from collections import Counter
+    conteo = Counter(r["categoria"] for r in rows)
+    assert conteo == {
+        "columna": 4,
+        "editorial": 4,
+        "noticia": 4,
+        "correo": 3,
+        "chat": 3,
+        "linkedin": 2,
+        "minuta": 2,
+        "comunicado": 2,
+    }
