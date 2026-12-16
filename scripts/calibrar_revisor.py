@@ -59,6 +59,13 @@ abogado abogada director directora ministro ministra alcalde alcaldesa
 encuesta encuestas libro libros medio medios prensa diario diarios
 año años mes meses dia dias semana semanas decada decadas tiempo siglo
 """.split())
+# Muletillas vagas o palabras genéricas que aparecían pro-humano en log-odds pero son
+# explotables vía Goodhart stuffing («importante», «tema», «cierto», «situación», etc.).
+MULETILLAS_VAGAS = frozenset("""
+importante importantes tema temas completamente cierto cierta ciertos ciertas
+situacion situaciones efectos efecto hacer tenemos hemos cosas cosa gran manera
+bastante
+""".split())
 RUTA_REVISOR = RAIZ / "skills/escritura-chilena-humana/scripts/revisar.py"
 
 
@@ -186,9 +193,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--escribir", action="store_true")
     ap.add_argument("--datos-raiz", type=Path, default=RAIZ, help="raíz donde vive datos/ (útil desde worktrees)")
-    ap.add_argument("--l2", type=float, default=8.0)
+    ap.add_argument("--l2", type=float, default=0.8)
     ap.add_argument("--lexico-max", type=int, default=400)
-    ap.add_argument("--excluir", default="primera_persona_100,cv_parrafo", help="rasgos a excluir, separados por coma")
+    ap.add_argument("--excluir", default="primera_persona_100,cv_parrafo,ratio_accion_copula,anclas_100", help="rasgos a excluir, separados por coma")
     args = ap.parse_args()
     datos_raiz = args.datos_raiz.resolve()
 
@@ -226,7 +233,7 @@ def main():
             total_w[k] += 1
             if w[0].isupper():
                 mayus[k] += 1
-    z = {w: v for w, v in z.items() if mayus[w] <= 0.5 * total_w[w] and w not in FUNCIONALES and w not in TEMATICAS}
+    z = {w: v for w, v in z.items() if mayus[w] <= 0.5 * total_w[w] and w not in FUNCIONALES and w not in TEMATICAS and w not in MULETILLAS_VAGAS}
     print(f"léxico: {len(lex_a)} textos IA vs {len(lex_h)} humanos emparejados")
     candidatos = sorted(((w, s) for w, s in z.items() if abs(s) >= 3.0), key=lambda t: -abs(t[1]))[: args.lexico_max]
     lexico = {w: round(max(-3.0, min(3.0, s / 3.0)), 3) for w, s in candidatos}
@@ -235,7 +242,7 @@ def main():
     rv.CALIBRACION["lexico"] = lexico
 
     # Patrones que aparecieron al aplicar la Skill (juicio ciego): raros en humanos y en IA sin Skill.
-    INDUCIDOS_POR_SKILL = {"a_mi_juicio", "falsa_disyuntiva", "linkedin_slop"}
+    INDUCIDOS_POR_SKILL = {"a_mi_juicio", "falsa_disyuntiva", "linkedin_slop", "cierre_seguira_siendo"}
     # Factores por patrón del catálogo: lift = tasa de documentos con el patrón en IA / en humanos.
     def tasas(textos):
         c = Counter()
@@ -297,7 +304,7 @@ def main():
                      "p10": round(float(p10[j]), 3), "p90": round(float(p90[j]), 3)}
     print("\npesos:", {k: v["peso"] for k, v in sorted(rasgos.items(), key=lambda t: -abs(t[1]["peso"]))})
 
-    rv.CALIBRACION.update({"version": "cl-2026-12-v21", "intercepto": round(float(b), 4), "rasgos": rasgos})
+    rv.CALIBRACION.update({"version": "cl-2026-12-v4", "intercepto": round(float(b), 4), "rasgos": rasgos})
 
     # Validación con el revisor completo (nota final, sin restricciones de largo).
     def notas(textos):

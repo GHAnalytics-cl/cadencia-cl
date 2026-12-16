@@ -85,3 +85,19 @@ Además, la suite adversarial reproducible [`scripts/redteam_revisor.py`](../scr
 - **Servidor MCP cero dependencias (`cadencia-mcp`):** [`src/cadencia_cl/mcp_server.py`](../src/cadencia_cl/mcp_server.py) expone `revisar_texto`, `verificar_pauta`, `comparar_borradores`, `guia_por_genero`, `exportar_informe_html` y el recurso `SKILL.md` por stdio JSON-RPC 2.0.
 - **Studio visual interactivo (`cadencia-revisar --html`):** [`src/cadencia_cl/studio_html.py`](../src/cadencia_cl/studio_html.py) genera un informe HTML autónomo offline con mapa de calor oración por oración, curva SVG de burstiness y tabla comparativa contra percentiles `p10–p90` de prensa chilena pre-2022.
 - **Instalador multi-agente:** [`scripts/instalar_skill.py`](../scripts/instalar_skill.py) instala la Skill v3.1 en Claude Code, Codex, Cursor y Antigravity e imprime el bloque JSON de MCP.
+
+---
+
+## 7. Actualización 100 % local en oMLX con Skill v3.1 (4 modelos livianos, sin GLM)
+
+Evaluamos los 4 modelos locales livianos disponibles en oMLX sobre los mismos **28 prompts v3** (`16 difíciles OOD + 12 profesionales`: LinkedIn, minutas, comunicados) con **2 rondas de `revisar-cl/3.1.0`**, más dos juicios ciegos cruzados hechos por Neon 4 (`localTop2`: Gemma vs Qwen4 en los 28 casos; `gemmaV31`: Gemma v2 vs v3.1 en los 16 difíciles OOD):
+
+| Puesto | Modelo local (oMLX + Skill v3.1) | Peso | Tiempo (28×2r) | Nota `r0 → final` | Aprueba | Bloq. | `SlopBench` (↓) | Juicio ciego (Neon 4) |
+|---|---|---:|---:|---|---:|---:|---:|---|
+| **#1** | **`gemma-4-26B-A4B-it-oQ6e-mtp`** | **21 GB** | **252 s** | `76,0 →` **`92,5`** | **96,4 %** | **0,0 %** | 8,77 | **Gana `22–6` a Qwen4** *(Fid `4,57` · Reg `4,39` · Cal `3,96`)* · vs v2 `8–8` *(Fmt `3,56→4,06`)* |
+| **#2** | `Qwen4-35B-A3B-oQ6e-mtp` (`t=0,65`) | 45 GB | 274 s | `80,9 →` `92,0` | 96,4 % | 3,6 % | **7,22** | Pierde **`6–22`** *(Fid `2,93` · Reg `2,89` · Cal `2,57`)* · `0/28` fugas CJK |
+| **#3** | `Inkling-2-Mini-oQ6e-mtp` | 17 GB | 2.071 s | `69,4 →` `83,1` | 67,9 % | 3,6 % | 8,46 | Fuerte en noticias/comunicados (`89–99`), débil en opinión (`68–70`) |
+| **#4** | `Qwen3.8-27B-oQ4e-mtp` (`t=0,65`) | 16 GB | ~570 s | `71,2 →` `80,4` | 53,6 % | 17,9 % | 8,97 | Rezagado en editoriales (`70,0`) y noticias (`75,0`) |
+
+**Conclusión local v3.1:** **`gemma-4-26B-A4B-it-oQ6e-mtp` (`21 GB`) + Skill v3.1** se consolida como el **#1 indiscutido 100 % local en Apple Silicon**: es el más rápido (`252 s`), ocupa menos de la mitad de RAM que `Qwen4-35B`, logra `0 %` bloqueantes y **`96,4 %`** de aprobación, y barre **`22–6`** en juicio ciego (`6–0` en columnas, `4–0` en editoriales, `3–1` en noticias, LinkedIn y comunicados). Aunque `revisar-cl/3.1.0` le borró a `Qwen4-35B` las fugas CJK (`0/28`), en prosa sigue inventando geografía/leyes chilenas y deslizando palabras rotas (*«aguacate»* en Petorca, *«Maipú cerca de Talca»*, ley falsa `21.143`).
+

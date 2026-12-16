@@ -1,0 +1,88 @@
+{
+ "nombre": "astraProfV4b",
+ "x": "datos/eval/skill/astra63-prof-base/salidas.jsonl",
+ "y": "datos/eval/skill/astra63-prof-v4b/salidas.jsonl",
+ "n": 12,
+ "victorias": {
+  "x": 4,
+  "y": 8
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 5.0,
+   "formato": 4.92,
+   "registro": 4.58,
+   "humano": 3.92,
+   "calidad": 4.0
+  },
+  "y": {
+   "fidelidad": 5.0,
+   "formato": 4.83,
+   "registro": 4.75,
+   "humano": 4.33,
+   "calidad": 4.42
+  }
+ },
+ "detalle": [
+  {
+   "id": "prof-comunicado-01",
+   "ganador": "x",
+   "motivo": "A cumple el mínimo exacto de 110 palabras y redacta con mayor limpieza, mientras B queda en 109 palabras y repite expresiones como período y guardado/guardaron."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "ganador": "y",
+   "motivo": "B usa un trato de usted más adecuado en Chile para un reclamo de cobro sin nombre del cliente, entrega la solución y el código en el primer párrafo y evita las repeticiones de A."
+  },
+  {
+   "id": "prof-comunicado-03",
+   "ganador": "x",
+   "motivo": "A anuncia de entrada el traslado desde calle Libertad 820 a la nueva consulta con mayor claridad y evita las repeticiones de B (agendada/agendadas/agendar y horas/misma hora)."
+  },
+  {
+   "id": "prof-comunicado-04",
+   "ganador": "y",
+   "motivo": "A confirma el cambio sin costo en la primera línea e incluye despedida formal, mientras B omite el cierre formal y repite horquilla en oraciones seguidas."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "ganador": "y",
+   "motivo": "B logra una voz chilena genuina y vívida de terreno sin artificios, mientras A delata tono de modelo al autopresentarse como gerente de operaciones y deja pegado al final el dato del software."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "ganador": "x",
+   "motivo": "B equilibra mejor el diagnóstico del mercado laboral chileno con una postura firme en cuatro párrafos sólidos, frente al tono hipotético y el cierre de una sola oración de A."
+  },
+  {
+   "id": "prof-linkedin-03",
+   "ganador": "y",
+   "motivo": "B tiene una voz directiva más incisiva y humana, cuestiona con lucidez el cálculo simplista de ahorro y cierra con contundencia operativa sin moraleja."
+  },
+  {
+   "id": "prof-linkedin-04",
+   "ganador": "y",
+   "motivo": "B aterriza el problema en una escena real de las pymes en Chile (ubicar al contador para pedir el PDF) y aporta criterio de producto genuino, mientras A remata explicando algo obvio."
+  },
+  {
+   "id": "prof-minuta-01",
+   "ganador": "y",
+   "motivo": "A estructura los acuerdos por tema con una síntesis ejecutiva limpia y fácil de escanear, mientras B infla el largo con tautologías reiterativas."
+  },
+  {
+   "id": "prof-minuta-02",
+   "ganador": "y",
+   "motivo": "B mantiene un tono ejecutivo más natural para un directorio, mientras A rellena con dos obviedades seguidas, incluida la aclaración innecesaria de distinguir la obra del plazo de retorno."
+  },
+  {
+   "id": "prof-minuta-03",
+   "ganador": "y",
+   "motivo": "A explica lo técnico con mayor naturalidad para gerencia no técnica (sin necesidad de renovarlo a mano) y ubica responsable y plazo de forma más clara, evitando el pleonasmo de B."
+  },
+  {
+   "id": "prof-minuta-04",
+   "ganador": "x",
+   "motivo": "B aporta cifras derivadas exactas y útiles para control de proyecto (120 focos y 27 millones pendientes, 81,4% ejecutado) en voz activa, mientras A rellena con redundancias y explica cómo comparar sin dar el porcentaje."
+  }
+ ]
+}

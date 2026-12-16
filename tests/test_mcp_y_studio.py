@@ -114,5 +114,75 @@ def test_redteam_suite_100_por_ciento():
     rt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rt)
     rep = rt.ejecutar_suite()
-    assert rep["ataques_detectados"] == rep["ataques_total"], rep["ataques"]
-    assert rep["controles_aprobados"] == rep["controles_total"], rep["controles"]
+    assert rep["ataques_total"] == 15
+    assert rep["controles_total"] == 5
+    assert rep["ataques_detectados"] == 15, rep["ataques"]
+    assert rep["controles_aprobados"] == 5, rep["controles"]
+    for c in rep["controles"]:
+        assert c["nota"] >= 94 and not c["bloqueantes"], c
+
+
+def test_mcp_server_solo_biblioteca_estandar():
+    import ast
+
+    ruta_mcp = RAIZ / "src/cadencia_cl/mcp_server.py"
+    arbol = ast.parse(ruta_mcp.read_text(encoding="utf-8"))
+    modulos = set()
+    for nodo in ast.walk(arbol):
+        if isinstance(nodo, ast.Import):
+            modulos.update(a.name.split(".")[0] for a in nodo.names)
+        elif isinstance(nodo, ast.ImportFrom) and nodo.module:
+            modulos.add(nodo.module.split(".")[0])
+    permitidos = {"__future__", "json", "math", "re", "sys", "pathlib", "typing", "cadencia_cl"}
+    assert modulos <= permitidos, modulos - permitidos
+
+
+def test_mcp_v4_version_y_alertas_nuevas():
+    init = mcp_server.manejar_mensaje({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+    assert init["result"]["serverInfo"]["version"] == "4.0.0"
+
+    vp = mcp_server.ejecutar_herramienta("verificar_pauta", {
+        "texto": "Enviar papeles físicos antes del 18 de octubre al fondo (MIM).",
+        "pauta": "Enviar factura en PDF antes del 18 de octubre a pagos@empresa.cl.",
+        "genero": "correo",
+    })
+    tipos = {a["tipo"] for a in vp["alertas"]}
+    assert {"sigla_no_en_pauta", "distorsion_hecho", "hecho_omitido"} <= tipos
+
+
+def test_mcp_revisar_mezcla_trato_y_studio_html():
+    rv = revisar_cli._cargar_revisor()
+    r = mcp_server.ejecutar_herramienta("revisar_texto", {
+        "texto": "Estimado cliente:\n\nTe confirmamos que tu boleta está lista. Si necesita más ayuda, escríbanos.\n\nSaludos,\nSoporte",
+        "genero": "comunicado",
+    })
+    assert "mezcla_trato" in {p["tipo"] for p in r["problemas"]}
+    txt = "La Municipalidad de Ovalle abrió el lunes un centro en población Limarí."
+    res = rv.revisar(txt, genero="noticia")
+    html = studio_html.generar_html_informe(txt, res, rv)
+    assert "revisar-cl/4.0.0" in html
+
+
+def test_v4_minuta_rotulos_y_raya_encabezado():
+    rv = revisar_cli._cargar_revisor()
+    pauta = "Minuta reunión 12 de noviembre (140 a 220 palabras, con viñetas): migrar 140 cuentas al 20 de diciembre (Rodrigo Salgado)."
+    texto = (
+        "Minuta — Comité comercial, 12 de noviembre\n\n"
+        "Acuerdos:\n"
+        "- Migrar 140 cuentas antes del 20 de diciembre. Responsable: Rodrigo Salgado."
+    )
+    r = rv.revisar(texto, genero="minuta", pauta=pauta, permitir_markdown=True)
+    assert r["nota"] >= 95 and not r["bloqueantes"]
+    assert r["rasgos"]["dos_puntos_100"] == 0
+    assert r["rasgos"]["rayas_100"] == 0
+
+
+def test_v4_calibracion_reporte_cumple_umbrales():
+    rep = json.loads((RAIZ / "docs/revisor-calibracion.json").read_text(encoding="utf-8"))
+    assert rep["calibracion"] == "cl-2026-12-v4"
+    hum = next(f for f in rep["filas"] if f["fuente"] == "HUMANO test (limpio/test)")
+    assert hum["n"] == 563
+    assert hum["aprobados_pct"] >= 88.0
+    assert hum["nota_media"] >= 92.5
+    ia_sin_skill = [f for f in rep["filas"] if f["fuente"] in ("test:inkling2-mini", "test:qwen4-35b")]
+    assert ia_sin_skill and all(f["auc_vs_humano_test"] >= 0.99 for f in ia_sin_skill)

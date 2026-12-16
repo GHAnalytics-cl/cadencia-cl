@@ -1,7 +1,7 @@
 [project]
 name = "cadencia-cl"
-version = "0.3.0"
-description = "Cadencia-CL: prosa natural en español de Chile — Skill editorial v3, revisor determinista multi-perfil, servidor MCP y experimento MLX"
+version = "0.4.0"
+description = "Cadencia-CL: prosa natural en español de Chile — Skill editorial v4, revisor determinista multi-perfil, servidor MCP y experimento MLX"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11,<3.13"

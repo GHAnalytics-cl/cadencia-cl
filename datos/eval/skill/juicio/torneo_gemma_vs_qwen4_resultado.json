@@ -1,0 +1,148 @@
+{
+ "nombre": "torneo_gemma_vs_qwen4",
+ "x": "datos/eval/skill/torneo-gemma4-26b-v4/salidas.jsonl",
+ "y": "datos/eval/skill/torneo-qwen4-35b-v4/salidas.jsonl",
+ "n": 24,
+ "victorias": {
+  "x": 19,
+  "y": 5
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 4.54,
+   "formato": 4.25,
+   "registro": 4.33,
+   "humano": 3.71,
+   "calidad": 4.0
+  },
+  "y": {
+   "fidelidad": 3.08,
+   "formato": 4.29,
+   "registro": 3.17,
+   "humano": 3.21,
+   "calidad": 2.71
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "ganador": "x",
+   "motivo": "B ofrece reparos más realistas pero se delata con el anglicismo 'animals' y calcos ('en puro papel', 'es movimiento inteligente'), mientras A es limpio, conciso y natural para WhatsApp."
+  },
+  {
+   "id": "chat-03",
+   "ganador": "y",
+   "motivo": "A entiende la mecánica financiera chilena (pregunta por UF vs. fija, fondo de emergencia y beneficio tributario) sin inventar cifras, mientras B malinterpreta el APV y sugiere retirarlo para abonar al hipotecario."
+  },
+  {
+   "id": "chat-05",
+   "ganador": "x",
+   "motivo": "A da una opinión directa, práctica y fiel a la realidad de Chiloé, mientras B inventa lugares inexistentes ('Museo Talar' y 'zona de Chondalín')."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "x",
+   "motivo": "A defiende con coherencia y sin errores la planificación en Gobiernos Regionales, mientras B acumula alucinaciones graves (Hospital Roberto del Río en Copiapó, DTT, RedSIM, error aritmético con el sueldo mínimo) y fugas al inglés ('through', 'mandate')."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "x",
+   "motivo": "B argumenta sin inventar cifras ni errores en el largo pedido, mientras A invierte el dato básico de la OCDE (dice que Chile trabaja menos horas) y cuela inglés ('announcement', 'enough') y 'la ausentismo'."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "x",
+   "motivo": "B acierta en la realidad local de Petorca, equilibra intereses y cumple el largo, mientras A confunde la cuenca con zonas forestales de pinos y eucaliptos, inventa 'derechos de vigilancia funcional' y queda bajo 500 palabras."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "x",
+   "motivo": "A es demasiado genérica y carece de ejemplos concretos, pero B resulta impublicable por sus cuatro fugas al inglés ('service', 'governors', 'exercising', 'reality') y datos inventados ('calle Market con Huérfanos', 'hospital Luis Bigelow de Porvenir')."
+  },
+  {
+   "id": "ood-correo-01",
+   "ganador": "y",
+   "motivo": "Ambos son correctos y breves, pero A abre más directo, mantiene la hora exacta y cierra más natural, mientras B introduce una coma entre sujeto y verbo y la redundancia 'a más tardar... antes de'."
+  },
+  {
+   "id": "ood-correo-02",
+   "ganador": "x",
+   "motivo": "Aunque B agrega una instrucción de transferencia no pedida, es mucho más sobrio y fiel que A, que inventa plazos de aviso y reembolso, pagos en efectivo y firma disparatadamente 'Directora, Escuela 4° básico B'."
+  },
+  {
+   "id": "ood-correo-04",
+   "ganador": "x",
+   "motivo": "A cumple al pie de la letra con brevedad y disculpa sobria sin inventar nada, mientras B exagera la disculpa contra la pauta e inventa una 'demora' no mencionada."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "Aunque A queda levemente bajo 350 palabras, es limpio y publicable, mientras B se cae con una palabra inexistente ('cargos paralegibles'), el peninsularismo 'atestado' y casos locales inventados."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "x",
+   "motivo": "B se ancla bien en Valparaíso (Condell, Plaza Sotomayor, el plan) con una exigencia concreta, mientras A confunde el Plan con los cerros, usa 'volquetas', inventa un artículo legal y mezcla 'Alcaldesa' con 'alcalde'."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "x",
+   "motivo": "B es limpio y riguroso aunque algo corto (317 palabras), mientras A inventa una auditoría del 60%, yerra el número de comunas (342), crea un ministerio inexistente y cuela 'contributinge' e 'invitation to abuse'."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "x",
+   "motivo": "B tiene mejor pulso periodístico pero falla en rigor con cifras falsas o erradas (3,6 millones de mayores de 65 y '1 de cada 10 vive en residencias'), mientras A es sólido, preciso y cumple extensión."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "x",
+   "motivo": "Ambos quedan cortos frente a las ~300 palabras, pero B es más fiel a la pauta (solo añade 'zona sur'), mientras A inventa demandas de años, otros recintos, un ranking de cobertura y dichos extra de la alcaldesa."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "x",
+   "motivo": "A se ciñe con rigor a la pauta aunque queda corto, mientras B inventa la fecha 'fines de mayo' y clima inestable, llama 'capitanes' a los pescadores y filtra la palabra inglesa 'operation'."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "y",
+   "motivo": "Ambos incumplen el mínimo de 250 palabras, pero A respeta mejor la pirámide invertida y no fabrica atribuciones, mientras B adjudica frases inventadas a 'la universidad' y al rector Araya."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "x",
+   "motivo": "A es fiel y natural aunque levemente bajo 300 palabras, mientras B comete el desatino de llamar 'horteras' a las huerteras, ubica mal a Victoria y Lonquimay en el sur de La Araucanía y usa 'comarcal'."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "ganador": "x",
+   "motivo": "A cumple el rango de palabras, todos los datos y un trato consistente de ustedes, mientras B queda bajo 110 palabras (89), mezcla ustedes con tú y amplía el soporte a todo el fin de semana."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "ganador": "x",
+   "motivo": "B es claro, exacto y natural en el trato chileno de atención a clientes, mientras A inventa una falla de confirmación técnica y usa giros torpes o ajenos ('Efectuamos la suscripción dos veces', 'trastorno')."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "ganador": "x",
+   "motivo": "B suena sobrio, realista y anclado en Pudahuel dentro del rango pedido, mientras A se estropea en la primera línea con 'la change' y el calco forzado 'un convite'."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "ganador": "y",
+   "motivo": "B tiene una voz mucho más humana, directa y chilena con contexto real de mercado, frente a un A correcto pero más genérico y corporativo."
+  },
+  {
+   "id": "prof-minuta-01",
+   "ganador": "x",
+   "motivo": "Aunque B queda algo corto (121 palabras), se ciñe estrictamente a los tres acuerdos, mientras A inventa subtareas, entregables para la próxima sesión, alcance del congelamiento y el año 2025."
+  },
+  {
+   "id": "prof-minuta-03",
+   "ganador": "y",
+   "motivo": "Par muy parejo y levemente bajo 140 palabras; A supera por poco al estructurar en viñetas tanto impacto como acciones y evitar imprecisiones sobre la pasarela, pese a añadir una 'Próxima revisión' no pedida."
+  }
+ ]
+}

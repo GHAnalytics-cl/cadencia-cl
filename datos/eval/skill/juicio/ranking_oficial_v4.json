@@ -1,0 +1,1204 @@
+{
+  "version": "cadencia-cl-v4.0",
+  "revisor_version": "revisar-cl/4.0.0",
+  "prompts_torneo": 24,
+  "generos": [
+    "chat",
+    "columna",
+    "comunicado",
+    "correo",
+    "editorial",
+    "linkedin",
+    "minuta",
+    "noticia"
+  ],
+  "total_juicios_ciegos_torneo": 240,
+  "ranking": [
+    {
+      "id": "opus55",
+      "nombre": "Claude Opus 5.5",
+      "liga": "Frontier",
+      "tamano": "API",
+      "victorias_liga": 31,
+      "derrotas_liga": 17,
+      "empates_liga": 0,
+      "tasa_victoria_liga_pct": 64.6,
+      "victorias_total": 31,
+      "derrotas_total": 17,
+      "criterios_ciegos": {
+        "fidelidad": 4.17,
+        "formato": 4.54,
+        "registro": 4.68,
+        "humano": 3.89,
+        "calidad": 3.92
+      },
+      "nota_revisor_v4": 99.1,
+      "aprobados_pct": 100.0,
+      "bloqueantes_pct": 0.0,
+      "hechos_cobertura_pct": 100.0,
+      "slopbench_cl": 7.08,
+      "por_genero": {
+        "chat": {
+          "victorias_liga": 5,
+          "derrotas_liga": 1,
+          "tasa_victoria_pct": 83.3,
+          "nota_revisor": 100.0,
+          "slop": 7.33
+        },
+        "columna": {
+          "victorias_liga": 4,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 97.0,
+          "slop": 9.72
+        },
+        "comunicado": {
+          "victorias_liga": 4,
+          "derrotas_liga": 0,
+          "tasa_victoria_pct": 100.0,
+          "nota_revisor": 100.0,
+          "slop": 0.45
+        },
+        "correo": {
+          "victorias_liga": 2,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 33.3,
+          "nota_revisor": 100.0,
+          "slop": 1.87
+        },
+        "editorial": {
+          "victorias_liga": 5,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 62.5,
+          "nota_revisor": 99.8,
+          "slop": 10.53
+        },
+        "linkedin": {
+          "victorias_liga": 4,
+          "derrotas_liga": 0,
+          "tasa_victoria_pct": 100.0,
+          "nota_revisor": 100.0,
+          "slop": 6.4
+        },
+        "minuta": {
+          "victorias_liga": 3,
+          "derrotas_liga": 1,
+          "tasa_victoria_pct": 75.0,
+          "nota_revisor": 100.0,
+          "slop": 4.8
+        },
+        "noticia": {
+          "victorias_liga": 4,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 97.8,
+          "slop": 9.5
+        }
+      },
+      "puesto_global": 1
+    },
+    {
+      "id": "astra63",
+      "nombre": "GPT 6.3 Astra",
+      "liga": "Frontier",
+      "tamano": "API",
+      "victorias_liga": 25,
+      "derrotas_liga": 23,
+      "empates_liga": 0,
+      "tasa_victoria_liga_pct": 52.1,
+      "victorias_total": 25,
+      "derrotas_total": 23,
+      "criterios_ciegos": {
+        "fidelidad": 4.92,
+        "formato": 4.61,
+        "registro": 4.58,
+        "humano": 3.9,
+        "calidad": 3.88
+      },
+      "nota_revisor_v4": 99.5,
+      "aprobados_pct": 100.0,
+      "bloqueantes_pct": 0.0,
+      "hechos_cobertura_pct": 100.0,
+      "slopbench_cl": 8.62,
+      "por_genero": {
+        "chat": {
+          "victorias_liga": 3,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 100.0,
+          "slop": 8.13
+        },
+        "columna": {
+          "victorias_liga": 7,
+          "derrotas_liga": 1,
+          "tasa_victoria_pct": 87.5,
+          "nota_revisor": 100.0,
+          "slop": 11.3
+        },
+        "comunicado": {
+          "victorias_liga": 1,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 25.0,
+          "nota_revisor": 100.0,
+          "slop": 0.85
+        },
+        "correo": {
+          "victorias_liga": 3,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 100.0,
+          "slop": 0.7
+        },
+        "editorial": {
+          "victorias_liga": 6,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 75.0,
+          "nota_revisor": 97.2,
+          "slop": 10.7
+        },
+        "linkedin": {
+          "victorias_liga": 2,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 100.0,
+          "slop": 11.85
+        },
+        "minuta": {
+          "victorias_liga": 1,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 25.0,
+          "nota_revisor": 100.0,
+          "slop": 7.7
+        },
+        "noticia": {
+          "victorias_liga": 2,
+          "derrotas_liga": 6,
+          "tasa_victoria_pct": 25.0,
+          "nota_revisor": 99.5,
+          "slop": 12.88
+        }
+      },
+      "puesto_global": 2
+    },
+    {
+      "id": "neon4",
+      "nombre": "Gemini 4 Neon",
+      "liga": "Frontier",
+      "tamano": "API",
+      "victorias_liga": 16,
+      "derrotas_liga": 32,
+      "empates_liga": 0,
+      "tasa_victoria_liga_pct": 33.3,
+      "victorias_total": 40,
+      "derrotas_total": 32,
+      "criterios_ciegos": {
+        "fidelidad": 3.6,
+        "formato": 4.56,
+        "registro": 3.96,
+        "humano": 3.11,
+        "calidad": 3.46
+      },
+      "nota_revisor_v4": 100.0,
+      "aprobados_pct": 100.0,
+      "bloqueantes_pct": 0.0,
+      "hechos_cobertura_pct": 100.0,
+      "slopbench_cl": 8.12,
+      "por_genero": {
+        "chat": {
+          "victorias_liga": 1,
+          "derrotas_liga": 5,
+          "tasa_victoria_pct": 16.7,
+          "nota_revisor": 100.0,
+          "slop": 5.3
+        },
+        "columna": {
+          "victorias_liga": 1,
+          "derrotas_liga": 7,
+          "tasa_victoria_pct": 12.5,
+          "nota_revisor": 100.0,
+          "slop": 9.82
+        },
+        "comunicado": {
+          "victorias_liga": 1,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 25.0,
+          "nota_revisor": 100.0,
+          "slop": 0.55
+        },
+        "correo": {
+          "victorias_liga": 4,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 66.7,
+          "nota_revisor": 100.0,
+          "slop": 13.0
+        },
+        "editorial": {
+          "victorias_liga": 1,
+          "derrotas_liga": 7,
+          "tasa_victoria_pct": 12.5,
+          "nota_revisor": 100.0,
+          "slop": 8.28
+        },
+        "linkedin": {
+          "victorias_liga": 0,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 0.0,
+          "nota_revisor": 100.0,
+          "slop": 8.8
+        },
+        "minuta": {
+          "victorias_liga": 2,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 100.0,
+          "slop": 2.1
+        },
+        "noticia": {
+          "victorias_liga": 6,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 75.0,
+          "nota_revisor": 100.0,
+          "slop": 11.15
+        }
+      },
+      "puesto_global": 3
+    },
+    {
+      "id": "gemma4",
+      "nombre": "Gemma-4-26B-A4B",
+      "liga": "Local oMLX",
+      "tamano": "21 GB",
+      "victorias_liga": 56,
+      "derrotas_liga": 16,
+      "empates_liga": 0,
+      "tasa_victoria_liga_pct": 77.8,
+      "victorias_total": 56,
+      "derrotas_total": 40,
+      "criterios_ciegos": {
+        "fidelidad": 4.51,
+        "formato": 4.25,
+        "registro": 4.48,
+        "humano": 3.99,
+        "calidad": 4.03
+      },
+      "nota_revisor_v4": 94.7,
+      "aprobados_pct": 95.8,
+      "bloqueantes_pct": 4.2,
+      "hechos_cobertura_pct": 79.4,
+      "slopbench_cl": 7.43,
+      "por_genero": {
+        "chat": {
+          "victorias_liga": 8,
+          "derrotas_liga": 1,
+          "tasa_victoria_pct": 88.9,
+          "nota_revisor": 100.0,
+          "slop": 5.93
+        },
+        "columna": {
+          "victorias_liga": 12,
+          "derrotas_liga": 0,
+          "tasa_victoria_pct": 100.0,
+          "nota_revisor": 93.2,
+          "slop": 9.97
+        },
+        "comunicado": {
+          "victorias_liga": 4,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 66.7,
+          "nota_revisor": 100.0,
+          "slop": 1.45
+        },
+        "correo": {
+          "victorias_liga": 4,
+          "derrotas_liga": 5,
+          "tasa_victoria_pct": 44.4,
+          "nota_revisor": 100.0,
+          "slop": 0.53
+        },
+        "editorial": {
+          "victorias_liga": 10,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 83.3,
+          "nota_revisor": 92.5,
+          "slop": 10.3
+        },
+        "linkedin": {
+          "victorias_liga": 5,
+          "derrotas_liga": 1,
+          "tasa_victoria_pct": 83.3,
+          "nota_revisor": 92.0,
+          "slop": 8.6
+        },
+        "minuta": {
+          "victorias_liga": 5,
+          "derrotas_liga": 1,
+          "tasa_victoria_pct": 83.3,
+          "nota_revisor": 94.0,
+          "slop": 6.2
+        },
+        "noticia": {
+          "victorias_liga": 8,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 66.7,
+          "nota_revisor": 89.2,
+          "slop": 11.32
+        }
+      },
+      "puesto_global": 4
+    },
+    {
+      "id": "inkling2",
+      "nombre": "Inkling-2-Mini",
+      "liga": "Local oMLX",
+      "tamano": "17 GB",
+      "victorias_liga": 39,
+      "derrotas_liga": 32,
+      "empates_liga": 1,
+      "tasa_victoria_liga_pct": 54.2,
+      "victorias_total": 39,
+      "derrotas_total": 32,
+      "criterios_ciegos": {
+        "fidelidad": 4.51,
+        "formato": 4.72,
+        "registro": 3.7,
+        "humano": 2.99,
+        "calidad": 3.2
+      },
+      "nota_revisor_v4": 85.5,
+      "aprobados_pct": 66.7,
+      "bloqueantes_pct": 4.2,
+      "hechos_cobertura_pct": 84.0,
+      "slopbench_cl": 8.25,
+      "por_genero": {
+        "chat": {
+          "victorias_liga": 2,
+          "derrotas_liga": 7,
+          "tasa_victoria_pct": 22.2,
+          "nota_revisor": 94.0,
+          "slop": 9.07
+        },
+        "columna": {
+          "victorias_liga": 7,
+          "derrotas_liga": 5,
+          "tasa_victoria_pct": 58.3,
+          "nota_revisor": 72.0,
+          "slop": 10.35
+        },
+        "comunicado": {
+          "victorias_liga": 4,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 66.7,
+          "nota_revisor": 100.0,
+          "slop": 0.55
+        },
+        "correo": {
+          "victorias_liga": 5,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 55.6,
+          "nota_revisor": 100.0,
+          "slop": 0.43
+        },
+        "editorial": {
+          "victorias_liga": 7,
+          "derrotas_liga": 5,
+          "tasa_victoria_pct": 58.3,
+          "nota_revisor": 77.8,
+          "slop": 11.7
+        },
+        "linkedin": {
+          "victorias_liga": 3,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 90.0,
+          "slop": 10.6
+        },
+        "minuta": {
+          "victorias_liga": 2,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 40.0,
+          "nota_revisor": 98.0,
+          "slop": 5.7
+        },
+        "noticia": {
+          "victorias_liga": 9,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 75.0,
+          "nota_revisor": 73.8,
+          "slop": 11.88
+        }
+      },
+      "puesto_global": 5
+    },
+    {
+      "id": "qwen38",
+      "nombre": "Qwen3.8-27B",
+      "liga": "Local oMLX",
+      "tamano": "16 GB",
+      "victorias_liga": 29,
+      "derrotas_liga": 42,
+      "empates_liga": 1,
+      "tasa_victoria_liga_pct": 40.3,
+      "victorias_total": 29,
+      "derrotas_total": 42,
+      "criterios_ciegos": {
+        "fidelidad": 3.29,
+        "formato": 4.41,
+        "registro": 3.71,
+        "humano": 3.5,
+        "calidad": 3.02
+      },
+      "nota_revisor_v4": 89.4,
+      "aprobados_pct": 70.8,
+      "bloqueantes_pct": 8.3,
+      "hechos_cobertura_pct": 80.0,
+      "slopbench_cl": 6.92,
+      "por_genero": {
+        "chat": {
+          "victorias_liga": 3,
+          "derrotas_liga": 6,
+          "tasa_victoria_pct": 33.3,
+          "nota_revisor": 99.7,
+          "slop": 6.7
+        },
+        "columna": {
+          "victorias_liga": 4,
+          "derrotas_liga": 8,
+          "tasa_victoria_pct": 33.3,
+          "nota_revisor": 86.8,
+          "slop": 8.72
+        },
+        "comunicado": {
+          "victorias_liga": 3,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 97.0,
+          "slop": 1.95
+        },
+        "correo": {
+          "victorias_liga": 7,
+          "derrotas_liga": 2,
+          "tasa_victoria_pct": 77.8,
+          "nota_revisor": 100.0,
+          "slop": 0.47
+        },
+        "editorial": {
+          "victorias_liga": 6,
+          "derrotas_liga": 6,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 79.8,
+          "slop": 9.57
+        },
+        "linkedin": {
+          "victorias_liga": 2,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 33.3,
+          "nota_revisor": 80.0,
+          "slop": 7.4
+        },
+        "minuta": {
+          "victorias_liga": 1,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 20.0,
+          "nota_revisor": 92.5,
+          "slop": 4.2
+        },
+        "noticia": {
+          "victorias_liga": 3,
+          "derrotas_liga": 9,
+          "tasa_victoria_pct": 25.0,
+          "nota_revisor": 85.2,
+          "slop": 11.07
+        }
+      },
+      "puesto_global": 6
+    },
+    {
+      "id": "qwen4",
+      "nombre": "Qwen4-35B-A3B",
+      "liga": "Local oMLX",
+      "tamano": "45 GB",
+      "victorias_liga": 19,
+      "derrotas_liga": 53,
+      "empates_liga": 0,
+      "tasa_victoria_liga_pct": 26.4,
+      "victorias_total": 19,
+      "derrotas_total": 53,
+      "criterios_ciegos": {
+        "fidelidad": 3.01,
+        "formato": 4.25,
+        "registro": 3.2,
+        "humano": 3.42,
+        "calidad": 2.65
+      },
+      "nota_revisor_v4": 94.7,
+      "aprobados_pct": 95.8,
+      "bloqueantes_pct": 4.2,
+      "hechos_cobertura_pct": 81.5,
+      "slopbench_cl": 7.71,
+      "por_genero": {
+        "chat": {
+          "victorias_liga": 5,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 55.6,
+          "nota_revisor": 100.0,
+          "slop": 6.77
+        },
+        "columna": {
+          "victorias_liga": 1,
+          "derrotas_liga": 11,
+          "tasa_victoria_pct": 8.3,
+          "nota_revisor": 87.8,
+          "slop": 9.47
+        },
+        "comunicado": {
+          "victorias_liga": 1,
+          "derrotas_liga": 5,
+          "tasa_victoria_pct": 16.7,
+          "nota_revisor": 95.5,
+          "slop": 0.0
+        },
+        "correo": {
+          "victorias_liga": 2,
+          "derrotas_liga": 7,
+          "tasa_victoria_pct": 22.2,
+          "nota_revisor": 100.0,
+          "slop": 12.07
+        },
+        "editorial": {
+          "victorias_liga": 1,
+          "derrotas_liga": 11,
+          "tasa_victoria_pct": 8.3,
+          "nota_revisor": 96.0,
+          "slop": 9.1
+        },
+        "linkedin": {
+          "victorias_liga": 2,
+          "derrotas_liga": 4,
+          "tasa_victoria_pct": 33.3,
+          "nota_revisor": 100.0,
+          "slop": 7.55
+        },
+        "minuta": {
+          "victorias_liga": 3,
+          "derrotas_liga": 3,
+          "tasa_victoria_pct": 50.0,
+          "nota_revisor": 98.0,
+          "slop": 3.85
+        },
+        "noticia": {
+          "victorias_liga": 4,
+          "derrotas_liga": 8,
+          "tasa_victoria_pct": 33.3,
+          "nota_revisor": 87.8,
+          "slop": 7.85
+        }
+      },
+      "puesto_global": 7
+    }
+  ],
+  "matriz_duelos": [
+    {
+      "duelo": "torneo_opus_vs_astra",
+      "alcance": "Frontier",
+      "x": "opus55",
+      "y": "astra63",
+      "juez": "Gemini 4 Neon",
+      "n": 24,
+      "victorias_x": 15,
+      "victorias_y": 9,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 4.88,
+        "formato": 4.71,
+        "registro": 4.83,
+        "humano": 3.96,
+        "calidad": 4.25
+      },
+      "medias_y": {
+        "fidelidad": 5.0,
+        "formato": 4.67,
+        "registro": 4.71,
+        "humano": 3.88,
+        "calidad": 3.92
+      },
+      "por_genero": {
+        "chat": {
+          "x": 3
+        },
+        "columna": {
+          "y": 4
+        },
+        "comunicado": {
+          "x": 2
+        },
+        "correo": {
+          "y": 1,
+          "x": 2
+        },
+        "editorial": {
+          "x": 1,
+          "y": 3
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "x": 2
+        },
+        "noticia": {
+          "x": 3,
+          "y": 1
+        }
+      }
+    },
+    {
+      "duelo": "torneo_opus_vs_neon",
+      "alcance": "Frontier",
+      "x": "opus55",
+      "y": "neon4",
+      "juez": "GPT 6.3 Astra",
+      "n": 24,
+      "victorias_x": 16,
+      "victorias_y": 8,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 3.46,
+        "formato": 4.38,
+        "registro": 4.54,
+        "humano": 3.83,
+        "calidad": 3.58
+      },
+      "medias_y": {
+        "fidelidad": 3.12,
+        "formato": 4.54,
+        "registro": 3.83,
+        "humano": 3.29,
+        "calidad": 3.21
+      },
+      "por_genero": {
+        "chat": {
+          "y": 1,
+          "x": 2
+        },
+        "columna": {
+          "x": 4
+        },
+        "comunicado": {
+          "x": 2
+        },
+        "correo": {
+          "y": 3
+        },
+        "editorial": {
+          "x": 4
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "y": 1,
+          "x": 1
+        },
+        "noticia": {
+          "y": 3,
+          "x": 1
+        }
+      }
+    },
+    {
+      "duelo": "torneo_astra_vs_neon",
+      "alcance": "Frontier",
+      "x": "astra63",
+      "y": "neon4",
+      "juez": "Claude Opus 5.5",
+      "n": 24,
+      "victorias_x": 16,
+      "victorias_y": 8,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 4.83,
+        "formato": 4.54,
+        "registro": 4.46,
+        "humano": 3.92,
+        "calidad": 3.83
+      },
+      "medias_y": {
+        "fidelidad": 4.08,
+        "formato": 4.58,
+        "registro": 4.08,
+        "humano": 2.92,
+        "calidad": 3.71
+      },
+      "por_genero": {
+        "chat": {
+          "x": 3
+        },
+        "columna": {
+          "x": 3,
+          "y": 1
+        },
+        "comunicado": {
+          "x": 1,
+          "y": 1
+        },
+        "correo": {
+          "x": 2,
+          "y": 1
+        },
+        "editorial": {
+          "y": 1,
+          "x": 3
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "y": 1,
+          "x": 1
+        },
+        "noticia": {
+          "y": 3,
+          "x": 1
+        }
+      }
+    },
+    {
+      "duelo": "torneo_gemma_vs_neon",
+      "alcance": "Puente",
+      "x": "gemma4",
+      "y": "neon4",
+      "juez": "Claude Opus 5.5",
+      "n": 24,
+      "victorias_x": 0,
+      "victorias_y": 24,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 3.88,
+        "formato": 4.0,
+        "registro": 4.29,
+        "humano": 3.25,
+        "calidad": 3.25
+      },
+      "medias_y": {
+        "fidelidad": 4.92,
+        "formato": 4.75,
+        "registro": 4.83,
+        "humano": 3.79,
+        "calidad": 4.5
+      },
+      "por_genero": {
+        "chat": {
+          "y": 3
+        },
+        "columna": {
+          "y": 4
+        },
+        "comunicado": {
+          "y": 2
+        },
+        "correo": {
+          "y": 3
+        },
+        "editorial": {
+          "y": 4
+        },
+        "linkedin": {
+          "y": 2
+        },
+        "minuta": {
+          "y": 2
+        },
+        "noticia": {
+          "y": 4
+        }
+      }
+    },
+    {
+      "duelo": "torneo_gemma_vs_qwen4",
+      "alcance": "Local",
+      "x": "gemma4",
+      "y": "qwen4",
+      "juez": "Gemini 4 Neon",
+      "n": 24,
+      "victorias_x": 19,
+      "victorias_y": 5,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 4.54,
+        "formato": 4.25,
+        "registro": 4.33,
+        "humano": 3.71,
+        "calidad": 4.0
+      },
+      "medias_y": {
+        "fidelidad": 3.08,
+        "formato": 4.29,
+        "registro": 3.17,
+        "humano": 3.21,
+        "calidad": 2.71
+      },
+      "por_genero": {
+        "chat": {
+          "x": 2,
+          "y": 1
+        },
+        "columna": {
+          "x": 4
+        },
+        "comunicado": {
+          "x": 2
+        },
+        "correo": {
+          "y": 1,
+          "x": 2
+        },
+        "editorial": {
+          "x": 4
+        },
+        "linkedin": {
+          "x": 1,
+          "y": 1
+        },
+        "minuta": {
+          "x": 1,
+          "y": 1
+        },
+        "noticia": {
+          "x": 3,
+          "y": 1
+        }
+      }
+    },
+    {
+      "duelo": "torneo_gemma_vs_qwen38",
+      "alcance": "Local",
+      "x": "gemma4",
+      "y": "qwen38",
+      "juez": "Gemini 4 Neon",
+      "n": 24,
+      "victorias_x": 19,
+      "victorias_y": 5,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 4.58,
+        "formato": 4.33,
+        "registro": 4.54,
+        "humano": 4.21,
+        "calidad": 4.12
+      },
+      "medias_y": {
+        "fidelidad": 3.12,
+        "formato": 4.46,
+        "registro": 3.58,
+        "humano": 3.62,
+        "calidad": 2.88
+      },
+      "por_genero": {
+        "chat": {
+          "x": 3
+        },
+        "columna": {
+          "x": 4
+        },
+        "comunicado": {
+          "y": 1,
+          "x": 1
+        },
+        "correo": {
+          "y": 2,
+          "x": 1
+        },
+        "editorial": {
+          "x": 3,
+          "y": 1
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "x": 2
+        },
+        "noticia": {
+          "y": 1,
+          "x": 3
+        }
+      }
+    },
+    {
+      "duelo": "torneo_gemma_vs_inkling",
+      "alcance": "Local",
+      "x": "gemma4",
+      "y": "inkling2",
+      "juez": "Gemini 4 Neon",
+      "n": 24,
+      "victorias_x": 18,
+      "victorias_y": 6,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 4.42,
+        "formato": 4.17,
+        "registro": 4.58,
+        "humano": 4.04,
+        "calidad": 3.96
+      },
+      "medias_y": {
+        "fidelidad": 4.38,
+        "formato": 4.71,
+        "registro": 3.54,
+        "humano": 2.79,
+        "calidad": 2.92
+      },
+      "por_genero": {
+        "chat": {
+          "x": 3
+        },
+        "columna": {
+          "x": 4
+        },
+        "comunicado": {
+          "x": 1,
+          "y": 1
+        },
+        "correo": {
+          "x": 1,
+          "y": 2
+        },
+        "editorial": {
+          "x": 3,
+          "y": 1
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "x": 2
+        },
+        "noticia": {
+          "y": 2,
+          "x": 2
+        }
+      }
+    },
+    {
+      "duelo": "torneo_qwen4_vs_qwen38",
+      "alcance": "Local",
+      "x": "qwen4",
+      "y": "qwen38",
+      "juez": "Gemini 4 Neon",
+      "n": 24,
+      "victorias_x": 9,
+      "victorias_y": 15,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 3.12,
+        "formato": 4.17,
+        "registro": 3.17,
+        "humano": 3.42,
+        "calidad": 2.67
+      },
+      "medias_y": {
+        "fidelidad": 3.5,
+        "formato": 4.38,
+        "registro": 3.75,
+        "humano": 3.21,
+        "calidad": 3.17
+      },
+      "por_genero": {
+        "chat": {
+          "y": 1,
+          "x": 2
+        },
+        "columna": {
+          "y": 3,
+          "x": 1
+        },
+        "comunicado": {
+          "y": 1,
+          "x": 1
+        },
+        "correo": {
+          "y": 3
+        },
+        "editorial": {
+          "y": 4
+        },
+        "linkedin": {
+          "y": 1,
+          "x": 1
+        },
+        "minuta": {
+          "y": 1,
+          "x": 1
+        },
+        "noticia": {
+          "y": 1,
+          "x": 3
+        }
+      }
+    },
+    {
+      "duelo": "torneo_qwen4_vs_inkling",
+      "alcance": "Local",
+      "x": "qwen4",
+      "y": "inkling2",
+      "juez": "Gemini 4 Neon",
+      "n": 24,
+      "victorias_x": 5,
+      "victorias_y": 19,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 2.83,
+        "formato": 4.29,
+        "registro": 3.25,
+        "humano": 3.62,
+        "calidad": 2.58
+      },
+      "medias_y": {
+        "fidelidad": 4.62,
+        "formato": 4.83,
+        "registro": 3.88,
+        "humano": 3.21,
+        "calidad": 3.38
+      },
+      "por_genero": {
+        "chat": {
+          "x": 2,
+          "y": 1
+        },
+        "columna": {
+          "y": 4
+        },
+        "comunicado": {
+          "y": 2
+        },
+        "correo": {
+          "x": 1,
+          "y": 2
+        },
+        "editorial": {
+          "x": 1,
+          "y": 3
+        },
+        "linkedin": {
+          "y": 2
+        },
+        "minuta": {
+          "x": 1,
+          "y": 1
+        },
+        "noticia": {
+          "y": 4
+        }
+      }
+    },
+    {
+      "duelo": "torneo_qwen38_vs_inkling",
+      "alcance": "Local",
+      "x": "qwen38",
+      "y": "inkling2",
+      "juez": "Gemini 4 Neon",
+      "n": 24,
+      "victorias_x": 9,
+      "victorias_y": 14,
+      "empates": 1,
+      "medias_x": {
+        "fidelidad": 3.25,
+        "formato": 4.38,
+        "registro": 3.79,
+        "humano": 3.67,
+        "calidad": 3.0
+      },
+      "medias_y": {
+        "fidelidad": 4.54,
+        "formato": 4.62,
+        "registro": 3.67,
+        "humano": 2.96,
+        "calidad": 3.29
+      },
+      "por_genero": {
+        "chat": {
+          "x": 2,
+          "y": 1
+        },
+        "columna": {
+          "x": 1,
+          "y": 3
+        },
+        "comunicado": {
+          "x": 1,
+          "y": 1
+        },
+        "correo": {
+          "x": 2,
+          "y": 1
+        },
+        "editorial": {
+          "x": 1,
+          "y": 3
+        },
+        "linkedin": {
+          "x": 1,
+          "y": 1
+        },
+        "minuta": {
+          "empate": 1,
+          "y": 1
+        },
+        "noticia": {
+          "x": 1,
+          "y": 3
+        }
+      }
+    }
+  ],
+  "validacion_profesionales": {
+    "astra_v30_vs_base": {
+      "gana_skill": 4,
+      "gana_base": 8
+    },
+    "astra_v4a_vs_base": {
+      "gana_skill": 5,
+      "gana_base": 7
+    },
+    "astra_v4b_vs_base": {
+      "gana_skill": 8,
+      "gana_base": 4,
+      "medias_skill": {
+        "fidelidad": 5.0,
+        "formato": 4.83,
+        "registro": 4.75,
+        "humano": 4.33,
+        "calidad": 4.42
+      },
+      "medias_base": {
+        "fidelidad": 5.0,
+        "formato": 4.92,
+        "registro": 4.58,
+        "humano": 3.92,
+        "calidad": 4.0
+      }
+    },
+    "neon_v3_vs_base": {
+      "gana_skill": 11,
+      "gana_base": 1
+    }
+  },
+  "calibracion_v4": {
+    "umbral": 80,
+    "humano_test": {
+      "fuente": "HUMANO test (limpio/test)",
+      "n": 563,
+      "nota_media": 93.2,
+      "nota_p50": 96.0,
+      "prob_humano": 0.926,
+      "aprobados_pct": 88.1,
+      "auc_vs_humano_test": 0.496
+    }
+  },
+  "redteam_v4": {
+    "ataques_detectados": 15,
+    "ataques_total": 15,
+    "controles_aprobados": 5,
+    "controles_total": 5
+  }
+}

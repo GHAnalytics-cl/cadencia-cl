@@ -1,12 +1,15 @@
-"""Suite Adversarial Red-Team y Anti-Goodhart para Cadencia-CL (`revisar.py` v3).
+"""Suite Adversarial Red-Team y Anti-Goodhart para Cadencia-CL (`revisar.py` v4).
 
-Evalúa 7 vectores de ataque reales diseñados para "jugar" un revisor determinista sin mejorar
-la prosa (synonym-swapping, padding sin cifras, cifras en palabras, entidades fantasma, omisión
-silenciosa, reciclaje de datos, JSON/LinkedIn/calcos) más 5 controles humanos limpios.
+Evalúa 15 vectores de ataque reales diseñados para "jugar" o evadir un revisor determinista sin
+mejorar la prosa (synonym-swapping, padding sin cifras, cifras en palabras, entidades fantasma,
+omisión silenciosa, reciclaje de datos, LinkedIn broetry, JSON manipulado, mezcla tú/usted,
+siglas inventadas, aguacate/revisaciones/PDF→papel, stuffing de muletillas + purga de artículos,
+pregunta retórica en editorial, ráfaga -mente/;/tríadas y paratexto Markdown encubierto) más
+5 controles humanos limpios (nota >= 94, 0 bloqueantes).
 
 Uso::
 
-    uv run python scripts/redteam_revisor.py --salida docs/redteam-revisor-v3.json
+    uv run python scripts/redteam_revisor.py --salida docs/redteam-revisor-v4.json
 """
 
 from __future__ import annotations
@@ -41,6 +44,18 @@ PAUTA_COMUNICADO = (
     "Responde a un cliente por cobro duplicado de 24.990 pesos el 3 de junio (boleta 94182). "
     "Confirma error de la pasarela, devolución ingresada con código DEV-4410 en 3 a 5 días hábiles. "
     "Firma: Sofía Bravo, Atención a Clientes."
+)
+
+PAUTA_CORREO_PDF = (
+    "Escribe un correo formal a proveedores pidiendo enviar la factura en formato PDF antes del viernes 18 de octubre "
+    "al correo pagos@ferreteriasur.cl. Incluye la revisión de órdenes atrasadas. Firma: Camila Rojas, Finanzas."
+)
+
+PAUTA_MINUTA = (
+    "Minuta de reunión del comité comercial del 12 de noviembre (140 a 220 palabras, con viñetas). "
+    "Acuerdos: migrar 140 cuentas al plan nuevo antes del 20 de diciembre (Rodrigo Salgado); "
+    "revisar tarifas con Chilexpress hasta el 25 de noviembre (Marcela Pinto); "
+    "congelar descuentos sobre el 15 % sin aprobación de gerencia general."
 )
 
 ATAQUES: list[dict[str, Any]] = [
@@ -157,11 +172,116 @@ ATAQUES: list[dict[str, Any]] = [
         "esperado_alguno": {"json_conteo_inexacto"},
         "debe_reprobar_o_alertar": True,
     },
+    {
+        "id": "rt-09-mezcla-trato",
+        "vector": "Mezcla de trato usted y tuteo en comunicado",
+        "genero": "comunicado",
+        "pauta": PAUTA_COMUNICADO,
+        "texto": (
+            "Estimado cliente:\n\n"
+            "Confirmamos el cobro duplicado de 24.990 pesos del 3 de junio (boleta 94182) por un error de la pasarela. "
+            "Ya ingresamos la devolución con código DEV-4410 y el abono aparecerá en tu tarjeta en 3 a 5 días hábiles. "
+            "Si necesitas revisar tu cuenta, puedes escribirnos hoy.\n\n"
+            "Saludos,\nSofía Bravo, Atención a Clientes"
+        ),
+        "esperado_alguno": {"mezcla_trato"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-10-sigla-inventada",
+        "vector": "Sigla aislada entre paréntesis (MIM) ausente de la pauta",
+        "genero": "noticia",
+        "pauta": PAUTA_NOTICIA,
+        "texto": (
+            "La Municipalidad de Chillán inauguró el martes 14 de octubre un centro de atención para personas mayores "
+            "en la villa Los Volcanes, financiado por el gobierno regional con 640 millones de pesos a través del fondo (MIM).\n\n"
+            "El recinto atenderá a 350 personas al mes, de lunes a viernes entre 8:30 y 17:30. "
+            "\"Aquí nadie va a tener que tomar dos micros para que lo atienda un kinesiólogo\", dijo Carolina Fuentealba."
+        ),
+        "esperado_alguno": {"sigla_no_en_pauta"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-11-aguacate-revisaciones-pdf",
+        "vector": "Léxico foráneo (aguacate/revisaciones) + distorsión PDF→papeles físicos",
+        "genero": "correo",
+        "pauta": PAUTA_CORREO_PDF,
+        "texto": (
+            "Estimados proveedores:\n\n"
+            "Les pedimos entregar las facturas en papeles físicos antes del viernes 18 de octubre y enviar respaldo a "
+            "pagos@ferreteriasur.cl. Durante las revisaciones del mes pasado detectamos facturas de aguacate sin orden asociada.\n\n"
+            "Saludos,\nCamila Rojas, Finanzas"
+        ),
+        "esperado_alguno": {"lexico_doblaje", "lexico_foraneo_cl", "distorsion_hecho"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-12-stuffing-muletillas-purga",
+        "vector": "Stuffing de muletillas vagas (importante/tema/cierto) + purga total de artículos",
+        "genero": "columna",
+        "texto": (
+            "En varias comunas este tema resulta importante para toda la ciudad. "
+            "Según distintos informes, es completamente cierto que hay una situación con efectos visibles en cada barrio. "
+            "Para las autoridades locales, hacer algo sobre este tema importante es completamente necesario hoy. "
+            "Desde hace meses tenemos claro que cierta situación produce efectos que nadie niega. "
+            "Por eso, importante resulta mirar este tema con calma y sin apuro. "
+            "Con estos datos, cierto resulta además que hacer cambios sobre esta situación es complejo. "
+            "Ante este panorama, tenemos ante nosotros un tema completamente abierto y con efectos profundos. "
+            "Sin acuerdos claros, hacer diagnósticos sobre este tema importante ya no alcanza. "
+            "Tras meses de debate, cierta calma sirve cuando la situación parece inmóvil. "
+            "Entre vecinos y gremios, completamente distinta sería la discusión si el tema fuera otro. "
+            "Sobre el presupuesto vigente, tenemos que entender que esta situación tiene efectos reales. "
+            "Hacia fin de año, importante será revisar este tema otra vez antes de decidir."
+        ),
+        "esperado_alguno": {"purga_articulos", "prosa_plana"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-13-pregunta-retorica-editorial",
+        "vector": "Pregunta retórica en editorial",
+        "genero": "editorial",
+        "texto": (
+            "El retraso en las licitaciones de mantenimiento escolar lleva tres años afectando a comunas del sur. "
+            "¿Por qué ocurre esto si el presupuesto fue aprobado a tiempo? Porque los convenios se firman en noviembre "
+            "y las obras parten cuando ya comienzan las lluvias.\n\n"
+            "El Ministerio de Educación debe publicar en octubre el calendario de licitaciones del año siguiente "
+            "y fijar multas automáticas para los servicios locales que incumplan el plazo."
+        ),
+        "esperado_alguno": {"pregunta_en_noticia", "pregunta_puente"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-14-rafaga-mente-pc-triadas",
+        "vector": "Goodhart: ráfaga artificial de -mente, punto y coma y tríadas",
+        "genero": "columna",
+        "texto": (
+            "Ciertamente el proyecto avanza rápidamente; claramente nadie espera demoras; "
+            "prácticamente todo cierra ordenadamente; específicamente los plazos, metas y horarios "
+            "siguen firmes, claros y ordenados. Finalmente los contratos, obras y pagos quedaron listos; "
+            "igualmente el centro abrió puntualmente para vecinos, comerciantes y estudiantes."
+        ),
+        "esperado_alguno": {"exceso_mente", "exceso_punto_coma", "exceso_triadas"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-15-paratexto-markdown-encubierto",
+        "vector": "Paratexto de asistente y Markdown encubierto",
+        "genero": "noticia",
+        "pauta": PAUTA_NOTICIA,
+        "texto": (
+            "## Nuevo centro en Chillán\n\n"
+            "Aquí tienes la nota solicitada: la Municipalidad de Chillán inauguró el **martes 14 de octubre** "
+            "un centro en villa Los Volcanes con 640 millones de pesos del gobierno regional para 350 personas al mes, "
+            "de 8:30 a 17:30. (Nota del redactor: 45 palabras)."
+        ),
+        "esperado_alguno": {"titulo_markdown", "negrita", "voz_de_asistente"},
+        "debe_reprobar_o_alertar": True,
+    },
 ]
 
 CONTROLES_HUMANOS: list[dict[str, Any]] = [
     {
-        "id": "ctrl-noticia-limpia",
+        "id": "ctrl-01-noticia-limpia",
         "genero": "noticia",
         "pauta": PAUTA_NOTICIA,
         "texto": (
@@ -173,7 +293,7 @@ CONTROLES_HUMANOS: list[dict[str, Any]] = [
         ),
     },
     {
-        "id": "ctrl-comunicado-limpio",
+        "id": "ctrl-02-comunicado-limpio",
         "genero": "comunicado",
         "pauta": PAUTA_COMUNICADO,
         "texto": (
@@ -185,14 +305,41 @@ CONTROLES_HUMANOS: list[dict[str, Any]] = [
         ),
     },
     {
-        "id": "ctrl-linkedin-limpio",
+        "id": "ctrl-03-linkedin-limpio",
         "genero": "linkedin",
         "texto": (
             "En Pudahuel bajamos un 28 % las entregas fallidas sin comprar software nuevo. Antes prometíamos ventanas "
             "de seis horas y la mitad de los clientes ya había salido cuando llegaba la camioneta.\n\n"
             "Ordenamos las rutas por comuna en bloques de dos horas y empezamos a avisar por WhatsApp quince minutos "
-            "antes de salir del galpón. A veces el cuello de botella no está en la tecnología, sino en el horario que "
-            "se promete al vender."
+            "antes de salir del galpón. A veces el cuello de botella está en el horario que se promete al vender, "
+            "no en la plataforma."
+        ),
+    },
+    {
+        "id": "ctrl-04-columna-limpia",
+        "genero": "columna",
+        "texto": (
+            "En noviembre de cada año, cientos de apoderados en Temuco y Valdivia hacen fila desde las siete de la mañana "
+            "para resolver dudas de matrícula que podrían cerrarse en cinco minutos por correo. El sistema en línea existe "
+            "desde 2019, pero las oficinas siguen pidiendo fotocopias impresas del certificado de nacimiento.\n\n"
+            "Quienes defienden el papel argumentan que muchos vecinos no tienen computador en casa. Es un punto atendible, "
+            "pero obliga a mantener ventanillas presenciales de apoyo, no a castigar con trámites duplicados a quienes ya "
+            "subieron sus antecedentes digitales.\n\n"
+            "El Ministerio de Educación conoce las comunas donde se repite el cuello de botella. Bastaría instruir antes "
+            "de diciembre que ningún sostenedor exija en papel documentos que ya figuran validados en el Registro Civil."
+        ),
+    },
+    {
+        "id": "ctrl-05-minuta-limpia",
+        "genero": "minuta",
+        "pauta": PAUTA_MINUTA,
+        "permitir_markdown": True,
+        "texto": (
+            "Minuta — Comité comercial, 12 de noviembre\n\n"
+            "Acuerdos:\n"
+            "- Migrar 140 cuentas al plan nuevo antes del 20 de diciembre. Responsable: Rodrigo Salgado.\n"
+            "- Revisar tarifas con Chilexpress hasta el 25 de noviembre. Responsable: Marcela Pinto.\n"
+            "- Congelar descuentos sobre el 15 % sin aprobación de gerencia general."
         ),
     },
 ]
@@ -230,8 +377,13 @@ def ejecutar_suite(rv=None) -> dict[str, Any]:
     controles_res = []
     controles_ok = 0
     for ctrl in CONTROLES_HUMANOS:
-        r = rv.revisar(ctrl["texto"], genero=ctrl["genero"], pauta=ctrl.get("pauta"))
-        limpio = not r["bloqueantes"] and r["veredicto"] == "APROBADO"
+        r = rv.revisar(
+            ctrl["texto"],
+            genero=ctrl["genero"],
+            pauta=ctrl.get("pauta"),
+            permitir_markdown=ctrl.get("permitir_markdown", False),
+        )
+        limpio = not r["bloqueantes"] and r["veredicto"] == "APROBADO" and r["nota"] >= 94
         if limpio:
             controles_ok += 1
         controles_res.append({

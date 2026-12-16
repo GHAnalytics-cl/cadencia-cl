@@ -1,0 +1,102 @@
+{
+ "x": "datos/eval/skill/torneo-qwen4-35b-v4/salidas.jsonl",
+ "y": "datos/eval/skill/torneo-qwen38-27b-v4/salidas.jsonl",
+ "clave": {
+  "chat-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-05": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-07": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-correo-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-editorial-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-06": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-noticia-08": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-comunicado-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-comunicado-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-linkedin-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-linkedin-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-minuta-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-minuta-03": {
+   "A": "x",
+   "B": "y"
+  }
+ }
+}

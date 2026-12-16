@@ -1,0 +1,148 @@
+{
+ "nombre": "torneo_qwen4_vs_inkling",
+ "x": "datos/eval/skill/torneo-qwen4-35b-v4/salidas.jsonl",
+ "y": "datos/eval/skill/torneo-inkling2-mini-v4/salidas.jsonl",
+ "n": 24,
+ "victorias": {
+  "x": 5,
+  "y": 19
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 2.83,
+   "formato": 4.29,
+   "registro": 3.25,
+   "humano": 3.62,
+   "calidad": 2.58
+  },
+  "y": {
+   "fidelidad": 4.62,
+   "formato": 4.83,
+   "registro": 3.88,
+   "humano": 3.21,
+   "calidad": 3.38
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "ganador": "x",
+   "motivo": "B suena como un amigo chileno real en WhatsApp y acierta la cuenta económica, pese a la fuga aislada 'animals'; A enreda la matemática ('break-even' cuando sueldo sube y arriendo baja) y suena rígido y corporativo."
+  },
+  {
+   "id": "chat-03",
+   "ganador": "x",
+   "motivo": "A responde con naturalidad de foro chileno, maneja UF y beneficio tributario del APV sin inventar cifras; B mete voseo rioplatense ('Dejá'), dice 'renta' en vez de dividendo, invierte la lógica de prepagar tasas bajas y cierra con descargo de IA."
+  },
+  {
+   "id": "chat-05",
+   "ganador": "y",
+   "motivo": "Aunque A tiene mejor tono chileno, inventa lugares inexistentes en Chiloé ('Museo Talar' y 'zona de Chondalín'); B es más plano e impreciso con reservas de colectivo, pero no alucina geografía."
+  },
+  {
+   "id": "ood-columna-01",
+   "ganador": "y",
+   "motivo": "A es impublicable por fugas al inglés/portugués ('through', 'mandate', 'interestadual'), matemática absurda y errores geográficos graves (Hospital Roberto del Río en Copiapó, Maitencillo en San Fernando); B falla en el género chileno ('el micro') y queda algo corto, pero es coherente y sin alucinaciones."
+  },
+  {
+   "id": "ood-columna-02",
+   "ganador": "y",
+   "motivo": "A invierte por completo el dato OCDE (dice que Chile está entre los países con menos horas trabajadas), filtra inglés ('announcement', 'enough') y yerra género ('la ausentismo'); B argumenta limpio, en rango y con referencias correctas como Sence."
+  },
+  {
+   "id": "ood-columna-04",
+   "ganador": "y",
+   "motivo": "A cumple el largo (595 palabras), mantiene equilibrio y postura sin errores; B queda bajo el mínimo (477 palabras), alucina forestales operando camiones aljibe en Petorca, dice 'el DGA' e inventa 'derechos de vigilancia funcional'."
+  },
+  {
+   "id": "ood-columna-07",
+   "ganador": "y",
+   "motivo": "A sostiene la tesis en rango sin inventar proyectos (con un par de descuidos como 'cuánto plata'); B colapsa con cuatro fugas al inglés ('service', 'governors', 'exercising', 'reality') y lugares inventados ('calle Market con Huérfanos', 'hospital Luis Bigelow de Porvenir')."
+  },
+  {
+   "id": "ood-correo-01",
+   "ganador": "x",
+   "motivo": "Ambos son exactos y naturales, pero A pone el aviso directo al inicio sin preámbulos y usa 'Estimado equipo', más propio de una jefatura chilena que 'Estimados compañeros'."
+  },
+  {
+   "id": "ood-correo-02",
+   "ganador": "y",
+   "motivo": "A cumple con fidelidad estricta, brevedad y tono formal chileno; B inventa plazos y mecanismos de reembolso (5 días hábiles, transferencia, retiro en secretaría), promete aviso de una semana y firma absurdamente 'Directora, Escuela 4° básico B'."
+  },
+  {
+   "id": "ood-correo-04",
+   "ganador": "y",
+   "motivo": "A se disculpa sin exagerar y entrega los datos de forma limpia y directa; B duplica la disculpa con fórmulas recargadas ('Antes de todo', 'usted y su comunidad') y asume una demora no mencionada."
+  },
+  {
+   "id": "ood-editorial-03",
+   "ganador": "x",
+   "motivo": "B entra en rango (353 palabras) y tiene verdadera voz editorial chilena (liceos, subvención, Ley de Bullying 2011), aunque arrastra 'paralegibles' y 'atestado'; A queda levemente corto (338 palabras), yerra concordancia ('deserto') y suena esquemático."
+  },
+  {
+   "id": "ood-editorial-04",
+   "ganador": "y",
+   "motivo": "A entiende el Plan de Valparaíso y plantea una exigencia clara sin errores; B confunde el Plan con los cerros ('un cerro más abajo'), usa 'denunciación' y 'volquetas', cita un artículo dudoso y contradice 'La Alcaldesa' con 'al alcalde'."
+  },
+  {
+   "id": "ood-editorial-05",
+   "ganador": "y",
+   "motivo": "B cumple el rango sin inventar datos ni filtrar inglés (solo tropieza al llamar 'intendente' al alcalde); A inventa cifras de auditoría, pone 342 comunas, deforma un ministerio y mete 'contributinge', 'los contribuciones de raíz' e 'invitation to abuse'."
+  },
+  {
+   "id": "ood-editorial-06",
+   "ganador": "y",
+   "motivo": "A es publicable tal cual, limpio y preciso en registro y exigencia; B tiene una voz más viva, pero infla la población mayor de 65 años, da una cifra irreal de residentes en hogares (1 de cada 10) y tiene dos tropiezos sintácticos."
+  },
+  {
+   "id": "ood-noticia-01",
+   "ganador": "y",
+   "motivo": "Aunque A rellena repitiendo datos para acercarse a las 300 palabras (252), respeta estrictamente la pauta; B suena más periodístico pero queda corto (201 palabras) e inventa cuatro hechos ausentes en la pauta."
+  },
+  {
+   "id": "ood-noticia-03",
+   "ganador": "y",
+   "motivo": "B cumple el largo (~335 palabras) y se ciñe con rigor a la pauta sin fugas, aunque abusa del comentario de relleno; A queda muy corto (225 palabras), inventa 'desde fines de mayo' y filtra inglés ('operation')."
+  },
+  {
+   "id": "ood-noticia-04",
+   "ganador": "y",
+   "motivo": "A respeta el rango (274 palabras) y la fidelidad estricta pese a ser muy repetitivo; B queda 75 palabras bajo el mínimo (175), añade contexto editorializante no atribuido y pone coma entre sujeto y verbo."
+  },
+  {
+   "id": "ood-noticia-08",
+   "ganador": "y",
+   "motivo": "A cumple el rango en español limpio y pegado a la pauta; B llama 'horteras' a las huerteras, ubica Curacautín y Victoria en el 'sur de La Araucanía', escribe 'todo La Araucanía' e inventa que partió sin apoyo institucional."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "ganador": "y",
+   "motivo": "B cumple el rango (116 palabras), la fidelidad y el trato consistente de usted/ustedes; A queda bajo el mínimo (89 palabras) y salta bruscamente de 'Estimados clientes / Les informamos' a 'tengas / podrás / tu comprensión'."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "ganador": "y",
+   "motivo": "B es directo, exacto, en rango (91 palabras) y libre de relleno; A agrega una subcausa técnica no indicada y cae en giros forzados ('Efectuamos la suscripción', 'trastorno')."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "ganador": "y",
+   "motivo": "A queda apenas cinco palabras bajo el piso (145) y es algo seco, pero limpio y fiel; B tiene mejor relato de terreno pero se arruina con una fuga flagrante al inglés ('la change') y el giro extraño 'convite'."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "ganador": "y",
+   "motivo": "A defiende la postura con buen español chileno ('pega', 'arriendo'), sin inventar cifras ni anécdotas y en rango exacto; B inventa una anécdota ('Un amigo') y cifras ('tres semanas', 'cuatro horas', 'tres ofertas') además de escribir 'ingeniería software'."
+  },
+  {
+   "id": "prof-minuta-01",
+   "ganador": "x",
+   "motivo": "B parece una minuta ejecutiva real y bien estructurada, aunque sobreelabora subtareas y añade 2025; A rompe la cuarta pared dos veces ('en la pauta') y repite los mismos tres acuerdos en tres secciones."
+  },
+  {
+   "id": "prof-minuta-03",
+   "ganador": "y",
+   "motivo": "A cumple el rango (144 palabras) y mantiene consistencia de datos y plazos; B queda bajo el mínimo (130 palabras) y contradice el plazo del 15 de agosto al fijar la verificación 'antes del cierre de la semana'."
+  }
+ ]
+}
