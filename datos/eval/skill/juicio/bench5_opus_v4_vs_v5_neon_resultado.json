@@ -1,0 +1,323 @@
+{
+ "nombre": "bench5_opus_v4_vs_v5_neon",
+ "x": "datos/eval/skill/bench5-opus55-v4/salidas.jsonl",
+ "y": "datos/eval/skill/bench5-opus55-v5/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "x": 10,
+  "y": 29,
+  "empate": 1
+ },
+ "estadistica": {
+  "decididos": 39,
+  "tasa_y_decididos_pct": 74.4,
+  "ic95_y_pct": [
+   58.9,
+   85.4
+  ],
+  "p_binomial_dos_colas": 0.0034,
+  "sesgo_posicion": {
+   "gana_A": 20,
+   "gana_B": 19
+  }
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 4.95,
+   "formato": 4.78,
+   "registro": 4.72,
+   "humano": 3.92,
+   "calidad": 4.0
+  },
+  "y": {
+   "fidelidad": 4.92,
+   "formato": 4.65,
+   "registro": 4.97,
+   "humano": 4.8,
+   "calidad": 4.65
+  }
+ },
+ "por_categoria": {
+  "chat": {
+   "x": 2,
+   "y": 1
+  },
+  "columna": {
+   "y": 6
+  },
+  "comunicado": {
+   "x": 2,
+   "y": 1
+  },
+  "correo": {
+   "x": 3
+  },
+  "editorial": {
+   "y": 4
+  },
+  "formato": {
+   "y": 1,
+   "empate": 1
+  },
+  "linkedin": {
+   "y": 2
+  },
+  "minuta": {
+   "x": 1,
+   "y": 2
+  },
+  "noticia": {
+   "y": 6
+  },
+  "reescritura": {
+   "x": 1,
+   "y": 3
+  },
+  "reportaje": {
+   "y": 3,
+   "x": 1
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "B suena más natural para WhatsApp ('450 lucas', tono cercano) y plantea un punto humano clave sobre el día a día de la pareja en una ciudad nueva. A da consejos laborales muy buenos (remoto real y mercado en Conce), pero el paréntesis recapitulando los arriendos y la enumeración 'Lo primero... Lo segundo...' se sienten algo más mecánicos."
+  },
+  {
+   "id": "chat-03",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "B aporta el dato decisivo para el contexto chileno que A omite: los hipotecarios están en UF, por lo que ese 4,1% es tasa real libre de riesgo, y menciona la eventual comisión de prepago, logrando una comparación más útil para un principiante. A distingue bien entre régimen A y B y advierte sobre ejecutivos bancarios, pero despacha el 4,1% simplemente como 'tasa baja' sin aclarar la UF."
+  },
+  {
+   "id": "chat-05",
+   "categoria": "chat",
+   "ganador": "y",
+   "motivo": "B cierra con un consejo práctico oro puro para viajar sin auto en marzo (revisar horarios de buses rurales en el terminal de Castro el día antes) y tiene una voz más suelta ('allá llueve cuando quiere', 'Ancud te queda de pasada'). A es claro y útil, pero su remate ('Mejor pocos lugares con calma que andar corriendo') resulta más genérico."
+  },
+  {
+   "id": "ood-columna-01",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "A respira ciudad real desde Talca (Alameda, camino a San Clemente, permisos de la DOM) y cierra asumiendo el costo real de rediseñar recorridos sin recurrir a plantillas. B tiene buenas ideas técnicas (pago por kilómetro, conurbación con Maule), pero encadena dos fórmulas prefabricadas seguidas ('La objeción más seria es...' y 'Alguien dirá que...') y un cierre en molde ('Mientras la firma... la trabajadora... va a seguir')."
+  },
+  {
+   "id": "ood-columna-02",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "A construye un argumento más aterrizado en la empresa chilena ('alarga la once', capataz de obra, trámites en el SII, Sence, Corfo y Sercotec) con prosa limpia y sin muletillas escolares. B desliza un error de concordancia ('todo un equipo sin que ninguna de ellas haya flojeado') y cae en la plantilla 'Hay una objeción seria a este diagnóstico'."
+  },
+  {
+   "id": "ood-columna-04",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "A logra un tono firme y matizado desde la escena doméstica en Cabildo hasta el vínculo entre transición agrícola (Indap/Corfo) y futuro de los temporeros, sin anunciar su postura. B destaca por el párrafo sobre dirigentes de APR, pero repite el molde de 'Aun así, tomo partido' (eco literal de la pauta), 'La objeción... es conocida' y un cierre 'Mientras eso no ocurra...' que además diluye su propia toma de posición."
+  },
+  {
+   "id": "ood-columna-07",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "A se siente escrito desde Punta Arenas con ejemplos concretos del costo magallánico (flete por barco o Argentina, viento que detiene faenas, pugna gobernador/delegado presidencial) y un remate seco y memorable sobre las tres horas de avión. B acierta en el mapa local (Porvenir, Puerto Natales, Puerto Williams), pero repite las plantillas 'La objeción más seria...' y 'Mientras eso no ocurra...'."
+  },
+  {
+   "id": "ood-correo-01",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "B entrega el correo listo para enviar con un asunto claro, mantiene 'calle Huérfanos 1160' y usa giros más pulidos ('de forma remota', 'háganlo a más tardar'). A es directo y natural ('Cualquier duda, me escriben'), pero omite el asunto y suena algo menos limpio en 'trabajaremos todos en forma remota'."
+  },
+  {
+   "id": "ood-correo-02",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "B ofrece un correo escolar más completo y tranquilizador para apoderados: incluye asunto, precisa que no trasladarán a los estudiantes en esas condiciones, adelanta que avisarán cómo y cuándo se devolverán los 4.500 pesos y deja canal de consultas. A cumple con sobriedad y concisión, pero omite el asunto y deja abierta la mecánica de la devolución."
+  },
+  {
+   "id": "ood-correo-04",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "B incluye asunto, pone el dato clave arriba tal como pide el encargo (fecha de reparación en la primera línea) y humaniza la disculpa sin exagerar ('tener el pasaje sin luz'). A también es claro y breve, pero carece de asunto y abre con la disculpa antes que con la solución."
+  },
+  {
+   "id": "ood-editorial-03",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "B tiene pulso de editorial real y detalles escolares vívidos (niños contando su historia otra vez cada marzo a un desconocido, encargado de convivencia resolviendo conflictos en los recreos), sin muletillas. A cumple bien y propone fiscalización semestral, pero recurre a los moldes 'Este diario cree que...' y 'Hay quienes sostienen que...'."
+  },
+  {
+   "id": "ood-editorial-04",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "B supera con holgura a A: distingue entre vendedores sin otro ingreso y redes organizadas, aterriza el plan en el entorno porteño (Pedro Montt, Plaza Victoria, Congreso, salidas del metro) y evita fórmulas escolares. A comete un error sintáctico notorio en el segundo párrafo ('venden porteños..., a migrantes recién llegados y a personas que perdieron su empleo') y usa el molde 'Este diario sostiene' / 'Se objeta a menudo'."
+  },
+  {
+   "id": "ood-editorial-05",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "A va directo al foco estructural chileno (corporaciones y fundaciones municipales, reforma de compras públicas de 2023 y publicación obligatoria en Mercado Público) con voz institucional sobria y sin plantillas. B aporta el buen punto sobre direcciones de control interno, pero vuelve a recurrir a 'Este diario sostiene' y al contraargumento prefabricado 'Se dirá que...'."
+  },
+  {
+   "id": "ood-editorial-06",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "A combina precisión y fuerza humana ('Hija y madre terminan cuidándose entre sí con dos pensiones bajas') sin apoyarse en fórmulas prefabricadas, manteniendo un encuadre nacional coherente. B propone una exigencia presupuestaria bien diseñada al Ministerio de Desarrollo Social, pero repite la estructura 'Este diario cree...' más 'Se dirá que...' y mete de golpe los ascensores de Valparaíso en un editorial general."
+  },
+  {
+   "id": "ood-noticia-01",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "Aunque A queda corto frente a las ~300 palabras (131) y explica de más qué es Ñuble para un diario regional, es una nota breve limpia y publicable. B, pese a quedarse también corto (227), rellena de forma impublicable repitiendo dos veces el monto, la capacidad, el horario y la cita de la alcaldesa, además de agregar sin pauta que atenderá 'al resto de Chillán'."
+  },
+  {
+   "id": "ood-noticia-03",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "A respeta la pauta sin caer en relleno circular y entrega una nota legible, aun cuando sus 129 palabras queden muy por debajo de las ~350 pedidas. B intenta estirar hasta 244 palabras mediante tautologías mecánicas ('las tres semanas de restricción significaron tres semanas sin salir a la mar') y repitiendo dos y tres veces los mismos hechos."
+  },
+  {
+   "id": "ood-noticia-04",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "A es conciso y publicable, aunque queda en la mitad del rango pedido (125 palabras) y agrega un breve cierre contextual sobre energía solar que no estaba en la pauta. B tampoco alcanza el mínimo (226 palabras) y resulta impublicable porque reescribe literalmente dos veces los mismos cuatro datos ('Ambos beneficios forman parte de la misma beca')."
+  },
+  {
+   "id": "ood-noticia-08",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "A arranca con pulso real de crónica de suplemento centrándose en Elba Huenchullán y aporta contexto preciso sobre la papa nativa sin inventar escenas ni repetirse, aunque queda corto en extensión (180 palabras). B parte como nota seca, tampoco llega a las 300 palabras (252) y estropea el cierre repitiendo tres párrafos con las mismas cifras."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "A es más nítido y profesional: confirma la hora exacta de retorno (05:00) y la operación normal fuera de la ventana, sin redundancias. B cubre bien todos los datos, pero introduce un rodeo innecesario en el primer párrafo ('no se podrán emitir... así que cualquier documento que necesiten emitir... tendrá que esperar')."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "A desactiva el reclamo de inmediato pidiendo disculpas en la primera frase, redacta el primer párrafo con más economía y cierra con tono humano ('lo revisamos de inmediato'). B es correcto y claro, pero relega la disculpa al último párrafo con un giro más corporativo ('Lamentamos la molestia') y repite 'cobraron/cobro duplicado' al inicio."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "B suena auténticamente a terreno en Pudahuel ('reja cerrada', 'gastar otra vez en bencina', 'molesto antes de abrir la caja', 'una lista de comunas y un celular') y tiene mejor ritmo de entrada y remate. A cumple bien todas las reglas, pero usa expresiones más planas o rígidas ('cerró el círculo', 'nos pidió tiempo de planificación y ninguna inversión')."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "A aterriza mejor el mercado tecnológico chileno real (competencia de empresas extranjeras por perfiles de backend/datos, cadena de entrevistas hasta el CTO, contraste con 'preguntas de pizarra') y concreta el pago por horas. B también es directo y natural ('buena pega'), aunque exagera un poco con 'varios fines de semana' y resulta algo menos específico."
+  },
+  {
+   "id": "prof-minuta-01",
+   "categoria": "minuta",
+   "ganador": "x",
+   "motivo": "A resulta más escaneable por sus viñetas con rótulo en negrita y agrega valor ejecutivo real en 'Pendiente de definir' al advertir sin inventar que el acuerdo de descuentos quedó sin responsable de seguimiento. B es correcto, pero repite tres veces el congelamiento de descuentos en secciones distintas ('Acuerdos', 'Calendario' y 'Efecto inmediato en ventas')."
+  },
+  {
+   "id": "prof-minuta-03",
+   "categoria": "minuta",
+   "ganador": "y",
+   "motivo": "A traduce bien el certificado TLS y el sentido de cada medida para gerencia no técnica, con viñetas sobrias y cero relleno. B cae en un calco grave del inglés ('ningún cliente fue cobrado dos veces') y suma una sección 'Estado' que repite fechas y responsable ya informados."
+  },
+  {
+   "id": "v5-columna-01",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "B sostiene de principio a fin una ironía seca brillante y muy santiaguina ('huincha', 'patio de luz', 'pieza de pensión', Villa Frei, Juan Antonio Ríos, 'Cama con Vista al Lavaplatos') sin caer en esquemas ni moralejas. A arranca con buenas puntadas ('pieza con lavaplatos'), pero en la segunda mitad vira a plantilla de columna de políticas públicas ('Quienes defienden el formato tienen un punto serio' y 'Ahí está la tarea para los municipios')."
+  },
+  {
+   "id": "v5-columna-02",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "B cumple mejor el mandato de evitar esquemas escolares, argumenta con anclaje chileno actual (la asimetría entre dos minutos de rechazo y meses de apelación, el caso de Contraloría de 2025, 'el mismo lado del mesón') y propone un mecanismo procesal muy sólido (peritaje o informe previo y pago provisorio). A defiende una buena propuesta, pero incurre en el interlocutor prefabricado 'Alguien dirá que...'."
+  },
+  {
+   "id": "v5-comunicado-crisis-01",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "B mantiene un trato impecable de ustedes de inicio a fin, tranquiliza de inmediato sobre la ausencia de cobros duplicados y aclara que el cliente no debe hacer ningún trámite. A presenta un desajuste de concordancia en el cierre ('su empresa no ha recibido... o si detecta..., pueden escribirnos') y repite ligeramente la explicación en los párrafos centrales."
+  },
+  {
+   "id": "v5-formato-01",
+   "categoria": "formato",
+   "ganador": "y",
+   "motivo": "Ambos entregan JSON válido y conteo exacto de palabras (63 y 64), con todos los datos correctos. A gana por redacción periodística más fluida y menos burocrática ('desde las 20:00 del viernes... permitirá reparar las veredas' frente a la fórmula nominalizada de B 'responde a trabajos de reparación de veredas')."
+  },
+  {
+   "id": "v5-formato-02",
+   "categoria": "formato",
+   "ganador": "empate",
+   "motivo": "Ambos producen JSON válido con titular idéntico de 12 palabras, comunas y monto entero exactos, y bajadas correctas de una oración dentro del límite. B acierta con el verbo más preciso ('se invertirán' frente a 'se usarán'), mientras A evita el inciso con doble 'del', resultando en paridad genuina."
+  },
+  {
+   "id": "v5-minuta-prosa-01",
+   "categoria": "minuta",
+   "ganador": "y",
+   "motivo": "B ordena el informe en cuatro párrafos limpios y sin solapamiento (estado y nueva fecha, causas del atraso, costos y plan de recuperación con responsable). A respeta igual el formato estricto, pero repite la entrega del 29 de agosto y el plan de Riquelme entre el segundo y el cuarto párrafo, además de redundar en 'a cargo de..., que es el responsable de su ejecución'."
+  },
+  {
+   "id": "v5-noticia-01",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "A entra en el rango pedido (291 palabras), parte el lead con claridad periodística y avanza sin repetir datos ni emitir opinión. B queda cuatro palabras bajo el mínimo (276), copia casi íntegra la oración larga de la pauta al inicio, usa el cliché 'En la vereda contraria' y repite el caudal y el plazo de 15 días en el párrafo final."
+  },
+  {
+   "id": "v5-noticia-02",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "A entrega una nota limpia, sin repeticiones y dentro del largo pedido (260 palabras), cerrando en las fiscalizaciones de la Seremi. B añade un noveno párrafo redundante que vuelve a resumir fecha y pase escolar, y desliza una imprecisión al restringir la exhibición de credencial al terminal de Anfión Muñoz cuando el recorrido cubre Valdivia y Osorno."
+  },
+  {
+   "id": "v5-reescritura-01",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "Ambos limpian bien los clichés de IA, pero B logra una prosa chilena más viva y apretada ('A las 19:30, en pleno centro...', 'que cada grupo tire para su lado') y conserva el deber municipal del borrador ('Debe ajustar...'). A suaviza esa exigencia a 'puede coordinar' y encadena conectores más pesados ('porque..., mientras...', 'ya que puede')."
+  },
+  {
+   "id": "v5-reescritura-02",
+   "categoria": "reescritura",
+   "ganador": "y",
+   "motivo": "B elimina todos los anglicismos y el relleno manteniendo un trato impecable de usted desde 'Estimado paciente:' hasta la despedida, con todos los datos exactos. A incumple el trato uniforme exigido al abrir en plural ('Estimados pacientes:') y pasar luego al singular ('Si debe realizarse... le pedimos... usted pueda')."
+  },
+  {
+   "id": "v5-reescritura-03",
+   "categoria": "reescritura",
+   "ganador": "y",
+   "motivo": "Ambos corrigen con tino los extranjerismos y pasan a estilo indirecto la cita con 'Os informamos', pero B suena más a prensa chilena sobria desde el lead, ordena con claridad las dos vías de postulación ('sitio web' y presencial) y cierra sin agregados. A introduce un giro algo coloquial ('Hay un requisito más.') y agrega una aclaración fuera del borrador ('tanto si postulan por internet como si lo hacen en la oficina')."
+  },
+  {
+   "id": "v5-reescritura-04",
+   "categoria": "reescritura",
+   "ganador": "y",
+   "motivo": "B coloca el plazo junto a la solicitud desde la primera línea, evita el pleonasmo de A ('hacer a tiempo... sin retrasar la mantención') manteniéndose exacto al foco en repuestos, y cierra con un tono ejecutivo muy chileno ('Quedo atenta...'). A acierta al reemplazar 'validación' por 'visto bueno', pero el cierre y la sintaxis del primer párrafo son algo más limpios en B."
+  },
+  {
+   "id": "v5-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "A ofrece un reportaje ágil, sobrio y sin repeticiones en nueve párrafos bien hilados, explicando con claridad la mecánica del trato directo y la licitación. B tiene un buen contraste cronológico sobre las impugnaciones de 2022, pero se fragmenta en trece párrafos y repite los tratos directos, el 19% y el plazo de Contraloría hacia el final."
+  },
+  {
+   "id": "v5-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "A se lee como una crónica territorial real, sin relleno y con contexto útil sobre recolección de orilla, vedas rotativas y acceso a playas, aunque queda dos palabras bajo el piso pedido (418). B cumple el mínimo (425), pero lo logra recapitulando tres veces los mismos números y el trámite pendiente en los párrafos 8, 10 y 11."
+  },
+  {
+   "id": "v5-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B entra en el rango de extensión (424 palabras), cruza bien el arriendo de Mendoza con el promedio de 27 UF y no comete errores factuales, pese a cierta reiteración final. A tiene mejor arranque narrativo y buen pulso penquista, pero queda bajo el mínimo (388 palabras) y remata con una contradicción factual al llamar 'paseo peatonal' a las cuatro cuadras de Barros Arana donde se piden parquímetros."
+  },
+  {
+   "id": "v5-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "B arranca como una crónica de servicio público de verdad desde la rutina de Marisol Calfuqueo, explica con precisión técnica qué son los automotores y un desvío ferroviario y no repite datos, aunque queda quince palabras bajo el mínimo (365). A cumple la extensión (392), pero infla el texto parafraseando la cita de Calfuqueo justo antes y justo después de reproducirla."
+  }
+ ]
+}

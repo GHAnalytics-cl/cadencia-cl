@@ -29,10 +29,10 @@ from cadencia_cl.revisar_cli import _cargar_revisor
 from cadencia_cl.studio_html import generar_html_informe
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "cadencia-cl", "version": "4.0.0"}
+SERVER_INFO = {"name": "cadencia-cl", "version": "5.0.0"}
 
 GENEROS = [
-    "auto", "noticia", "columna", "editorial", "correo",
+    "auto", "noticia", "columna", "editorial", "reportaje", "correo",
     "reescritura", "chat", "linkedin", "minuta", "comunicado",
 ]
 

@@ -56,7 +56,7 @@ def genero_de(p: dict[str, Any]) -> str:
     cat = p.get("categoria", "")
     if cat == "formato":
         return "auto"
-    validos = ("noticia", "columna", "editorial", "correo", "chat", "reescritura", "linkedin", "minuta", "comunicado")
+    validos = ("noticia", "columna", "editorial", "reportaje", "correo", "chat", "reescritura", "linkedin", "minuta", "comunicado")
     return cat if cat in validos else "auto"
 
 

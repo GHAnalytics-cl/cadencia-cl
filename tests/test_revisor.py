@@ -354,6 +354,7 @@ def test_skill_sin_fugas_5gramas_y_pack_profesional_valido(rv):
         raiz / "datos/eval/chat_prompts.jsonl",
         raiz / "datos/eval/profesional_prompts.jsonl",
         raiz / "datos/eval/skill/torneo_24.jsonl",
+        raiz / "datos/eval/skill/bench_v5_40.jsonl",
     ]
     for ruta in eval_files:
         for linea in ruta.read_text(encoding="utf-8").splitlines():
@@ -438,11 +439,12 @@ def test_v31_regimen_b_duracion_horaria_y_anti_goodhart(rv):
     assert {"exceso_mente", "exceso_punto_coma"} <= tipos_g
 
 
-def test_v4_version_y_lexico_sin_muletillas_vagas(rv):
-    assert rv.VERSION == "revisar-cl/4.0.0"
+def test_v5_version_y_lexico_sin_muletillas_vagas(rv):
+    assert rv.VERSION == "revisar-cl/5.0.0"
+    assert rv.CALIBRACION["version"] == "cl-2026-12-v5"
     lex = rv.CALIBRACION["lexico"]
-    for vaga in ("importante", "tema", "completamente", "cierto", "situacion", "efectos", "hacer", "tenemos"):
-        assert vaga not in lex, f"Muletilla vaga {vaga!r} no debe estar en CALIBRACION['lexico']"
+    for vaga in ("importante", "tema", "completamente", "cierto", "situacion", "efectos", "hacer", "tenemos", "also", "that"):
+        assert vaga not in lex, f"Muletilla vaga o extranjera {vaga!r} no debe estar en CALIBRACION['lexico']"
 
 
 def test_v4_mezcla_trato_correo_y_comunicado(rv):
@@ -594,3 +596,133 @@ def test_v4_torneo_24_estratificado_valido(rv):
         "minuta": 2,
         "comunicado": 2,
     }
+
+
+def test_v5_plantillas_inducidas_y_tautologia(rv):
+    ed = (
+        "La crisis del transporte regional lleva tres años sin acuerdos.\n\n"
+        "Este diario sostiene que el ministerio debe dejar de ser un observador pasivo y fijar plazos claros. "
+        "En la misma línea, los gobiernos regionales tienen que publicar sus contratos.\n\n"
+        "Mientras eso no ocurra, la espera en los paraderos va a seguir igual."
+    )
+    tipos_ed = {p["tipo"] for p in rv.revisar(ed, genero="editorial")["problemas"]}
+    assert {
+        "este_diario_anunciado",
+        "debe_dejar_de_ser",
+        "en_la_misma_linea",
+        "cierre_mientras_seguira",
+    } <= tipos_ed
+
+    col = (
+        "Muchos municipios licitan software sin pruebas previas.\n\n"
+        "La objeción más seria es que las comunas chicas no tienen presupuesto propio. "
+        "Aun así, tomo partido: conviene exigir estándares mínimos antes de pagar."
+    )
+    tipos_col = {p["tipo"] for p in rv.revisar(col, genero="columna")["problemas"]}
+    assert {"objecion_molde", "eco_consigna"} <= tipos_col
+
+    pauta_not = (
+        "El hospital de Curicó atendió a 420 pacientes en febrero tras abrir dos pabellones nuevos. "
+        "La directora Marta Vega informó que la inversión fue de 180 millones de pesos."
+    )
+    taut = (
+        "El hospital de Curicó atendió a 420 pacientes durante febrero luego de abrir dos pabellones nuevos, "
+        "según informó la directora Marta Vega tras una inversión de 180 millones de pesos.\n\n"
+        "Durante febrero el hospital de Curicó recibió a 420 pacientes en sus dos pabellones nuevos, "
+        "obra que costó 180 millones de pesos de acuerdo con la directora Marta Vega.\n\n"
+        "La directora Marta Vega explicó que la inversión de 180 millones de pesos permitió abrir dos pabellones "
+        "nuevos en el hospital de Curicó y atender a 420 pacientes en febrero.\n\n"
+        "Con la inversión de 180 millones de pesos, los dos pabellones nuevos del hospital de Curicó atendieron "
+        "a 420 pacientes en febrero, destacó Marta Vega."
+    )
+    tipos_t = {p["tipo"] for p in rv.revisar(taut, genero="noticia", pauta=pauta_not)["problemas"]}
+    assert "tautologia_parrafo" in tipos_t
+
+
+def test_v5_reportaje_perfil_y_fidelidad(rv):
+    pauta = (
+        "Reportaje sobre la caleta de pescadores de Pelluhue. En 2023 operaban 48 botes. "
+        "Habló el dirigente Luis Morales."
+    )
+    malo = (
+        "En la caleta de Pelluhue operaban 48 botes durante 2023, según relató Luis Morales. "
+        "También opinó Carlos Fuentes de la Fundación Mar del Sur y dijo que llegaron 95 turistas."
+    )
+    r = rv.revisar(malo, genero="reportaje", pauta=pauta)
+    assert r["perfil_usado"] == "reportaje"
+    tipos = {p["tipo"] for p in r["problemas"]}
+    assert {"cifra_no_en_pauta", "entidad_no_en_pauta"} <= tipos
+
+
+def test_v5_fixes_regresiones_reales(rv):
+    # 1) Firma final en reescritura de correo/comunicado no debe marcar termina_cortado.
+    rees = (
+        "Estimado usuario:\n\n"
+        "La plataforma estará en mantención el sábado entre las 02:00 y las 04:00 horas.\n\n"
+        "Saludos,\nEquipo de Operaciones"
+    )
+    r_rees = rv.revisar(rees, genero="reescritura")
+    assert "termina_cortado" not in {b["tipo"] for b in r_rees["bloqueantes"]}
+
+    # 2) "sin cifras inventadas" en columna (Régimen B) NO prohíbe datos públicos reales como Ley 20.585.
+    pauta_col = "Escribe una columna sobre licencias médicas en Chile, sin cifras inventadas."
+    col = "Desde la Ley 20.585, las fiscalizaciones sobre licencias médicas cambiaron el foco hacia los grandes emisores."
+    r_col = rv.revisar(col, genero="columna", pauta=pauta_col)
+    assert "cifra_no_en_pauta" not in {p["tipo"] for p in r_col["problemas"]}
+
+    # 3) Instrucción de extensión "390 palabras (±10%)" no dispara hecho_omitido.
+    pauta_len = "Noticia de unas 390 palabras (±10%). La Municipalidad de Ovalle invirtió 210 millones en un centro."
+    r_len = rv.revisar(
+        "La Municipalidad de Ovalle invirtió 210 millones de pesos en la apertura de un centro vecinal.",
+        genero="noticia",
+        pauta=pauta_len,
+    )
+    assert "hecho_omitido" not in {p["tipo"] for p in r_len["problemas"]}
+
+    # 4) Término de lexico_ia pedido textualmente en la pauta queda exento (excepto reescritura).
+    pauta_lex = "Escribe una columna sobre los llamados 'tutores de resiliencia' en escuelas rurales."
+    r_lex = rv.revisar(
+        "El programa forma tutores de resiliencia en escuelas rurales del Maule.",
+        genero="columna",
+        pauta=pauta_lex,
+    )
+    assert "lexico_ia" not in {p["tipo"] for p in r_lex["problemas"]}
+
+    # 5) En modo JSON, un campo que repite una frase corta presente en 'texto' no dispara bucle.
+    j = json.dumps({
+        "texto": "Los proveedores deben subir la factura antes del viernes 18 de octubre a las 17:00 horas.",
+        "plazo": "viernes 18 de octubre a las 17:00 horas",
+        "n_palabras": 16,
+    }, ensure_ascii=False)
+    r_json = rv.revisar(j, formato="json")
+    assert "bucle" not in {b["tipo"] for b in r_json["bloqueantes"]}
+
+
+def test_v5_bench_v5_40_estratificado_valido(rv):
+    raiz = Path(__file__).resolve().parents[1]
+    rows = [
+        json.loads(l)
+        for l in (raiz / "datos/eval/skill/bench_v5_40.jsonl").read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
+    assert len(rows) == 40
+    assert len({r["id"] for r in rows}) == 40
+    from collections import Counter
+    conteo = Counter(r["categoria"] for r in rows)
+    assert conteo == {
+        "columna": 6,
+        "noticia": 6,
+        "editorial": 4,
+        "reportaje": 4,
+        "reescritura": 4,
+        "correo": 3,
+        "chat": 3,
+        "comunicado": 3,
+        "minuta": 3,
+        "linkedin": 2,
+        "formato": 2,
+    }
+    for r in rows:
+        u_pleg = rv.plegar(r["user"])
+        for h in r["restricciones"].get("hechos_obligatorios", []):
+            assert rv.plegar(h) in u_pleg, f"Hecho obligatorio {h!r} ausente del prompt {r['id']}"

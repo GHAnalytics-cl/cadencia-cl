@@ -40,357 +40,393 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/4.0.0"
+VERSION = "revisar-cl/5.0.0"
 
-# Bandas p10–p90 empíricas por subgénero (14.455 artículos chilenos pre-2022-11, scripts/radiografia_corpus.py)
+# Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios, scripts/radiografia_corpus.py)
 PERFILES_GENERO = {
     "noticia": {
-        "cv_oracion": (0.398, 0.698), "media_oracion": (18.2, 37.7), "oraciones_parrafo": (1.14, 2.73),
-        "comas_oracion": (0.88, 2.79), "dos_puntos_100": (0.0, 0.56), "comillas_100": (0.0, 1.74),
-        "cifras_100": (0.27, 3.83), "propios_100": (4.16, 15.59), "nominal_100": (2.62, 6.98),
-        "inicio_articulo": (0.07, 0.40), "diversidad_inicios": (0.61, 0.92),
+        "cv_oracion": (0.381, 0.678), "media_oracion": (19.4, 41.8), "oraciones_parrafo": (1.08, 2.50),
+        "comas_oracion": (1.00, 3.17), "dos_puntos_100": (0.0, 0.47), "comillas_100": (0.0, 1.61),
+        "cifras_100": (0.20, 3.86), "propios_100": (4.16, 15.48), "nominal_100": (2.52, 6.99),
+        "inicio_articulo": (0.07, 0.43), "diversidad_inicios": (0.63, 1.00),
     },
     "columna": {
-        "cv_oracion": (0.394, 0.687), "media_oracion": (19.6, 41.2), "oraciones_parrafo": (1.75, 4.75),
-        "comas_oracion": (0.95, 2.95), "dos_puntos_100": (0.0, 0.48), "comillas_100": (0.0, 1.12),
-        "cifras_100": (0.0, 2.35), "propios_100": (0.92, 7.62), "nominal_100": (2.97, 7.21),
-        "inicio_articulo": (0.06, 0.35), "diversidad_inicios": (0.62, 0.93),
+        "cv_oracion": (0.407, 0.706), "media_oracion": (19.0, 40.2), "oraciones_parrafo": (1.60, 4.75),
+        "comas_oracion": (1.00, 2.92), "dos_puntos_100": (0.0, 0.48), "comillas_100": (0.0, 1.17),
+        "cifras_100": (0.0, 2.32), "propios_100": (1.12, 8.03), "nominal_100": (2.69, 7.14),
+        "inicio_articulo": (0.06, 0.35), "diversidad_inicios": (0.62, 0.92),
     },
     "editorial": {
-        "cv_oracion": (0.392, 0.688), "media_oracion": (19.0, 40.4), "oraciones_parrafo": (1.40, 3.50),
-        "comas_oracion": (1.05, 3.25), "dos_puntos_100": (0.0, 0.45), "comillas_100": (0.0, 1.15),
-        "cifras_100": (0.0, 4.40), "propios_100": (1.90, 10.20), "nominal_100": (2.90, 7.15),
-        "inicio_articulo": (0.06, 0.35), "diversidad_inicios": (0.64, 0.94),
+        "cv_oracion": (0.384, 0.688), "media_oracion": (19.6, 42.6), "oraciones_parrafo": (1.25, 3.42),
+        "comas_oracion": (0.91, 3.40), "dos_puntos_100": (0.0, 0.44), "comillas_100": (0.0, 0.98),
+        "cifras_100": (0.0, 6.01), "propios_100": (1.00, 9.66), "nominal_100": (2.61, 7.42),
+        "inicio_articulo": (0.00, 0.38), "diversidad_inicios": (0.62, 1.00),
+    },
+    "reportaje": {
+        "cv_oracion": (0.443, 0.808), "media_oracion": (14.5, 35.0), "oraciones_parrafo": (1.37, 4.57),
+        "comas_oracion": (0.87, 2.65), "dos_puntos_100": (0.0, 0.92), "comillas_100": (0.0, 1.44),
+        "cifras_100": (0.17, 9.43), "propios_100": (2.27, 14.69), "nominal_100": (2.21, 6.61),
+        "inicio_articulo": (0.05, 0.35), "diversidad_inicios": (0.56, 0.90),
     },
 }
 
 # >>> CALIBRACION (generado por scripts/calibrar_revisor.py; no editar a mano)
 CALIBRACION = {
- "version": "cl-2026-12-v4",
- "intercepto": 6.7385,
+ "version": "cl-2026-12-v5",
+ "intercepto": 4.6875,
  "rasgos": {
   "cv_oracion": {
-   "media": 0.5468,
-   "desv": 0.1258,
-   "peso": 1.2922,
-   "p10": 0.404,
-   "p90": 0.697
+   "media": 0.5358,
+   "desv": 0.1322,
+   "peso": 1.3264,
+   "p10": 0.393,
+   "p90": 0.691
   },
   "frac_cortas": {
-   "media": 0.0895,
-   "desv": 0.1064,
-   "peso": -0.0998,
+   "media": 0.0817,
+   "desv": 0.1049,
+   "peso": -0.3343,
    "p10": 0.0,
-   "p90": 0.214
+   "p90": 0.205
   },
   "frac_largas": {
-   "media": 0.295,
-   "desv": 0.1928,
-   "peso": -0.7982,
-   "p10": 0.069,
-   "p90": 0.571
+   "media": 0.3282,
+   "desv": 0.2143,
+   "peso": -0.3382,
+   "p10": 0.074,
+   "p90": 0.636
   },
   "media_oracion": {
-   "media": 28.2407,
-   "desv": 8.9945,
-   "peso": 0.2185,
-   "p10": 18.726,
-   "p90": 39.301
+   "media": 29.8165,
+   "desv": 10.1484,
+   "peso": 1.8131,
+   "p10": 18.928,
+   "p90": 42.527
   },
   "oraciones_parrafo": {
-   "media": 2.4086,
-   "desv": 1.1384,
-   "peso": -0.6086,
-   "p10": 1.25,
-   "p90": 3.879
+   "media": 2.3241,
+   "desv": 1.2798,
+   "peso": -0.2744,
+   "p10": 1.149,
+   "p90": 4.0
   },
   "comas_oracion": {
-   "media": 1.8094,
-   "desv": 0.8244,
-   "peso": 0.7369,
-   "p10": 0.911,
-   "p90": 2.85
+   "media": 1.978,
+   "desv": 0.9794,
+   "peso": -0.1912,
+   "p10": 0.96,
+   "p90": 3.186
   },
   "dos_puntos_100": {
-   "media": 0.2059,
-   "desv": 0.4443,
-   "peso": -1.9452,
+   "media": 0.1756,
+   "desv": 0.3312,
+   "peso": -1.274,
    "p10": 0.0,
-   "p90": 0.541
+   "p90": 0.505
   },
   "punto_coma_100": {
-   "media": 0.1566,
-   "desv": 0.35,
-   "peso": 0.7173,
+   "media": 0.1514,
+   "desv": 0.3492,
+   "peso": -0.0434,
    "p10": 0.0,
-   "p90": 0.476
+   "p90": 0.454
   },
   "rayas_100": {
-   "media": 0.053,
-   "desv": 0.1894,
-   "peso": -0.7475,
+   "media": 0.074,
+   "desv": 0.2695,
+   "peso": -0.5573,
    "p10": 0.0,
-   "p90": 0.142
+   "p90": 0.268
   },
   "parentesis_100": {
-   "media": 0.4719,
-   "desv": 0.9146,
-   "peso": 0.8813,
+   "media": 0.4136,
+   "desv": 0.7822,
+   "peso": 0.1307,
    "p10": 0.0,
-   "p90": 1.074
+   "p90": 0.979
   },
   "comillas_100": {
-   "media": 0.5708,
-   "desv": 0.6272,
-   "peso": 0.5108,
+   "media": 0.6099,
+   "desv": 0.6449,
+   "peso": 0.1381,
    "p10": 0.0,
-   "p90": 1.425
+   "p90": 1.473
   },
   "preguntas_100": {
-   "media": 0.1491,
-   "desv": 0.3009,
-   "peso": 0.8524,
+   "media": 0.1174,
+   "desv": 0.2614,
+   "peso": 0.755,
    "p10": 0.0,
-   "p90": 0.537
+   "p90": 0.423
   },
   "mattr": {
-   "media": 0.7978,
-   "desv": 0.0253,
-   "peso": -0.1877,
+   "media": 0.7985,
+   "desv": 0.0261,
+   "peso": -0.3227,
    "p10": 0.767,
-   "p90": 0.826
+   "p90": 0.828
   },
   "mente_100": {
-   "media": 0.5561,
-   "desv": 0.4266,
-   "peso": 0.7449,
+   "media": 0.5334,
+   "desv": 0.4087,
+   "peso": 0.1222,
    "p10": 0.0,
-   "p90": 1.131
+   "p90": 1.105
   },
   "nominal_100": {
-   "media": 4.824,
-   "desv": 1.7392,
-   "peso": -0.4374,
-   "p10": 2.837,
-   "p90": 6.953
+   "media": 4.6548,
+   "desv": 1.7745,
+   "peso": -0.5793,
+   "p10": 2.559,
+   "p90": 6.89
   },
   "gerundio_100": {
-   "media": 0.4559,
-   "desv": 0.3994,
-   "peso": 0.4623,
+   "media": 0.5101,
+   "desv": 0.4457,
+   "peso": -0.3899,
    "p10": 0.0,
-   "p90": 1.0
+   "p90": 1.155
   },
   "conectores_inicio": {
-   "media": 0.0557,
-   "desv": 0.073,
-   "peso": 0.3936,
+   "media": 0.0554,
+   "desv": 0.076,
+   "peso": 0.1446,
    "p10": 0.0,
-   "p90": 0.159
+   "p90": 0.16
   },
   "triadas_100": {
-   "media": 0.1902,
-   "desv": 0.2626,
-   "peso": 0.6785,
+   "media": 0.1963,
+   "desv": 0.2522,
+   "peso": 0.8224,
    "p10": 0.0,
-   "p90": 0.473
+   "p90": 0.521
   },
   "cifras_100": {
-   "media": 1.5122,
-   "desv": 1.8308,
-   "peso": 0.1864,
+   "media": 1.5309,
+   "desv": 1.9403,
+   "peso": 0.6324,
    "p10": 0.0,
-   "p90": 3.277
+   "p90": 3.419
   },
   "propios_100": {
-   "media": 6.9441,
-   "desv": 5.5344,
-   "peso": 0.3212,
-   "p10": 1.558,
-   "p90": 14.016
+   "media": 7.3322,
+   "desv": 5.2374,
+   "peso": 0.2821,
+   "p10": 1.787,
+   "p90": 14.017
   },
   "diversidad_inicios": {
-   "media": 0.7699,
-   "desv": 0.1216,
-   "peso": 1.2198,
-   "p10": 0.614,
-   "p90": 0.933
+   "media": 0.7878,
+   "desv": 0.129,
+   "peso": 0.1,
+   "p10": 0.616,
+   "p90": 1.0
   },
   "lexico_ia": {
-   "media": -0.7129,
-   "desv": 1.0397,
-   "peso": -2.217,
-   "p10": -1.898,
-   "p90": 0.559
+   "media": -0.2769,
+   "desv": 1.1886,
+   "peso": -1.7077,
+   "p10": -1.691,
+   "p90": 1.113
   },
   "inicio_articulo": {
-   "media": 0.2125,
-   "desv": 0.1203,
-   "peso": -1.0155,
+   "media": 0.2213,
+   "desv": 0.137,
+   "peso": -0.9871,
    "p10": 0.071,
-   "p90": 0.368
+   "p90": 0.4
   },
   "inicio_complemento": {
-   "media": 0.2339,
-   "desv": 0.1257,
-   "peso": -0.1512,
-   "p10": 0.08,
-   "p90": 0.4
+   "media": 0.2336,
+   "desv": 0.134,
+   "peso": -0.4143,
+   "p10": 0.075,
+   "p90": 0.407
   }
  },
  "lexico": {
-  "gestion": 1.879,
-  "capacidad": 1.872,
-  "dijo": -1.71,
-  "mayor": -1.704,
-  "creo": -1.612,
-  "institucional": 1.56,
-  "seria": -1.422,
-  "señalo": -1.337,
-  "problema": 1.33,
-  "busca": 1.308,
-  "ultimo": -1.306,
-  "hubiera": -1.29,
-  "nivel": -1.274,
-  "aquellos": -1.247,
-  "partir": -1.243,
-  "tecnica": 1.239,
-  "crecimiento": 1.226,
-  "acuerdo": -1.214,
-  "logica": 1.201,
-  "ejercicio": 1.2,
-  "anterior": -1.196,
-  "señala": -1.192,
-  "estructura": 1.172,
-  "informacion": -1.169,
-  "mayores": -1.161,
-  "tenido": -1.161,
-  "cuenta": -1.158,
-  "real": 1.153,
-  "escenario": 1.15,
-  "resultado": 1.145,
-  "costo": 1.141,
-  "estabilidad": 1.134,
-  "autoridad": 1.126,
-  "estructural": 1.125,
-  "tecnologias": -1.124,
-  "respecto": -1.123,
-  "respuesta": 1.119,
-  "reglas": 1.118,
-  "van": -1.103,
-  "nosotros": -1.096,
-  "parece": 1.095,
-  "queda": 1.093,
-  "exige": 1.088,
-  "llamado": -1.082,
-  "medidas": -1.081,
-  "pregunta": 1.058,
-  "conocer": -1.055,
-  "pleno": -1.054,
-  "deja": 1.044,
-  "publica": 1.041,
-  "sentido": -1.037,
-  "intento": 1.037,
-  "necesita": 1.037,
-  "ocasion": -1.034,
-  "mejores": -1.034,
-  "principales": -1.034,
-  "duda": -1.033,
+  "capacidad": 2.048,
+  "dijo": -2.035,
+  "busca": 1.906,
+  "aumento": -1.786,
+  "gestion": 1.781,
+  "escenario": 1.667,
+  "institucional": 1.643,
+  "resultado": 1.639,
+  "modelo": 1.592,
+  "anterior": -1.531,
+  "creo": -1.417,
+  "logica": 1.413,
+  "acuerdo": -1.366,
+  "problema": 1.359,
+  "van": -1.325,
+  "propio": 1.306,
+  "respuesta": 1.303,
+  "publica": 1.289,
+  "respecto": -1.284,
+  "mayores": -1.281,
+  "cuenta": -1.276,
+  "deja": 1.272,
+  "especial": -1.27,
+  "mayor": -1.268,
+  "pregunta": 1.257,
+  "riesgo": 1.248,
+  "sentido": -1.245,
+  "aquellos": -1.225,
+  "cifra": 1.213,
+  "queda": 1.213,
+  "tecnica": 1.202,
+  "razones": -1.2,
+  "estabilidad": 1.197,
+  "informacion": -1.195,
+  "crecimiento": 1.187,
+  "parece": 1.171,
+  "poblacion": -1.167,
+  "entender": 1.159,
+  "administrado": -1.157,
+  "fenomeno": 1.155,
+  "ejercicio": 1.145,
+  "nivel": -1.145,
+  "estructura": 1.142,
+  "domingo": -1.141,
+  "conocer": -1.141,
+  "estatal": 1.139,
+  "sea": 1.135,
+  "seria": -1.135,
+  "estrategia": 1.124,
+  "resistencia": 1.122,
+  "ministros": -1.119,
+  "opinion": 1.119,
+  "presion": 1.119,
+  "instituciones": 1.111,
+  "propia": 1.11,
+  "partir": -1.106,
+  "hijos": -1.098,
+  "explico": -1.098,
+  "nosotros": -1.098,
+  "partidos": -1.093,
+  "tension": 1.092,
+  "presencia": 1.091,
+  "control": 1.089,
+  "costo": 1.083,
+  "silencio": 1.082,
+  "estructural": 1.076,
+  "noticias": -1.072,
+  "realidad": 1.062,
+  "autoridad": 1.062,
+  "orden": 1.062,
+  "sabado": -1.058,
+  "pese": -1.056,
+  "apenas": 1.054,
+  "comunidad": 1.053,
+  "concepcion": -1.041,
+  "posicion": 1.041,
+  "continuar": -1.04,
+  "entrevista": -1.039,
+  "solidario": -1.039,
+  "horas": -1.037,
   "dicho": -1.022,
-  "nueva": -1.017,
-  "aca": -1.009
+  "real": 1.015,
+  "sigue": 1.01,
+  "radio": -1.01,
+  "razonable": -1.01,
+  "juego": 1.007,
+  "presupuesto": 1.004,
+  "privados": -1.003,
+  "debiera": -1.003,
+  "junto": -1.0
  },
  "patrones": {
   "no_es_solo_sino": 1.5,
   "no_es_solo_es": 1.5,
-  "no_se_trata_de": 1.5,
+  "no_se_trata_de": 1.39,
   "no_es_x_es_y": 1.5,
-  "no_es_x_coma_es_y": 1.29,
+  "no_es_x_coma_es_y": 1.24,
   "no_es_x_sino_y": 1.5,
   "no_viene_sino": 1.0,
   "no_es_mas_solo_es": 1.0,
-  "anuncia_ironia": 0.96,
+  "anuncia_ironia": 0.61,
   "a_mi_juicio": 1.0,
   "falsa_disyuntiva": 1.0,
-  "enumeracion_ordinal": 0.82,
+  "enumeracion_ordinal": 0.32,
   "no_lujo_necesidad": 1.0,
   "mas_que_un_es_un": 1.0,
-  "no_solo_sino_tambien": 0.55,
-  "lejos_de_ser": 0.84,
+  "no_solo_sino_tambien": 0.35,
+  "lejos_de_ser": 0.76,
   "la_pregunta_no_es": 1.0,
   "no_es_casualidad": 1.0,
-  "en_un_mundo": 0.69,
+  "en_un_mundo": 0.73,
   "en_la_era": 1.0,
   "en_la_actualidad": 0.25,
   "hoy_en_dia": 0.25,
   "panorama_dinamico": 1.0,
-  "hemos_sido_testigos": 1.0,
-  "tiempos_inmemoriales": 0.88,
+  "hemos_sido_testigos": 0.25,
+  "tiempos_inmemoriales": 1.0,
   "imagina_un_mundo": 1.0,
   "vivimos_en": 1.0,
   "ultimos_anos_transformado": 1.0,
   "uno_de_los_mas": 1.0,
   "apertura_existencial": 1.0,
   "cabe_destacar": 0.25,
-  "es_importante_senalar": 0.63,
-  "resulta_fundamental": 1.0,
+  "es_importante_senalar": 0.25,
+  "resulta_fundamental": 0.25,
   "vale_la_pena_destacar": 1.0,
   "sin_lugar_a_dudas": 0.25,
   "es_innegable": 1.0,
-  "en_conclusion": 0.38,
+  "en_conclusion": 0.25,
   "papel_crucial": 0.25,
-  "juega_un_papel": 1.0,
+  "juega_un_papel": 0.25,
   "en_este_contexto": 0.25,
   "dicho_esto": 1.0,
-  "en_ultima_instancia": 0.71,
-  "de_manera_integral": 0.25,
+  "en_ultima_instancia": 0.81,
+  "de_manera_integral": 0.29,
   "enfoque_integral": 1.0,
   "de_cara_al_futuro": 1.0,
-  "amplia_gama": 1.0,
+  "amplia_gama": 0.25,
   "la_clave_esta_en": 1.0,
-  "pone_de_manifiesto": 0.76,
+  "pone_de_manifiesto": 0.54,
   "aprovechar_al_maximo": 1.0,
   "todo_su_potencial": 1.0,
   "tapiz": 1.0,
-  "tejer": 0.99,
+  "tejer": 1.18,
   "navegar_complejidades": 1.0,
-  "complejidades": 1.0,
+  "complejidades": 0.25,
   "paisaje_abstracto": 1.0,
   "ecosistema_abstracto": 1.0,
   "faro": 1.0,
-  "piedra_angular": 0.52,
+  "piedra_angular": 0.32,
   "catalizador": 1.0,
   "testimonio_de": 1.0,
-  "viaje_metafora": 0.92,
+  "viaje_metafora": 0.77,
   "sumergirse": 1.0,
   "desbloquear": 1.0,
   "constante_evolucion": 1.0,
   "transformador": 1.0,
-  "vibrante": 0.52,
-  "fascinante": 0.45,
+  "vibrante": 0.8,
+  "fascinante": 0.52,
   "meticuloso": 1.0,
   "intrincado": 1.0,
   "matizado": 1.0,
-  "resiliencia": 0.64,
+  "resiliencia": 0.56,
   "holistico": 1.0,
   "multifacetico": 1.0,
-  "sinergia": 1.0,
-  "empoderar": 1.0,
-  "robusto": 1.43,
+  "sinergia": 0.58,
+  "empoderar": 0.25,
+  "robusto": 1.15,
   "delicado_equilibrio": 1.0,
   "huella_imborrable": 1.0,
   "elevar_experiencia": 1.0,
   "mosaico_crisol": 1.0,
   "mundo_de_posibilidades": 1.0,
-  "en_el_corazon_de": 0.44,
+  "en_el_corazon_de": 0.67,
   "pasos_agigantados": 1.0,
-  "abrir_puertas": 0.91,
-  "futuro_prometedor": 1.2,
-  "sin_precedentes": 0.72,
+  "abrir_puertas": 0.77,
+  "futuro_prometedor": 1.0,
+  "sin_precedentes": 0.73,
   "en_aras_de": 1.0,
   "herramienta_poderosa": 1.0,
-  "crucial": 0.75,
-  "abordar": 1.0,
+  "crucial": 0.25,
+  "abordar": 0.25,
   "desafios_oportunidades": 1.0,
   "fomentar_promover": 1.0,
   "en_este_articulo": 1.0,
@@ -405,31 +441,37 @@ CALIBRACION = {
   "es_hora_de": 1.0,
   "camino_largo_pero": 1.0,
   "nunca_tan_importante": 1.0,
-  "al_final_del_dia": 1.0,
+  "al_final_del_dia": 0.94,
   "recordemos_que": 0.25,
   "todos_tenemos_rol": 1.0,
   "tarea_de_todos": 1.0,
-  "gerundio_cola": 0.9,
-  "lo_que_reformula": 0.88,
-  "dos_puntos_dramaticos": 0.71,
+  "gerundio_cola": 0.83,
+  "lo_que_reformula": 0.79,
+  "dos_puntos_dramaticos": 0.73,
   "desde_hasta": 1.0,
-  "cadena_abstractos": 0.27,
+  "cadena_abstractos": 0.32,
   "perifrasis_nominal": 1.0,
-  "sujeto_fantasma": 0.96,
+  "sujeto_fantasma": 1.16,
   "hedging": 0.25,
-  "balance_artificial": 0.4,
+  "balance_artificial": 0.61,
   "concesion_diplomatica": 1.0,
   "doblete": 1.0,
   "impersonal_burocratico": 0.25,
-  "consolida_como": 0.82,
-  "anuncio_estructura": 1.04,
+  "consolida_como": 1.01,
+  "anuncio_estructura": 1.5,
   "cierre_tibio": 1.0,
-  "pregunta_puente": 1.12,
+  "pregunta_puente": 0.93,
   "frase_lapidaria_final": 1.0,
   "cierre_seguira_siendo": 1.0,
-  "linkedin_slop": 1.0
+  "linkedin_slop": 1.0,
+  "este_diario_anunciado": 1.0,
+  "objecion_molde": 1.0,
+  "cierre_mientras_seguira": 1.0,
+  "eco_consigna": 1.0,
+  "debe_dejar_de_ser": 1.0,
+  "en_la_misma_linea": 1.0
  },
- "umbral_aprobado": 80
+ "umbral_aprobado": 75
 }
 # <<< CALIBRACION
 
@@ -818,6 +860,25 @@ CATALOGO = [
     ("linkedin_slop", "metadiscurso", 2.0,
      r"\b(?:hoy (?:les )?quiero compartir|quiero compartir (?:con ustedes|una reflexion|un aprendizaje)|hace unos dias me paso algo|les dejo (?:tres|3|cuatro|4|cinco|5) (?:aprendizajes|lecciones|claves)|te leo en (?:los )?comentarios)\b|¿y tu,? ¿que opinas\?",
      "Fórmula de LinkedIn («Hoy quiero compartir…», «Te leo en comentarios»). Entra directo al caso o la idea."),
+    # --- Plantillas inducidas por la Skill (v5: 0,00–0,03 % en 27.028 textos chilenos pre-2022) ---
+    ("este_diario_anunciado", "metadiscurso", 2.0,
+     r"\beste diario (?:cree|sostiene|plantea|considera|estima|afirma|defiende) que\b",
+     "Anuncias la postura del diario («Este diario sostiene que…», 0,00 % en 1.310 editoriales chilenos reales). Afirma la posición directamente."),
+    ("objecion_molde", "estructura", 1.5,
+     r"(?:^|[.!?]\s+|\n)\s*(?:la objecion mas seria|hay una objecion seria|la objecion de [a-zñ ]{2,35} es conocida|se dira que|se objeta a menudo que|alguien dira que)\b",
+     "Molde repetitivo de contraargumento («La objeción más seria…», «Se dirá que…», 0,03 % en prensa chilena). Integra el punto contrario desde un actor o caso real."),
+    ("cierre_mientras_seguira", "cierre_sermon", 1.5,
+     r"\bmientras (?:eso|esto) no (?:ocurra|cambie|pase|suceda)\b|\bmientras (?:tanto|[^\n.]{5,80}),\s*[^\n.]{3,70}\b(?:va a seguir|van a seguir|vamos a seguir|seguira|seguiran)\b",
+     "Cierre de plantilla («Mientras eso no ocurra, … va a seguir…»). Termina en seco con la decisión, el plazo o el hecho concreto."),
+    ("eco_consigna", "metadiscurso", 2.0,
+     r"\baun asi,?\s*tomo partido\b|\bcon humor seco\b|\bsin caer en el sarcasmo\b|\ben prosa corrida\b",
+     "Eco literal de la consigna del encargo («Aun así, tomo partido»). Ejerce el tono o la postura sin anunciarlo."),
+    ("debe_dejar_de_ser", "muletilla", 1.0,
+     r"\b(?:debe|deben|tiene que|tienen que) dejar de ser\b",
+     "Fórmula retórica repetida («debe dejar de ser»). Di qué acción concreta corresponde tomar."),
+    ("en_la_misma_linea", "muletilla", 1.0,
+     r"(?:^|[.\n]\s*)en (?:la|esa|esta) misma linea\b",
+     "Transición de informe («En la misma línea»). Pasa directo al dato siguiente."),
 ]
 
 REGISTRO = [
@@ -858,7 +919,7 @@ _CONECTORES = re.compile(
     r"por lo tanto|por ende|en conclusion|en resumen|en sintesis|finalmente|por ultimo|en primer lugar|en segundo lugar|"
     r"en tercer lugar|de hecho|cabe destacar|es decir|en definitiva|en otras palabras|dicho esto|igualmente|del mismo modo|"
     r"de igual manera|de igual forma|a su vez|en consecuencia|por consiguiente|al mismo tiempo|en ultima instancia|en suma|"
-    r"en paralelo|paralelamente|adicionalmente|ahora bien|y es que|en esa linea|en esta linea|por su parte|sin duda)\b"
+    r"en paralelo|paralelamente|adicionalmente|ahora bien|y es que|en esa linea|en esta linea|en la misma linea|por su parte|sin duda)\b"
 )
 _RE_TRIADA = re.compile(r"\b[a-zñ]+,\s+[a-zñ]+,?\s+(?:y|e)\s+[a-zñ]+\b")
 _RE_MENTE = re.compile(r"\b[a-zñ]{4,}mente\b")
@@ -1390,7 +1451,7 @@ def _numeros(texto):
     return salida
 
 
-_GENEROS_FIDELIDAD_ENTIDADES = frozenset({"noticia", "correo", "reescritura", "comunicado", "minuta"})
+_GENEROS_FIDELIDAD_ENTIDADES = frozenset({"noticia", "reportaje", "correo", "reescritura", "comunicado", "minuta"})
 
 _PATRONES_INVENCION_SIN_CIFRAS = [
     (re.compile(r"\bsegun (?:antecedentes|fuentes) (?:municipales|oficiales|recabados|disponibles|locales|cercanas)\b"),
@@ -1404,8 +1465,11 @@ _PATRONES_INVENCION_SIN_CIFRAS = [
 ]
 
 _RE_LARGO_INSTRUCCION = re.compile(
-    r"(?:(?:entre|de)\s+)?\d+\s*(?:y|a|-)\s*\d+\s+(?:palabras|viñetas|lineas|parrafos|puntos|oraciones)|"
-    r"\b(?:unas?|aprox\.?|alrededor de|(?:de\s+)?maximo|(?:de\s+)?minimo|hasta|menos de|no mas de)\s+\d+\s+palabras",
+    r"(?:(?:entre|de)\s+)?\d+\s*(?:y|a|-|–)\s*\d+\s+(?:palabras|viñetas|lineas|parrafos|puntos|oraciones)|"
+    r"\b(?:unas?|aprox\.?|aproximadamente|alrededor de|cerca de|(?:de\s+)?maximo|(?:de\s+)?minimo|hasta|menos de|no mas de|"
+    r"(?:extension|largo|longitud)(?:\s+(?:aproximada|objetivo|sugerida|pedida|estimada))?\s*:?\s*(?:unas?|de|entre)?)\s*\d+\s*(?:a\s*\d+\s*)?palabras(?:\s*\([^)]{0,20}\))?|"
+    r"\b\d{2,4}\s+palabras(?:\s*\(±?\s*\d+\s*%\))?|"
+    r"±\s*\d+\s*%",
     re.I,
 )
 _SIGLAS_COMUNES_CL = frozenset(
@@ -1526,8 +1590,10 @@ def revisar_fidelidad(texto, pauta, genero="auto"):
             for b in enteros[i + 1:]:
                 nums_pauta.update({str(a + b), str(b - a)})
     # En opinión (Régimen B) se permiten cifras de conocimiento público chileno verificable,
-    # salvo que la pauta prohíba explícitamente cifras/estadísticas.
-    pauta_prohibe_cifras = bool(re.search(r"\b(?:sin cifras|no inventes (?:cifras|sueldos|estadisticas|datos))\b", pleg_pauta))
+    # salvo que la pauta prohíba explícitamente usar cifras («sin cifras», pero no «sin cifras inventadas»).
+    pauta_prohibe_cifras = bool(re.search(
+        r"\b(?:sin cifras(?!\s+inventad)|no uses (?:cifras|estadisticas)|no inventes sueldos)\b", pleg_pauta
+    ))
     auditar_cifras = (genero not in ("columna", "editorial", "linkedin")) or pauta_prohibe_cifras
     if auditar_cifras:
         for m in re.finditer(r"\d+(?:[.,]\d+)*", texto):
@@ -1654,6 +1720,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     original = texto
     bloqueantes = []
 
+    json_cadenas = None
     if formato == "json":
         bruto = texto.strip()
         if bruto.startswith("```"):
@@ -1674,6 +1741,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                         _juntar(v)
 
             _juntar(obj)
+            json_cadenas = list(cadenas)
             if isinstance(obj, dict) and isinstance(obj.get("texto"), str) and isinstance(obj.get("n_palabras"), int):
                 real = contar_palabras(obj["texto"])
                 if obj["n_palabras"] != real:
@@ -1749,7 +1817,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         "Si la pauta es breve y ya cubriste todo con oficio sin repetir, entrega limpio antes que rellenar."
     )
     _consejo_largo = _consejo_opinion if _es_opinion else _consejo_pauta
-    umbral_bloq_corto = 0.95 if _es_opinion else (0.82 if genero == "noticia" else 0.90)
+    umbral_bloq_corto = 0.95 if _es_opinion else (0.82 if genero == "noticia" else (0.85 if genero == "reportaje" else 0.90))
     if min_palabras and min_palabras * 0.97 <= n_palabras < min_palabras:
         largo_cerca.append({"tipo": "casi_corto", "categoria": "formato", "penalizacion": 3.0,
                             "fragmento": f"{n_palabras} palabras (mínimo {min_palabras})",
@@ -1773,12 +1841,15 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     elif max_palabras and n_palabras > max_palabras:
         bloqueantes.append(_bloqueante("muy_largo", f"{n_palabras} palabras; el máximo es {max_palabras}. Corta repeticiones y relleno."))
     final = normal.rstrip()
-    if genero in ("correo", "chat", "comunicado"):
+    if genero in ("correo", "chat", "comunicado", "reescritura"):
         final = parrafos_firma(final) or final
     if final and formato != "json" and final[-1] not in ".!?…»\"”)":
         bloqueantes.append(_bloqueante("termina_cortado", "El texto no termina en una oración completa.", normal,
                                        max(0, len(final) - 40), len(final)))
-    bucles = _detectar_bucle(tokens)
+    if json_cadenas is not None:
+        bucles = [b for cad in json_cadenas for b in _detectar_bucle(tokenizar(unicodedata.normalize("NFC", cad)))]
+    else:
+        bucles = _detectar_bucle(tokens)
     if bucles:
         bloqueantes.append(_bloqueante("bucle", f"Secuencia repetida 3+ veces: «{bucles[0]}». Reescribe sin repetir."))
     oraciones = dividir_oraciones(normal)
@@ -1798,12 +1869,15 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     factores = CALIBRACION.get("patrones") or {}
     fin_primero = len(parrafos[0]) if parrafos else 0
     ini_ultimo = len(normal) - len(parrafos[-1]) if len(parrafos) > 1 else len(normal) + 1
+    pleg_pauta_cliche = plegar(pauta) if (pauta and genero != "reescritura") else ""
     for comp, es_registro in ((_COMP_CATALOGO, False), (_COMP_REGISTRO, True)):
         for pid, cat, peso, rx, consejo in comp:
             if genero == "chat" and cat == "caricatura":
                 continue
             objetivo = minus_sin_citas if cat == "voseo" else pleg_sin_citas
             for m in rx.finditer(objetivo):
+                if not es_registro and cat == "lexico_ia" and pleg_pauta_cliche and m.group() in pleg_pauta_cliche:
+                    continue
                 w = peso * float(factores.get(pid, 1.0))
                 if cat == "apertura_inflada" and m.start() < fin_primero:
                     w *= 1.5
@@ -1878,6 +1952,34 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                 "fragmento": f"cifra repetida en 3+ párrafos: {', '.join(rep[:3])}",
                 "consejo": "Repites los mismos datos en varios párrafos como relleno. Dilos una vez y avanza.",
             })
+    # Tautología entre párrafos en noticias/reportajes con pauta: detecta relleno que parafrasea los mismos hechos.
+    if genero in ("noticia", "reportaje") and pauta and len(parrafos) >= 4 and formato != "json":
+        _stop_taut = frozenset(
+            "para como pero sobre entre desde hasta donde cuando mientras segun ademas tambien solo "
+            "esta este estos estas ese esa esos esas sera seran fueron tiene tienen haber habia "
+            "hacer dijo señalo explico indico agrego aseguro afirmo conto informo".split()
+        )
+        sets_par = [
+            {w for w in re.findall(r"[a-zñ]{4,}", plegar(par)) if w not in _stop_taut}
+            for par in parrafos
+            if len(par.split()) >= 14
+        ]
+        if len(sets_par) >= 4:
+            pares_jac = []
+            for i in range(len(sets_par)):
+                for j in range(i + 1, len(sets_par)):
+                    u = sets_par[i] | sets_par[j]
+                    if u:
+                        pares_jac.append(len(sets_par[i] & sets_par[j]) / len(u))
+            pares_jac.sort(reverse=True)
+            if len(pares_jac) >= 2:
+                top2 = (pares_jac[0] + pares_jac[1]) / 2.0
+                if pares_jac[0] >= 0.32 and top2 >= 0.30:
+                    problemas.append({
+                        "tipo": "tautologia_parrafo", "categoria": "estructura", "penalizacion": 3.5,
+                        "fragmento": f"solapamiento léxico alto entre párrafos ({top2:.2f})",
+                        "consejo": "Varios párrafos repiten los mismos hechos con otras palabras para alargar. Di cada dato una sola vez.",
+                    })
     # Mezcla de trato (tú y usted en el mismo correo o comunicado, fuera de citas).
     if genero in ("correo", "comunicado"):
         m_tu = _RE_TUTEO_TRATO.search(pleg_sin_citas)
@@ -2056,7 +2158,7 @@ def _imprimir(r, detalle=False):
 def main(argv=None):
     p = argparse.ArgumentParser(description="Revisor determinista de prosa en español de Chile (Skill escritura-chilena-humana).")
     p.add_argument("archivo", help="Ruta del texto, o - para leer de stdin")
-    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado"])
+    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado"])
     p.add_argument("--palabras", type=int, help="Largo pedido; acepta ±10 %%")
     p.add_argument("--min", type=int, dest="minimo")
     p.add_argument("--max", type=int, dest="maximo")

@@ -64,7 +64,9 @@ RUIDO_HTML = re.compile(r"(?:caption|wp-caption|twitter-tweet|instagram-media|fb
 RUIDO = re.compile(r"^(?:(?:lea|lee|leer|vea|mira) tambien\b|te (?:puede|podria) interesar\b|"
                    r"(?:foto(?:grafia)?s?|imagen|credito|pie de foto|publicidad)\s*[:|]|"
                    r"suscrib(?:ete|ase)\b|recibe (?:nuestro|el) (?:newsletter|boletin)\b|newsletter\b|"
-                   r"compartir(?: en redes sociales| en)?[: ]*$|revive ac[aá] la transmision\b)")
+                   r"compartir(?: en redes sociales| en)?[: ]*$|revive ac[aá] la transmision\b|"
+                   r"descargar articulo en formato pdf\b)")
+SHORTCODE_WP = re.compile(r"\[/?(?:vc_\w+|caption|embed|gallery|audio|video|su_\w+|et_pb_\w+)[^\]]*\]", re.I)
 DATELINE = re.compile(r"^[A-ZÁÉÍÓÚÜÑ][\wÁÉÍÓÚÜÑáéíóúüñ .-]{1,38},\s*"
                       r"\d{1,2}\s+(?:de\s+)?[a-záéíóú]{3,10}\.?"
                       r"(?:\s+(?:de\s+)?\d{4})?\s*(?:[.:\-–—]+\s*)", re.I)
@@ -124,6 +126,7 @@ def limpiar_texto(texto, autor="", *, html=False):
     if html:
         doc = texto if isinstance(texto, BeautifulSoup) else BeautifulSoup(texto, "lxml")
         texto = _html(doc)
+    texto = SHORTCODE_WP.sub("", texto)
     lineas = [_plano(linea) for linea in normalizar_unicode(texto).split("\n")]
     parrafos = [p for p in lineas if p and not RUIDO.match(_clave(p)) and not HORA.fullmatch(_clave(p))]
     firma = _clave(_plano(autor))
@@ -228,7 +231,9 @@ def limpiar_articulo(raw, min_palabras=140, max_palabras=1200):
     texto = "\n\n".join(kept)
     assert_cero_unicode_invisible(texto)
     etiqueta = _clave(str(raw.get("genero") or campos["categoria"]))
-    genero = next((g for g in ("editorial", "ensayo", "columna") if g in etiqueta), "noticia")
+    genero = next((g for g in ("editorial", "reportaje", "ensayo", "columna") if g in etiqueta), "noticia")
+    if genero == "noticia" and "cronica" in etiqueta:
+        genero = "reportaje"
     if genero == "noticia" and "opinion" in etiqueta:
         genero = "columna"
     sha = hashlib.sha256(" ".join(_palabras(texto)).encode()).hexdigest()

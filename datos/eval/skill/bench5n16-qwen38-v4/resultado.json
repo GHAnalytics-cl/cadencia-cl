@@ -1,0 +1,322 @@
+{
+ "resumen": {
+  "etiqueta": "bench5n16-qwen38-v4",
+  "skill": "datos/calibracion/skill_v4.md",
+  "modelo": "Qwen3.8-27B-oQ4e-mtp",
+  "rondas": 2,
+  "final": {
+   "n": 16,
+   "nota_media": 82.875,
+   "aprobados_pct": 50.0,
+   "prob_humano": 0.633,
+   "con_bloqueantes_pct": 18.8,
+   "hechos_cobertura": 0.995,
+   "fidelidad_alertas": 1,
+   "slop_medio": 8.22
+  },
+  "borrador": {
+   "n": 16,
+   "nota_media": 72.625,
+   "aprobados_pct": 31.2,
+   "prob_humano": 0.573,
+   "con_bloqueantes_pct": 43.8,
+   "hechos_cobertura": 0.995,
+   "fidelidad_alertas": 6,
+   "slop_medio": 9.61
+  },
+  "por_categoria": {
+   "columna": {
+    "n": 2,
+    "nota_media": 77.5,
+    "aprobados_pct": 50.0,
+    "prob_humano": 0.498,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 1,
+    "slop_medio": 9.0
+   },
+   "comunicado": {
+    "n": 1,
+    "nota_media": 100.0,
+    "aprobados_pct": 100.0,
+    "prob_humano": 1.0,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": 1.7
+   },
+   "formato": {
+    "n": 2,
+    "nota_media": 100.0,
+    "aprobados_pct": 100.0,
+    "prob_humano": 0.984,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": null
+   },
+   "minuta": {
+    "n": 1,
+    "nota_media": 99.0,
+    "aprobados_pct": 100.0,
+    "prob_humano": 0.962,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": 8.8
+   },
+   "noticia": {
+    "n": 2,
+    "nota_media": 91.5,
+    "aprobados_pct": 100.0,
+    "prob_humano": 0.806,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": 12.85
+   },
+   "reescritura": {
+    "n": 4,
+    "nota_media": 85.0,
+    "aprobados_pct": 25.0,
+    "prob_humano": 0.744,
+    "con_bloqueantes_pct": 50.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": 4.25
+   },
+   "reportaje": {
+    "n": 4,
+    "nota_media": 62.25,
+    "aprobados_pct": 0.0,
+    "prob_humano": 0.153,
+    "con_bloqueantes_pct": 25.0,
+    "hechos_cobertura": 0.979,
+    "fidelidad_alertas": 0,
+    "slop_medio": 10.97
+   }
+  }
+ },
+ "filas": [
+  {
+   "id": "v5-columna-01",
+   "categoria": "columna",
+   "nota": 99,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.987,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 643,
+   "hechos": 1.0,
+   "slop": 9.3,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-columna-02",
+   "categoria": "columna",
+   "nota": 56,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.01,
+   "bloqueantes": [],
+   "problemas": [
+    "cifra_no_en_pauta"
+   ],
+   "palabras": 596,
+   "hechos": 1.0,
+   "slop": 8.7,
+   "fidelidad": 1
+  },
+  {
+   "id": "v5-comunicado-crisis-01",
+   "categoria": "comunicado",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 130,
+   "hechos": 1.0,
+   "slop": 1.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-formato-01",
+   "categoria": "formato",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.991,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 86,
+   "hechos": 1.0,
+   "slop": null,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-formato-02",
+   "categoria": "formato",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.976,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 30,
+   "hechos": 1.0,
+   "slop": null,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-minuta-prosa-01",
+   "categoria": "minuta",
+   "nota": 99,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.962,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 186,
+   "hechos": 1.0,
+   "slop": 8.8,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-noticia-01",
+   "categoria": "noticia",
+   "nota": 83,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.616,
+   "bloqueantes": [],
+   "problemas": [
+    "pone_de_manifiesto"
+   ],
+   "palabras": 368,
+   "hechos": 1.0,
+   "slop": 15.9,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-noticia-02",
+   "categoria": "noticia",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.996,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 291,
+   "hechos": 1.0,
+   "slop": 9.8,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reescritura-01",
+   "categoria": "reescritura",
+   "nota": 60,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.001,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 279,
+   "hechos": 1.0,
+   "slop": 6.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reescritura-02",
+   "categoria": "reescritura",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.984,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 123,
+   "hechos": 1.0,
+   "slop": 1.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reescritura-03",
+   "categoria": "reescritura",
+   "nota": 90,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.993,
+   "bloqueantes": [
+    "muy_corto"
+   ],
+   "problemas": [],
+   "palabras": 133,
+   "hechos": 1.0,
+   "slop": 8.6,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reescritura-04",
+   "categoria": "reescritura",
+   "nota": 90,
+   "veredicto": "CORREGIR",
+   "prob_humano": 1.0,
+   "bloqueantes": [
+    "termina_cortado"
+   ],
+   "problemas": [],
+   "palabras": 91,
+   "hechos": 1.0,
+   "slop": 0.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reportaje-01",
+   "categoria": "reportaje",
+   "nota": 60,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.001,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 489,
+   "hechos": 1.0,
+   "slop": 12.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reportaje-02",
+   "categoria": "reportaje",
+   "nota": 54,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.001,
+   "bloqueantes": [],
+   "problemas": [
+    "corto"
+   ],
+   "palabras": 370,
+   "hechos": 1.0,
+   "slop": 10.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reportaje-03",
+   "categoria": "reportaje",
+   "nota": 61,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.016,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 413,
+   "hechos": 0.9166666666666666,
+   "slop": 10.4,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reportaje-04",
+   "categoria": "reportaje",
+   "nota": 74,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.593,
+   "bloqueantes": [
+    "muy_corto"
+   ],
+   "problemas": [],
+   "palabras": 277,
+   "hechos": 1.0,
+   "slop": 10.8,
+   "fidelidad": 0
+  }
+ ]
+}

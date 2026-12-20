@@ -33,7 +33,9 @@ DESTINOS_CONOCIDOS = {
 def instalar_en(destino_base: Path) -> Path:
     destino_base.mkdir(parents=True, exist_ok=True)
     objetivo = destino_base / "escritura-chilena-humana"
-    if objetivo.exists():
+    if objetivo.is_symlink() or objetivo.is_file():
+        objetivo.unlink()
+    elif objetivo.exists():
         shutil.rmtree(objetivo)
     shutil.copytree(ORIGEN_SKILL, objetivo)
     return objetivo
@@ -71,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for dest in dict.fromkeys(objetivos):
         res = instalar_en(dest)
-        print(f"Instalada Skill v3 en: {res}")
+        print(f"Instalada Skill v5 en: {res}")
 
     if args.imprimir_mcp:
         print(json.dumps(config_mcp(), ensure_ascii=False, indent=2))
