@@ -1,8 +1,9 @@
-"""Recolector asíncrono y respetuoso de textos chilenos pre-IA (hasta 2024).
+"""Recolector asíncrono y respetuoso de textos chilenos pre-IA (hasta 2024 / pre-2024).
 
-Extrae noticias, columnas de opinión, editoriales y ensayos desde 11 medios e
-instituciones chilenas con API WordPress pública, priorizando publicaciones
-anteriores a noviembre de 2022 (pre-ChatGPT) y complementando con 2023-2024.
+Extrae noticias, columnas de opinión, editoriales, reportajes/crónicas y ensayos desde
+25 medios e instituciones chilenas con API WordPress pública, priorizando publicaciones
+anteriores a noviembre de 2022 (pre-ChatGPT) y complementando con 2022-11 a 2023-12
+(estrictamente pre-2024 en las fuentes v5).
 """
 
 from __future__ import annotations
@@ -17,12 +18,13 @@ from typing import Any
 from bs4 import BeautifulSoup
 import httpx
 
-USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) CadenciaCL-Research/0.1 (+https://github.com/GHAnalytics-cl/cadencia-cl)"
+USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) CadenciaCL-Research/0.2 (+https://github.com/GHAnalytics-cl/cadencia-cl)"
 
 PRE_IA_INICIO = "2015-01-01T00:00:00"
 PRE_IA_FIN = "2022-10-31T23:59:59"
 SUPLEMENTO_INICIO = "2022-11-01T00:00:00"
 SUPLEMENTO_FIN = "2024-12-31T23:59:59"
+SUPLEMENTO_FIN_PRE24 = "2023-12-31T23:59:59"
 
 
 @dataclass(frozen=True)
@@ -35,6 +37,7 @@ class FuenteWP:
     excluir_categorias: tuple[int, ...] = ()
     requiere_html_pagina: bool = False
     selector_html: str = "article"
+    suplemento_fin: str = SUPLEMENTO_FIN
     quitar_selectores: tuple[str, ...] = field(
         default_factory=lambda: (
             "script",
@@ -209,6 +212,245 @@ FUENTES_CHILE: tuple[FuenteWP, ...] = (
         excluir_categorias=(766,),  # Mundo
         requiere_html_pagina=False,
     ),
+    # --- Expansión v5: 14 nuevas fuentes chilenas estrictamente pre-2024 ---
+    FuenteWP(
+        nombre="revistasantiago",
+        base_api="https://revistasantiago.cl/wp-json/wp/v2",
+        categorias_genero={
+            409: "reportaje",  # Sociedad
+            3: "ensayo",       # Pensamiento
+            4: "ensayo",       # Literatura
+            5: "ensayo",       # Historia
+            6: "ensayo",       # Cultura
+            10: "columna",     # Críticas
+            11: "columna",     # Libros
+            17: "columna",     # Política
+            13: "columna",     # Cine y televisión
+        },
+        cuota_pre22=1000,
+        cuota_2324=250,
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="puroperiodismo",
+        base_api="https://www.puroperiodismo.cl/wp-json/wp/v2",
+        categorias_genero={
+            3240: "reportaje",  # Reportajes
+            3243: "reportaje",  # Especiales
+            3399: "reportaje",  # crónica
+            79: "columna",      # Opinión
+            51: "ensayo",       # Análisis de Prensa
+            41: "noticia",      # Actualidad
+        },
+        cuota_pre22=500,
+        cuota_2324=100,
+        excluir_categorias=(1420, 43, 3325),  # Entrevistas, Multimedia, Radar semanal
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="mensaje",
+        base_api="https://www.mensaje.cl/wp-json/wp/v2",
+        categorias_genero={
+            7677: "ensayo",   # Enfoques Políticos y Sociales
+            7680: "ensayo",   # Ciencia y Medioambiente
+            7: "columna",     # Cultura
+            7681: "columna",  # Integración y Diversidad
+        },
+        cuota_pre22=1600,
+        cuota_2324=350,
+        excluir_categorias=(7682, 7686, 7685, 7683),  # Teología, Podcast, Videos, Cartas
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="elrancaguino",
+        base_api="https://www.elrancaguino.cl/wp-json/wp/v2",
+        categorias_genero={
+            663: "reportaje",  # Reportajes
+            208: "editorial",  # Editorial
+            226: "columna",    # Columnas
+            215: "columna",    # Opinión
+            122: "noticia",    # Actualidad
+            212: "noticia",    # Política
+        },
+        cuota_pre22=2000,
+        cuota_2324=350,
+        excluir_categorias=(17, 171, 250),  # Deportes, Policial, Empresas
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="elobservador",
+        base_api="https://www.observador.cl/wp-json/wp/v2",
+        categorias_genero={
+            23: "columna",   # Opinión
+            184: "noticia",  # Actualidad
+            137: "noticia",  # Valparaíso
+            132: "noticia",  # Quillota
+            135: "noticia",  # Petorca
+        },
+        cuota_pre22=1600,
+        cuota_2324=300,
+        excluir_categorias=(28, 29),  # Deportes, Policial
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="laprensaaustral",
+        base_api="https://laprensaaustral.cl/wp-json/wp/v2",
+        categorias_genero={
+            549: "editorial",  # Editorial
+            546: "columna",    # Columnas
+            525: "noticia",    # Crónica
+            530: "noticia",    # Nacional
+        },
+        cuota_pre22=1600,
+        cuota_2324=300,
+        excluir_categorias=(538, 542),  # Deportes, Internacional
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="ladiscusion",
+        base_api="https://www.ladiscusion.cl/wp-json/wp/v2",
+        categorias_genero={
+            244: "editorial",  # Editorial
+            276: "columna",    # Cultura
+            226: "noticia",    # Economía
+            259: "noticia",    # Política
+            232: "noticia",    # Ñuble
+        },
+        cuota_pre22=1400,
+        cuota_2324=300,
+        excluir_categorias=(241, 272, 280),  # Deporte, Internacional, Cartas
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="elperiodista",
+        base_api="https://www.elperiodista.cl/wp-json/wp/v2",
+        categorias_genero={
+            21: "columna",    # Opinion
+            34: "reportaje",  # Salud y Sociedad
+            31: "columna",    # Cultura
+            36: "noticia",    # Economía
+            30: "noticia",    # Nacional
+        },
+        cuota_pre22=1600,
+        cuota_2324=300,
+        excluir_categorias=(51, 35),  # Internacional, Deportes
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="elclarin",
+        base_api="https://www.elclarin.cl/wp-json/wp/v2",
+        categorias_genero={
+            38: "reportaje",  # Crónicas de un país anormal
+            37: "columna",    # Columnistas
+            36: "columna",    # Opinión e identidades
+            24: "noticia",    # Poder y Política
+            23: "noticia",    # Chile al Día
+        },
+        cuota_pre22=1500,
+        cuota_2324=300,
+        excluir_categorias=(29, 829),  # Política Global, Latam
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="fppchile",
+        base_api="https://www.fppchile.org/wp-json/wp/v2",
+        categorias_genero={
+            4: "columna",   # Columnas
+            5: "columna",   # Opinión
+            56: "ensayo",   # Artículos
+        },
+        cuota_pre22=1200,
+        cuota_2324=250,
+        excluir_categorias=(6, 10, 9),  # Actividades, Entrevistas, Cartas
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="elregionalista",
+        base_api="https://regionalista.cl/wp-json/wp/v2",
+        categorias_genero={
+            4: "reportaje",    # Reportajes
+            8: "reportaje",    # Crónicas
+            472: "editorial",  # Editorial
+            6: "columna",      # Columnas
+            7: "ensayo",       # Artículos
+            3: "noticia",      # Noticias
+        },
+        cuota_pre22=900,
+        cuota_2324=200,
+        excluir_categorias=(473, 2274),  # Entrevistas, Avisos Legales
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="diarioantofagasta",
+        base_api="https://www.diarioantofagasta.cl/wp-json/wp/v2",
+        categorias_genero={
+            2162: "columna",  # Pauta Política
+            3: "columna",     # Cultura
+            553: "noticia",   # Antofagasta
+            1: "noticia",     # Nacional
+        },
+        cuota_pre22=1100,
+        cuota_2324=250,
+        excluir_categorias=(233, 1156, 231),  # Deportes, Policial, Videos
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="ojoentinta",
+        base_api="https://www.ojoentinta.com/wp-json/wp/v2",
+        categorias_genero={
+            138: "reportaje",  # Reportajes
+            46: "ensayo",      # Artículos
+            93: "columna",     # Reseña
+        },
+        cuota_pre22=300,
+        cuota_2324=60,
+        excluir_categorias=(4, 84, 996),  # Podcast, Entrevistas, Audiovisual
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+    FuenteWP(
+        nombre="revistahiedra",
+        base_api="https://revistahiedra.cl/wp-json/wp/v2",
+        categorias_genero={
+            14: "editorial",  # Editorial
+            25: "columna",    # Opinión
+            6: "columna",     # Críticas
+        },
+        cuota_pre22=400,
+        cuota_2324=60,
+        excluir_categorias=(906, 45, 905),  # HiedraFM, Entrevistas, HiedraTV
+        requiere_html_pagina=False,
+        suplemento_fin=SUPLEMENTO_FIN_PRE24,
+    ),
+)
+
+FUENTES_V5_NOMBRES: tuple[str, ...] = (
+    "revistasantiago",
+    "puroperiodismo",
+    "mensaje",
+    "elrancaguino",
+    "elobservador",
+    "laprensaaustral",
+    "ladiscusion",
+    "elperiodista",
+    "elclarin",
+    "fppchile",
+    "elregionalista",
+    "diarioantofagasta",
+    "ojoentinta",
+    "revistahiedra",
 )
 
 
@@ -423,7 +665,7 @@ async def recolectar_fuente(
             client, fuente, PRE_IA_INICIO, PRE_IA_FIN, restante_pre22, vistos, salida_path, html_sem
         )
         st_2324 = await recolectar_ventana(
-            client, fuente, SUPLEMENTO_INICIO, SUPLEMENTO_FIN, restante_2324, vistos, salida_path, html_sem
+            client, fuente, SUPLEMENTO_INICIO, fuente.suplemento_fin, restante_2324, vistos, salida_path, html_sem
         )
 
     resumen = {

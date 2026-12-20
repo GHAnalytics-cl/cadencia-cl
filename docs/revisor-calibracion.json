@@ -1,432 +1,264 @@
 {
- "calibracion": "cl-2026-12-v4",
- "umbral": 80,
+ "calibracion": "cl-2026-12-v5",
+ "umbral": 75,
  "filas": [
   {
    "fuente": "HUMANO test (limpio/test)",
-   "n": 563,
-   "nota_media": 93.2,
+   "n": 1513,
+   "nota_media": 92.2,
    "nota_p50": 96.0,
-   "prob_humano": 0.926,
-   "aprobados_pct": 88.1,
-   "auc_vs_humano_test": 0.496
+   "prob_humano": 0.896,
+   "aprobados_pct": 87.0,
+   "auc_vs_humano_test": 0.499
   },
   {
    "fuente": "HUMANO fit (limpio/valid)",
-   "n": 564,
-   "nota_media": 94.5,
-   "nota_p50": 97.0,
-   "prob_humano": 0.948,
-   "aprobados_pct": 90.2,
-   "auc_vs_humano_test": 0.49
-  },
-  {
-   "fuente": "gen:base-9b-2k",
-   "n": 60,
-   "nota_media": 50.5,
-   "nota_p50": 49.0,
-   "prob_humano": 0.294,
-   "aprobados_pct": 8.3,
-   "auc_vs_humano_test": 0.924
-  },
-  {
-   "fuente": "gen:base-9b-skill",
-   "n": 46,
-   "nota_media": 54.1,
-   "nota_p50": 55.5,
-   "prob_humano": 0.101,
-   "aprobados_pct": 2.2,
-   "auc_vs_humano_test": 0.969
-  },
-  {
-   "fuente": "gen:base-qwen3-8b",
-   "n": 60,
-   "nota_media": 46.3,
-   "nota_p50": 48.0,
-   "prob_humano": 0.265,
-   "aprobados_pct": 3.3,
-   "auc_vs_humano_test": 0.923
-  },
-  {
-   "fuente": "gen:base-qwen35-9b",
-   "n": 127,
-   "nota_media": 54.5,
-   "nota_p50": 51.0,
-   "prob_humano": 0.457,
-   "aprobados_pct": 11.0,
-   "auc_vs_humano_test": 0.846
-  },
-  {
-   "fuente": "gen:cadencia-cl-9b-v3",
-   "n": 126,
-   "nota_media": 57.6,
-   "nota_p50": 57.0,
-   "prob_humano": 0.464,
-   "aprobados_pct": 17.5,
-   "auc_vs_humano_test": 0.844
-  },
-  {
-   "fuente": "gen:cadencia-cl-9b-v3-skill",
-   "n": 19,
-   "nota_media": 56.5,
-   "nota_p50": 57.0,
-   "prob_humano": 0.102,
-   "aprobados_pct": 5.3,
-   "auc_vs_humano_test": 0.968
-  },
-  {
-   "fuente": "gen:dpo-v1",
-   "n": 127,
-   "nota_media": 85.6,
-   "nota_p50": 90.0,
-   "prob_humano": 0.88,
-   "aprobados_pct": 51.2,
-   "auc_vs_humano_test": 0.575
-  },
-  {
-   "fuente": "gen:dpo-v2",
-   "n": 129,
-   "nota_media": 72.2,
-   "nota_p50": 80.0,
-   "prob_humano": 0.641,
-   "aprobados_pct": 41.1,
-   "auc_vs_humano_test": 0.72
-  },
-  {
-   "fuente": "gen:frontier-astra-6-2",
-   "n": 6,
-   "nota_media": 75.7,
-   "nota_p50": 72.5,
-   "prob_humano": 0.409,
-   "aprobados_pct": 33.3,
-   "auc_vs_humano_test": 0.932
-  },
-  {
-   "fuente": "gen:frontier-astra-6-3",
-   "n": 6,
-   "nota_media": 78.3,
-   "nota_p50": 77.0,
-   "prob_humano": 0.455,
-   "aprobados_pct": 50.0,
-   "auc_vs_humano_test": 0.919
-  },
-  {
-   "fuente": "gen:frontier-neon-4",
-   "n": 6,
-   "nota_media": 71.7,
-   "nota_p50": 64.0,
-   "prob_humano": 0.294,
-   "aprobados_pct": 33.3,
-   "auc_vs_humano_test": 0.955
-  },
-  {
-   "fuente": "gen:frontier-opus-5-5",
-   "n": 6,
-   "nota_media": 73.3,
-   "nota_p50": 66.5,
-   "prob_humano": 0.344,
-   "aprobados_pct": 33.3,
-   "auc_vs_humano_test": 0.951
-  },
-  {
-   "fuente": "gen:frontier-sol-6-2",
-   "n": 4,
-   "nota_media": 60.8,
-   "nota_p50": 61.0,
-   "prob_humano": 0.018,
-   "aprobados_pct": 0.0,
-   "auc_vs_humano_test": 0.996
-  },
-  {
-   "fuente": "gen:omlx-gemma4-26b-skill",
-   "n": 58,
-   "nota_media": 57.8,
-   "nota_p50": 55.0,
-   "prob_humano": 0.136,
-   "aprobados_pct": 12.1,
-   "auc_vs_humano_test": 0.973
-  },
-  {
-   "fuente": "gen:omlx-qwen38-27b-v11-t065",
-   "n": 21,
-   "nota_media": 55.1,
-   "nota_p50": 56.0,
-   "prob_humano": 0.033,
-   "aprobados_pct": 0.0,
-   "auc_vs_humano_test": 0.995
-  },
-  {
-   "fuente": "gen:omlx-qwen4-35b-skill",
-   "n": 60,
-   "nota_media": 59.9,
-   "nota_p50": 57.5,
-   "prob_humano": 0.204,
-   "aprobados_pct": 11.7,
-   "auc_vs_humano_test": 0.952
-  },
-  {
-   "fuente": "gen:omlx-qwen4-35b-v11-t060",
-   "n": 24,
-   "nota_media": 61.5,
-   "nota_p50": 60.0,
-   "prob_humano": 0.188,
-   "aprobados_pct": 0.0,
-   "auc_vs_humano_test": 0.951
-  },
-  {
-   "fuente": "gen:omlx-qwen4-35b-v11-t065",
-   "n": 23,
-   "nota_media": 66.5,
-   "nota_p50": 60.0,
-   "prob_humano": 0.268,
-   "aprobados_pct": 21.7,
-   "auc_vs_humano_test": 0.914
-  },
-  {
-   "fuente": "gen:sft-v1",
-   "n": 127,
-   "nota_media": 79.8,
-   "nota_p50": 87.0,
-   "prob_humano": 0.789,
-   "aprobados_pct": 47.2,
-   "auc_vs_humano_test": 0.691
-  },
-  {
-   "fuente": "gen:sft-v2",
-   "n": 126,
-   "nota_media": 69.4,
-   "nota_p50": 73.0,
-   "prob_humano": 0.581,
-   "aprobados_pct": 36.5,
-   "auc_vs_humano_test": 0.754
-  },
-  {
-   "fuente": "gen:sft-v2-skill",
-   "n": 55,
-   "nota_media": 52.7,
-   "nota_p50": 42.0,
-   "prob_humano": 0.316,
-   "aprobados_pct": 14.5,
-   "auc_vs_humano_test": 0.895
-  },
-  {
-   "fuente": "gen:sft-v3-bal-qwen3-8b",
-   "n": 58,
-   "nota_media": 58.6,
-   "nota_p50": 55.0,
-   "prob_humano": 0.431,
-   "aprobados_pct": 19.0,
-   "auc_vs_humano_test": 0.892
-  },
-  {
-   "fuente": "gen:sft-v3-ctrl-qwen3-8b",
-   "n": 56,
-   "nota_media": 66.8,
-   "nota_p50": 66.5,
-   "prob_humano": 0.439,
-   "aprobados_pct": 25.0,
-   "auc_vs_humano_test": 0.871
+   "n": 1513,
+   "nota_media": 92.7,
+   "nota_p50": 96.0,
+   "prob_humano": 0.903,
+   "aprobados_pct": 88.8,
+   "auc_vs_humano_test": 0.495
   },
   {
    "fuente": "test:gemma4-26b-skill11",
    "n": 49,
-   "nota_media": 51.1,
+   "nota_media": 51.5,
    "nota_p50": 50.0,
-   "prob_humano": 0.044,
-   "aprobados_pct": 4.1,
-   "auc_vs_humano_test": 0.994
+   "prob_humano": 0.054,
+   "aprobados_pct": 6.1,
+   "auc_vs_humano_test": 0.992
+  },
+  {
+   "fuente": "test:gemma4-26b-v5",
+   "n": 45,
+   "nota_media": 38.9,
+   "nota_p50": 35.0,
+   "prob_humano": 0.15,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.963
   },
   {
    "fuente": "test:inkling2-mini",
    "n": 11,
-   "nota_media": 38.0,
+   "nota_media": 38.2,
    "nota_p50": 40.0,
-   "prob_humano": 0.0,
-   "aprobados_pct": 0.0,
-   "auc_vs_humano_test": 1.0
-  },
-  {
-   "fuente": "test:qwen4-35b",
-   "n": 10,
-   "nota_media": 30.3,
-   "nota_p50": 34.5,
-   "prob_humano": 0.002,
-   "aprobados_pct": 0.0,
-   "auc_vs_humano_test": 1.0
-  },
-  {
-   "fuente": "test:qwen4-35b-skill11",
-   "n": 12,
-   "nota_media": 51.5,
-   "nota_p50": 50.5,
-   "prob_humano": 0.079,
-   "aprobados_pct": 8.3,
-   "auc_vs_humano_test": 0.991
-  },
-  {
-   "fuente": "train:gemma4-26b",
-   "n": 149,
-   "nota_media": 29.7,
-   "nota_p50": 31.0,
-   "prob_humano": 0.045,
-   "aprobados_pct": 0.0,
-   "auc_vs_humano_test": 0.995
-  },
-  {
-   "fuente": "train:gemma4-26b-skill11",
-   "n": 51,
-   "nota_media": 49.8,
-   "nota_p50": 50.0,
-   "prob_humano": 0.008,
+   "prob_humano": 0.007,
    "aprobados_pct": 0.0,
    "auc_vs_humano_test": 0.999
   },
   {
+   "fuente": "test:qwen38-27b-v5",
+   "n": 45,
+   "nota_media": 43.4,
+   "nota_p50": 42.0,
+   "prob_humano": 0.233,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.946
+  },
+  {
+   "fuente": "test:qwen4-35b",
+   "n": 10,
+   "nota_media": 31.0,
+   "nota_p50": 34.5,
+   "prob_humano": 0.017,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.997
+  },
+  {
+   "fuente": "test:qwen4-35b-skill11",
+   "n": 12,
+   "nota_media": 52.0,
+   "nota_p50": 51.5,
+   "prob_humano": 0.086,
+   "aprobados_pct": 8.3,
+   "auc_vs_humano_test": 0.986
+  },
+  {
+   "fuente": "train:gemma4-26b",
+   "n": 149,
+   "nota_media": 29.1,
+   "nota_p50": 30.0,
+   "prob_humano": 0.027,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.996
+  },
+  {
+   "fuente": "train:gemma4-26b-skill11",
+   "n": 51,
+   "nota_media": 50.0,
+   "nota_p50": 50.0,
+   "prob_humano": 0.015,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.998
+  },
+  {
+   "fuente": "train:gemma4-26b-v5",
+   "n": 90,
+   "nota_media": 37.1,
+   "nota_p50": 36.5,
+   "prob_humano": 0.086,
+   "aprobados_pct": 0.0,
+   "auc_vs_humano_test": 0.987
+  },
+  {
+   "fuente": "train:qwen38-27b-v5",
+   "n": 90,
+   "nota_media": 43.5,
+   "nota_p50": 42.0,
+   "prob_humano": 0.184,
+   "aprobados_pct": 1.1,
+   "auc_vs_humano_test": 0.964
+  },
+  {
    "fuente": "train:qwen4-35b",
    "n": 138,
-   "nota_media": 29.3,
-   "nota_p50": 28.0,
-   "prob_humano": 0.041,
+   "nota_media": 30.5,
+   "nota_p50": 29.0,
+   "prob_humano": 0.072,
    "aprobados_pct": 0.0,
-   "auc_vs_humano_test": 0.995
+   "auc_vs_humano_test": 0.987
   },
   {
    "fuente": "train:qwen4-35b-skill11",
    "n": 43,
-   "nota_media": 54.1,
-   "nota_p50": 55.0,
-   "prob_humano": 0.05,
+   "nota_media": 54.4,
+   "nota_p50": 56.0,
+   "prob_humano": 0.06,
    "aprobados_pct": 4.7,
-   "auc_vs_humano_test": 0.993
+   "auc_vs_humano_test": 0.99
   }
  ],
  "bloqueantes_humanos": {
-  "vinetas": 8,
-  "palabras_en_ingles": 2,
-  "firma_o_relleno_web": 15,
-  "bucle": 4,
-  "voz_de_asistente": 1
+  "voz_de_asistente": 4,
+  "firma_o_relleno_web": 62,
+  "vinetas": 13,
+  "palabras_en_ingles": 7,
+  "bucle": 16,
+  "emoji": 4,
+  "separador": 1,
+  "termina_cortado": 1
  },
  "problemas_humanos": [
   [
    "en_este_contexto",
-   72
-  ],
-  [
-   "gerundio_cola",
-   65
+   166
   ],
   [
    "rayas",
-   61
+   146
   ],
   [
-   "exceso_punto_coma",
-   30
-  ],
-  [
-   "exceso_conectores",
-   25
-  ],
-  [
-   "no_solo_sino_tambien",
-   22
-  ],
-  [
-   "hoy_en_dia",
-   21
-  ],
-  [
-   "cabe_destacar",
-   21
+   "gerundio_cola",
+   141
   ],
   [
    "titulo_no_pedido",
-   20
+   82
   ],
   [
-   "en_conclusion",
-   17
+   "exceso_conectores",
+   69
   ],
   [
-   "staccato",
-   16
+   "no_solo_sino_tambien",
+   64
+  ],
+  [
+   "exceso_punto_coma",
+   52
+  ],
+  [
+   "hoy_en_dia",
+   50
   ],
   [
    "hedging",
-   16
+   49
   ],
   [
-   "crucial",
-   16
+   "exceso_triadas",
+   41
   ],
   [
-   "es_importante_senalar",
-   14
-  ],
-  [
-   "recordemos_que",
-   14
-  ],
-  [
-   "en_la_actualidad",
-   12
-  ],
-  [
-   "cadena_abstractos",
-   12
-  ],
-  [
-   "a_mi_juicio",
-   12
-  ],
-  [
-   "sujeto_fantasma",
-   12
-  ],
-  [
-   "sin_lugar_a_dudas",
-   12
-  ],
-  [
-   "anuncia_ironia",
-   11
-  ],
-  [
-   "papel_crucial",
-   10
-  ],
-  [
-   "palabra_en_ingles",
-   10
-  ],
-  [
-   "y_es_que",
-   10
-  ],
-  [
-   "complejidades",
-   9
+   "staccato",
+   41
   ],
   [
    "lexico_peninsular",
-   9
+   40
   ],
   [
-   "lo_que_reformula",
-   9
+   "cabe_destacar",
+   40
   ],
   [
-   "enumeracion_ordinal",
-   8
+   "en_la_actualidad",
+   35
   ],
   [
    "repeticion_datos",
-   8
+   34
   ],
   [
-   "impersonal_burocratico",
-   8
+   "en_conclusion",
+   33
+  ],
+  [
+   "lo_que_reformula",
+   31
+  ],
+  [
+   "y_es_que",
+   29
+  ],
+  [
+   "recordemos_que",
+   29
+  ],
+  [
+   "crucial",
+   27
+  ],
+  [
+   "papel_crucial",
+   27
+  ],
+  [
+   "sujeto_fantasma",
+   24
+  ],
+  [
+   "es_importante_senalar",
+   19
+  ],
+  [
+   "a_mi_juicio",
+   18
+  ],
+  [
+   "de_manera_integral",
+   18
+  ],
+  [
+   "balance_artificial",
+   18
+  ],
+  [
+   "amplia_gama",
+   17
+  ],
+  [
+   "cadena_abstractos",
+   16
+  ],
+  [
+   "palabra_en_ingles",
+   15
+  ],
+  [
+   "es_innegable",
+   14
   ]
  ]
 }

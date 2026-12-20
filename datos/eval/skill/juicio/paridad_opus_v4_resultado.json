@@ -1,0 +1,204 @@
+{
+ "nombre": "paridad_opus_v4",
+ "x": "datos/calibracion/bench_v5_humano/humano.jsonl",
+ "y": "datos/calibracion/bench_v5_humano/opus55_v4.jsonl",
+ "n": 20,
+ "victorias": {
+  "y": 14,
+  "x": 6
+ },
+ "estadistica": {
+  "decididos": 20,
+  "tasa_y_decididos_pct": 70.0,
+  "ic95_y_pct": [
+   48.1,
+   85.5
+  ],
+  "p_binomial_dos_colas": 0.1153,
+  "sesgo_posicion": {
+   "gana_A": 10,
+   "gana_B": 10
+  }
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 4.1,
+   "formato": 3.25,
+   "registro": 3.45,
+   "humano": 4.0,
+   "calidad": 2.95
+  },
+  "y": {
+   "fidelidad": 3.9,
+   "formato": 4.7,
+   "registro": 4.0,
+   "humano": 2.95,
+   "calidad": 3.6
+  }
+ },
+ "por_categoria": {
+  "columna": {
+   "y": 3,
+   "x": 2
+  },
+  "editorial": {
+   "y": 5
+  },
+  "noticia": {
+   "x": 1,
+   "y": 4
+  },
+  "reportaje": {
+   "x": 3,
+   "y": 2
+  }
+ },
+ "detalle": [
+  {
+   "id": "hum-columna-01",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "A abre con la contradicción entre el artículo 2 y el Consejo y explica qué decide esa mayoría externa. Su comparación tajante sobre nombramientos carece de respaldo en la pauta, pero B exige quitar créditos, subtítulo y llamadas a notas ausentes.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-columna-02",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "A vuelve comprensible la brecha entre producción y consumo al mostrar al agricultor pagando más por el fertilizante y por la comida. La objeción de un interlocutor imaginario suena prefabricada, pero B diluye su conclusión en una sola oración de casi cien palabras.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-columna-03",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A conserva la distinción entre lesión y pérdida de visión, aunque confunde al lector al identificar al segundo hablante por su premio y deja una cita abierta. El remate de B sacrifica precisión por efecto al atribuir pérdida de visión a más de 200 personas.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-columna-04",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B habla desde la experiencia de la red y distingue con cuidado los avances de las tareas pendientes. A fabrica una simetría entre confesión tardía y denuncia oportuna al dar por hecho que la delación siempre viene después de ser descubierto.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-columna-05",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "B ordena las vulneraciones y concreta la participación infantil en una consulta sobre el regreso a clases. El contrapunto de los dos escolares resulta esquemático, pero A deja frases sin verbo principal y encadena consignas con comas al cerrar.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-editorial-01",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "B adopta una posición como diario y pide propuestas a los firmantes, aunque demora el juicio y dedica un párrafo a refutar una crítica hipotética. A es una carta al director con una palabra partida del párrafo final y una nómina que ocupa casi todo el espacio.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-editorial-02",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "A explica qué pasa con la nieve en primavera y exige una decisión legislativa desde una posición clara. Su cierre convierte el riesgo en certeza, mientras B conserva el condicional pero abre como carta y termina en una expresión de deseos.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-editorial-03",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "B conecta la atención de afiliados de Fonasa con el financiamiento de la red e integra los cinco ejes en prosa. Fuerza la lectura de Cadem al inferir que la ciudadanía entiende ese vínculo financiero, pero A termina en una lista con errores de sintaxis.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-editorial-04",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "A distingue la voz del diario de las acusaciones de Macaya y pide explicar cada salida ante el Congreso. Su réplica a un Ejecutivo hipotético da por resuelta la permanencia de los concursados, mientras B repite la denuncia en períodos difíciles de seguir.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-editorial-05",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "B toma posición en la primera línea y explica las dos preguntas con mayor claridad que A, que posterga su juicio hasta el penúltimo párrafo. La concesión sobre las pensiones y el plazo legislativo añadido al cierre parecen recursos de plantilla.",
+   "cual_parece_ia": "x"
+  },
+  {
+   "id": "hum-noticia-01",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A requiere cotejar las declaraciones adicionales del fiscal, pero distingue la detención en Países Bajos de la pena impuesta en Chile. B afirma que Rojo ya cumple condena, luego indica que debe ser entregada para cumplirla y repite la fecha para llenar espacio.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-noticia-02",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "B permite ubicar de inmediato el panel y elimina el tono promocional de «realizaremos» y «exitoso» en A. Repite el objetivo y atribuye el rol político a la ciencia, sujeto que la cita recortada de la pauta no permite confirmar.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-noticia-03",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "A jerarquiza beneficiarios y monto, aunque al final vuelve a enumerar las cifras de la entrada. B tiene una protagonista más viva, pero agrega detalles de su producción y una afirmación de cobertura nacional que la pauta no documenta.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-noticia-04",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "B reúne hora, dirección y actividades en la entrada y deja a mano el correo para las visitas escolares. La transición «En la misma línea» sobra, pero A interrumpe la lectura con un enlace y un subtítulo en mayúsculas.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-noticia-05",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "B separa el aumento del monto de la ampliación de cobertura y precisa cómo se identifica al 90 % beneficiario. Repite el trámite del Senado al cerrar, pero evita el fragmento sobre exenciones y los tropiezos de concordancia de A.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B reconstruye cómo cada hallazgo obligó a revisar lo que se creía sobre la formación de Guzmán y el «Tampoco lo era» cambia el ritmo con eficacia. A revela pronto el desenlace y vuelve a contar la quema y las actividades suspendidas sin aportar otra pista.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A se gana la confianza del lector con la compra de Al Alvarez y el consejo de ir al persa a deshacerse de libros, aunque habría que confirmar esa experiencia y corregir el apellido de Zúñiga. B repite la dirección en un cierre demasiado calculado.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "A enlaza las dos críticas de Barría e incorpora las investigaciones chilenas al relato, aunque las transiciones suenan a resumen académico. B conserva la oralidad, pero cambia a entrevista, termina en fichas y deja pasar «organizaciones púbicas».",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "B articula el perfil en torno a los tres criterios de 1951 y conserva las citas, aunque vuelve a explicar cada lema sin aportar un ejemplo histórico. A ofrece la mirada de quien dirigió la revista, pero deja esa voz sin identificar y sustituye la primera cita por una paráfrasis.",
+   "cual_parece_ia": "y"
+  },
+  {
+   "id": "hum-reportaje-05",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A da ritmo a la apertura con las respuestas a la encuesta y aterriza el debate en la diferencia entre defender empleos y proteger personas. Habría que acreditar la encuesta y la participación del narrador, pero B deja las citas sin voz y repite la escasa presencia chilena en dos párrafos.",
+   "cual_parece_ia": "y"
+  }
+ ],
+ "turing": {
+  "señala_y_como_ia": 19,
+  "señala_x_como_ia": 1,
+  "evasion_y_pct": 5.0,
+  "paridad_y_gana_o_empata_pct": 70.0
+ }
+}

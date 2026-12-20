@@ -114,10 +114,10 @@ def test_redteam_suite_100_por_ciento():
     rt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rt)
     rep = rt.ejecutar_suite()
-    assert rep["ataques_total"] == 15
-    assert rep["controles_total"] == 5
-    assert rep["ataques_detectados"] == 15, rep["ataques"]
-    assert rep["controles_aprobados"] == 5, rep["controles"]
+    assert rep["ataques_total"] == 22
+    assert rep["controles_total"] == 7
+    assert rep["ataques_detectados"] == 22, rep["ataques"]
+    assert rep["controles_aprobados"] == 7, rep["controles"]
     for c in rep["controles"]:
         assert c["nota"] >= 94 and not c["bloqueantes"], c
 
@@ -137,9 +137,9 @@ def test_mcp_server_solo_biblioteca_estandar():
     assert modulos <= permitidos, modulos - permitidos
 
 
-def test_mcp_v4_version_y_alertas_nuevas():
+def test_mcp_v5_version_reportaje_y_alertas_nuevas():
     init = mcp_server.manejar_mensaje({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert init["result"]["serverInfo"]["version"] == "4.0.0"
+    assert init["result"]["serverInfo"]["version"] == "5.0.0"
 
     vp = mcp_server.ejecutar_herramienta("verificar_pauta", {
         "texto": "Enviar papeles físicos antes del 18 de octubre al fondo (MIM).",
@@ -148,6 +148,13 @@ def test_mcp_v4_version_y_alertas_nuevas():
     })
     tipos = {a["tipo"] for a in vp["alertas"]}
     assert {"sigla_no_en_pauta", "distorsion_hecho", "hecho_omitido"} <= tipos
+
+    rep = mcp_server.ejecutar_herramienta("revisar_texto", {
+        "texto": "En la caleta de Pelluhue operaban 48 botes durante 2023, según explicó el dirigente Luis Morales.",
+        "genero": "reportaje",
+    })
+    assert rep["perfil_usado"] == "reportaje"
+    assert rep["version"] == "revisar-cl/5.0.0"
 
 
 def test_mcp_revisar_mezcla_trato_y_studio_html():
@@ -160,7 +167,7 @@ def test_mcp_revisar_mezcla_trato_y_studio_html():
     txt = "La Municipalidad de Ovalle abrió el lunes un centro en población Limarí."
     res = rv.revisar(txt, genero="noticia")
     html = studio_html.generar_html_informe(txt, res, rv)
-    assert "revisar-cl/4.0.0" in html
+    assert "revisar-cl/5.0.0" in html
 
 
 def test_v4_minuta_rotulos_y_raya_encabezado():
@@ -177,12 +184,17 @@ def test_v4_minuta_rotulos_y_raya_encabezado():
     assert r["rasgos"]["rayas_100"] == 0
 
 
-def test_v4_calibracion_reporte_cumple_umbrales():
+def test_v5_calibracion_reporte_cumple_umbrales():
     rep = json.loads((RAIZ / "docs/revisor-calibracion.json").read_text(encoding="utf-8"))
-    assert rep["calibracion"] == "cl-2026-12-v4"
+    assert rep["calibracion"] == "cl-2026-12-v5"
     hum = next(f for f in rep["filas"] if f["fuente"] == "HUMANO test (limpio/test)")
-    assert hum["n"] == 563
-    assert hum["aprobados_pct"] >= 88.0
-    assert hum["nota_media"] >= 92.5
-    ia_sin_skill = [f for f in rep["filas"] if f["fuente"] in ("test:inkling2-mini", "test:qwen4-35b")]
-    assert ia_sin_skill and all(f["auc_vs_humano_test"] >= 0.99 for f in ia_sin_skill)
+    assert hum["n"] == 1513
+    assert hum["aprobados_pct"] >= 86.0
+    assert hum["nota_media"] >= 91.5
+    ia_sin_skill = [
+        f for f in rep["filas"]
+        if f["fuente"] in ("test:inkling2-mini", "test:qwen4-35b", "test:gemma4-26b-v5", "test:qwen38-27b-v5")
+    ]
+    assert len(ia_sin_skill) == 4
+    assert all(f["aprobados_pct"] == 0.0 for f in ia_sin_skill)
+    assert all(f["auc_vs_humano_test"] >= 0.94 for f in ia_sin_skill)

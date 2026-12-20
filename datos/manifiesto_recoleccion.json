@@ -1,5 +1,6 @@
 {
-  "total_crudo": 22131,
+  "total_crudo": 41583,
+  "total_fuentes": 25,
   "fuentes": [
     {
       "fuente": "cepchile",
@@ -12,9 +13,23 @@
       "lineas_reparadas": 0
     },
     {
+      "fuente": "diarioantofagasta",
+      "total_en_disco": 1350,
+      "nuevos_pre22": 1100,
+      "nuevos_2324": 250,
+      "omitidos_vacios": 0
+    },
+    {
       "fuente": "elciudadano",
       "total_en_disco": 2500,
       "lineas_reparadas": 0
+    },
+    {
+      "fuente": "elclarin",
+      "total_en_disco": 1800,
+      "nuevos_pre22": 1500,
+      "nuevos_2324": 300,
+      "omitidos_vacios": 0
     },
     {
       "fuente": "ellibero",
@@ -22,9 +37,37 @@
       "lineas_reparadas": 0
     },
     {
+      "fuente": "elobservador",
+      "total_en_disco": 1900,
+      "nuevos_pre22": 1600,
+      "nuevos_2324": 300,
+      "omitidos_vacios": 0
+    },
+    {
+      "fuente": "elperiodista",
+      "total_en_disco": 1900,
+      "nuevos_pre22": 1600,
+      "nuevos_2324": 300,
+      "omitidos_vacios": 0
+    },
+    {
       "fuente": "elquintopoder",
       "total_en_disco": 3000,
       "lineas_reparadas": 0
+    },
+    {
+      "fuente": "elrancaguino",
+      "total_en_disco": 2350,
+      "nuevos_pre22": 2000,
+      "nuevos_2324": 350,
+      "omitidos_vacios": 2
+    },
+    {
+      "fuente": "elregionalista",
+      "total_en_disco": 1100,
+      "nuevos_pre22": 900,
+      "nuevos_2324": 200,
+      "omitidos_vacios": 0
     },
     {
       "fuente": "espaciopublico",
@@ -42,6 +85,27 @@
       "lineas_reparadas": 0
     },
     {
+      "fuente": "fppchile",
+      "total_en_disco": 1450,
+      "nuevos_pre22": 1200,
+      "nuevos_2324": 250,
+      "omitidos_vacios": 0
+    },
+    {
+      "fuente": "ladiscusion",
+      "total_en_disco": 1700,
+      "nuevos_pre22": 1400,
+      "nuevos_2324": 300,
+      "omitidos_vacios": 0
+    },
+    {
+      "fuente": "laprensaaustral",
+      "total_en_disco": 1900,
+      "nuevos_pre22": 1600,
+      "nuevos_2324": 300,
+      "omitidos_vacios": 1
+    },
+    {
       "fuente": "lyd",
       "total_en_disco": 1998,
       "lineas_reparadas": 4
@@ -52,9 +116,44 @@
       "lineas_reparadas": 0
     },
     {
+      "fuente": "mensaje",
+      "total_en_disco": 1950,
+      "nuevos_pre22": 1600,
+      "nuevos_2324": 350,
+      "omitidos_vacios": 10
+    },
+    {
+      "fuente": "ojoentinta",
+      "total_en_disco": 230,
+      "nuevos_pre22": 208,
+      "nuevos_2324": 22,
+      "omitidos_vacios": 0
+    },
+    {
       "fuente": "palabrapublica",
       "total_en_disco": 737,
       "lineas_reparadas": 3
+    },
+    {
+      "fuente": "puroperiodismo",
+      "total_en_disco": 440,
+      "nuevos_pre22": 432,
+      "nuevos_2324": 8,
+      "omitidos_vacios": 0
+    },
+    {
+      "fuente": "revistahiedra",
+      "total_en_disco": 328,
+      "nuevos_pre22": 327,
+      "nuevos_2324": 1,
+      "omitidos_vacios": 0
+    },
+    {
+      "fuente": "revistasantiago",
+      "total_en_disco": 1054,
+      "nuevos_pre22": 875,
+      "nuevos_2324": 179,
+      "omitidos_vacios": 2
     }
   ]
 }

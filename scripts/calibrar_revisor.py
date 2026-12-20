@@ -64,7 +64,8 @@ año años mes meses dia dias semana semanas decada decadas tiempo siglo
 MULETILLAS_VAGAS = frozenset("""
 importante importantes tema temas completamente cierto cierta ciertos ciertas
 situacion situaciones efectos efecto hacer tenemos hemos cosas cosa gran manera
-bastante
+bastante hace haciendo hecho tal mejor mejores ver decir poner ido haya podran
+the and of for with this that
 """.split())
 RUTA_REVISOR = RAIZ / "skills/escritura-chilena-humana/scripts/revisar.py"
 
@@ -242,7 +243,11 @@ def main():
     rv.CALIBRACION["lexico"] = lexico
 
     # Patrones que aparecieron al aplicar la Skill (juicio ciego): raros en humanos y en IA sin Skill.
-    INDUCIDOS_POR_SKILL = {"a_mi_juicio", "falsa_disyuntiva", "linkedin_slop", "cierre_seguira_siendo"}
+    INDUCIDOS_POR_SKILL = {
+        "a_mi_juicio", "falsa_disyuntiva", "linkedin_slop", "cierre_seguira_siendo",
+        "este_diario_anunciado", "objecion_molde", "cierre_mientras_seguira",
+        "eco_consigna", "debe_dejar_de_ser", "en_la_misma_linea",
+    }
     # Factores por patrón del catálogo: lift = tasa de documentos con el patrón en IA / en humanos.
     def tasas(textos):
         c = Counter()
@@ -278,7 +283,8 @@ def main():
     nombres = [k for k in rv.extraer_rasgos("Hola. Esto es una prueba.").keys() if k not in excluir]
 
     def matriz(textos):
-        return np.array([[rv.extraer_rasgos(t)[k] for k in nombres] for t in textos])
+        filas_r = [rv.extraer_rasgos(t) for t in textos]
+        return np.array([[r[k] for k in nombres] for r in filas_r])
 
     fit_h = hum_train
     fit_a = [r["texto"] for r in filas_ia if r["id"] not in mitad_lex]
@@ -304,7 +310,7 @@ def main():
                      "p10": round(float(p10[j]), 3), "p90": round(float(p90[j]), 3)}
     print("\npesos:", {k: v["peso"] for k, v in sorted(rasgos.items(), key=lambda t: -abs(t[1]["peso"]))})
 
-    rv.CALIBRACION.update({"version": "cl-2026-12-v4", "intercepto": round(float(b), 4), "rasgos": rasgos})
+    rv.CALIBRACION.update({"version": "cl-2026-12-v5", "intercepto": round(float(b), 4), "rasgos": rasgos})
 
     # Validación con el revisor completo (nota final, sin restricciones de largo).
     def notas(textos):

@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Revisor determinista de prosa en español de Chile (con salida HTML).")
     p.add_argument("archivo")
     p.add_argument("--genero", default="auto",
-                   choices=["auto", "noticia", "columna", "editorial", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado"])
+                   choices=["auto", "noticia", "columna", "editorial", "reportaje", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado"])
     p.add_argument("--palabras", type=int)
     p.add_argument("--min", type=int, dest="minimo")
     p.add_argument("--max", type=int, dest="maximo")

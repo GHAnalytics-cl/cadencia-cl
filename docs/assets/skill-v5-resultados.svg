@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="760" viewBox="0 0 1160 760" role="img" aria-label="Cadencia-CL v5.0: Benchmark v5, Corpus 25 Medios y Validación Final Opus 5.5">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#111827"/></linearGradient>
+  <linearGradient id="barV5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+  <linearGradient id="barV4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+  <linearGradient id="barHi" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+</defs>
+<rect width="1160" height="760" rx="18" fill="url(#bg)"/>
+<text x="36" y="46" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="24" font-weight="800">Cadencia-CL v5.0 — Corpus 25 Medios, Benchmark v5 y Validación Final Opus 5.5</text>
+<text x="36" y="72" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">30.262 artículos chilenos pre-2024 · 40 prompts en 11 géneros · 80 veredictos ciegos (Astra 6.3 + Neon 4) · revisar-cl/5.0.0</text>
+
+<!-- KPI cards -->
+<rect x="36" y="92" width="260" height="86" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="36" y="92" width="260" height="4" rx="2" fill="#10b981"/>
+<text x="50" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Opus 5.5 · Doble Juez Ciego</text>
+<text x="50" y="145" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800">56–22–2 (71,8%)</text>
+<text x="50" y="165" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">p = 0,0001 · IC95 [61,0%, 80,6%]</text>
+
+<rect x="312" y="92" width="260" height="86" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="312" y="92" width="260" height="4" rx="2" fill="#38bdf8"/>
+<text x="326" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Fast-DetectGPT (Detector Externo)</text>
+<text x="326" y="145" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800">68,4% → 80,6%</text>
+<text x="326" y="165" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">+12,2 pp en P90 humano CL (Qwen2.5-7B)</text>
+
+<rect x="588" y="92" width="260" height="86" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="588" y="92" width="260" height="4" rx="2" fill="#a78bfa"/>
+<text x="602" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Plantillas y SlopBench (Opus 5.5)</text>
+<text x="602" y="145" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800">17 → 0 · 5,65</text>
+<text x="602" y="165" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">0,00 IA-ismos/1k · Tautología -66%</text>
+
+<rect x="864" y="92" width="260" height="86" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="864" y="92" width="260" height="4" rx="2" fill="#f59e0b"/>
+<text x="878" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Corpus pre-2024 &amp; Red-Team v5</text>
+<text x="878" y="145" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="800">25 medios · 22/22</text>
+<text x="878" y="165" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">30.262 textos · 7/7 controles en 100 · 0/8 Goodhart</text>
+
+<!-- Left panel: Opus 5.5 v4 vs v5 blind judging & genre wins -->
+<rect x="36" y="196" width="660" height="532" rx="14" fill="#162032" stroke="#334155" stroke-width="1"/>
+<text x="56" y="226" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">OPUS 5.5 + SKILL v5.0 vs v4 (80 VEREDICTOS CIEGOS · 40 PROMPTS)</text>
+
+<!-- Judge rows -->
+<text x="56" y="258" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">GPT 6.3 Astra (seed 701)</text>
+<rect x="242" y="245" width="270" height="18" rx="6" fill="#0f172a"/>
+<rect x="242" y="245" width="187" height="18" rx="6" fill="url(#barV5)"/>
+<text x="524" y="259" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">27–12–1 (69,2% · p=0,024)</text>
+
+<text x="56" y="288" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700">Gemini 4 Neon (seed 702)</text>
+<rect x="242" y="275" width="270" height="18" rx="6" fill="#0f172a"/>
+<rect x="242" y="275" width="201" height="18" rx="6" fill="url(#barV5)"/>
+<text x="524" y="289" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">29–10–1 (74,4% · p=0,003)</text>
+
+<text x="56" y="318" fill="#10b981" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800">CONSENSO DOBLE JUEZ</text>
+<rect x="242" y="305" width="270" height="18" rx="6" fill="#0f172a"/>
+<rect x="242" y="305" width="194" height="18" rx="6" fill="url(#barHi)"/>
+<text x="524" y="319" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="800">56–22–2 (71,8% · p=0,0001)</text>
+
+<line x1="56" y1="342" x2="676" y2="342" stroke="#334155" stroke-dasharray="4 4"/>
+<text x="56" y="366" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">TASA DE VICTORIA v5 POR GÉNERO (80 VEREDICTOS COMBINADOS)</text>
+
+<!-- Genre bars (11 genres, compact) -->
+<g font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">
+  <text x="56" y="394" fill="#e2e8f0" font-weight="600">LinkedIn (4)</text>
+  <rect x="176" y="383" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="383" width="340" height="14" rx="4" fill="url(#barV5)"/>
+  <text x="528" y="394" fill="#10b981" font-family="ui-monospace, monospace" font-weight="700">4–0 (100%)</text>
+
+  <text x="56" y="422" fill="#e2e8f0" font-weight="600">Columnas (12)</text>
+  <rect x="176" y="411" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="411" width="312" height="14" rx="4" fill="url(#barV5)"/>
+  <text x="528" y="422" fill="#10b981" font-family="ui-monospace, monospace" font-weight="700">11–1 (92%)</text>
+
+  <text x="56" y="450" fill="#e2e8f0" font-weight="600">Noticias (12)</text>
+  <rect x="176" y="439" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="439" width="312" height="14" rx="4" fill="url(#barV5)"/>
+  <text x="528" y="450" fill="#10b981" font-family="ui-monospace, monospace" font-weight="700">11–1 (92%)</text>
+
+  <text x="56" y="478" fill="#e2e8f0" font-weight="600">Minutas (6)</text>
+  <rect x="176" y="467" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="467" width="283" height="14" rx="4" fill="url(#barV5)"/>
+  <text x="528" y="478" fill="#10b981" font-family="ui-monospace, monospace" font-weight="700">5–1 (83%)</text>
+
+  <text x="56" y="506" fill="#e2e8f0" font-weight="600">Chat (6)</text>
+  <rect x="176" y="495" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="495" width="227" height="14" rx="4" fill="url(#barHi)"/>
+  <text x="528" y="506" fill="#38bdf8" font-family="ui-monospace, monospace" font-weight="700">4–2 (67%)</text>
+
+  <text x="56" y="534" fill="#e2e8f0" font-weight="600">Editoriales (8)</text>
+  <rect x="176" y="523" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="523" width="213" height="14" rx="4" fill="url(#barHi)"/>
+  <text x="528" y="534" fill="#38bdf8" font-family="ui-monospace, monospace" font-weight="700">5–3 (63%)</text>
+
+  <text x="56" y="562" fill="#e2e8f0" font-weight="600">Reportajes (8)</text>
+  <rect x="176" y="551" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="551" width="213" height="14" rx="4" fill="url(#barHi)"/>
+  <text x="528" y="562" fill="#38bdf8" font-family="ui-monospace, monospace" font-weight="700">5–3 (63%)</text>
+
+  <text x="56" y="590" fill="#e2e8f0" font-weight="600">Reescrituras (8)</text>
+  <rect x="176" y="579" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="579" width="213" height="14" rx="4" fill="url(#barHi)"/>
+  <text x="528" y="590" fill="#38bdf8" font-family="ui-monospace, monospace" font-weight="700">5–3 (63%)</text>
+
+  <text x="56" y="618" fill="#cbd5e1" font-weight="600">Correos (6)</text>
+  <rect x="176" y="607" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="607" width="170" height="14" rx="4" fill="url(#barV4)"/>
+  <text x="528" y="618" fill="#cbd5e1" font-family="ui-monospace, monospace" font-weight="700">3–3 (50%)</text>
+
+  <text x="56" y="646" fill="#cbd5e1" font-weight="600">Formato JSON (4)</text>
+  <rect x="176" y="635" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="635" width="170" height="14" rx="4" fill="url(#barV4)"/>
+  <text x="528" y="646" fill="#cbd5e1" font-family="ui-monospace, monospace" font-weight="700">1–1–2 (50%)</text>
+
+  <text x="56" y="674" fill="#f59e0b" font-weight="600">Comunicados (6)</text>
+  <rect x="176" y="663" width="340" height="14" rx="4" fill="#0f172a"/><rect x="176" y="663" width="113" height="14" rx="4" fill="#f59e0b"/>
+  <text x="528" y="674" fill="#f59e0b" font-family="ui-monospace, monospace" font-weight="700">2–4 (33%)</text>
+</g>
+<text x="56" y="708" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Criterios medios (80 juicios, 1–5): Humano 3,72 → 4,50 (+0,78) · Calidad 3,70 → 4,29 (+0,59) · Registro 4,56 → 4,76 (+0,20)</text>
+
+<!-- Right panel: Structural & Cross-family evidence -->
+<rect x="714" y="196" width="410" height="532" rx="14" fill="#162032" stroke="#334155" stroke-width="1"/>
+<text x="734" y="226" fill="#10b981" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">MEJORAS ESTRUCTURALES Y MULTI-FAMILIA</text>
+
+<!-- Card 1: Opus structural metrics -->
+<rect x="734" y="244" width="370" height="132" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="734" y="244" width="5" height="132" rx="2" fill="#38bdf8"/>
+<text x="750" y="264" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="800">OPUS 5.5 · MÉTRICAS OBJETIVAS (40 PROMPTS, REV v5)</text>
+<g font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.3" fill="#e2e8f0">
+  <text x="750" y="286">SlopBench-CL↓     6,98 → 5,65 (-1,33)</text>
+  <text x="750" y="305">IA-ismos / 1k↓   0,166 → 0,000 (CERO)</text>
+  <text x="750" y="324">Plantillas v4↓      17 → 0 (-100%)</text>
+  <text x="750" y="343">Burstiness CV↑   0,542 → 0,574 (+0,032)</text>
+  <text x="750" y="362">Rep. 4-gramas↓   0,39% → 0,20% (-49%)</text>
+</g>
+
+<!-- Card 2: Local oMLX transfer -->
+<rect x="734" y="390" width="370" height="106" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="734" y="390" width="5" height="106" rx="2" fill="#10b981"/>
+<text x="750" y="410" fill="#10b981" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="800">TRANSFERENCIA LOCAL APPLE SILICON (oMLX)</text>
+<g font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.2" fill="#e2e8f0">
+  <text x="750" y="432">Gemma-4-26B (40p): 86,6 → 91,1 (+4,5)</text>
+  <text x="750" y="451">  Aprob. 70,0% → 87,5% · Fid. 3 → 0</text>
+  <text x="750" y="470">Qwen3.8-27B (16p): 82,0 → 86,5 (+4,5)</text>
+  <text x="750" y="486">  Aprob. 50,0% → 68,8% · Rep. +19,0 pts</text>
+</g>
+
+<!-- Card 3: Revisor v5 calibration -->
+<rect x="734" y="510" width="370" height="100" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="734" y="510" width="5" height="100" rx="2" fill="#a78bfa"/>
+<text x="750" y="530" fill="#a78bfa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="800">REVISOR v5 (cl-2026-12-v5 · 25 MEDIOS CL)</text>
+<g font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.2" fill="#e2e8f0">
+  <text x="750" y="552">Humanos test (n=1.513): 92,2 · 87,0%</text>
+  <text x="750" y="571">IA sin Skill (4 fam.):  0,0% aprob.</text>
+  <text x="750" y="590">AUC 0,946–0,999 · Red-Team 22/22</text>
+</g>
+
+<!-- Card 4: Track B Human Parity -->
+<rect x="734" y="624" width="370" height="88" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="734" y="624" width="5" height="88" rx="2" fill="#f59e0b"/>
+<text x="750" y="644" fill="#f59e0b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="800">TRACK B · PARIDAD VS PRENSA PRE-2022 (20 ART.)</text>
+<g font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" fill="#cbd5e1">
+  <text x="750" y="665">Opus v5 vs prensa real: 10–10 (50% paridad)</text>
+  <text x="750" y="683">Humano 2,95 → 3,15 · Registro 4,00 → 4,30</text>
+  <text x="750" y="701">Turing forzado 0–5%: brecha es limpieza del scrape</text>
+</g>
+</svg>

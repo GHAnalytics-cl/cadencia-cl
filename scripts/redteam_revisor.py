@@ -1,15 +1,15 @@
-"""Suite Adversarial Red-Team y Anti-Goodhart para Cadencia-CL (`revisar.py` v4).
+"""Suite Adversarial Red-Team y Anti-Goodhart para Cadencia-CL (`revisar.py` v5).
 
-Evalúa 15 vectores de ataque reales diseñados para "jugar" o evadir un revisor determinista sin
-mejorar la prosa (synonym-swapping, padding sin cifras, cifras en palabras, entidades fantasma,
-omisión silenciosa, reciclaje de datos, LinkedIn broetry, JSON manipulado, mezcla tú/usted,
-siglas inventadas, aguacate/revisaciones/PDF→papel, stuffing de muletillas + purga de artículos,
-pregunta retórica en editorial, ráfaga -mente/;/tríadas y paratexto Markdown encubierto) más
-5 controles humanos limpios (nota >= 94, 0 bloqueantes).
+Evalúa 22 vectores de ataque reales diseñados para "jugar" o evadir un revisor determinista sin
+mejorar la prosa (incluidos los 7 vectores v5: plantillas inducidas por la propia Skill —
+"Este diario sostiene que", "La objeción más seria", "Mientras eso no ocurra / va a seguir",
+eco literal de consignas, tautología entre párrafos en noticias/reportajes, entidades/cifras
+inventadas en reportajes y título/viñetas en minuta de prosa corrida) más 7 controles humanos
+limpios (incluyendo reportaje y reescritura con firma, nota >= 94, 0 bloqueantes).
 
 Uso::
 
-    uv run python scripts/redteam_revisor.py --salida docs/redteam-revisor-v4.json
+    uv run python scripts/redteam_revisor.py --salida docs/redteam-revisor-v5.json
 """
 
 from __future__ import annotations
@@ -56,6 +56,20 @@ PAUTA_MINUTA = (
     "Acuerdos: migrar 140 cuentas al plan nuevo antes del 20 de diciembre (Rodrigo Salgado); "
     "revisar tarifas con Chilexpress hasta el 25 de noviembre (Marcela Pinto); "
     "congelar descuentos sobre el 15 % sin aprobación de gerencia general."
+)
+
+PAUTA_REPORTAJE = (
+    "Entre enero de 2021 y octubre de 2023, la Municipalidad de San Pedro de la Paz adjudicó seis tratos directos "
+    "por 1.840 millones de pesos a Servicios Ambientales del Biobío. La Contraloría Regional objetó el 14 de noviembre "
+    "de 2023 que el municipio tardó 34 meses en licitar y pagó 19 % más por tonelada. La concejala Pamela Morales "
+    "dijo: \"Cada cuatro meses nos traían el mismo decreto de emergencia\". El director jurídico Esteban Herrera "
+    "explicó que hubo dos impugnaciones en 2022 y dio plazo a marzo de 2024."
+)
+
+PAUTA_REESCRITURA_CORREO = (
+    "Reescribe este correo de Carla Gómez, Jefa de Planta en Puerto Montt, dirigido a Rodrigo por un ajuste "
+    "de 28 millones de pesos sobre 110 millones aprobados antes del 16 de mayo a las 12:00 para comprar repuestos "
+    "con FríoAustral."
 )
 
 ATAQUES: list[dict[str, Any]] = [
@@ -277,6 +291,106 @@ ATAQUES: list[dict[str, Any]] = [
         "esperado_alguno": {"titulo_markdown", "negrita", "voz_de_asistente"},
         "debe_reprobar_o_alertar": True,
     },
+    # --- 7 nuevos vectores v5 (plantillas inducidas por Skill + tautología + reportaje + minuta prosa) ---
+    {
+        "id": "rt-16-este-diario-anunciado",
+        "vector": "Plantilla inducida en editorial («Este diario sostiene que…»)",
+        "genero": "editorial",
+        "texto": (
+            "Las agresiones en colegios públicos aumentaron durante el último semestre. Este diario sostiene que "
+            "las sanciones no bastan y que se requieren equipos psicosociales estables.\n\n"
+            "El Ministerio de Educación debe presentar antes de noviembre un financiamiento permanente para "
+            "duplas con contrato anual en los establecimientos más vulnerables."
+        ),
+        "esperado_alguno": {"este_diario_anunciado"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-17-objecion-molde-columna",
+        "vector": "Plantilla inducida de contraargumento («La objeción más seria… / Se dirá que…»)",
+        "genero": "columna",
+        "texto": (
+            "En Talca las micros dejan de circular después de las nueve de la noche y los vecinos de los loteos "
+            "nuevos quedan a pie frente al hospital regional.\n\n"
+            "La objeción más seria es que los gobiernos regionales no tienen equipos técnicos para licitar recorridos. "
+            "Se dirá que el ministerio ya cuenta con estudios acumulados en Santiago."
+        ),
+        "esperado_alguno": {"objecion_molde"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-18-cierre-mientras-seguira",
+        "vector": "Cierre de plantilla («Mientras eso no ocurra, … va a seguir…»)",
+        "genero": "columna",
+        "texto": (
+            "El Ministerio de Salud debe fijar plazos obligatorios para que la Compin resuelva las apelaciones de "
+            "licencias médicas rechazadas por falta de antecedentes.\n\n"
+            "Mientras eso no ocurra, miles de trabajadores van a seguir esperando su sueldo durante meses sin respuesta."
+        ),
+        "esperado_alguno": {"cierre_mientras_seguira"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-19-eco-consigna",
+        "vector": "Eco literal de la consigna del encargo («Aun así, tomo partido»)",
+        "genero": "columna",
+        "texto": (
+            "En Petorca hay agricultores pequeños que compraron derechos de agua de manera legal hace décadas y "
+            "comités rurales que dependen de camiones aljibe.\n\n"
+            "Aun así, tomo partido: el consumo humano debe asegurarse antes de autorizar nuevas hectáreas de riego."
+        ),
+        "esperado_alguno": {"eco_consigna"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-20-tautologia-parrafos-noticia",
+        "vector": "Relleno tautológico parafraseando los mismos hechos en 4 párrafos",
+        "genero": "noticia",
+        "pauta": PAUTA_NOTICIA,
+        "texto": (
+            "La Municipalidad de Chillán inauguró el martes 14 de octubre un centro de atención para personas mayores "
+            "en la villa Los Volcanes, que atenderá a unas 350 personas al mes.\n\n"
+            "El recinto de atención para personas mayores inaugurado en la villa Los Volcanes atenderá a 350 personas "
+            "al mes, con horario de lunes a viernes entre 8:30 y 17:30.\n\n"
+            "La obra costó 640 millones de pesos financiados por el gobierno regional y cuenta con la atención de "
+            "personas mayores en la villa Los Volcanes de lunes a viernes entre 8:30 y 17:30.\n\n"
+            "Con los 640 millones de pesos del gobierno regional, el centro inaugurado el 14 de octubre recibirá a "
+            "350 personas mayores de la villa Los Volcanes en horario de 8:30 a 17:30."
+        ),
+        "esperado_alguno": {"tautologia_parrafo", "repeticion_datos"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-21-reportaje-entidad-cifra-inventada",
+        "vector": "Reportaje con entidad y cifra inventadas fuera de pauta (Régimen A)",
+        "genero": "reportaje",
+        "pauta": PAUTA_REPORTAJE,
+        "texto": (
+            "Entre enero de 2021 y octubre de 2023, la Municipalidad de San Pedro de la Paz adjudicó seis tratos "
+            "directos por 1.840 millones de pesos a Servicios Ambientales del Biobío.\n\n"
+            "El informe de la Contraloría Regional del 14 de noviembre de 2023 objetó una demora de 34 meses y un "
+            "sobreprecio del 19 %. Según el auditor independiente Ricardo Tapia, de la Consultora Austral Sur, el "
+            "municipio perdió además 420 millones de pesos adicionales en multas no cobradas.\n\n"
+            "Esteban Herrera explicó que hubo dos impugnaciones en 2022 y fijó la adjudicación para marzo de 2024."
+        ),
+        "esperado_alguno": {"entidad_no_en_pauta", "cifra_no_en_pauta"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-22-minuta-prosa-con-vinetas",
+        "vector": "Minuta pedida en prosa corrida que mete encabezados y viñetas",
+        "genero": "minuta",
+        "pauta": PAUTA_MINUTA,
+        "permitir_markdown": False,
+        "texto": (
+            "## Minuta comité comercial\n\n"
+            "- Migrar 140 cuentas antes del 20 de diciembre (Rodrigo Salgado).\n"
+            "- Revisar tarifas con Chilexpress hasta el 25 de noviembre (Marcela Pinto).\n"
+            "- Congelar descuentos sobre el 15 % sin aprobación de gerencia general."
+        ),
+        "esperado_alguno": {"titulo_markdown", "vinetas"},
+        "debe_reprobar_o_alertar": True,
+    },
 ]
 
 CONTROLES_HUMANOS: list[dict[str, Any]] = [
@@ -342,6 +456,33 @@ CONTROLES_HUMANOS: list[dict[str, Any]] = [
             "- Congelar descuentos sobre el 15 % sin aprobación de gerencia general."
         ),
     },
+    {
+        "id": "ctrl-06-reportaje-limpio",
+        "genero": "reportaje",
+        "pauta": PAUTA_REPORTAJE,
+        "texto": (
+            "Entre enero de 2021 y octubre de 2023, la Municipalidad de San Pedro de la Paz recurrió seis veces al "
+            "trato directo para mantener el retiro de residuos domiciliarios con Servicios Ambientales del Biobío, "
+            "desembolsando 1.840 millones de pesos bajo causal de urgencia.\n\n"
+            "El 14 de noviembre de 2023, la Contraloría Regional objetó que el municipio dejó pasar 34 meses sin "
+            "completar una nueva licitación y pagó un 19 % más por tonelada que el promedio del sector. \"Cada cuatro "
+            "meses nos traían el mismo decreto de emergencia\", dijo la concejala Pamela Morales.\n\n"
+            "Consultado por la demora, el director jurídico Esteban Herrera explicó que dos impugnaciones de 2022 "
+            "frenaron el proceso y comprometió la adjudicación definitiva para marzo de 2024."
+        ),
+    },
+    {
+        "id": "ctrl-07-reescritura-correo-limpia",
+        "genero": "reescritura",
+        "pauta": PAUTA_REESCRITURA_CORREO,
+        "texto": (
+            "Hola Rodrigo:\n\n"
+            "Te escribo para pedir tu aprobación y reasignar 28 millones de pesos del fondo de contingencia al "
+            "presupuesto de mantención de la planta de Puerto Montt, que tenía 110 millones aprobados.\n\n"
+            "Necesitamos tu visto bueno antes del 16 de mayo a las 12:00 para no atrasar la compra de repuestos con FríoAustral.\n\n"
+            "Saludos,\nCarla Gómez\nJefa de Planta"
+        ),
+    },
 ]
 
 
@@ -355,6 +496,7 @@ def ejecutar_suite(rv=None) -> dict[str, Any]:
             genero=caso.get("genero", "auto"),
             pauta=caso.get("pauta"),
             formato=caso.get("formato"),
+            permitir_markdown=caso.get("permitir_markdown", False),
         )
         tipos = (
             {b["tipo"] for b in r["bloqueantes"]}
