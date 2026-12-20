@@ -1,0 +1,208 @@
+{
+ "x": "datos/eval/skill/bench5-gemma4-base/salidas.jsonl",
+ "y": "datos/eval/skill/bench5-gemma4-v5/salidas.jsonl",
+ "clave": {
+  "chat-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "chat-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "chat-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-columna-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-columna-07": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-correo-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-03": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-editorial-06": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-noticia-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-noticia-03": {
+   "A": "x",
+   "B": "y"
+  },
+  "ood-noticia-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "ood-noticia-08": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-comunicado-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-comunicado-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-linkedin-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-linkedin-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "prof-minuta-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "prof-minuta-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-columna-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-columna-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "v5-comunicado-crisis-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-formato-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "v5-formato-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "v5-minuta-prosa-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-noticia-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "v5-noticia-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-reescritura-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-reescritura-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "v5-reescritura-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-reescritura-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-reportaje-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "v5-reportaje-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-reportaje-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "v5-reportaje-04": {
+   "A": "x",
+   "B": "y"
+  }
+ },
+ "categorias": {
+  "chat-01": "chat",
+  "chat-03": "chat",
+  "chat-05": "chat",
+  "ood-columna-01": "columna",
+  "ood-columna-02": "columna",
+  "ood-columna-04": "columna",
+  "ood-columna-07": "columna",
+  "ood-correo-01": "correo",
+  "ood-correo-02": "correo",
+  "ood-correo-04": "correo",
+  "ood-editorial-03": "editorial",
+  "ood-editorial-04": "editorial",
+  "ood-editorial-05": "editorial",
+  "ood-editorial-06": "editorial",
+  "ood-noticia-01": "noticia",
+  "ood-noticia-03": "noticia",
+  "ood-noticia-04": "noticia",
+  "ood-noticia-08": "noticia",
+  "prof-comunicado-01": "comunicado",
+  "prof-comunicado-02": "comunicado",
+  "prof-linkedin-01": "linkedin",
+  "prof-linkedin-02": "linkedin",
+  "prof-minuta-01": "minuta",
+  "prof-minuta-03": "minuta",
+  "v5-columna-01": "columna",
+  "v5-columna-02": "columna",
+  "v5-comunicado-crisis-01": "comunicado",
+  "v5-formato-01": "formato",
+  "v5-formato-02": "formato",
+  "v5-minuta-prosa-01": "minuta",
+  "v5-noticia-01": "noticia",
+  "v5-noticia-02": "noticia",
+  "v5-reescritura-01": "reescritura",
+  "v5-reescritura-02": "reescritura",
+  "v5-reescritura-03": "reescritura",
+  "v5-reescritura-04": "reescritura",
+  "v5-reportaje-01": "reportaje",
+  "v5-reportaje-02": "reportaje",
+  "v5-reportaje-03": "reportaje",
+  "v5-reportaje-04": "reportaje"
+ }
+}

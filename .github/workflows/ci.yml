@@ -35,4 +35,4 @@ jobs:
             --with pyyaml \
             --with datasketch \
             --with numpy \
-            pytest -q tests/test_revisor.py tests/test_scrubber.py tests/test_slopbench.py tests/test_mcp_y_studio.py
+            pytest -q tests/test_revisor.py tests/test_scrubber.py tests/test_slopbench.py tests/test_mcp_y_studio.py tests/test_sprint_c.py

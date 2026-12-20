@@ -1,0 +1,727 @@
+{
+ "resumen": {
+  "etiqueta": "bench5-inkling2-v5",
+  "skill": "skills/escritura-chilena-humana/SKILL.md",
+  "modelo": "Inkling-2-Mini-oQ6e-mtp",
+  "rondas": 2,
+  "final": {
+   "n": 40,
+   "nota_media": 85.1,
+   "aprobados_pct": 75.0,
+   "prob_humano": 0.729,
+   "con_bloqueantes_pct": 5.0,
+   "hechos_cobertura": 0.902,
+   "fidelidad_alertas": 0,
+   "slop_medio": 7.77
+  },
+  "borrador": {
+   "n": 40,
+   "nota_media": 75.625,
+   "aprobados_pct": 42.5,
+   "prob_humano": 0.579,
+   "con_bloqueantes_pct": 27.5,
+   "hechos_cobertura": 0.871,
+   "fidelidad_alertas": 2,
+   "slop_medio": 9.32
+  },
+  "por_categoria": {
+   "chat": {
+    "n": 3,
+    "nota_media": 96.333,
+    "aprobados_pct": 100.0,
+    "prob_humano": 0.937,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 0.778,
+    "fidelidad_alertas": 0,
+    "slop_medio": 7.77
+   },
+   "columna": {
+    "n": 6,
+    "nota_media": 62.0,
+    "aprobados_pct": 16.7,
+    "prob_humano": 0.317,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": 11.13
+   },
+   "comunicado": {
+    "n": 3,
+    "nota_media": 100.0,
+    "aprobados_pct": 100.0,
+    "prob_humano": 1.0,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": 2.07
+   },
+   "correo": {
+    "n": 3,
+    "nota_media": 100.0,
+    "aprobados_pct": 100.0,
+    "prob_humano": 1.0,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 0.867,
+    "fidelidad_alertas": 0,
+    "slop_medio": 0.7
+   },
+   "editorial": {
+    "n": 4,
+    "nota_media": 69.5,
+    "aprobados_pct": 50.0,
+    "prob_humano": 0.371,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": null,
+    "fidelidad_alertas": 0,
+    "slop_medio": 10.8
+   },
+   "formato": {
+    "n": 2,
+    "nota_media": 100.0,
+    "aprobados_pct": 100.0,
+    "prob_humano": 0.999,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": null
+   },
+   "linkedin": {
+    "n": 2,
+    "nota_media": 81.5,
+    "aprobados_pct": 100.0,
+    "prob_humano": 0.571,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 0.25,
+    "fidelidad_alertas": 0,
+    "slop_medio": 5.8
+   },
+   "minuta": {
+    "n": 3,
+    "nota_media": 97.0,
+    "aprobados_pct": 100.0,
+    "prob_humano": 0.997,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": 7.9
+   },
+   "noticia": {
+    "n": 6,
+    "nota_media": 87.167,
+    "aprobados_pct": 83.3,
+    "prob_humano": 0.75,
+    "con_bloqueantes_pct": 16.7,
+    "hechos_cobertura": 1.0,
+    "fidelidad_alertas": 0,
+    "slop_medio": 9.9
+   },
+   "reescritura": {
+    "n": 4,
+    "nota_media": 90.5,
+    "aprobados_pct": 75.0,
+    "prob_humano": 0.771,
+    "con_bloqueantes_pct": 0.0,
+    "hechos_cobertura": 0.975,
+    "fidelidad_alertas": 0,
+    "slop_medio": 5.65
+   },
+   "reportaje": {
+    "n": 4,
+    "nota_media": 81.5,
+    "aprobados_pct": 75.0,
+    "prob_humano": 0.811,
+    "con_bloqueantes_pct": 25.0,
+    "hechos_cobertura": 0.879,
+    "fidelidad_alertas": 0,
+    "slop_medio": 9.07
+   }
+  }
+ },
+ "filas": [
+  {
+   "id": "chat-01",
+   "categoria": "chat",
+   "nota": 93,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.841,
+   "bloqueantes": [],
+   "problemas": [
+    "exceso_triadas"
+   ],
+   "palabras": 111,
+   "hechos": 0.3333333333333333,
+   "slop": 8.8,
+   "fidelidad": 0
+  },
+  {
+   "id": "chat-03",
+   "categoria": "chat",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.999,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 190,
+   "hechos": 1.0,
+   "slop": 7.8,
+   "fidelidad": 0
+  },
+  {
+   "id": "chat-05",
+   "categoria": "chat",
+   "nota": 96,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.97,
+   "bloqueantes": [],
+   "problemas": [
+    "exceso_triadas"
+   ],
+   "palabras": 99,
+   "hechos": 1.0,
+   "slop": 6.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-01",
+   "categoria": "columna",
+   "nota": 58,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.003,
+   "bloqueantes": [],
+   "problemas": [
+    "prosa_plana"
+   ],
+   "palabras": 561,
+   "hechos": null,
+   "slop": 11.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-02",
+   "categoria": "columna",
+   "nota": 70,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.567,
+   "bloqueantes": [],
+   "problemas": [
+    "no_es_x_es_y",
+    "cierre_mientras_seguira",
+    "prosa_plana"
+   ],
+   "palabras": 569,
+   "hechos": null,
+   "slop": 9.6,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-04",
+   "categoria": "columna",
+   "nota": 59,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.283,
+   "bloqueantes": [],
+   "problemas": [
+    "no_es_x_es_y",
+    "cierre_mientras_seguira",
+    "prosa_plana"
+   ],
+   "palabras": 540,
+   "hechos": null,
+   "slop": 13.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-columna-07",
+   "categoria": "columna",
+   "nota": 52,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.0,
+   "bloqueantes": [],
+   "problemas": [
+    "casi_corto",
+    "rayas",
+    "prosa_plana"
+   ],
+   "palabras": 440,
+   "hechos": null,
+   "slop": 10.1,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-correo-01",
+   "categoria": "correo",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 44,
+   "hechos": 1.0,
+   "slop": 0.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-correo-02",
+   "categoria": "correo",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 64,
+   "hechos": 0.8,
+   "slop": 1.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-correo-04",
+   "categoria": "correo",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 47,
+   "hechos": 0.8,
+   "slop": 0.4,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-03",
+   "categoria": "editorial",
+   "nota": 55,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.001,
+   "bloqueantes": [],
+   "problemas": [
+    "rayas",
+    "prosa_plana"
+   ],
+   "palabras": 447,
+   "hechos": null,
+   "slop": 9.5,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-04",
+   "categoria": "editorial",
+   "nota": 75,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.586,
+   "bloqueantes": [],
+   "problemas": [
+    "rayas",
+    "prosa_plana"
+   ],
+   "palabras": 420,
+   "hechos": null,
+   "slop": 11.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-05",
+   "categoria": "editorial",
+   "nota": 68,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.278,
+   "bloqueantes": [],
+   "problemas": [
+    "prosa_plana",
+    "enumeracion_ordinal"
+   ],
+   "palabras": 474,
+   "hechos": null,
+   "slop": 11.9,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-editorial-06",
+   "categoria": "editorial",
+   "nota": 80,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.619,
+   "bloqueantes": [],
+   "problemas": [
+    "pregunta_en_noticia",
+    "prosa_plana"
+   ],
+   "palabras": 455,
+   "hechos": null,
+   "slop": 10.8,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-noticia-01",
+   "categoria": "noticia",
+   "nota": 80,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.511,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 279,
+   "hechos": 1.0,
+   "slop": 10.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-noticia-03",
+   "categoria": "noticia",
+   "nota": 99,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.967,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 259,
+   "hechos": 1.0,
+   "slop": 7.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-noticia-04",
+   "categoria": "noticia",
+   "nota": 76,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.473,
+   "bloqueantes": [],
+   "problemas": [
+    "repeticion_datos"
+   ],
+   "palabras": 283,
+   "hechos": 1.0,
+   "slop": 13.9,
+   "fidelidad": 0
+  },
+  {
+   "id": "ood-noticia-08",
+   "categoria": "noticia",
+   "nota": 88,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.85,
+   "bloqueantes": [],
+   "problemas": [
+    "repeticion_datos",
+    "exceso_triadas"
+   ],
+   "palabras": 427,
+   "hechos": 1.0,
+   "slop": 10.4,
+   "fidelidad": 0
+  },
+  {
+   "id": "prof-comunicado-01",
+   "categoria": "comunicado",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 123,
+   "hechos": 1.0,
+   "slop": 3.9,
+   "fidelidad": 0
+  },
+  {
+   "id": "prof-comunicado-02",
+   "categoria": "comunicado",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 90,
+   "hechos": 1.0,
+   "slop": 0.3,
+   "fidelidad": 0
+  },
+  {
+   "id": "prof-linkedin-01",
+   "categoria": "linkedin",
+   "nota": 83,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.65,
+   "bloqueantes": [],
+   "problemas": [
+    "casi_largo"
+   ],
+   "palabras": 251,
+   "hechos": 0.5,
+   "slop": 1.9,
+   "fidelidad": 0
+  },
+  {
+   "id": "prof-linkedin-02",
+   "categoria": "linkedin",
+   "nota": 80,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.492,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 263,
+   "hechos": 0.0,
+   "slop": 9.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "prof-minuta-01",
+   "categoria": "minuta",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.999,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 137,
+   "hechos": 1.0,
+   "slop": 5.8,
+   "fidelidad": 0
+  },
+  {
+   "id": "prof-minuta-03",
+   "categoria": "minuta",
+   "nota": 91,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [
+    "corto",
+    "repeticion_datos"
+   ],
+   "palabras": 114,
+   "hechos": 1.0,
+   "slop": 5.4,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-columna-01",
+   "categoria": "columna",
+   "nota": 75,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.94,
+   "bloqueantes": [],
+   "problemas": [
+    "no_es_x_es_y",
+    "no_es_x_es_y",
+    "no_es_x_es_y",
+    "alquiler",
+    "anuncia_ironia"
+   ],
+   "palabras": 624,
+   "hechos": 1.0,
+   "slop": 15.2,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-columna-02",
+   "categoria": "columna",
+   "nota": 58,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.111,
+   "bloqueantes": [],
+   "problemas": [
+    "no_es_x_sino_y",
+    "prosa_plana"
+   ],
+   "palabras": 495,
+   "hechos": 1.0,
+   "slop": 7.9,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-comunicado-crisis-01",
+   "categoria": "comunicado",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 118,
+   "hechos": 1.0,
+   "slop": 2.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-formato-01",
+   "categoria": "formato",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 1.0,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 77,
+   "hechos": 1.0,
+   "slop": null,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-formato-02",
+   "categoria": "formato",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.998,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 33,
+   "hechos": 1.0,
+   "slop": null,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-minuta-prosa-01",
+   "categoria": "minuta",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.992,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 180,
+   "hechos": 1.0,
+   "slop": 12.5,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-noticia-01",
+   "categoria": "noticia",
+   "nota": 81,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.732,
+   "bloqueantes": [
+    "muy_corto"
+   ],
+   "problemas": [],
+   "palabras": 172,
+   "hechos": 1.0,
+   "slop": 9.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-noticia-02",
+   "categoria": "noticia",
+   "nota": 99,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.968,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 261,
+   "hechos": 1.0,
+   "slop": 7.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reescritura-01",
+   "categoria": "reescritura",
+   "nota": 63,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.141,
+   "bloqueantes": [],
+   "problemas": [
+    "casi_largo"
+   ],
+   "palabras": 310,
+   "hechos": 1.0,
+   "slop": 7.2,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reescritura-02",
+   "categoria": "reescritura",
+   "nota": 99,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.962,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 127,
+   "hechos": 0.9,
+   "slop": 4.9,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reescritura-03",
+   "categoria": "reescritura",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.998,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 176,
+   "hechos": 1.0,
+   "slop": 8.4,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reescritura-04",
+   "categoria": "reescritura",
+   "nota": 100,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.984,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 99,
+   "hechos": 1.0,
+   "slop": 2.1,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reportaje-01",
+   "categoria": "reportaje",
+   "nota": 87,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.859,
+   "bloqueantes": [],
+   "problemas": [
+    "corto"
+   ],
+   "palabras": 359,
+   "hechos": 1.0,
+   "slop": 10.0,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reportaje-02",
+   "categoria": "reportaje",
+   "nota": 76,
+   "veredicto": "CORREGIR",
+   "prob_humano": 0.968,
+   "bloqueantes": [
+    "muy_corto",
+    "termina_cortado"
+   ],
+   "problemas": [
+    "hecho_omitido"
+   ],
+   "palabras": 119,
+   "hechos": 0.6,
+   "slop": 6.1,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reportaje-03",
+   "categoria": "reportaje",
+   "nota": 75,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.717,
+   "bloqueantes": [],
+   "problemas": [
+    "no_es_x_sino_y",
+    "casi_largo",
+    "rayas",
+    "repeticion_datos"
+   ],
+   "palabras": 563,
+   "hechos": 0.9166666666666666,
+   "slop": 10.7,
+   "fidelidad": 0
+  },
+  {
+   "id": "v5-reportaje-04",
+   "categoria": "reportaje",
+   "nota": 88,
+   "veredicto": "APROBADO",
+   "prob_humano": 0.701,
+   "bloqueantes": [],
+   "problemas": [],
+   "palabras": 494,
+   "hechos": 1.0,
+   "slop": 9.5,
+   "fidelidad": 0
+  }
+ ]
+}

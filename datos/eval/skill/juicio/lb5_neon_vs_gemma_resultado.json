@@ -1,0 +1,318 @@
+{
+ "nombre": "lb5_neon_vs_gemma",
+ "x": "datos/eval/skill/bench5-neon4-v5/salidas.jsonl",
+ "y": "datos/eval/skill/bench5-gemma4-v5/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "x": 37,
+  "y": 1,
+  "empate": 2
+ },
+ "estadistica": {
+  "decididos": 38,
+  "tasa_y_decididos_pct": 2.6,
+  "ic95_y_pct": [
+   0.5,
+   13.5
+  ],
+  "p_binomial_dos_colas": 0.0,
+  "sesgo_posicion": {
+   "gana_A": 17,
+   "gana_B": 21
+  }
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 4.92,
+   "formato": 4.95,
+   "registro": 4.95,
+   "humano": 4.8,
+   "calidad": 4.85
+  },
+  "y": {
+   "fidelidad": 3.92,
+   "formato": 4.28,
+   "registro": 4.4,
+   "humano": 3.8,
+   "calidad": 3.5
+  }
+ },
+ "por_categoria": {
+  "chat": {
+   "x": 3
+  },
+  "columna": {
+   "x": 6
+  },
+  "comunicado": {
+   "y": 1,
+   "x": 2
+  },
+  "correo": {
+   "x": 3
+  },
+  "editorial": {
+   "x": 4
+  },
+  "formato": {
+   "empate": 2
+  },
+  "linkedin": {
+   "x": 2
+  },
+  "minuta": {
+   "x": 3
+  },
+  "noticia": {
+   "x": 6
+  },
+  "reescritura": {
+   "x": 4
+  },
+  "reportaje": {
+   "x": 4
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "A responde con decisión y aterriza riesgos concretos (pareja, mudanza, invierno penquista); B es correcta pero más genérica."
+  },
+  {
+   "id": "chat-03",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "A explica bien régimen A vs B y el fondo de emergencia; B simplifica el régimen B y promete retornos que 'ganan por lejos' sin base."
+  },
+  {
+   "id": "chat-05",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "B da un plan práctico sin auto (base en Castro, Dalcahue, Cucao); A afirma sin base que en verano fallan agua y luz."
+  },
+  {
+   "id": "ood-columna-01",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B ancla la columna en barrios reales y propone autoridad regional y pago por kilómetro; A es abstracta y con fórmulas de manual."
+  },
+  {
+   "id": "ood-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A argumenta con casos concretos (DOM, Seremi, Sence) y propuesta clara; B es genérica y cierra con aforismo-moraleja."
+  },
+  {
+   "id": "ood-columna-04",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B reconoce intereses legítimos con detalle territorial y toma partido con medidas concretas; A cae en tono panfletario y metáforas forzadas."
+  },
+  {
+   "id": "ood-columna-07",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B detalla FNDR, RS, Dipres y el calendario austral como pide el encargo; A se queda en generalidades sin trámites reales."
+  },
+  {
+   "id": "ood-correo-01",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "Ambos correctos; A es más limpio y fiel al horario, B cambia 'hasta las 18:00' por 'antes de las 18:00 horas'."
+  },
+  {
+   "id": "ood-correo-02",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "A deja un placeholder entre corchetes en el correo final; B es limpio y completo."
+  },
+  {
+   "id": "ood-correo-04",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "Ambos sólidos; B incluye Maipú y se disculpa de entrada sin exagerar."
+  },
+  {
+   "id": "ood-editorial-03",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "B usa mecanismos concretos (SEP, SLEP, contratos que vencen en diciembre) y exigencia precisa; A es abstracto y repetitivo."
+  },
+  {
+   "id": "ood-editorial-04",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "A conoce el plan porteño, distingue vendedores y redes y exige plan en 90 días; B es genérico y la exigencia carece de plazo."
+  },
+  {
+   "id": "ood-editorial-05",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "B describe resquicios reales (fraccionamiento, trato directo, corporaciones) y exige medidas precisas; A es correcto pero más general."
+  },
+  {
+   "id": "ood-editorial-06",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "A aterriza cuidados con instituciones y propuestas concretas; B es genérico e inventa un plazo de 2025."
+  },
+  {
+   "id": "ood-noticia-01",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A queda corta y agrega especialistas no presentes en la pauta; B es más larga y fiel, aunque redundante."
+  },
+  {
+   "id": "ood-noticia-03",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A inventa turnos reorganizados y demanda alta; B se ciñe a la pauta, aunque con algo de relleno."
+  },
+  {
+   "id": "ood-noticia-04",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "B cambia arancel por 'arriendo anual', un error de fidelidad grave; A es precisa y atribuida."
+  },
+  {
+   "id": "ood-noticia-08",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "B inventa que la feria superó registros anteriores; A se mantiene en los datos, aunque algo rellena."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "Ambos cumplen; B agrega un 'exclusivamente' no pedido y disculpas largas."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "B es más limpio y sin añadidos; A agrega condiciones bancarias y puntuación torpe en la firma."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "B narra la operación con detalle real de terreno; A tiene frases raras ('paradero') y tono de manual."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A defiende la postura con experiencia propia concreta; B inventa cifras (ocho horas, tres ofertas)."
+  },
+  {
+   "id": "prof-minuta-01",
+   "categoria": "minuta",
+   "ganador": "x",
+   "motivo": "A inventa motivos (última milla, margen) y no tiene secciones; B tiene secciones y viñetas fieles, aunque con relleno al final."
+  },
+  {
+   "id": "prof-minuta-03",
+   "categoria": "minuta",
+   "ganador": "x",
+   "motivo": "Ambos fieles; B queda bajo las 140 palabras pedidas y A explica el TLS para gerencia no técnica."
+  },
+  {
+   "id": "v5-columna-01",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A sostiene la ironía seca con ciudad real; B la anuncia ('lo irónico es') y cae en frases genéricas."
+  },
+  {
+   "id": "v5-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A propone un cambio de procedimiento preciso; B inventa plazos de 90-120 días y atribuye a la Seremi."
+  },
+  {
+   "id": "v5-comunicado-crisis-01",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "B pide disculpas directas como exige el encargo; A usa 'lamentamos los inconvenientes que pueda causarles'."
+  },
+  {
+   "id": "v5-formato-01",
+   "categoria": "formato",
+   "ganador": "empate",
+   "motivo": "Ambos JSON válidos, 66 palabras exactas y claves correctas."
+  },
+  {
+   "id": "v5-formato-02",
+   "categoria": "formato",
+   "ganador": "empate",
+   "motivo": "Ambos cumplen límites y claves; A omite comunas en titular y B omite ministerio en bajada."
+  },
+  {
+   "id": "v5-minuta-prosa-01",
+   "categoria": "minuta",
+   "ganador": "x",
+   "motivo": "Ambos en prosa sin título; A añade 'garantizando que la infraestructura quede operativa', no pedido."
+  },
+  {
+   "id": "v5-noticia-01",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A inventa un 'recurso de revisión'; B es fiel y bien ordenada."
+  },
+  {
+   "id": "v5-noticia-02",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "Ambas fieles; A queda bajo las 260 palabras pedidas."
+  },
+  {
+   "id": "v5-reescritura-01",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "A limpia los clichés y cumple el largo; B queda bajo 210 palabras y conserva el 'no es solo... es'."
+  },
+  {
+   "id": "v5-reescritura-02",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "A mezcla ustedes y usted y queda bajo 130 palabras; B es consistente y completa."
+  },
+  {
+   "id": "v5-reescritura-03",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "A agrega una frase de propósito inventada; B se ciñe a los datos con buena adaptación chilena."
+  },
+  {
+   "id": "v5-reescritura-04",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "Ambas fieles; A pone la petición arriba y queda más accionable."
+  },
+  {
+   "id": "v5-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B queda muy bajo el largo pedido (312 palabras) y cierra con una inferencia; A cumple con contexto sobrio."
+  },
+  {
+   "id": "v5-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "Ambas fieles; A abre con cliché ('carrera de obstáculos') y B tiene mejor ritmo."
+  },
+  {
+   "id": "v5-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "Ambas fieles; B tiene mejor ritmo y estructura narrativa."
+  },
+  {
+   "id": "v5-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A tiene orden lógico y fluidez; B intercala tarifas a destiempo y cae en un tono más burocrático."
+  }
+ ]
+}

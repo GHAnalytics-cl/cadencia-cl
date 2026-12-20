@@ -1,0 +1,323 @@
+{
+ "nombre": "lb5_opus_vs_astra",
+ "x": "datos/eval/skill/bench5-opus55-v5/salidas.jsonl",
+ "y": "datos/eval/skill/bench5-astra63-v5/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "x": 17,
+  "y": 23
+ },
+ "estadistica": {
+  "decididos": 40,
+  "tasa_y_decididos_pct": 57.5,
+  "ic95_y_pct": [
+   42.2,
+   71.5
+  ],
+  "p_binomial_dos_colas": 0.4296,
+  "sesgo_posicion": {
+   "gana_A": 21,
+   "gana_B": 19
+  }
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 4.75,
+   "formato": 4.67,
+   "registro": 5.0,
+   "humano": 4.58,
+   "calidad": 4.45
+  },
+  "y": {
+   "fidelidad": 5.0,
+   "formato": 4.75,
+   "registro": 5.0,
+   "humano": 4.55,
+   "calidad": 4.38
+  }
+ },
+ "por_categoria": {
+  "chat": {
+   "x": 3
+  },
+  "columna": {
+   "y": 6
+  },
+  "comunicado": {
+   "x": 2,
+   "y": 1
+  },
+  "correo": {
+   "y": 2,
+   "x": 1
+  },
+  "editorial": {
+   "x": 1,
+   "y": 3
+  },
+  "formato": {
+   "x": 2
+  },
+  "linkedin": {
+   "x": 2
+  },
+  "minuta": {
+   "y": 2,
+   "x": 1
+  },
+  "noticia": {
+   "y": 4,
+   "x": 2
+  },
+  "reescritura": {
+   "y": 3,
+   "x": 1
+  },
+  "reportaje": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "A responde como un amigo chileno real y aporta criterios prácticos de fondo (si el remoto es real y el mercado laboral de Conce a dos años), mientras B es natural y breve pero se queda en un detalle menor sobre el escritorio y el ruido."
+  },
+  {
+   "id": "chat-03",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "A toma postura clara, explica con precisión y sin inventar cifras el fondo de emergencia y los regímenes A y B del APV para alguien que no sabe de inversiones. B hace una buena advertencia sobre UF versus pesos, pero deja el APV muy vago y cierra de forma indecisa."
+  },
+  {
+   "id": "chat-05",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "B contesta directo por qué conviene marzo frente al verano (menos gente, alojamiento más barato, clima) y arma un recorrido concreto para cinco días sin auto desde Castro. A suena muy chileno, pero es demasiado escueto y no contrasta marzo con la temporada alta."
+  },
+  {
+   "id": "ood-columna-01",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "B tiene una voz de columnista talquino sobresaliente, irónica y aterrizada en la vida diaria (la vuelta manda sobre la ida, el límite entre Talca y Maule, pagar según paso por la Uno Sur). A argumenta bien la tesis del gobierno regional, pero suena algo más ensayística."
+  },
+  {
+   "id": "ood-columna-02",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "B despliega casos concretos brillantes sobre mala gestión de compras y coordinación en obras y municipios, evitando cualquier moraleja al cierre. A es sólida y bien informada (OCDE, 40 horas, Sence), pero sigue un arco de columna más predecible."
+  },
+  {
+   "id": "ood-columna-04",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "A escribe de verdad desde Petorca para vecinos que conocen el territorio, con un mecanismo original de alertas por profundidad del pozo APR y publicación de medidores. B es equilibrada y clara, pero dedica espacio a explicar el Código de Aguas como si le hablara a lectores de Santiago."
+  },
+  {
+   "id": "ood-columna-07",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "Ambas columnas son de alto nivel, pero B destaca por una ironía local más fina y un caso muy específico de Magallanes (la rampa de Tres Puentes frente al camino de Vialidad) que ilumina la falta de poder presupuestario real. A cubre más organismos (MDS, Dipres, delegado), con un tono algo más expositivo."
+  },
+  {
+   "id": "ood-correo-01",
+   "categoria": "correo",
+   "ganador": "y",
+   "motivo": "B va directo al punto operativo en la primera línea, conserva la dirección exacta y evita ejemplos de relleno. A también funciona bien, pero agrega enumeraciones innecesarias sobre qué retirar de la oficina."
+  },
+  {
+   "id": "ood-correo-02",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "A logra el tono exacto de una directora de escuela chilena: firme en seguridad, clara en la reprogramación y cordial sin recargar el mensaje. B resulta excesivamente seca y telegráfica para informar una suspensión a apoderados de 4° básico."
+  },
+  {
+   "id": "ood-correo-04",
+   "categoria": "correo",
+   "ganador": "y",
+   "motivo": "Muy parejos, pero A cumple de forma más literal la instrucción de disculparse sin exagerar ('Le pido disculpas') manteniendo un tono sobrio y directo, mientras B suaviza la disculpa con un 'Lamento las molestias'."
+  },
+  {
+   "id": "ood-editorial-03",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "A suena exactamente como un editorial de diario chileno, anclando el argumento en Aula Segura, la Superintendencia de Educación, la SEP y la rotación de honorarios antes de formular una exigencia presupuestaria precisa. B es sensato pero deriva por momentos hacia un manual operativo escolar."
+  },
+  {
+   "id": "ood-editorial-04",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "A aterriza el editorial en la geografía real de avenida Argentina, Cardonal y calle Uruguay, aborda el riesgo de subarriendo de permisos y exige un plazo inmediato de dos meses sin frases de efecto. B también es bueno, pero fija una fecha arbitraria en 2027 y cierra con una frase algo efectista."
+  },
+  {
+   "id": "ood-editorial-05",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "B entra al mecanismo exacto del abuso en compras comunales (modificaciones de contrato, fraccionamiento de encargos, seguimiento de observaciones de Contraloría) con sobriedad y vigor editorial. A es muy correcto y completo, pero se queda en un diagnóstico más general."
+  },
+  {
+   "id": "ood-editorial-06",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "A parte desde la escena concreta del alta hospitalaria, enlaza el cuidado no remunerado con la pensión futura de quien cuida y remata con una exigencia viable para Salud, Desarrollo Social y municipios. B tiene un arranque más de manual y cierra con metas demasiado amplias."
+  },
+  {
+   "id": "ood-noticia-01",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "Con una pauta muy escueta ambos quedan cortos respecto de las 300 palabras por no inventar hechos, pero B mantiene la sobriedad periodística impecable. A recurre a relleno enciclopédico impropio de un diario regional (explicarle a Chillán que es capital de Ñuble y qué hace el gobernador)."
+  },
+  {
+   "id": "ood-noticia-03",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "Aunque B tiene un arranque más atractivo con los 42 pescadores, incluye relleno enciclopédico sobre la Armada e introduce detalles no presentes en la pauta ('mesones de la caleta'). A es más seca, pero rigurosamente fiel y limpia."
+  },
+  {
+   "id": "ood-noticia-04",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "B entrega una nota informativa limpia, atribuida y estrictamente ceñida a la pauta. A añade inferencias y contexto externo no solicitado (solar en Atacama, destino específico del aporte mensual) para estirar la extensión."
+  },
+  {
+   "id": "ood-noticia-08",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "Para una crónica de suplemento de fin de semana de 300 a 400 palabras, B resulta esquelética (73 palabras en tres párrafos de cable). A construye un relato legible y respetuoso de todos los hechos sin inventar personajes ni cifras, aportando contexto cultural pertinente."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "B fluye con más naturalidad y calidez sobria, evita repeticiones léxicas y deja clarísimo qué pasará con los borradores y cuándo usar el soporte de guardia. A cumple todos los datos, pero redacta de modo más rígido y repite demasiado 'plataforma' y 'mantención'."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "B valida al cliente con humanidad y sin guion robótico ('Tiene razón en su reclamo y le pido disculpas') y ofrece un paso concreto si vence el plazo de 3 a 5 días hábiles. A es correcta, pero menos empática y repite la frase 'en su tarjeta' al final."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "Ambos suenan auténticos y respetan todas las restricciones de formato, pero B tiene mayor fuerza operativa (el costo en bencina, cruzar Santiago desde Pudahuel, reagendar antes de salir) y un cierre más contundente sin caer en tono motivacional."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A describe muy bien una entrevista en vivo con código real, pero B ancla mejor el problema en el mercado chileno (competencia con ofertas remotas extranjeras), defiende ambos formatos pedidos (código en vivo o tarea pagada) y remata con gran filo editorial."
+  },
+  {
+   "id": "prof-minuta-01",
+   "categoria": "minuta",
+   "ganador": "y",
+   "motivo": "B organiza los tres acuerdos en secciones limpias sin duplicarlos. A cae en un relleno tautológico evidente al repetir los mismos tres acuerdos en 'Acuerdos', 'Calendario' y una cuarta vez en 'Efecto inmediato en ventas'."
+  },
+  {
+   "id": "prof-minuta-03",
+   "categoria": "minuta",
+   "ganador": "y",
+   "motivo": "A explica con precisión técnica y lenguaje llano para gerencia cómo el navegador rechaza un certificado TLS vencido y ordena limpiamente impacto y acciones. B introduce una imprecisión técnica al afirmar que el sitio dejó de aceptar conexiones cuando en realidad las bloquea el navegador."
+  },
+  {
+   "id": "v5-columna-01",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "B logra una ironía seca magistral y sin explicarla jamás (el maestro de cortinas buscando el District, apagar el hervidor mirando la almohada, la silla que impide abrir el refrigerador). A es entretenida y bien ubicada en Santiago, pero sobreexplica el chiste en la mitad del texto."
+  },
+  {
+   "id": "v5-columna-02",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "Ambas columnas son sobresalientes, pero B destaca por una voz aún más personal y un cambio procedimental muy concreto y original (consulta directa entre contralor y tratante en el expediente electrónico y pago inmediato de los días no disputados). A tiene una gran propuesta pero sigue un molde de columna algo más clásico."
+  },
+  {
+   "id": "v5-comunicado-crisis-01",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "A es directa, sobria, completamente consistente en el trato de ustedes y libre de repeticiones. B añade frases redundantes sobre la anulación de facturas y los cargos automáticos, y mezcla sujeto singular ('si detecta') con 'pueden escribirnos'."
+  },
+  {
+   "id": "v5-formato-01",
+   "categoria": "formato",
+   "ganador": "x",
+   "motivo": "Ambos entregan JSON válido con el conteo exacto en n_palabras (63 y 55), pero A divide la información en tres oraciones limpias y legibles, mientras B comprime casi toda la pauta en una sola oración inicial de 46 palabras."
+  },
+  {
+   "id": "v5-formato-02",
+   "categoria": "formato",
+   "ganador": "x",
+   "motivo": "Ambos cumplen el JSON y los topes de palabras, pero A escribe un titular genuinamente periodístico que identifica al ministerio, el monto y las tres comunas. El titular de B omite dónde están los 18 pasajes, dejando un encabezado genérico."
+  },
+  {
+   "id": "v5-minuta-prosa-01",
+   "categoria": "minuta",
+   "ganador": "x",
+   "motivo": "Ambos respetan estrictamente la prosa continua sin títulos ni viñetas, pero B ofrece un informe ejecutivo más cohesionado y fluido para un directorio. A prioriza bien el atraso al inicio, aunque resulta fragmentada y repite varias veces 'recambio de la techumbre'."
+  },
+  {
+   "id": "v5-noticia-01",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "A respeta con rigor la pauta y el tono seco de la sección Nacional, sin añadir explicaciones institucionales de relleno ni interpretar el ánimo de las fuentes. B glosa innecesariamente la creación legal del tribunal y atribuye una valoración ('valoró la decisión') que no estaba en la pauta."
+  },
+  {
+   "id": "v5-noticia-02",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "B arma una entrada más completa (incluye el 14,3% desde el primer párrafo), tiene mejor ritmo noticioso y aclara en una línea útil para el lector qué implica que las tarifas sean libres. A es fiel, pero estira el segundo párrafo repitiendo el alza."
+  },
+  {
+   "id": "v5-reescritura-01",
+   "categoria": "reescritura",
+   "ganador": "y",
+   "motivo": "A elimina por completo los clichés de IA y transforma el borrador en una columna ágil y genuinamente chilena sin perder ningún dato ni la postura del autor. B también limpia bien el texto, pero conserva giros más cercanos al borrador original ('espiral que cuesta revertir', 'más seguro para todos')."
+  },
+  {
+   "id": "v5-reescritura-02",
+   "categoria": "reescritura",
+   "ganador": "y",
+   "motivo": "Ambos eliminan los anglicismos y mantienen trato uniforme de usted con todos los datos exactos, pero A va directo al cambio de horario desde la primera línea y evita rellenos menores como 'Le escribimos para informarle' o 'cualquier consulta, duda o comentario'."
+  },
+  {
+   "id": "v5-reescritura-03",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "Ambos adaptan bien todos los foraneísmos y resuelven en estilo indirecto el 'Os informamos' de la cita, pero B logra un ritmo periodístico más natural, agrupa mejor las dos vías de postulación y afina el registro chileno ('en micro', 'predios arrendados')."
+  },
+  {
+   "id": "v5-reescritura-04",
+   "categoria": "reescritura",
+   "ganador": "y",
+   "motivo": "Ambos transforman bien el correo inflado, pero B es todavía más limpio y humano al reemplazar nominalizaciones corporativas ('validación', 'desviación', 'alza del flete') por verbos directos y claros manteniendo cada cifra y fecha."
+  },
+  {
+   "id": "v5-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A ofrece un reportaje investigativo sobrio, bien ritmado y con el foco documental claro desde el primer párrafo. B estira artificialmente la extensión con perífrasis tautológicas muy notorias ('expresa los valores por unidad de peso', explicar qué significa publicar bases)."
+  },
+  {
+   "id": "v5-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "A cumple la extensión mínima (424 palabras), abre con fuerza desde el cierre de caminos y la voz de Héctor Jara y evita incorporar información externa. B fluye bien, pero queda levemente bajo el piso de 420 palabras y suma explicaciones legales externas a la pauta."
+  },
+  {
+   "id": "v5-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "A cumple el rango de palabras y la fidelidad total a la pauta con una buena entrada centrada en Librería del Sur. B tiene prosa más suelta, pero queda bajo el mínimo de 400 palabras y comete el desliz de llamar 'paseo peatonal' a cuatro cuadras donde el gremio pide extender horarios de parquímetros."
+  },
+  {
+   "id": "v5-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A escribe una crónica regional ágil, bien ritmada y centrada en la experiencia concreta de la pasajera, aunque queda 15 palabras bajo el piso de 380. B alcanza justo las 380 palabras pero a costa de frases estiradas y rígidas que le restan pulso periodístico."
+  }
+ ]
+}

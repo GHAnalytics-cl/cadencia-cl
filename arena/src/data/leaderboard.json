@@ -1,0 +1,6470 @@
+{
+  "version": "arena-leaderboard/1.0",
+  "generado_en": "2026-12-20T03:12:53Z",
+  "revisor_version": "revisar-cl/5.0.0",
+  "n_prompts": 40,
+  "generos": [
+    {
+      "id": "chat",
+      "etiqueta": "Chat y foro",
+      "n_prompts": 3
+    },
+    {
+      "id": "columna",
+      "etiqueta": "Columna de opinión",
+      "n_prompts": 6
+    },
+    {
+      "id": "comunicado",
+      "etiqueta": "Comunicado",
+      "n_prompts": 3
+    },
+    {
+      "id": "correo",
+      "etiqueta": "Correo laboral",
+      "n_prompts": 3
+    },
+    {
+      "id": "editorial",
+      "etiqueta": "Editorial",
+      "n_prompts": 4
+    },
+    {
+      "id": "formato",
+      "etiqueta": "Formato JSON",
+      "n_prompts": 2
+    },
+    {
+      "id": "linkedin",
+      "etiqueta": "LinkedIn",
+      "n_prompts": 2
+    },
+    {
+      "id": "minuta",
+      "etiqueta": "Minuta ejecutiva",
+      "n_prompts": 3
+    },
+    {
+      "id": "noticia",
+      "etiqueta": "Noticia",
+      "n_prompts": 6
+    },
+    {
+      "id": "reescritura",
+      "etiqueta": "Reescritura",
+      "n_prompts": 4
+    },
+    {
+      "id": "reportaje",
+      "etiqueta": "Reportaje",
+      "n_prompts": 4
+    }
+  ],
+  "n_modelos": 9,
+  "n_modelos_con_elo": 8,
+  "total_duelos_ciegos": 400,
+  "bradley_terry_params": {
+    "algoritmo": "MM iterativo (Hunter 2004)",
+    "regularizacion_ancla": 0.25,
+    "escala": "1500 + 400*log10(theta)",
+    "centrado_media": 1500.0,
+    "bootstrap_remuestreos": 1000,
+    "bootstrap_semilla": 2026
+  },
+  "fast_detectgpt_ref": {
+    "fuente": "/Users/cobgestionmacstudio/.t3/worktrees/cadencia-cl/t3-d3a31b65-6a52231b4cd8faf1/docs/fast-detectgpt-leaderboard-v5.json",
+    "scorer": "mlx-community/Qwen2.5-7B-8bit",
+    "umbral_p90_humano": 1.169,
+    "humano_test": {
+      "n": 150,
+      "media": -0.084,
+      "mediana": 0.039,
+      "pasa_p90_humano_pct": 90.0
+    }
+  },
+  "track_b_v2": {
+    "disponible": true,
+    "titulo": "Track B-v2 · Test de Turing Justo (Pre-2022)",
+    "generos": [
+      "noticia",
+      "columna",
+      "editorial",
+      "reportaje"
+    ],
+    "n_items": 40,
+    "medios_distintos": 19,
+    "nota_revisor_humano_raw": 97.55,
+    "nota_revisor_humano_limpio": 98.2,
+    "edit_ratio_medio": 0.00253,
+    "edicion_llm_aceptadas": 38,
+    "higiene_por_categoria": {
+      "noticia": {
+        "n": 10,
+        "medios_distintos": 10,
+        "nota_revisor_raw_media": 100,
+        "nota_revisor_limpio_media": 100,
+        "edit_ratio_medio": 0.00164,
+        "edicion_llm_aceptadas": 10
+      },
+      "columna": {
+        "n": 10,
+        "medios_distintos": 10,
+        "nota_revisor_raw_media": 96.9,
+        "nota_revisor_limpio_media": 98.5,
+        "edit_ratio_medio": 0.00214,
+        "edicion_llm_aceptadas": 8
+      },
+      "editorial": {
+        "n": 10,
+        "medios_distintos": 5,
+        "nota_revisor_raw_media": 96.2,
+        "nota_revisor_limpio_media": 97.2,
+        "edit_ratio_medio": 0.00402,
+        "edicion_llm_aceptadas": 10
+      },
+      "reportaje": {
+        "n": 10,
+        "medios_distintos": 5,
+        "nota_revisor_raw_media": 97.1,
+        "nota_revisor_limpio_media": 97.1,
+        "edit_ratio_medio": 0.00233,
+        "edicion_llm_aceptadas": 10
+      }
+    },
+    "resultados_turing": {
+      "track": "Track B-v2 (Turing Justo · 40 artículos pre-2022 limpios de 19 medios vs Opus 5.5 + Skill v5.0)",
+      "n_articulos": 40,
+      "n_veredictos_totales": 160,
+      "con_pauta": {
+        "n_veredictos": 80,
+        "victorias": {
+          "x": 20,
+          "y": 52,
+          "empate": 8
+        },
+        "paridad_y_pct": 75.0,
+        "paridad_ic95": [
+          64.5,
+          83.2
+        ],
+        "evasion_turing_pct": 0.0,
+        "evasion_ic95": [
+          0.0,
+          4.6
+        ],
+        "acuerdo_interjuez_ganador_pct": 60.0,
+        "acuerdo_interjuez_turing_pct": 100.0,
+        "medias": {
+          "x": {
+            "fidelidad": 4.5,
+            "formato": 4.22,
+            "registro": 4.17,
+            "humano": 4.75,
+            "calidad": 3.54
+          },
+          "y": {
+            "fidelidad": 4.83,
+            "formato": 4.97,
+            "registro": 4.76,
+            "humano": 3.36,
+            "calidad": 4.45
+          }
+        },
+        "por_categoria": {
+          "columna": {
+            "x": 7,
+            "y": 11,
+            "empate": 2
+          },
+          "editorial": {
+            "y": 11,
+            "x": 6,
+            "empate": 3
+          },
+          "noticia": {
+            "y": 16,
+            "x": 3,
+            "empate": 1
+          },
+          "reportaje": {
+            "y": 14,
+            "x": 4,
+            "empate": 2
+          }
+        }
+      },
+      "modo_lector_sin_pauta": {
+        "n_veredictos": 80,
+        "victorias": {
+          "y": 54,
+          "x": 20,
+          "empate": 6
+        },
+        "paridad_y_pct": 75.0,
+        "paridad_ic95": [
+          64.5,
+          83.2
+        ],
+        "evasion_turing_pct": 0.0,
+        "evasion_ic95": [
+          0.0,
+          4.6
+        ],
+        "acuerdo_interjuez_ganador_pct": 80.0,
+        "acuerdo_interjuez_turing_pct": 100.0,
+        "jueces": {
+          "astra_63": {
+            "n": 40,
+            "victorias": {
+              "y": 28,
+              "x": 11,
+              "empate": 1
+            },
+            "paridad_y_pct": 72.5,
+            "paridad_ic95": [
+              57.2,
+              83.9
+            ],
+            "evasion_turing_pct": 0.0,
+            "evasion_ic95": [
+              0.0,
+              8.8
+            ],
+            "por_categoria": {
+              "columna": {
+                "x": 3,
+                "y": 7
+              },
+              "editorial": {
+                "y": 7,
+                "x": 3
+              },
+              "noticia": {
+                "y": 7,
+                "x": 3
+              },
+              "reportaje": {
+                "empate": 1,
+                "y": 7,
+                "x": 2
+              }
+            }
+          },
+          "neon_4": {
+            "n": 40,
+            "victorias": {
+              "y": 26,
+              "x": 9,
+              "empate": 5
+            },
+            "paridad_y_pct": 77.5,
+            "paridad_ic95": [
+              62.5,
+              87.7
+            ],
+            "evasion_turing_pct": 0.0,
+            "evasion_ic95": [
+              0.0,
+              8.8
+            ],
+            "por_categoria": {
+              "columna": {
+                "y": 8,
+                "empate": 1,
+                "x": 1
+              },
+              "editorial": {
+                "y": 8,
+                "x": 2
+              },
+              "noticia": {
+                "y": 4,
+                "x": 3,
+                "empate": 3
+              },
+              "reportaje": {
+                "empate": 1,
+                "y": 6,
+                "x": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "fast_detectgpt": {
+      "scorer": "mlx-community/Qwen2.5-7B-8bit",
+      "umbral_p90_humano": 1.169,
+      "fuentes": {
+        "t2_humano_raw": {
+          "n": 40,
+          "media": -0.006,
+          "mediana": -0.147,
+          "pasa_p90_humano_pct": 80.0
+        },
+        "t2_humano_limpio": {
+          "n": 40,
+          "media": 0.083,
+          "mediana": 0.113,
+          "pasa_p90_humano_pct": 77.5
+        },
+        "t2_opus55_v5": {
+          "n": 40,
+          "media": 0.707,
+          "mediana": 0.758,
+          "pasa_p90_humano_pct": 70.0
+        },
+        "t2_gemma4_v5": {
+          "n": 40,
+          "media": 1.362,
+          "mediana": 1.334,
+          "pasa_p90_humano_pct": 47.5
+        }
+      }
+    },
+    "referencia_v1": {
+      "nombre": "paridad_opus_v5",
+      "n": 20,
+      "victorias": {
+        "x": 10,
+        "y": 10
+      },
+      "turing": {
+        "señala_y_como_ia": 20,
+        "evasion_y_pct": 0.0,
+        "paridad_y_gana_o_empata_pct": 50.0
+      }
+    },
+    "nota_higiene": "Los artículos humanos pre-2022 nunca se versionan en Git ni en arena/src/data/. En modo Turing se leen únicamente desde CADENCIA_TURING_DIR (local) o la tabla privada turing_items en Supabase."
+  },
+  "correlacion_elo_vs_metricas": {
+    "nota_revisor": {
+      "direccion_esperada": "mayor_es_mejor",
+      "n_modelos": 8,
+      "modelos": [
+        "bench5-opus55-v5",
+        "bench5-astra63-v5",
+        "bench5-neon4-v5",
+        "bench5-opus55-v4",
+        "bench5-gemma4-v5",
+        "bench5-inkling2-v5",
+        "bench5-gemma4-base",
+        "bench5-qwen38-v5"
+      ],
+      "pearson": {
+        "coeficiente": 0.8623,
+        "p_valor": 0.006299,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      },
+      "spearman": {
+        "coeficiente": 0.9048,
+        "p_valor": 0.005199,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      }
+    },
+    "slopbench_cl": {
+      "direccion_esperada": "menor_es_mejor",
+      "n_modelos": 8,
+      "modelos": [
+        "bench5-opus55-v5",
+        "bench5-astra63-v5",
+        "bench5-neon4-v5",
+        "bench5-opus55-v4",
+        "bench5-gemma4-v5",
+        "bench5-inkling2-v5",
+        "bench5-gemma4-base",
+        "bench5-qwen38-v5"
+      ],
+      "pearson": {
+        "coeficiente": -0.5541,
+        "p_valor": 0.075192,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      },
+      "spearman": {
+        "coeficiente": -0.5476,
+        "p_valor": 0.165383,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      }
+    },
+    "fast_detectgpt_p90_pct": {
+      "direccion_esperada": "mayor_es_mas_humano",
+      "n_modelos": 8,
+      "modelos": [
+        "bench5-opus55-v5",
+        "bench5-astra63-v5",
+        "bench5-neon4-v5",
+        "bench5-opus55-v4",
+        "bench5-gemma4-v5",
+        "bench5-inkling2-v5",
+        "bench5-gemma4-base",
+        "bench5-qwen38-v5"
+      ],
+      "pearson": {
+        "coeficiente": 0.8407,
+        "p_valor": 0.016698,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      },
+      "spearman": {
+        "coeficiente": 0.8333,
+        "p_valor": 0.015798,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      }
+    },
+    "fast_detectgpt_media": {
+      "direccion_esperada": "menor_es_mas_humano",
+      "n_modelos": 8,
+      "modelos": [
+        "bench5-opus55-v5",
+        "bench5-astra63-v5",
+        "bench5-neon4-v5",
+        "bench5-opus55-v4",
+        "bench5-gemma4-v5",
+        "bench5-inkling2-v5",
+        "bench5-gemma4-base",
+        "bench5-qwen38-v5"
+      ],
+      "pearson": {
+        "coeficiente": -0.6703,
+        "p_valor": 0.064294,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      },
+      "spearman": {
+        "coeficiente": -0.7857,
+        "p_valor": 0.028597,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      }
+    },
+    "burstiness_cv": {
+      "direccion_esperada": "mayor_es_mas_variado",
+      "n_modelos": 8,
+      "modelos": [
+        "bench5-opus55-v5",
+        "bench5-astra63-v5",
+        "bench5-neon4-v5",
+        "bench5-opus55-v4",
+        "bench5-gemma4-v5",
+        "bench5-inkling2-v5",
+        "bench5-gemma4-base",
+        "bench5-qwen38-v5"
+      ],
+      "pearson": {
+        "coeficiente": 0.4048,
+        "p_valor": 0.317868,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      },
+      "spearman": {
+        "coeficiente": 0.2619,
+        "p_valor": 0.537946,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      }
+    },
+    "z_dist_corpus_cl": {
+      "direccion_esperada": "menor_es_mas_cercano_cl",
+      "n_modelos": 8,
+      "modelos": [
+        "bench5-opus55-v5",
+        "bench5-astra63-v5",
+        "bench5-neon4-v5",
+        "bench5-opus55-v4",
+        "bench5-gemma4-v5",
+        "bench5-inkling2-v5",
+        "bench5-gemma4-base",
+        "bench5-qwen38-v5"
+      ],
+      "pearson": {
+        "coeficiente": -0.4331,
+        "p_valor": 0.284372,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      },
+      "spearman": {
+        "coeficiente": -0.2857,
+        "p_valor": 0.50095,
+        "n": 8,
+        "metodo_p": "permutacion_mc"
+      }
+    }
+  },
+  "modelos": [
+    {
+      "id": "bench5-opus55-v5",
+      "nombre": "Claude Opus 5.5 + Skill v5.0",
+      "familia": "Claude Opus 5.5",
+      "liga": "frontier",
+      "skill_version": "v5.0",
+      "tamano": "API",
+      "elo_bt": 1902.3,
+      "elo_ci95": [
+        1810.6,
+        2021.6
+      ],
+      "duelos_n": 160,
+      "victorias": 108,
+      "derrotas": 50,
+      "empates": 2,
+      "tasa_victoria_pct": 68.1,
+      "criterios_ciegos": {
+        "fidelidad": 4.27,
+        "formato": 4.61,
+        "registro": 4.78,
+        "humano": 4.5,
+        "calidad": 4.25
+      },
+      "nota_revisor": 98.83,
+      "aprobados_pct": 90.0,
+      "bloqueantes_pct": 10.0,
+      "prob_humano": 0.993,
+      "slopbench_cl": 5.65,
+      "ia_ismos_1k": 0.0,
+      "burstiness_cv": 0.574,
+      "mtld": 97.3,
+      "flags_plantilla": 0,
+      "tautologia_noticias": 0.063,
+      "rep_4gramas_pct": 0.2,
+      "atribucion_prensa_ratio": 1.0,
+      "z_dist_corpus_cl": 0.629,
+      "hechos_cobertura": 1.0,
+      "fidelidad_alertas": 0,
+      "fast_detectgpt_media": 0.424,
+      "fast_detectgpt_mediana": 0.529,
+      "fast_detectgpt_p90_pct": 80.6,
+      "fast_detectgpt_n": 36,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 4.5,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.613,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 9,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 75.0
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 99.67,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.33,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.492,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 24,
+          "victorias": 17,
+          "derrotas": 7,
+          "empates": 0,
+          "tasa_victoria_pct": 70.8
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.57,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.834,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 7,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 58.3
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.93,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.911,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 6,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 99.5,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.18,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.458,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 16,
+          "victorias": 10,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 62.5
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 5,
+          "derrotas": 1,
+          "empates": 2,
+          "tasa_victoria_pct": 75.0
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 6.8,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.445,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 8,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": 100.0
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 4.7,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.661,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 7,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 58.3
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 93.33,
+          "aprobados_pct": 33.3,
+          "bloqueantes_pct": 66.7,
+          "slopbench_cl": 7.65,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.417,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 24,
+          "victorias": 18,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 75.0
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 99.25,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 5.08,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.582,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 16,
+          "victorias": 10,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 62.5
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 5.53,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.565,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 16,
+          "victorias": 11,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 68.8
+        }
+      },
+      "puesto_global": 1,
+      "puesto_liga": 1
+    },
+    {
+      "id": "bench5-astra63-v5",
+      "nombre": "GPT 6.3 Astra + Skill v5.0",
+      "familia": "GPT 6.3 Astra",
+      "liga": "frontier",
+      "skill_version": "v5.0",
+      "tamano": "API",
+      "elo_bt": 1842.8,
+      "elo_ci95": [
+        1742.6,
+        1957.9
+      ],
+      "duelos_n": 80,
+      "victorias": 40,
+      "derrotas": 36,
+      "empates": 4,
+      "tasa_victoria_pct": 52.5,
+      "criterios_ciegos": {
+        "fidelidad": 4.96,
+        "formato": 4.67,
+        "registro": 4.92,
+        "humano": 4.54,
+        "calidad": 4.3
+      },
+      "nota_revisor": 98.7,
+      "aprobados_pct": 90.0,
+      "bloqueantes_pct": 10.0,
+      "prob_humano": 0.992,
+      "slopbench_cl": 8.8,
+      "ia_ismos_1k": 0.28,
+      "burstiness_cv": 0.466,
+      "mtld": 82.9,
+      "flags_plantilla": 0,
+      "tautologia_noticias": 0.113,
+      "rep_4gramas_pct": 0.45,
+      "atribucion_prensa_ratio": 1.0,
+      "z_dist_corpus_cl": 0.839,
+      "hechos_cobertura": 1.0,
+      "fidelidad_alertas": 0,
+      "fast_detectgpt_media": 0.335,
+      "fast_detectgpt_mediana": 0.325,
+      "fast_detectgpt_p90_pct": 82.9,
+      "fast_detectgpt_n": 35,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.17,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.426,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 0,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 99.83,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.05,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.44,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 10,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 83.3
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 13.4,
+          "ia_ismos_1k": 3.58,
+          "burstiness_cv": 0.717,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 3,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.33,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.93,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 3,
+          "derrotas": 2,
+          "empates": 1,
+          "tasa_victoria_pct": 58.3
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 99.75,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.4,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.311,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 6,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 75.0
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 0,
+          "derrotas": 3,
+          "empates": 1,
+          "tasa_victoria_pct": 12.5
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 8.85,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.397,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 1,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 25.0
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 8.27,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.476,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 2,
+          "derrotas": 3,
+          "empates": 1,
+          "tasa_victoria_pct": 41.7
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 92.83,
+          "aprobados_pct": 33.3,
+          "bloqueantes_pct": 66.7,
+          "slopbench_cl": 9.95,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.33,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 5,
+          "derrotas": 7,
+          "empates": 0,
+          "tasa_victoria_pct": 41.7
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 98.75,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 6.28,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.541,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 6,
+          "derrotas": 1,
+          "empates": 1,
+          "tasa_victoria_pct": 81.2
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 99.5,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 13.18,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.312,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 4,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        }
+      },
+      "puesto_global": 2,
+      "puesto_liga": 2
+    },
+    {
+      "id": "bench5-neon4-v5",
+      "nombre": "Gemini 4 Neon + Skill v5.0",
+      "familia": "Gemini 4 Neon",
+      "liga": "frontier",
+      "skill_version": "v5.0",
+      "tamano": "API",
+      "elo_bt": 1750.2,
+      "elo_ci95": [
+        1678.9,
+        1849.1
+      ],
+      "duelos_n": 120,
+      "victorias": 61,
+      "derrotas": 53,
+      "empates": 6,
+      "tasa_victoria_pct": 53.3,
+      "criterios_ciegos": {
+        "fidelidad": 4.33,
+        "formato": 4.74,
+        "registro": 4.59,
+        "humano": 4.11,
+        "calidad": 4.22
+      },
+      "nota_revisor": 99.65,
+      "aprobados_pct": 100.0,
+      "bloqueantes_pct": 0.0,
+      "prob_humano": 0.996,
+      "slopbench_cl": 7.27,
+      "ia_ismos_1k": 0.0,
+      "burstiness_cv": 0.514,
+      "mtld": 125.5,
+      "flags_plantilla": 0,
+      "tautologia_noticias": 0.099,
+      "rep_4gramas_pct": 0.28,
+      "atribucion_prensa_ratio": 0.95,
+      "z_dist_corpus_cl": 0.789,
+      "hechos_cobertura": 1.0,
+      "fidelidad_alertas": 0,
+      "fast_detectgpt_media": -1.362,
+      "fast_detectgpt_mediana": -1.281,
+      "fast_detectgpt_p90_pct": 100.0,
+      "fast_detectgpt_n": 36,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 5.7,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.515,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 9,
+          "victorias": 7,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 77.8
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 99.83,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.45,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.425,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 18,
+          "victorias": 8,
+          "derrotas": 10,
+          "empates": 0,
+          "tasa_victoria_pct": 44.4
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.8,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.8,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 9,
+          "victorias": 3,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 33.3
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.27,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.967,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 9,
+          "victorias": 5,
+          "derrotas": 3,
+          "empates": 1,
+          "tasa_victoria_pct": 61.1
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.65,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.402,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 5,
+          "derrotas": 7,
+          "empates": 0,
+          "tasa_victoria_pct": 41.7
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 1,
+          "derrotas": 2,
+          "empates": 3,
+          "tasa_victoria_pct": 41.7
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.45,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.294,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 3,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.33,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.556,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 9,
+          "victorias": 7,
+          "derrotas": 1,
+          "empates": 1,
+          "tasa_victoria_pct": 83.3
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 98.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.72,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.402,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 18,
+          "victorias": 12,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 66.7
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 4.88,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.592,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 4,
+          "derrotas": 7,
+          "empates": 1,
+          "tasa_victoria_pct": 37.5
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 99.75,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 10.95,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.374,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 6,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        }
+      },
+      "puesto_global": 3,
+      "puesto_liga": 3
+    },
+    {
+      "id": "bench5-opus55-v4",
+      "nombre": "Claude Opus 5.5 + Skill v4.0",
+      "familia": "Claude Opus 5.5",
+      "liga": "frontier",
+      "skill_version": "v4.0",
+      "tamano": "API",
+      "elo_bt": 1743.2,
+      "elo_ci95": [
+        1630.1,
+        1874.3
+      ],
+      "duelos_n": 80,
+      "victorias": 22,
+      "derrotas": 56,
+      "empates": 2,
+      "tasa_victoria_pct": 28.8,
+      "criterios_ciegos": {
+        "fidelidad": 4.19,
+        "formato": 4.75,
+        "registro": 4.56,
+        "humano": 3.72,
+        "calidad": 3.7
+      },
+      "nota_revisor": 96.97,
+      "aprobados_pct": 100.0,
+      "bloqueantes_pct": 0.0,
+      "prob_humano": 0.977,
+      "slopbench_cl": 6.98,
+      "ia_ismos_1k": 0.17,
+      "burstiness_cv": 0.542,
+      "mtld": 95.3,
+      "flags_plantilla": 17,
+      "tautologia_noticias": 0.188,
+      "rep_4gramas_pct": 0.39,
+      "atribucion_prensa_ratio": 1.0,
+      "z_dist_corpus_cl": 0.638,
+      "hechos_cobertura": 1.0,
+      "fidelidad_alertas": 0,
+      "fast_detectgpt_media": 0.487,
+      "fast_detectgpt_mediana": 0.605,
+      "fast_detectgpt_p90_pct": 68.4,
+      "fast_detectgpt_n": 38,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 99.33,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.33,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.515,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 2,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 33.3
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 90.83,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 8.27,
+          "ia_ismos_1k": 0.29,
+          "burstiness_cv": 0.52,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 10,
+          "duelos_n": 12,
+          "victorias": 1,
+          "derrotas": 11,
+          "empates": 0,
+          "tasa_victoria_pct": 8.3
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.3,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.841,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 4,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 66.7
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 1.87,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.73,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 3,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 91.5,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 10.53,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.407,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 7,
+          "duelos_n": 8,
+          "victorias": 3,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 37.5
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 1,
+          "derrotas": 1,
+          "empates": 2,
+          "tasa_victoria_pct": 50.0
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 99.5,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 6.4,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.514,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 0,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 6.27,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.566,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 1,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 16.7
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 97.83,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.75,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.394,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 1,
+          "derrotas": 11,
+          "empates": 0,
+          "tasa_victoria_pct": 8.3
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 97.5,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 4.28,
+          "ia_ismos_1k": 1.14,
+          "burstiness_cv": 0.675,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 3,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 37.5
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 98.5,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.43,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.448,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 3,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 37.5
+        }
+      },
+      "puesto_global": 4,
+      "puesto_liga": 4
+    },
+    {
+      "id": "bench5-gemma4-v5",
+      "nombre": "Gemma-4-26B-A4B + Skill v5.0",
+      "familia": "Gemma-4-26B-A4B",
+      "liga": "local",
+      "skill_version": "v5.0",
+      "tamano": "21 GB",
+      "elo_bt": 1294.3,
+      "elo_ci95": [
+        1197.3,
+        1373.4
+      ],
+      "duelos_n": 160,
+      "victorias": 80,
+      "derrotas": 70,
+      "empates": 10,
+      "tasa_victoria_pct": 53.1,
+      "criterios_ciegos": {
+        "fidelidad": 4.32,
+        "formato": 4.27,
+        "registro": 4.52,
+        "humano": 3.97,
+        "calidad": 3.93
+      },
+      "nota_revisor": 91.05,
+      "aprobados_pct": 87.5,
+      "bloqueantes_pct": 5.0,
+      "prob_humano": 0.851,
+      "slopbench_cl": 8.43,
+      "ia_ismos_1k": 0.24,
+      "burstiness_cv": 0.477,
+      "mtld": 92.7,
+      "flags_plantilla": 0,
+      "tautologia_noticias": 0.065,
+      "rep_4gramas_pct": 0.69,
+      "atribucion_prensa_ratio": 1.0,
+      "z_dist_corpus_cl": 0.757,
+      "hechos_cobertura": 0.872,
+      "fidelidad_alertas": 0,
+      "fast_detectgpt_media": 1.374,
+      "fast_detectgpt_mediana": 1.181,
+      "fast_detectgpt_p90_pct": 50.0,
+      "fast_detectgpt_n": 36,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 92.67,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 6.83,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.427,
+          "hechos_cobertura": 0.667,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 8,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 66.7
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 93.67,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 11.25,
+          "ia_ismos_1k": 0.59,
+          "burstiness_cv": 0.459,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 24,
+          "victorias": 14,
+          "derrotas": 10,
+          "empates": 0,
+          "tasa_victoria_pct": 58.3
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.73,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.775,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 2,
+          "derrotas": 10,
+          "empates": 0,
+          "tasa_victoria_pct": 16.7
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.73,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.919,
+          "hechos_cobertura": 0.867,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 3,
+          "derrotas": 7,
+          "empates": 2,
+          "tasa_victoria_pct": 33.3
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 78.5,
+          "aprobados_pct": 75.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 8.78,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.409,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 16,
+          "victorias": 6,
+          "derrotas": 10,
+          "empates": 0,
+          "tasa_victoria_pct": 37.5
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 2,
+          "derrotas": 0,
+          "empates": 6,
+          "tasa_victoria_pct": 62.5
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 94.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.8,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.384,
+          "hechos_cobertura": 0.125,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 6,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 75.0
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 94.67,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 11.17,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.427,
+          "hechos_cobertura": 0.963,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 8,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 66.7
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 83.5,
+          "aprobados_pct": 66.7,
+          "bloqueantes_pct": 16.7,
+          "slopbench_cl": 9.78,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.329,
+          "hechos_cobertura": 0.874,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 24,
+          "victorias": 11,
+          "derrotas": 12,
+          "empates": 1,
+          "tasa_victoria_pct": 47.9
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 89.75,
+          "aprobados_pct": 75.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.18,
+          "ia_ismos_1k": 1.36,
+          "burstiness_cv": 0.539,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 16,
+          "victorias": 10,
+          "derrotas": 5,
+          "empates": 1,
+          "tasa_victoria_pct": 65.6
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 89.0,
+          "aprobados_pct": 75.0,
+          "bloqueantes_pct": 25.0,
+          "slopbench_cl": 12.12,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.3,
+          "hechos_cobertura": 0.979,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 16,
+          "victorias": 10,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 62.5
+        }
+      },
+      "puesto_global": 5,
+      "puesto_liga": 1
+    },
+    {
+      "id": "bench5-inkling2-v5",
+      "nombre": "Inkling-2-Mini + Skill v5.0",
+      "familia": "Inkling-2-Mini",
+      "liga": "local",
+      "skill_version": "v5.0",
+      "tamano": "17 GB",
+      "elo_bt": 1207.4,
+      "elo_ci95": [
+        1090.2,
+        1303.6
+      ],
+      "duelos_n": 80,
+      "victorias": 37,
+      "derrotas": 35,
+      "empates": 8,
+      "tasa_victoria_pct": 51.2,
+      "criterios_ciegos": {
+        "fidelidad": 4.21,
+        "formato": 3.96,
+        "registro": 4.23,
+        "humano": 3.5,
+        "calidad": 3.49
+      },
+      "nota_revisor": 85.1,
+      "aprobados_pct": 75.0,
+      "bloqueantes_pct": 5.0,
+      "prob_humano": 0.729,
+      "slopbench_cl": 7.77,
+      "ia_ismos_1k": 0.22,
+      "burstiness_cv": 0.525,
+      "mtld": 85.8,
+      "flags_plantilla": 2,
+      "tautologia_noticias": 0.149,
+      "rep_4gramas_pct": 0.24,
+      "atribucion_prensa_ratio": 1.0,
+      "z_dist_corpus_cl": 0.987,
+      "hechos_cobertura": 0.902,
+      "fidelidad_alertas": 1,
+      "fast_detectgpt_media": 1.794,
+      "fast_detectgpt_mediana": 1.701,
+      "fast_detectgpt_p90_pct": 41.7,
+      "fast_detectgpt_n": 36,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 96.33,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.77,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.384,
+          "hechos_cobertura": 0.778,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 3,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 62.0,
+          "aprobados_pct": 16.7,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 11.13,
+          "ia_ismos_1k": 1.4,
+          "burstiness_cv": 0.517,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 2,
+          "duelos_n": 12,
+          "victorias": 7,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 58.3
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 2.07,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.741,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 3,
+          "derrotas": 2,
+          "empates": 1,
+          "tasa_victoria_pct": 58.3
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.7,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.965,
+          "hechos_cobertura": 0.867,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 2,
+          "derrotas": 0,
+          "empates": 4,
+          "tasa_victoria_pct": 66.7
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 69.5,
+          "aprobados_pct": 50.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 10.8,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.423,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 6,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 75.0
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 1,
+          "derrotas": 0,
+          "empates": 3,
+          "tasa_victoria_pct": 62.5
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 81.5,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 5.8,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.569,
+          "hechos_cobertura": 0.25,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 2,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 97.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.9,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.476,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 2,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 33.3
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 87.17,
+          "aprobados_pct": 83.3,
+          "bloqueantes_pct": 16.7,
+          "slopbench_cl": 9.9,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.383,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 7,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 58.3
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 90.5,
+          "aprobados_pct": 75.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 5.65,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.551,
+          "hechos_cobertura": 0.975,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 2,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 25.0
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 81.5,
+          "aprobados_pct": 75.0,
+          "bloqueantes_pct": 25.0,
+          "slopbench_cl": 9.07,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.449,
+          "hechos_cobertura": 0.879,
+          "fidelidad_alertas": 1,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 2,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 25.0
+        }
+      },
+      "puesto_global": 6,
+      "puesto_liga": 2
+    },
+    {
+      "id": "bench5-gemma4-base",
+      "nombre": "Gemma-4-26B-A4B (Base)",
+      "familia": "Gemma-4-26B-A4B",
+      "liga": "local",
+      "skill_version": "sin Skill (Base)",
+      "tamano": "21 GB",
+      "elo_bt": 1161.3,
+      "elo_ci95": [
+        1018.7,
+        1280.6
+      ],
+      "duelos_n": 40,
+      "victorias": 12,
+      "derrotas": 27,
+      "empates": 1,
+      "tasa_victoria_pct": 31.2,
+      "criterios_ciegos": {
+        "fidelidad": 4.12,
+        "formato": 4.08,
+        "registro": 3.92,
+        "humano": 3.38,
+        "calidad": 3.7
+      },
+      "nota_revisor": 70.72,
+      "aprobados_pct": 22.5,
+      "bloqueantes_pct": 47.5,
+      "prob_humano": 0.669,
+      "slopbench_cl": 16.02,
+      "ia_ismos_1k": 2.56,
+      "burstiness_cv": 0.503,
+      "mtld": 89.3,
+      "flags_plantilla": 0,
+      "tautologia_noticias": 0.088,
+      "rep_4gramas_pct": 1.04,
+      "atribucion_prensa_ratio": 0.857,
+      "z_dist_corpus_cl": 0.592,
+      "hechos_cobertura": 0.904,
+      "fidelidad_alertas": 17,
+      "fast_detectgpt_media": 0.565,
+      "fast_detectgpt_mediana": 0.685,
+      "fast_detectgpt_p90_pct": 63.2,
+      "fast_detectgpt_n": 38,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 52.67,
+          "aprobados_pct": 0.0,
+          "bloqueantes_pct": 100.0,
+          "slopbench_cl": 20.97,
+          "ia_ismos_1k": 0.68,
+          "burstiness_cv": 0.612,
+          "hechos_cobertura": 0.778,
+          "fidelidad_alertas": 8,
+          "flags_plantilla": 0,
+          "duelos_n": 3,
+          "victorias": 0,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 63.33,
+          "aprobados_pct": 16.7,
+          "bloqueantes_pct": 33.3,
+          "slopbench_cl": 14.87,
+          "ia_ismos_1k": 2.54,
+          "burstiness_cv": 0.501,
+          "hechos_cobertura": 0.75,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 2,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 33.3
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 85.0,
+          "aprobados_pct": 33.3,
+          "bloqueantes_pct": 66.7,
+          "slopbench_cl": 11.23,
+          "ia_ismos_1k": 3.81,
+          "burstiness_cv": 0.776,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 3,
+          "victorias": 2,
+          "derrotas": 1,
+          "empates": 0,
+          "tasa_victoria_pct": 66.7
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 72.0,
+          "aprobados_pct": 0.0,
+          "bloqueantes_pct": 100.0,
+          "slopbench_cl": 35.0,
+          "ia_ismos_1k": 9.28,
+          "burstiness_cv": 0.806,
+          "hechos_cobertura": 0.933,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 3,
+          "victorias": 0,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 54.75,
+          "aprobados_pct": 0.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 10.97,
+          "ia_ismos_1k": 1.28,
+          "burstiness_cv": 0.389,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 2,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 95.0,
+          "aprobados_pct": 50.0,
+          "bloqueantes_pct": 50.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 0.9,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 2,
+          "victorias": 0,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 65.0,
+          "aprobados_pct": 0.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 9.65,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.31,
+          "hechos_cobertura": 0.25,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 2,
+          "victorias": 0,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 96.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 12.17,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.596,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 3,
+          "flags_plantilla": 0,
+          "duelos_n": 3,
+          "victorias": 0,
+          "derrotas": 3,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 73.83,
+          "aprobados_pct": 16.7,
+          "bloqueantes_pct": 83.3,
+          "slopbench_cl": 12.73,
+          "ia_ismos_1k": 1.05,
+          "burstiness_cv": 0.355,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 3,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 4,
+          "derrotas": 1,
+          "empates": 1,
+          "tasa_victoria_pct": 75.0
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 67.25,
+          "aprobados_pct": 25.0,
+          "bloqueantes_pct": 50.0,
+          "slopbench_cl": 24.07,
+          "ia_ismos_1k": 6.71,
+          "burstiness_cv": 0.53,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 2,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 0,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 70.25,
+          "aprobados_pct": 25.0,
+          "bloqueantes_pct": 25.0,
+          "slopbench_cl": 11.38,
+          "ia_ismos_1k": 0.58,
+          "burstiness_cv": 0.324,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 1,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 2,
+          "derrotas": 2,
+          "empates": 0,
+          "tasa_victoria_pct": 50.0
+        }
+      },
+      "puesto_global": 7,
+      "puesto_liga": 3
+    },
+    {
+      "id": "bench5-qwen38-v5",
+      "nombre": "Qwen3.8-27B + Skill v5.0",
+      "familia": "Qwen3.8-27B",
+      "liga": "local",
+      "skill_version": "v5.0",
+      "tamano": "16 GB",
+      "elo_bt": 1098.4,
+      "elo_ci95": [
+        970.6,
+        1199.6
+      ],
+      "duelos_n": 80,
+      "victorias": 20,
+      "derrotas": 53,
+      "empates": 7,
+      "tasa_victoria_pct": 29.4,
+      "criterios_ciegos": {
+        "fidelidad": 3.49,
+        "formato": 4.08,
+        "registro": 3.99,
+        "humano": 3.49,
+        "calidad": 3.45
+      },
+      "nota_revisor": 83.85,
+      "aprobados_pct": 60.0,
+      "bloqueantes_pct": 12.5,
+      "prob_humano": 0.675,
+      "slopbench_cl": 8.71,
+      "ia_ismos_1k": 0.49,
+      "burstiness_cv": 0.484,
+      "mtld": 102.6,
+      "flags_plantilla": 0,
+      "tautologia_noticias": 0.068,
+      "rep_4gramas_pct": 0.47,
+      "atribucion_prensa_ratio": 0.917,
+      "z_dist_corpus_cl": 1.047,
+      "hechos_cobertura": 0.852,
+      "fidelidad_alertas": 3,
+      "fast_detectgpt_media": 1.651,
+      "fast_detectgpt_mediana": 1.405,
+      "fast_detectgpt_p90_pct": 38.9,
+      "fast_detectgpt_n": 36,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 95.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.5,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.479,
+          "hechos_cobertura": 0.611,
+          "fidelidad_alertas": 3,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 1,
+          "derrotas": 5,
+          "empates": 0,
+          "tasa_victoria_pct": 16.7
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 66.5,
+          "aprobados_pct": 33.3,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 10.4,
+          "ia_ismos_1k": 0.77,
+          "burstiness_cv": 0.51,
+          "hechos_cobertura": 0.75,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 1,
+          "derrotas": 11,
+          "empates": 0,
+          "tasa_victoria_pct": 8.3
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 2.2,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.716,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 5,
+          "derrotas": 0,
+          "empates": 1,
+          "tasa_victoria_pct": 91.7
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 0.6,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.864,
+          "hechos_cobertura": 0.867,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 3,
+          "derrotas": 1,
+          "empates": 2,
+          "tasa_victoria_pct": 66.7
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 63.75,
+          "aprobados_pct": 0.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 12.05,
+          "ia_ismos_1k": 0.69,
+          "burstiness_cv": 0.303,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 2,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 25.0
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 0,
+          "derrotas": 1,
+          "empates": 3,
+          "tasa_victoria_pct": 37.5
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 94.0,
+          "aprobados_pct": 50.0,
+          "bloqueantes_pct": 50.0,
+          "slopbench_cl": 5.15,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.571,
+          "hechos_cobertura": 0.125,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 4,
+          "victorias": 0,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 0.0
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 90.67,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.53,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.484,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 6,
+          "victorias": 2,
+          "derrotas": 4,
+          "empates": 0,
+          "tasa_victoria_pct": 33.3
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 76.67,
+          "aprobados_pct": 50.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 13.25,
+          "ia_ismos_1k": 0.58,
+          "burstiness_cv": 0.308,
+          "hechos_cobertura": 0.874,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 12,
+          "victorias": 1,
+          "derrotas": 11,
+          "empates": 0,
+          "tasa_victoria_pct": 8.3
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 87.25,
+          "aprobados_pct": 50.0,
+          "bloqueantes_pct": 50.0,
+          "slopbench_cl": 9.07,
+          "ia_ismos_1k": 1.99,
+          "burstiness_cv": 0.532,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 3,
+          "derrotas": 4,
+          "empates": 1,
+          "tasa_victoria_pct": 43.8
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 86.5,
+          "aprobados_pct": 50.0,
+          "bloqueantes_pct": 50.0,
+          "slopbench_cl": 10.15,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.348,
+          "hechos_cobertura": 0.958,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 8,
+          "victorias": 2,
+          "derrotas": 6,
+          "empates": 0,
+          "tasa_victoria_pct": 25.0
+        }
+      },
+      "puesto_global": 8,
+      "puesto_liga": 4
+    },
+    {
+      "id": "bench5-gemma4-v4",
+      "nombre": "Gemma-4-26B-A4B + Skill v4.0",
+      "familia": "Gemma-4-26B-A4B",
+      "liga": "local",
+      "skill_version": "v4.0",
+      "tamano": "21 GB",
+      "elo_bt": null,
+      "elo_ci95": null,
+      "duelos_n": 0,
+      "victorias": 0,
+      "derrotas": 0,
+      "empates": 0,
+      "tasa_victoria_pct": null,
+      "criterios_ciegos": {},
+      "nota_revisor": 86.6,
+      "aprobados_pct": 70.0,
+      "bloqueantes_pct": 5.0,
+      "prob_humano": 0.737,
+      "slopbench_cl": 8.68,
+      "ia_ismos_1k": 0.19,
+      "burstiness_cv": 0.463,
+      "mtld": 86.8,
+      "flags_plantilla": 0,
+      "tautologia_noticias": 0.066,
+      "rep_4gramas_pct": 0.58,
+      "atribucion_prensa_ratio": 0.952,
+      "z_dist_corpus_cl": 0.721,
+      "hechos_cobertura": 0.84,
+      "fidelidad_alertas": 3,
+      "fast_detectgpt_media": 1.176,
+      "fast_detectgpt_mediana": 1.021,
+      "fast_detectgpt_p90_pct": 52.8,
+      "fast_detectgpt_n": 36,
+      "por_categoria": {
+        "chat": {
+          "n": 3,
+          "nota_revisor": 86.67,
+          "aprobados_pct": 66.7,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 7.57,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.465,
+          "hechos_cobertura": 0.5,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "columna": {
+          "n": 6,
+          "nota_revisor": 72.33,
+          "aprobados_pct": 33.3,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 10.77,
+          "ia_ismos_1k": 0.58,
+          "burstiness_cv": 0.436,
+          "hechos_cobertura": 0.75,
+          "fidelidad_alertas": 3,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "comunicado": {
+          "n": 3,
+          "nota_revisor": 99.33,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 1.57,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.732,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "correo": {
+          "n": 3,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 1.17,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.875,
+          "hechos_cobertura": 0.867,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "editorial": {
+          "n": 4,
+          "nota_revisor": 67.75,
+          "aprobados_pct": 0.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 12.43,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.329,
+          "hechos_cobertura": null,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "formato": {
+          "n": 2,
+          "nota_revisor": 100.0,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": null,
+          "ia_ismos_1k": null,
+          "burstiness_cv": null,
+          "hechos_cobertura": 1.0,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "linkedin": {
+          "n": 2,
+          "nota_revisor": 92.5,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 8.3,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.357,
+          "hechos_cobertura": 0.375,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "minuta": {
+          "n": 3,
+          "nota_revisor": 96.67,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 12.83,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.364,
+          "hechos_cobertura": 0.921,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "noticia": {
+          "n": 6,
+          "nota_revisor": 87.17,
+          "aprobados_pct": 100.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 11.98,
+          "ia_ismos_1k": 0.6,
+          "burstiness_cv": 0.302,
+          "hechos_cobertura": 0.875,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "reescritura": {
+          "n": 4,
+          "nota_revisor": 88.75,
+          "aprobados_pct": 75.0,
+          "bloqueantes_pct": 0.0,
+          "slopbench_cl": 3.7,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.625,
+          "hechos_cobertura": 0.983,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        },
+        "reportaje": {
+          "n": 4,
+          "nota_revisor": 87.0,
+          "aprobados_pct": 50.0,
+          "bloqueantes_pct": 50.0,
+          "slopbench_cl": 10.68,
+          "ia_ismos_1k": 0.0,
+          "burstiness_cv": 0.332,
+          "hechos_cobertura": 0.892,
+          "fidelidad_alertas": 0,
+          "flags_plantilla": 0,
+          "duelos_n": 0,
+          "victorias": 0,
+          "derrotas": 0,
+          "empates": 0,
+          "tasa_victoria_pct": null
+        }
+      },
+      "puesto_global": 9,
+      "puesto_liga": 5
+    }
+  ],
+  "matriz_duelos": [
+    {
+      "duelo": "bench5_opus_v4_vs_v5_astra",
+      "archivo": "bench5_opus_v4_vs_v5_astra_resultado.json",
+      "juez": "astra",
+      "x": "bench5-opus55-v4",
+      "y": "bench5-opus55-v5",
+      "n": 40,
+      "victorias_x": 12,
+      "victorias_y": 27,
+      "empates": 1,
+      "medias_x": {
+        "fidelidad": 3.42,
+        "formato": 4.72,
+        "registro": 4.4,
+        "humano": 3.52,
+        "calidad": 3.4
+      },
+      "medias_y": {
+        "fidelidad": 3.58,
+        "formato": 4.6,
+        "registro": 4.55,
+        "humano": 4.2,
+        "calidad": 3.92
+      },
+      "por_categoria": {
+        "chat": {
+          "y": 3
+        },
+        "columna": {
+          "y": 5,
+          "x": 1
+        },
+        "comunicado": {
+          "x": 2,
+          "y": 1
+        },
+        "correo": {
+          "y": 3
+        },
+        "editorial": {
+          "y": 1,
+          "x": 3
+        },
+        "formato": {
+          "empate": 1,
+          "x": 1
+        },
+        "linkedin": {
+          "y": 2
+        },
+        "minuta": {
+          "y": 3
+        },
+        "noticia": {
+          "y": 5,
+          "x": 1
+        },
+        "reescritura": {
+          "x": 2,
+          "y": 2
+        },
+        "reportaje": {
+          "x": 2,
+          "y": 2
+        }
+      }
+    },
+    {
+      "duelo": "bench5_opus_v4_vs_v5_neon",
+      "archivo": "bench5_opus_v4_vs_v5_neon_resultado.json",
+      "juez": "neon",
+      "x": "bench5-opus55-v4",
+      "y": "bench5-opus55-v5",
+      "n": 40,
+      "victorias_x": 10,
+      "victorias_y": 29,
+      "empates": 1,
+      "medias_x": {
+        "fidelidad": 4.95,
+        "formato": 4.78,
+        "registro": 4.72,
+        "humano": 3.92,
+        "calidad": 4.0
+      },
+      "medias_y": {
+        "fidelidad": 4.92,
+        "formato": 4.65,
+        "registro": 4.97,
+        "humano": 4.8,
+        "calidad": 4.65
+      },
+      "por_categoria": {
+        "chat": {
+          "x": 2,
+          "y": 1
+        },
+        "columna": {
+          "y": 6
+        },
+        "comunicado": {
+          "x": 2,
+          "y": 1
+        },
+        "correo": {
+          "x": 3
+        },
+        "editorial": {
+          "y": 4
+        },
+        "formato": {
+          "y": 1,
+          "empate": 1
+        },
+        "linkedin": {
+          "y": 2
+        },
+        "minuta": {
+          "x": 1,
+          "y": 2
+        },
+        "noticia": {
+          "y": 6
+        },
+        "reescritura": {
+          "x": 1,
+          "y": 3
+        },
+        "reportaje": {
+          "y": 3,
+          "x": 1
+        }
+      }
+    },
+    {
+      "duelo": "lb5_astra_vs_neon",
+      "archivo": "lb5_astra_vs_neon_resultado.json",
+      "juez": "lb5_astra_vs_neon",
+      "x": "bench5-astra63-v5",
+      "y": "bench5-neon4-v5",
+      "n": 40,
+      "victorias_x": 17,
+      "victorias_y": 19,
+      "empates": 4,
+      "medias_x": {
+        "fidelidad": 4.92,
+        "formato": 4.6,
+        "registro": 4.83,
+        "humano": 4.53,
+        "calidad": 4.22
+      },
+      "medias_y": {
+        "fidelidad": 4.65,
+        "formato": 4.75,
+        "registro": 4.78,
+        "humano": 4.17,
+        "calidad": 4.47
+      },
+      "por_categoria": {
+        "chat": {
+          "y": 3
+        },
+        "columna": {
+          "y": 2,
+          "x": 4
+        },
+        "comunicado": {
+          "y": 1,
+          "x": 2
+        },
+        "correo": {
+          "x": 1,
+          "y": 1,
+          "empate": 1
+        },
+        "editorial": {
+          "x": 3,
+          "y": 1
+        },
+        "formato": {
+          "empate": 1,
+          "y": 1
+        },
+        "linkedin": {
+          "x": 1,
+          "y": 1
+        },
+        "minuta": {
+          "y": 2,
+          "empate": 1
+        },
+        "noticia": {
+          "y": 5,
+          "x": 1
+        },
+        "reescritura": {
+          "x": 3,
+          "empate": 1
+        },
+        "reportaje": {
+          "y": 2,
+          "x": 2
+        }
+      }
+    },
+    {
+      "duelo": "lb5_gemma_base_vs_v5",
+      "archivo": "lb5_gemma_base_vs_v5_resultado.json",
+      "juez": "lb5_gemma_base_vs_v5",
+      "x": "bench5-gemma4-base",
+      "y": "bench5-gemma4-v5",
+      "n": 40,
+      "victorias_x": 12,
+      "victorias_y": 27,
+      "empates": 1,
+      "medias_x": {
+        "fidelidad": 4.12,
+        "formato": 4.08,
+        "registro": 3.92,
+        "humano": 3.38,
+        "calidad": 3.7
+      },
+      "medias_y": {
+        "fidelidad": 4.45,
+        "formato": 4.28,
+        "registro": 4.65,
+        "humano": 4.17,
+        "calidad": 4.2
+      },
+      "por_categoria": {
+        "chat": {
+          "y": 3
+        },
+        "columna": {
+          "y": 4,
+          "x": 2
+        },
+        "comunicado": {
+          "y": 1,
+          "x": 2
+        },
+        "correo": {
+          "y": 3
+        },
+        "editorial": {
+          "x": 2,
+          "y": 2
+        },
+        "formato": {
+          "y": 2
+        },
+        "linkedin": {
+          "y": 2
+        },
+        "minuta": {
+          "y": 3
+        },
+        "noticia": {
+          "x": 4,
+          "y": 1,
+          "empate": 1
+        },
+        "reescritura": {
+          "y": 4
+        },
+        "reportaje": {
+          "x": 2,
+          "y": 2
+        }
+      }
+    },
+    {
+      "duelo": "lb5_gemma_vs_inkling",
+      "archivo": "lb5_gemma_vs_inkling_resultado.json",
+      "juez": "lb5_gemma_vs_inkling",
+      "x": "bench5-gemma4-v5",
+      "y": "bench5-inkling2-v5",
+      "n": 40,
+      "victorias_x": 24,
+      "victorias_y": 12,
+      "empates": 4,
+      "medias_x": {
+        "fidelidad": 4.3,
+        "formato": 4.25,
+        "registro": 4.55,
+        "humano": 4.0,
+        "calidad": 3.95
+      },
+      "medias_y": {
+        "fidelidad": 4.05,
+        "formato": 4.0,
+        "registro": 4.08,
+        "humano": 3.42,
+        "calidad": 3.4
+      },
+      "por_categoria": {
+        "chat": {
+          "x": 2,
+          "y": 1
+        },
+        "columna": {
+          "x": 4,
+          "y": 2
+        },
+        "comunicado": {
+          "y": 3
+        },
+        "correo": {
+          "empate": 2,
+          "y": 1
+        },
+        "editorial": {
+          "x": 2,
+          "y": 2
+        },
+        "formato": {
+          "empate": 2
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "y": 1,
+          "x": 2
+        },
+        "noticia": {
+          "x": 4,
+          "y": 2
+        },
+        "reescritura": {
+          "x": 4
+        },
+        "reportaje": {
+          "x": 4
+        }
+      }
+    },
+    {
+      "duelo": "lb5_gemma_vs_qwen38",
+      "archivo": "lb5_gemma_vs_qwen38_resultado.json",
+      "juez": "lb5_gemma_vs_qwen38",
+      "x": "bench5-gemma4-v5",
+      "y": "bench5-qwen38-v5",
+      "n": 40,
+      "victorias_x": 28,
+      "victorias_y": 9,
+      "empates": 3,
+      "medias_x": {
+        "fidelidad": 4.62,
+        "formato": 4.28,
+        "registro": 4.47,
+        "humano": 3.92,
+        "calidad": 4.08
+      },
+      "medias_y": {
+        "fidelidad": 3.55,
+        "formato": 4.17,
+        "registro": 3.9,
+        "humano": 3.5,
+        "calidad": 3.5
+      },
+      "por_categoria": {
+        "chat": {
+          "x": 3
+        },
+        "columna": {
+          "x": 6
+        },
+        "comunicado": {
+          "y": 3
+        },
+        "correo": {
+          "y": 3
+        },
+        "editorial": {
+          "y": 2,
+          "x": 2
+        },
+        "formato": {
+          "empate": 2
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "x": 3
+        },
+        "noticia": {
+          "x": 6
+        },
+        "reescritura": {
+          "x": 2,
+          "y": 1,
+          "empate": 1
+        },
+        "reportaje": {
+          "x": 4
+        }
+      }
+    },
+    {
+      "duelo": "lb5_inkling_vs_qwen38",
+      "archivo": "lb5_inkling_vs_qwen38_resultado.json",
+      "juez": "lb5_inkling_vs_qwen38",
+      "x": "bench5-inkling2-v5",
+      "y": "bench5-qwen38-v5",
+      "n": 40,
+      "victorias_x": 25,
+      "victorias_y": 11,
+      "empates": 4,
+      "medias_x": {
+        "fidelidad": 4.38,
+        "formato": 3.92,
+        "registro": 4.38,
+        "humano": 3.58,
+        "calidad": 3.58
+      },
+      "medias_y": {
+        "fidelidad": 3.42,
+        "formato": 4.0,
+        "registro": 4.08,
+        "humano": 3.48,
+        "calidad": 3.4
+      },
+      "por_categoria": {
+        "chat": {
+          "y": 1,
+          "x": 2
+        },
+        "columna": {
+          "y": 1,
+          "x": 5
+        },
+        "comunicado": {
+          "empate": 1,
+          "y": 2
+        },
+        "correo": {
+          "empate": 2,
+          "x": 1
+        },
+        "editorial": {
+          "x": 4
+        },
+        "formato": {
+          "empate": 1,
+          "x": 1
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "x": 1,
+          "y": 2
+        },
+        "noticia": {
+          "x": 5,
+          "y": 1
+        },
+        "reescritura": {
+          "x": 2,
+          "y": 2
+        },
+        "reportaje": {
+          "x": 2,
+          "y": 2
+        }
+      }
+    },
+    {
+      "duelo": "lb5_neon_vs_gemma",
+      "archivo": "lb5_neon_vs_gemma_resultado.json",
+      "juez": "lb5_neon_vs_gemma",
+      "x": "bench5-neon4-v5",
+      "y": "bench5-gemma4-v5",
+      "n": 40,
+      "victorias_x": 37,
+      "victorias_y": 1,
+      "empates": 2,
+      "medias_x": {
+        "fidelidad": 4.92,
+        "formato": 4.95,
+        "registro": 4.95,
+        "humano": 4.8,
+        "calidad": 4.85
+      },
+      "medias_y": {
+        "fidelidad": 3.92,
+        "formato": 4.28,
+        "registro": 4.4,
+        "humano": 3.8,
+        "calidad": 3.5
+      },
+      "por_categoria": {
+        "chat": {
+          "x": 3
+        },
+        "columna": {
+          "x": 6
+        },
+        "comunicado": {
+          "y": 1,
+          "x": 2
+        },
+        "correo": {
+          "x": 3
+        },
+        "editorial": {
+          "x": 4
+        },
+        "formato": {
+          "empate": 2
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "x": 3
+        },
+        "noticia": {
+          "x": 6
+        },
+        "reescritura": {
+          "x": 4
+        },
+        "reportaje": {
+          "x": 4
+        }
+      }
+    },
+    {
+      "duelo": "lb5_opus_vs_astra",
+      "archivo": "lb5_opus_vs_astra_resultado.json",
+      "juez": "lb5_opus_vs_astra",
+      "x": "bench5-opus55-v5",
+      "y": "bench5-astra63-v5",
+      "n": 40,
+      "victorias_x": 17,
+      "victorias_y": 23,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 4.75,
+        "formato": 4.67,
+        "registro": 5.0,
+        "humano": 4.58,
+        "calidad": 4.45
+      },
+      "medias_y": {
+        "fidelidad": 5.0,
+        "formato": 4.75,
+        "registro": 5.0,
+        "humano": 4.55,
+        "calidad": 4.38
+      },
+      "por_categoria": {
+        "chat": {
+          "x": 3
+        },
+        "columna": {
+          "y": 6
+        },
+        "comunicado": {
+          "x": 2,
+          "y": 1
+        },
+        "correo": {
+          "y": 2,
+          "x": 1
+        },
+        "editorial": {
+          "x": 1,
+          "y": 3
+        },
+        "formato": {
+          "x": 2
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "y": 2,
+          "x": 1
+        },
+        "noticia": {
+          "y": 4,
+          "x": 2
+        },
+        "reescritura": {
+          "y": 3,
+          "x": 1
+        },
+        "reportaje": {
+          "x": 2,
+          "y": 2
+        }
+      }
+    },
+    {
+      "duelo": "lb5_opus_vs_neon",
+      "archivo": "lb5_opus_vs_neon_resultado.json",
+      "juez": "lb5_opus_vs_neon",
+      "x": "bench5-opus55-v5",
+      "y": "bench5-neon4-v5",
+      "n": 40,
+      "victorias_x": 35,
+      "victorias_y": 5,
+      "empates": 0,
+      "medias_x": {
+        "fidelidad": 3.83,
+        "formato": 4.53,
+        "registro": 4.58,
+        "humano": 4.4,
+        "calidad": 4.0
+      },
+      "medias_y": {
+        "fidelidad": 3.42,
+        "formato": 4.53,
+        "registro": 4.03,
+        "humano": 3.35,
+        "calidad": 3.33
+      },
+      "por_categoria": {
+        "chat": {
+          "x": 2,
+          "y": 1
+        },
+        "columna": {
+          "x": 6
+        },
+        "comunicado": {
+          "x": 3
+        },
+        "correo": {
+          "x": 2,
+          "y": 1
+        },
+        "editorial": {
+          "x": 4
+        },
+        "formato": {
+          "x": 2
+        },
+        "linkedin": {
+          "x": 2
+        },
+        "minuta": {
+          "y": 2,
+          "x": 1
+        },
+        "noticia": {
+          "x": 5,
+          "y": 1
+        },
+        "reescritura": {
+          "x": 4
+        },
+        "reportaje": {
+          "x": 4
+        }
+      }
+    }
+  ],
+  "duelos_llm": [
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "empate",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "astra"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "empate",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "a",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v4",
+      "modelo_b": "bench5-opus55-v5",
+      "ganador": "b",
+      "juez": "neon"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "empate",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "empate",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "empate",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "empate",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-astra63-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_astra_vs_neon"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "empate",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-base",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_base_vs_v5"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "empate",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "empate",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "empate",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "empate",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-inkling2-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_inkling"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "empate",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "empate",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "empate",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-gemma4-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_gemma_vs_qwen38"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "empate",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "empate",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "empate",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "empate",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "a",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-inkling2-v5",
+      "modelo_b": "bench5-qwen38-v5",
+      "ganador": "b",
+      "juez": "lb5_inkling_vs_qwen38"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "b",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "empate",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "empate",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-neon4-v5",
+      "modelo_b": "bench5-gemma4-v5",
+      "ganador": "a",
+      "juez": "lb5_neon_vs_gemma"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-astra63-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_astra"
+    },
+    {
+      "prompt_id": "chat-01",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "chat-03",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "chat-05",
+      "categoria": "chat",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-columna-04",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-columna-07",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-correo-01",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-correo-02",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-correo-04",
+      "categoria": "correo",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-editorial-03",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-editorial-04",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-editorial-05",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-editorial-06",
+      "categoria": "editorial",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-noticia-03",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-noticia-04",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "ood-noticia-08",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "prof-comunicado-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "prof-comunicado-02",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "prof-linkedin-01",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "prof-linkedin-02",
+      "categoria": "linkedin",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "prof-minuta-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "prof-minuta-03",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-columna-01",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-columna-02",
+      "categoria": "columna",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-comunicado-crisis-01",
+      "categoria": "comunicado",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-formato-01",
+      "categoria": "formato",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-formato-02",
+      "categoria": "formato",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-minuta-prosa-01",
+      "categoria": "minuta",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-noticia-01",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "b",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-noticia-02",
+      "categoria": "noticia",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-01",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-02",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-03",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reescritura-04",
+      "categoria": "reescritura",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-01",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-02",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-03",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    },
+    {
+      "prompt_id": "v5-reportaje-04",
+      "categoria": "reportaje",
+      "modelo_a": "bench5-opus55-v5",
+      "modelo_b": "bench5-neon4-v5",
+      "ganador": "a",
+      "juez": "lb5_opus_vs_neon"
+    }
+  ]
+}
