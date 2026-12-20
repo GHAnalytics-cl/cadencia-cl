@@ -1,0 +1,326 @@
+{
+ "nombre": "lb5_inkling_vs_qwen38",
+ "x": "datos/eval/skill/bench5-inkling2-v5/salidas.jsonl",
+ "y": "datos/eval/skill/bench5-qwen38-v5/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "y": 11,
+  "x": 25,
+  "empate": 4
+ },
+ "estadistica": {
+  "decididos": 36,
+  "tasa_y_decididos_pct": 30.6,
+  "ic95_y_pct": [
+   18.0,
+   46.9
+  ],
+  "p_binomial_dos_colas": 0.0288,
+  "sesgo_posicion": {
+   "gana_A": 18,
+   "gana_B": 18
+  }
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 4.38,
+   "formato": 3.92,
+   "registro": 4.38,
+   "humano": 3.58,
+   "calidad": 3.58
+  },
+  "y": {
+   "fidelidad": 3.42,
+   "formato": 4.0,
+   "registro": 4.08,
+   "humano": 3.48,
+   "calidad": 3.4
+  }
+ },
+ "por_categoria": {
+  "chat": {
+   "y": 1,
+   "x": 2
+  },
+  "columna": {
+   "y": 1,
+   "x": 5
+  },
+  "comunicado": {
+   "empate": 1,
+   "y": 2
+  },
+  "correo": {
+   "empate": 2,
+   "x": 1
+  },
+  "editorial": {
+   "x": 4
+  },
+  "formato": {
+   "empate": 1,
+   "x": 1
+  },
+  "linkedin": {
+   "x": 2
+  },
+  "minuta": {
+   "x": 1,
+   "y": 2
+  },
+  "noticia": {
+   "x": 5,
+   "y": 1
+  },
+  "reescritura": {
+   "x": 2,
+   "y": 2
+  },
+  "reportaje": {
+   "x": 2,
+   "y": 2
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "categoria": "chat",
+   "ganador": "y",
+   "motivo": "B responde directo y natural; A tiene giros raros ('de recién estrenar', 'prueba de tres meses') y menos fluidez."
+  },
+  {
+   "id": "chat-03",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "A inventa datos y usa 'CDT' (término colombiano) y 'prepa'; B es prudente, correcto y no inventa cifras."
+  },
+  {
+   "id": "chat-05",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "A contiene errores graves (clima estable en Chiloé, 'castillo de arena', recomienda arrendar auto); B es realista y directo."
+  },
+  {
+   "id": "ood-columna-01",
+   "categoria": "columna",
+   "ganador": "y",
+   "motivo": "B tiene escena concreta y propuesta clara aunque inventa algunas cifras; A es repetitiva y genérica."
+  },
+  {
+   "id": "ood-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B argumenta desde casos con prosa más humana; A usa 'output' y cierra con moraleja."
+  },
+  {
+   "id": "ood-columna-04",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A ubica mal Petorca en el Maipo pero B acumula errores (comunas ajenas, 'tinaca', institución inventada) y excede extensión."
+  },
+  {
+   "id": "ood-columna-07",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B es concreto pero inventa instituciones y casos falsos (Intendencia, Comité de Compras central, 'burocría'); A es genérico pero no falsea."
+  },
+  {
+   "id": "ood-correo-01",
+   "categoria": "correo",
+   "ganador": "empate",
+   "motivo": "Ambos correos son prácticamente equivalentes, completos y breves."
+  },
+  {
+   "id": "ood-correo-02",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "A cumple sin agregar compromisos; B inventa plazo 'esta misma semana' y proveedor nuevo."
+  },
+  {
+   "id": "ood-correo-04",
+   "categoria": "correo",
+   "ganador": "empate",
+   "motivo": "Ambas respuestas son correctas, breves y con disculpa medida."
+  },
+  {
+   "id": "ood-editorial-03",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "B argumenta con más concreción y voz natural; A es rígido y algo burocrático."
+  },
+  {
+   "id": "ood-editorial-04",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "A es concreto y claro; B es jerga burocrática y menos editorial."
+  },
+  {
+   "id": "ood-editorial-05",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "A es sobrio y concreto; B tiene erratas ('vecero') y frase de efecto final."
+  },
+  {
+   "id": "ood-editorial-06",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "B plantea mejor el tema de cuidados con prosa natural; A usa 'housing' y tono de informe."
+  },
+  {
+   "id": "ood-noticia-01",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A es repetitiva pero fiel; B inventa servicios, equipo y asistentes, contra la instrucción."
+  },
+  {
+   "id": "ood-noticia-03",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "B inventa escenas y detalles prohibidos; A es fiel aunque corta y con alusión a 'la pauta'."
+  },
+  {
+   "id": "ood-noticia-04",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A inventa requisitos, plazos y compromisos; B es fiel aunque repetitivo."
+  },
+  {
+   "id": "ood-noticia-08",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A es muy repetitiva pero respeta la pauta; B inventa récord, clima y logística con prosa robótica."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "categoria": "comunicado",
+   "ganador": "empate",
+   "motivo": "Ambos comunicados cumplen datos, extensión y tono."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "A es cálido y claro; B queda algo bajo el mínimo de palabras y más formulario."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "B inventa plazos y cifras y tiene frase sin sentido; A es fiel aunque algo repetitivo."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A inventa sueldo y afirma ilegalidad; B tiene postura clara y voz humana, aunque abre con frase-eslogan."
+  },
+  {
+   "id": "prof-minuta-01",
+   "categoria": "minuta",
+   "ganador": "x",
+   "motivo": "A inventa fechas de seguimiento y queda bajo el mínimo; B es fiel y en rango."
+  },
+  {
+   "id": "prof-minuta-03",
+   "categoria": "minuta",
+   "ganador": "y",
+   "motivo": "B es más pulida y clara para gerencia; A es redundante y corta."
+  },
+  {
+   "id": "v5-columna-01",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A usa léxico peninsular y anuncia la ironía; B suena más chileno y aterrizado aunque repetitivo."
+  },
+  {
+   "id": "v5-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A confunde qué son Suseso y Compin; B es preciso con propuesta concreta y viable."
+  },
+  {
+   "id": "v5-comunicado-crisis-01",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "A es sobrio y correcto; B usa 'Disculpamos' mal y redundancias."
+  },
+  {
+   "id": "v5-formato-01",
+   "categoria": "formato",
+   "ganador": "empate",
+   "motivo": "Ambos JSON válidos, completos y con conteo correcto."
+  },
+  {
+   "id": "v5-formato-02",
+   "categoria": "formato",
+   "ganador": "x",
+   "motivo": "Ambos válidos; B conserva los 18 pasajes y comunas en la bajada."
+  },
+  {
+   "id": "v5-minuta-prosa-01",
+   "categoria": "minuta",
+   "ganador": "y",
+   "motivo": "B agrega recomendaciones y metas no pedidas; A es fiel salvo leves adornos."
+  },
+  {
+   "id": "v5-noticia-01",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "B queda muy bajo el mínimo; A es más completo aunque con leves juicios."
+  },
+  {
+   "id": "v5-noticia-02",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A inventa feriado, sanciones y 'activista'; B es fiel aunque cierra redundante."
+  },
+  {
+   "id": "v5-reescritura-01",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "B queda corta, mantiene 'enfoque integral' y altera el dato del Metro; A limpia bien aunque se excede."
+  },
+  {
+   "id": "v5-reescritura-02",
+   "categoria": "reescritura",
+   "ganador": "y",
+   "motivo": "A omite Antofagasta y agrega justificaciones; B conserva todos los datos aunque deja algo de jerga."
+  },
+  {
+   "id": "v5-reescritura-03",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "A adapta 'palta' y queda en rango; B mantiene 'aguacate' y queda corta."
+  },
+  {
+   "id": "v5-reescritura-04",
+   "categoria": "reescritura",
+   "ganador": "y",
+   "motivo": "Ambos correctos; A es más limpio y sin redundancias."
+  },
+  {
+   "id": "v5-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A inventa defensa de Herrera y cierra con juicio; B es más fiel y con mejor ritmo."
+  },
+  {
+   "id": "v5-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "B está truncado a mitad de cita; A es completo y fiel aunque algo inflado."
+  },
+  {
+   "id": "v5-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A queda muy bajo la extensión y opina; B cumple extensión aunque repetitivo y ubica mal la librería."
+  },
+  {
+   "id": "v5-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "A tiene buen ritmo y está en rango; B es repetitivo, alude a 'la pauta' y se dispersa."
+  }
+ ]
+}

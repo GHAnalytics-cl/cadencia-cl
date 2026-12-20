@@ -1,0 +1,320 @@
+{
+ "nombre": "lb5_opus_vs_neon",
+ "x": "datos/eval/skill/bench5-opus55-v5/salidas.jsonl",
+ "y": "datos/eval/skill/bench5-neon4-v5/salidas.jsonl",
+ "n": 40,
+ "victorias": {
+  "x": 35,
+  "y": 5
+ },
+ "estadistica": {
+  "decididos": 40,
+  "tasa_y_decididos_pct": 12.5,
+  "ic95_y_pct": [
+   5.5,
+   26.1
+  ],
+  "p_binomial_dos_colas": 0.0,
+  "sesgo_posicion": {
+   "gana_A": 17,
+   "gana_B": 23
+  }
+ },
+ "medias": {
+  "x": {
+   "fidelidad": 3.83,
+   "formato": 4.53,
+   "registro": 4.58,
+   "humano": 4.4,
+   "calidad": 4.0
+  },
+  "y": {
+   "fidelidad": 3.42,
+   "formato": 4.53,
+   "registro": 4.03,
+   "humano": 3.35,
+   "calidad": 3.33
+  }
+ },
+ "por_categoria": {
+  "chat": {
+   "x": 2,
+   "y": 1
+  },
+  "columna": {
+   "x": 6
+  },
+  "comunicado": {
+   "x": 3
+  },
+  "correo": {
+   "x": 2,
+   "y": 1
+  },
+  "editorial": {
+   "x": 4
+  },
+  "formato": {
+   "x": 2
+  },
+  "linkedin": {
+   "x": 2
+  },
+  "minuta": {
+   "y": 2,
+   "x": 1
+  },
+  "noticia": {
+   "x": 5,
+   "y": 1
+  },
+  "reescritura": {
+   "x": 4
+  },
+  "reportaje": {
+   "x": 4
+  }
+ },
+ "detalle": [
+  {
+   "id": "chat-01",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "B hace la cuenta de los 200 mil y pregunta por los viajes que podría exigir la pega remota. A da por hecho que los traslados serán más cortos sin saber dónde vivirían."
+  },
+  {
+   "id": "chat-03",
+   "categoria": "chat",
+   "ganador": "y",
+   "motivo": "A orienta al principiante sobre dónde abrir el APV y qué mirar al elegir el fondo. B ordena bien los pasos, pero descarta que el prepago pueda rendir más sin conocer el retorno del APV."
+  },
+  {
+   "id": "chat-05",
+   "categoria": "chat",
+   "ganador": "x",
+   "motivo": "A resuelve cómo llegar a Quinchao y cuándo averiguar los horarios rurales. B exagera con medio viaje esperando bus y da por despejado el cruce de Chacao."
+  },
+  {
+   "id": "ood-columna-01",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A pone a prueba su propuesta en la villa que perdería la micro en la puerta a cambio de más frecuencia. B aporta un sistema de pago concreto, pero atribuye el diseño de las licitaciones al temor a paros sin sustento."
+  },
+  {
+   "id": "ood-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "La espera por un repuesto le da a A un hilo que llega hasta la última firma y hace comprensible la propuesta de formar jefaturas. B reparte la tesis entre tres problemas y les atribuye buena parte de la brecha sin demostrarlo."
+  },
+  {
+   "id": "ood-columna-04",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B muestra que una misma familia puede depender del aljibe y del sueldo de la cosecha, y se hace cargo del costo de reducir el riego. A generaliza sobre las multas y las bombas que siguen andando."
+  },
+  {
+   "id": "ood-columna-07",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B explica la dependencia presupuestaria desde el costo de llevar materiales a la región y propone cómo evaluar las obras locales. A da por perdida toda la temporada si la transferencia llega en octubre, salto que su propio calendario no explica."
+  },
+  {
+   "id": "ood-correo-01",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "B parte por el viernes del cierre y les habla directamente a quienes necesiten retirar algo. A entrega los mismos datos con un giro más impersonal en «si alguien necesita»."
+  },
+  {
+   "id": "ood-correo-02",
+   "categoria": "correo",
+   "ganador": "y",
+   "motivo": "A reúne la reprogramación y la devolución en un párrafo breve y mantiene el tono de la directora. En B, «no vamos a hacer la actividad en esas condiciones» repite la suspensión con un giro más conversado."
+  },
+  {
+   "id": "ood-correo-04",
+   "categoria": "correo",
+   "ganador": "x",
+   "motivo": "El «lamento» de Daniela suena personal y A indica cómo usar el ticket al consultar en la oficina. B encadena «lamentamos las molestias ocasionadas» y «le informamos», fórmulas más distantes."
+  },
+  {
+   "id": "ood-editorial-03",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "B muestra lo que pierde un niño cuando debe contar su historia cada marzo y exige dotación según matrícula. A queda bajo el mínimo y atribuye señales previas a casi todas las agresiones sin respaldo."
+  },
+  {
+   "id": "ood-editorial-04",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "B explica por qué importan los paraderos para reubicar los puestos y pide un calendario por tramo de calle. A asegura que se vende mercadería robada y remata con una ironía sobre el comunicado de prensa que la pauta pedía evitar."
+  },
+  {
+   "id": "ood-editorial-05",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "B precisa qué datos podría revisar un vecino y fija responsables y plazos, aunque «recuperarla» remite por error a la desconfianza. A queda bajo el mínimo y da por habituales las emergencias inventadas."
+  },
+  {
+   "id": "ood-editorial-06",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "B conecta un cruce difícil camino a la feria con la posible pérdida de autonomía y cierra con metas por región. A afirma que toda la carga recae en las familias y hasta dice que Chile posterga el cambio demográfico."
+  },
+  {
+   "id": "ood-noticia-01",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "B abre con el barrio y la cobertura mensual y deja oír pronto a la alcaldesa. Queda muy corta y se desvía al explicar el gobierno regional, pero A inventa poblaciones beneficiarias y alarga el cierre repitiendo que el recinto funcionará en ese horario."
+  },
+  {
+   "id": "ood-noticia-03",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "B conserva la atribución de los dos botes y el contraste de precios, aunque apenas supera un tercio del largo pedido. A extiende la paralización a toda la costa local y presenta la escasez como causa probada del alza."
+  },
+  {
+   "id": "ood-noticia-04",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "B adelanta el plazo y limita el dicho del rector a la meta de participación femenina. Le sobra el párrafo solar y le falta extensión, pero A atribuye al rector antecedentes ajenos a la pauta y equipara arancel con costo total."
+  },
+  {
+   "id": "ood-noticia-08",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "B encuentra una entrada de crónica en las 23 variedades de Elba, aunque da por hecho que volvió a exhibirlas y queda muy corta. A incluso simula un recorrido por los puestos y añade técnicas de selección sin fuente."
+  },
+  {
+   "id": "prof-comunicado-01",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "A aclara qué podrán hacer los clientes con los borradores al volver el servicio, aunque repite la restricción de emisión. B convierte el correo en canal exclusivo sin que se haya indicado y alarga la despedida."
+  },
+  {
+   "id": "prof-comunicado-02",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "«Le cobramos dos veces» asume el error y la disculpa de Sofía llega de inmediato. A conserva todos los datos, pero «devolución correspondiente» y «antecedente de la operación» le dan tono de formulario."
+  },
+  {
+   "id": "prof-linkedin-01",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A muestra qué hace el conductor si el cliente avisa que estará fuera, aunque exagera al decir que casi nadie espera. B se atribuye espacio liberado en bodega y generaliza sobre los proveedores sin antecedentes."
+  },
+  {
+   "id": "prof-linkedin-02",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "B explica qué se observa al leer código juntos y cuánto pagaría por una tarea de cuatro horas. A identifica bien el sesgo por tiempo libre, pero presenta el cambio como una práctica ya adoptada en su empresa."
+  },
+  {
+   "id": "prof-minuta-01",
+   "categoria": "minuta",
+   "ganador": "y",
+   "motivo": "B conserva «antes del 20» en la tarea de Rodrigo, aunque la sección de reglas no añade información. El calendario de A da el 20 como vencimiento y contradice el plazo de su propia viñeta."
+  },
+  {
+   "id": "prof-minuta-03",
+   "categoria": "minuta",
+   "ganador": "x",
+   "motivo": "B traduce la función del certificado para gerencia y separa la alerta de la renovación, aunque atribuye al sitio el rechazo de la conexión sin detalle técnico. A apenas explica el TLS y acaba reiterando el propósito preventivo."
+  },
+  {
+   "id": "v5-columna-01",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B mantiene el oído puesto en los nombres de las cuadras y remata con «Cama con Vista al Lavaplatos». A acierta con el huevo frito, pero se detiene a explicar por qué el departamento tiene poco de inteligente."
+  },
+  {
+   "id": "v5-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A propone exigir antecedentes clínicos antes del rechazo y explica cuándo procedería el pago provisional, aunque exagera lo que revela una planilla. B recurre al «calvario administrativo» y presume cómo reaccionaría quien compró una licencia."
+  },
+  {
+   "id": "v5-comunicado-crisis-01",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "B identifica al emisor de las facturas y asume el error de inmediato, aunque explica dos veces la anulación. En A el error parece emitir facturas y «correspondientes al ciclo» queda pegado a las empresas."
+  },
+  {
+   "id": "v5-formato-01",
+   "categoria": "formato",
+   "ganador": "x",
+   "motivo": "Ambos conteos son exactos, 63 y 66 palabras. A indica directamente por dónde deberán desviarse los vehículos y evita la construcción pesada de B, «el desvío dispuesto […] operará»."
+  },
+  {
+   "id": "v5-formato-02",
+   "categoria": "formato",
+   "ganador": "x",
+   "motivo": "A ubica las tres comunas en las 12 palabras del titular y reserva programa y fecha para la bajada. B cumple los topes, pero repite el ministerio y los 18 pasajes en ambas líneas."
+  },
+  {
+   "id": "v5-minuta-prosa-01",
+   "categoria": "minuta",
+   "ganador": "y",
+   "motivo": "B reúne el atraso y sus causas y permite comparar ambos montos de una mirada, aunque el cierre sobra. A atribuye al directorio la autorización del proyecto sin que la pauta identifique quién lo aprobó."
+  },
+  {
+   "id": "v5-noticia-01",
+   "categoria": "noticia",
+   "ganador": "y",
+   "motivo": "B identifica en la entrada a quien reclamó y circunscribe la anulación al permiso de ampliación. A llega a dar por anulado el proyecto y añade hipótesis procesales que la pauta no entrega."
+  },
+  {
+   "id": "v5-noticia-02",
+   "categoria": "noticia",
+   "ganador": "x",
+   "motivo": "A separa bien la tarifa estudiantil y el pedido de frecuencias de fin de semana, aunque precisa sin fuente cuándo mostrar el pase. B también presume ese momento y recarga el cierre con «ante el nuevo cuadro tarifario» y «se exhiban de forma visible»."
+  },
+  {
+   "id": "v5-reescritura-01",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "A conserva la falta de coordinación como tesis y muestra cómo un cierre puede empujar al siguiente. B la diluye y afirma que abrir tarde cuesta más de lo que rinde, cálculo que el autor no hizo."
+  },
+  {
+   "id": "v5-reescritura-02",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "B reúne fecha, dirección y horario en una sola oración y mantiene el trato de usted al explicar la preparación. A repite la dirección y tropieza con «quienes deban […] deben»."
+  },
+  {
+   "id": "v5-reescritura-03",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "Ambas versiones pierden la cita textual de Valdivia al pasarla a estilo indirecto. A acierta con «micro» y «postular», mientras B ya llama beneficiados a los postulantes y añade una atribución al servicio sobre el contrato."
+  },
+  {
+   "id": "v5-reescritura-04",
+   "categoria": "reescritura",
+   "ganador": "x",
+   "motivo": "B deja juntos el monto, el plazo y la decisión que necesita Carla en la primera frase y conserva el tuteo. A posterga el plazo y cambia sin motivo el trato a Rodrigo."
+  },
+  {
+   "id": "v5-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A abre con los seis contratos y el monto, aunque agrega antecedentes legales y de la sede del tribunal. B califica el mecanismo de «parche» y atribuye al municipio un descarte expreso de inacción que Herrera no formuló."
+  },
+  {
+   "id": "v5-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A distingue las causas que propone Jara de la medición de Retamal, aunque añade detalles sobre equipos y acceso legal y le faltan dos palabras. B convierte el aumento de temperatura en un efecto probado sobre las algas y tampoco llega al mínimo."
+  },
+  {
+   "id": "v5-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A deja que la cuenta de cuatro libros por hora introduzca las cifras del catastro. Ambas quedan cortas, pero B demora la cita entre rodeos y da por hecho que vender por despacho eliminó los costos fijos."
+  },
+  {
+   "id": "v5-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B abre con Marisol y su tren de las 7:15 y atribuye a los usuarios el reporte sobre vagones llenos, aunque agrega contexto geográfico y queda bajo el mínimo. A convierte el alza interanual en crecimiento mes a mes y asegura que hay pasajeros que quedan abajo."
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="780" viewBox="0 0 1160 780" role="img" aria-label="Sprint C: Leaderboard Público Bench v5 (9 modelos, 400 juicios), Track B-v2 Turing Justo y Arena Cadencia-CL">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#111827"/></linearGradient>
+  <linearGradient id="barF" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+  <linearGradient id="barL" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient>
+  <linearGradient id="barB" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+</defs>
+<rect width="1160" height="780" rx="18" fill="url(#bg)"/>
+<text x="36" y="46" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="24" font-weight="800">Cadencia-CL Sprint C — Leaderboard Público v5, Turing Justo y Arena</text>
+<text x="36" y="72" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">9 modelos × 40 prompts (11 géneros) · 400 juicios ciegos cruzados · Track B-v2 (40 artículos pre-2022, 160 veredictos) · Arena Next.js</text>
+
+<!-- KPI cards -->
+<rect x="36" y="92" width="260" height="84" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="36" y="92" width="260" height="4" rx="2" fill="#38bdf8"/>
+<text x="50" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">#1 Leaderboard Bench v5</text>
+<text x="50" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="800">Opus 5.5 · 1902</text>
+<text x="50" y="164" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">+159 Elo vs v4 · Slop 5,65 · P90 80,6%</text>
+
+<rect x="312" y="92" width="260" height="84" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="312" y="92" width="260" height="4" rx="2" fill="#10b981"/>
+<text x="326" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Salto Local Skill v5 (oMLX)</text>
+<text x="326" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="800">+133 Elo · 27–12</text>
+<text x="326" y="164" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">Gemma-4-26B v5 vs Base (Slop 16,0→8,4)</text>
+
+<rect x="588" y="92" width="260" height="84" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="588" y="92" width="260" height="4" rx="2" fill="#a78bfa"/>
+<text x="602" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Track B-v2 · Paridad Editorial</text>
+<text x="602" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="800">75,0% (160 ver.)</text>
+<text x="602" y="164" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">Con pauta 52–20–8 · Sin pauta 54–20–6</text>
+
+<rect x="864" y="92" width="260" height="84" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<rect x="864" y="92" width="260" height="4" rx="2" fill="#f59e0b"/>
+<text x="878" y="116" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Validez Métricas vs Elo</text>
+<text x="878" y="144" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="800">ρ = 0,90 · r = 0,84</text>
+<text x="878" y="164" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">Revisor v5 (p=0,005) · FDGPT (p=0,017)</text>
+
+<!-- Left panel: 8-model Bradley-Terry Elo Leaderboard -->
+<rect x="36" y="194" width="690" height="552" rx="14" fill="#162032" stroke="#334155" stroke-width="1"/>
+<text x="56" y="224" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">LEADERBOARD PÚBLICO BENCH v5 (BRADLEY-TERRY ELO · 400 JUICIOS CIEGOS)</text>
+<text x="456" y="224" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="600">ELO (IC95)</text>
+<text x="568" y="224" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="600">REV5</text>
+<text x="618" y="224" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="600">SLOP↓</text>
+<text x="668" y="224" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="600">FDG↑</text>
+
+<!-- Rows (bar scaled from 900 to 2000 => width 210) -->
+<g font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="56" y="260" fill="#f8fafc" font-size="13" font-weight="700">#1 Claude Opus 5.5 + v5.0</text>
+  <text x="56" y="275" fill="#94a3b8" font-size="10.5">Frontier · 0,00 IA/1k · 0 plantillas</text>
+  <rect x="234" y="250" width="210" height="16" rx="5" fill="#0f172a"/><rect x="234" y="250" width="191" height="16" rx="5" fill="url(#barF)"/>
+  <text x="456" y="263" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800">1902 [1811–2022]</text>
+  <text x="568" y="263" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">98,8</text>
+  <text x="618" y="263" fill="#10b981" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">5,65</text>
+  <text x="668" y="263" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">80,6%</text>
+
+  <text x="56" y="318" fill="#f8fafc" font-size="13" font-weight="700">#2 GPT 6.3 Astra + v5.0</text>
+  <text x="56" y="333" fill="#94a3b8" font-size="10.5">Frontier · Fidelidad #1 (4,96/5)</text>
+  <rect x="234" y="308" width="210" height="16" rx="5" fill="#0f172a"/><rect x="234" y="308" width="180" height="16" rx="5" fill="url(#barF)"/>
+  <text x="456" y="321" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1843 [1743–1958]</text>
+  <text x="568" y="321" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">98,7</text>
+  <text x="618" y="321" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">8,80</text>
+  <text x="668" y="321" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">82,9%</text>
+
+  <text x="56" y="376" fill="#f8fafc" font-size="13" font-weight="700">#3 Gemini 4 Neon + v5.0</text>
+  <text x="56" y="391" fill="#94a3b8" font-size="10.5">Frontier · Puente 37–1–2 vs Local</text>
+  <rect x="234" y="366" width="210" height="16" rx="5" fill="#0f172a"/><rect x="234" y="366" width="162" height="16" rx="5" fill="url(#barF)"/>
+  <text x="456" y="379" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1750 [1679–1849]</text>
+  <text x="568" y="379" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">99,7</text>
+  <text x="618" y="379" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">7,27</text>
+  <text x="668" y="379" fill="#10b981" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">100%</text>
+
+  <text x="56" y="434" fill="#cbd5e1" font-size="13" font-weight="700">#4 Claude Opus 5.5 + v4.0</text>
+  <text x="56" y="449" fill="#94a3b8" font-size="10.5">Baseline v4 · 17 plantillas inducidas</text>
+  <rect x="234" y="424" width="210" height="16" rx="5" fill="#0f172a"/><rect x="234" y="424" width="161" height="16" rx="5" fill="url(#barB)"/>
+  <text x="456" y="437" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1743 [1630–1874]</text>
+  <text x="568" y="437" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">97,0</text>
+  <text x="618" y="437" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">6,98</text>
+  <text x="668" y="437" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">68,4%</text>
+
+  <line x1="56" y1="472" x2="706" y2="472" stroke="#334155" stroke-dasharray="4 4"/>
+
+  <text x="56" y="506" fill="#f8fafc" font-size="13" font-weight="700">L#1 Gemma-4-26B + v5.0</text>
+  <text x="56" y="521" fill="#94a3b8" font-size="10.5">Local 21 GB · 24–12 Inkling · 28–9 Qwen</text>
+  <rect x="234" y="496" width="210" height="16" rx="5" fill="#0f172a"/><rect x="234" y="496" width="75" height="16" rx="5" fill="url(#barL)"/>
+  <text x="456" y="509" fill="#10b981" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800">1294 [1197–1373]</text>
+  <text x="568" y="509" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">91,1</text>
+  <text x="618" y="509" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">8,43</text>
+  <text x="668" y="509" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">50,0%</text>
+
+  <text x="56" y="564" fill="#f8fafc" font-size="13" font-weight="700">L#2 Inkling-2-Mini + v5.0</text>
+  <text x="56" y="579" fill="#94a3b8" font-size="10.5">Local 17 GB · 25–11 vs Qwen3.8</text>
+  <rect x="234" y="554" width="210" height="16" rx="5" fill="#0f172a"/><rect x="234" y="554" width="59" height="16" rx="5" fill="url(#barL)"/>
+  <text x="456" y="567" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1207 [1090–1304]</text>
+  <text x="568" y="567" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="11.5">85,1</text>
+  <text x="618" y="567" fill="#10b981" font-family="ui-monospace, monospace" font-size="11.5">7,77</text>
+  <text x="668" y="567" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">41,7%</text>
+
+  <text x="56" y="622" fill="#cbd5e1" font-size="13" font-weight="700">L#3 Gemma-4-26B (Base)</text>
+  <text x="56" y="637" fill="#94a3b8" font-size="10.5">Sin Skill · 47,5% bloq. · 17 alertas fid.</text>
+  <rect x="234" y="612" width="210" height="16" rx="5" fill="#0f172a"/><rect x="234" y="612" width="50" height="16" rx="5" fill="url(#barB)"/>
+  <text x="456" y="625" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1161 [1019–1281]</text>
+  <text x="568" y="625" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="11.5">70,7</text>
+  <text x="618" y="625" fill="#f59e0b" font-family="ui-monospace, monospace" font-size="11.5">16,0</text>
+  <text x="668" y="625" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">63,2%</text>
+
+  <text x="56" y="680" fill="#cbd5e1" font-size="13" font-weight="700">L#4 Qwen3.8-27B + v5.0</text>
+  <text x="56" y="695" fill="#94a3b8" font-size="10.5">Local 16 GB · Z 1,05 · 60% aprob.</text>
+  <rect x="234" y="670" width="210" height="16" rx="5" fill="#0f172a"/><rect x="234" y="670" width="38" height="16" rx="5" fill="url(#barB)"/>
+  <text x="456" y="683" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">1098 [971–1200]</text>
+  <text x="568" y="683" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">83,9</text>
+  <text x="618" y="683" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">8,71</text>
+  <text x="668" y="683" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">38,9%</text>
+</g>
+<text x="56" y="730" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8">+ Gemma-4-26B + Skill v4.0 incluido como referencia objetiva sin duelos A/B (Rev5 86,6 · Slop 8,68 · FDGPT 52,8%).</text>
+
+<!-- Right panel: Track B-v2 Fair Turing + Arena Cadencia-CL -->
+<rect x="744" y="194" width="380" height="552" rx="14" fill="#162032" stroke="#334155" stroke-width="1"/>
+<text x="764" y="224" fill="#10b981" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">TRACK B-v2 TURING JUSTO Y ARENA</text>
+
+<rect x="764" y="242" width="340" height="122" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="764" y="242" width="5" height="122" rx="2" fill="#a78bfa"/>
+<text x="780" y="262" fill="#a78bfa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="800">HIGIENE ORTOTIPOGRÁFICA (40 ART. · 19 MEDIOS)</text>
+<g font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.2" fill="#e2e8f0">
+  <text x="780" y="284">edit_ratio medio: 0,25% (máx 1,44%)</text>
+  <text x="780" y="303">Revisor v5: 97,55 → 98,20 (40/40 OK)</text>
+  <text x="780" y="322">FDGPT P90: raw 80,0% → limpio 77,5%</text>
+  <text x="780" y="341">Opus 5.5 v5: 70,0% · Gemma v5: 47,5%</text>
+</g>
+
+<rect x="764" y="378" width="340" height="154" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="764" y="378" width="5" height="154" rx="2" fill="#38bdf8"/>
+<text x="780" y="398" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="800">ABLACIÓN 2×2 (160 VEREDICTOS · ASTRA + NEON)</text>
+<g font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" fill="#e2e8f0">
+  <text x="780" y="420" font-weight="700">Con pauta (80): Paridad 75,0% (52–20–8)</text>
+  <text x="780" y="438" fill="#cbd5e1">Not 16–3–1 · Rep 14–4–2 · Ed 11–6–3 · Col 11–7–2</text>
+  <text x="780" y="462" font-weight="700">Sin pauta / Lector (80): Paridad 75,0% (54–20–6)</text>
+  <text x="780" y="480" fill="#cbd5e1">Acuerdo ganador 80,0% · Calidad 4,45 vs 3,54</text>
+  <text x="780" y="504" fill="#f59e0b" font-weight="700">Turing LLM: 0% en ambos (160/160)</text>
+  <text x="780" y="520" fill="#94a3b8" font-size="10.5">Huella final: sobre-explicación vs asimetría humana</text>
+</g>
+
+<rect x="764" y="546" width="340" height="182" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+<rect x="764" y="546" width="5" height="182" rx="2" fill="#10b981"/>
+<text x="780" y="566" fill="#10b981" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.8" font-weight="800">WEB APP ARENA CADENCIA-CL (arena/)</text>
+<g font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" fill="#cbd5e1">
+  <text x="780" y="588" fill="#f8fafc" font-weight="700">Next.js 15 + Tailwind v4 + Supabase/JSONL</text>
+  <text x="780" y="608">• / — Arena ciega A/B (AES-256-GCM, 1/2/3)</text>
+  <text x="780" y="626">• /turing — Turing Justo con corpus privado</text>
+  <text x="780" y="644">• /leaderboard — Elo vivo + 11 géneros + diff</text>
+  <text x="780" y="662">• /api/export → scripts/correlacion_arena.py</text>
+  <text x="780" y="684" fill="#10b981" font-weight="700">Higiene copyright 100% blindada:</text>
+  <text x="780" y="702" fill="#94a3b8" font-size="10.5">Cero artículos humanos en Git; cargador privado</text>
+  <text x="780" y="716" fill="#94a3b8" font-size="10.5">vía CADENCIA_TURING_DIR o tabla Supabase RLS.</text>
+</g>
+</svg>

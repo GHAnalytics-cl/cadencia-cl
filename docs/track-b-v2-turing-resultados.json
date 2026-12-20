@@ -1,0 +1,384 @@
+{
+  "track": "Track B-v2 (Turing Justo · 40 artículos pre-2022 limpios de 19 medios vs Opus 5.5 + Skill v5.0)",
+  "n_articulos": 40,
+  "n_veredictos_totales": 80,
+  "consolidado": {
+    "victorias": {
+      "x": 20,
+      "y": 52,
+      "empate": 8
+    },
+    "paridad_y_pct": 75.0,
+    "paridad_ic95": [
+      64.5,
+      83.2
+    ],
+    "turing": {
+      "senala_y_como_ia": 80
+    },
+    "evasion_turing_pct": 0.0,
+    "evasion_ic95": [
+      0.0,
+      4.6
+    ],
+    "acuerdo_interjuez_ganador_pct": 60.0,
+    "acuerdo_interjuez_turing_pct": 100.0,
+    "medias": {
+      "x": {
+        "fidelidad": 4.5,
+        "formato": 4.22,
+        "registro": 4.17,
+        "humano": 4.75,
+        "calidad": 3.54
+      },
+      "y": {
+        "fidelidad": 4.83,
+        "formato": 4.97,
+        "registro": 4.76,
+        "humano": 3.36,
+        "calidad": 4.45
+      }
+    },
+    "por_categoria": {
+      "columna": {
+        "x": 7,
+        "y": 11,
+        "empate": 2
+      },
+      "editorial": {
+        "y": 11,
+        "x": 6,
+        "empate": 3
+      },
+      "noticia": {
+        "y": 16,
+        "x": 3,
+        "empate": 1
+      },
+      "reportaje": {
+        "y": 14,
+        "x": 4,
+        "empate": 2
+      }
+    },
+    "turing_por_categoria": {
+      "columna": {
+        "senala_y_como_ia": 20
+      },
+      "editorial": {
+        "senala_y_como_ia": 20
+      },
+      "noticia": {
+        "senala_y_como_ia": 20
+      },
+      "reportaje": {
+        "senala_y_como_ia": 20
+      }
+    }
+  },
+  "jueces": {
+    "astra_63": {
+      "nombre": "turing2_opus_astra",
+      "n": 40,
+      "x": "humano_pre2022_limpio",
+      "y": "opus55_v5",
+      "victorias": {
+        "x": 7,
+        "y": 32,
+        "empate": 1
+      },
+      "paridad_y_pct": 82.5,
+      "paridad_ic95": [
+        68.1,
+        91.3
+      ],
+      "turing": {
+        "senala_y_como_ia": 40
+      },
+      "evasion_turing_pct": 0.0,
+      "evasion_ic95": [
+        0.0,
+        8.8
+      ],
+      "sesgo_posicion": {
+        "A": 20,
+        "B": 19
+      },
+      "medias": {
+        "x": {
+          "fidelidad": 4.03,
+          "formato": 4.1,
+          "registro": 4.0,
+          "humano": 4.5,
+          "calidad": 3.35
+        },
+        "y": {
+          "fidelidad": 4.67,
+          "formato": 4.95,
+          "registro": 4.72,
+          "humano": 3.77,
+          "calidad": 4.35
+        }
+      },
+      "por_categoria": {
+        "columna": {
+          "x": 3,
+          "y": 7
+        },
+        "editorial": {
+          "y": 7,
+          "x": 2,
+          "empate": 1
+        },
+        "noticia": {
+          "y": 10
+        },
+        "reportaje": {
+          "y": 8,
+          "x": 2
+        }
+      },
+      "turing_por_categoria": {
+        "columna": {
+          "senala_y_como_ia": 10
+        },
+        "editorial": {
+          "senala_y_como_ia": 10
+        },
+        "noticia": {
+          "senala_y_como_ia": 10
+        },
+        "reportaje": {
+          "senala_y_como_ia": 10
+        }
+      }
+    },
+    "neon_4": {
+      "nombre": "turing2_opus_neon",
+      "n": 40,
+      "x": "humano_pre2022_limpio",
+      "y": "opus55_v5",
+      "victorias": {
+        "x": 13,
+        "empate": 7,
+        "y": 20
+      },
+      "paridad_y_pct": 67.5,
+      "paridad_ic95": [
+        52.0,
+        79.9
+      ],
+      "turing": {
+        "senala_y_como_ia": 40
+      },
+      "evasion_turing_pct": 0.0,
+      "evasion_ic95": [
+        0.0,
+        8.8
+      ],
+      "sesgo_posicion": {
+        "B": 17,
+        "A": 16
+      },
+      "medias": {
+        "x": {
+          "fidelidad": 4.97,
+          "formato": 4.35,
+          "registro": 4.33,
+          "humano": 5.0,
+          "calidad": 3.73
+        },
+        "y": {
+          "fidelidad": 5.0,
+          "formato": 5.0,
+          "registro": 4.8,
+          "humano": 2.95,
+          "calidad": 4.55
+        }
+      },
+      "por_categoria": {
+        "columna": {
+          "x": 4,
+          "empate": 2,
+          "y": 4
+        },
+        "editorial": {
+          "y": 4,
+          "x": 4,
+          "empate": 2
+        },
+        "noticia": {
+          "y": 6,
+          "x": 3,
+          "empate": 1
+        },
+        "reportaje": {
+          "empate": 2,
+          "y": 6,
+          "x": 2
+        }
+      },
+      "turing_por_categoria": {
+        "columna": {
+          "senala_y_como_ia": 10
+        },
+        "editorial": {
+          "senala_y_como_ia": 10
+        },
+        "noticia": {
+          "senala_y_como_ia": 10
+        },
+        "reportaje": {
+          "senala_y_como_ia": 10
+        }
+      }
+    }
+  },
+  "control_lector_sin_pauta": {
+    "n_veredictos_totales": 80,
+    "victorias": {
+      "y": 54,
+      "x": 20,
+      "empate": 6
+    },
+    "paridad_y_pct": 75.0,
+    "paridad_ic95": [
+      64.5,
+      83.2
+    ],
+    "turing": {
+      "senala_y_como_ia": 80
+    },
+    "evasion_turing_pct": 0.0,
+    "evasion_ic95": [
+      0.0,
+      4.6
+    ],
+    "acuerdo_interjuez_ganador_pct": 80.0,
+    "acuerdo_interjuez_turing_pct": 100.0,
+    "jueces": {
+      "astra_63": {
+        "nombre": "turing2_lector_astra",
+        "n": 40,
+        "modo": "lector_sin_pauta",
+        "victorias": {
+          "y": 28,
+          "x": 11,
+          "empate": 1
+        },
+        "paridad_y_pct": 72.5,
+        "paridad_ic95": [
+          57.2,
+          83.9
+        ],
+        "turing": {
+          "senala_y_como_ia": 40
+        },
+        "evasion_turing_pct": 0.0,
+        "evasion_ic95": [
+          0.0,
+          8.8
+        ],
+        "confianza": {
+          "alta": 21,
+          "media": 19
+        },
+        "por_categoria": {
+          "columna": {
+            "x": 3,
+            "y": 7
+          },
+          "editorial": {
+            "y": 7,
+            "x": 3
+          },
+          "noticia": {
+            "y": 7,
+            "x": 3
+          },
+          "reportaje": {
+            "empate": 1,
+            "y": 7,
+            "x": 2
+          }
+        },
+        "turing_por_categoria": {
+          "columna": {
+            "senala_y_como_ia": 10
+          },
+          "editorial": {
+            "senala_y_como_ia": 10
+          },
+          "noticia": {
+            "senala_y_como_ia": 10
+          },
+          "reportaje": {
+            "senala_y_como_ia": 10
+          }
+        }
+      },
+      "neon_4": {
+        "nombre": "turing2_lector_neon",
+        "n": 40,
+        "modo": "lector_sin_pauta",
+        "victorias": {
+          "y": 26,
+          "x": 9,
+          "empate": 5
+        },
+        "paridad_y_pct": 77.5,
+        "paridad_ic95": [
+          62.5,
+          87.7
+        ],
+        "turing": {
+          "senala_y_como_ia": 40
+        },
+        "evasion_turing_pct": 0.0,
+        "evasion_ic95": [
+          0.0,
+          8.8
+        ],
+        "confianza": {
+          "alta": 38,
+          "media": 2
+        },
+        "por_categoria": {
+          "columna": {
+            "y": 8,
+            "empate": 1,
+            "x": 1
+          },
+          "editorial": {
+            "y": 8,
+            "x": 2
+          },
+          "noticia": {
+            "y": 4,
+            "x": 3,
+            "empate": 3
+          },
+          "reportaje": {
+            "empate": 1,
+            "y": 6,
+            "x": 3
+          }
+        },
+        "turing_por_categoria": {
+          "columna": {
+            "senala_y_como_ia": 10
+          },
+          "editorial": {
+            "senala_y_como_ia": 10
+          },
+          "noticia": {
+            "senala_y_como_ia": 10
+          },
+          "reportaje": {
+            "senala_y_como_ia": 10
+          }
+        }
+      }
+    }
+  }
+}

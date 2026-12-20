@@ -1,0 +1,30 @@
+{
+  "scorer": "mlx-community/Qwen2.5-7B-8bit",
+  "umbral_p90_humano": 1.169,
+  "fuentes": {
+    "t2_humano_raw": {
+      "n": 40,
+      "media": -0.006,
+      "mediana": -0.147,
+      "pasa_p90_humano_pct": 80.0
+    },
+    "t2_humano_limpio": {
+      "n": 40,
+      "media": 0.083,
+      "mediana": 0.113,
+      "pasa_p90_humano_pct": 77.5
+    },
+    "t2_opus55_v5": {
+      "n": 40,
+      "media": 0.707,
+      "mediana": 0.758,
+      "pasa_p90_humano_pct": 70.0
+    },
+    "t2_gemma4_v5": {
+      "n": 40,
+      "media": 1.362,
+      "mediana": 1.334,
+      "pasa_p90_humano_pct": 47.5
+    }
+  }
+}
