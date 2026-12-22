@@ -1,7 +1,7 @@
 [project]
 name = "cadencia-cl"
-version = "0.4.0"
-description = "Cadencia-CL: prosa natural en español de Chile — Skill editorial v4, revisor determinista multi-perfil, servidor MCP y experimento MLX"
+version = "0.6.0"
+description = "Cadencia-CL: prosa natural en español de Chile — Skill editorial v6 segmentada por escenarios, revisor determinista multi-perfil, servidor MCP y experimento MLX"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11,<3.13"
@@ -42,6 +42,7 @@ packages = ["src/cadencia_cl"]
 [tool.hatch.build.targets.wheel.force-include]
 "skills/escritura-chilena-humana/scripts/revisar.py" = "cadencia_cl/_revisar.py"
 "skills/escritura-chilena-humana/SKILL.md" = "cadencia_cl/_SKILL.md"
+"skills/escritura-chilena-humana/references" = "cadencia_cl/_references"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

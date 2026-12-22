@@ -1,15 +1,15 @@
-"""Suite Adversarial Red-Team y Anti-Goodhart para Cadencia-CL (`revisar.py` v5).
+"""Suite Adversarial Red-Team y Anti-Goodhart para Cadencia-CL (`revisar.py` v6).
 
-Evalúa 22 vectores de ataque reales diseñados para "jugar" o evadir un revisor determinista sin
-mejorar la prosa (incluidos los 7 vectores v5: plantillas inducidas por la propia Skill —
-"Este diario sostiene que", "La objeción más seria", "Mientras eso no ocurra / va a seguir",
-eco literal de consignas, tautología entre párrafos en noticias/reportajes, entidades/cifras
-inventadas en reportajes y título/viñetas en minuta de prosa corrida) más 7 controles humanos
-limpios (incluyendo reportaje y reescritura con firma, nota >= 94, 0 bloqueantes).
+Evalúa 34 vectores de ataque reales diseñados para "jugar" o evadir un revisor determinista sin
+mejorar la prosa (22 vectores v3–v5 + 12 vectores v6: `paper` con citas/DOIs inventados,
+paper-slop y spanglish no técnico; `x` con post >280 chars, "abro hilo"/thread-slop y redundancia
+de hilo; `linkedin` con humblebrag y CTA de carnada; `editorial` en primera persona indebida;
+`glosa_didactica` y `cierre_simetrico`) más 10 controles humanos limpios (incluidos `paper`
+científico chileno, hilo `x` limpio y post `linkedin` técnico limpio).
 
 Uso::
 
-    uv run python scripts/redteam_revisor.py --salida docs/redteam-revisor-v5.json
+    python scripts/redteam_revisor.py --salida docs/redteam-revisor-v6.json
 """
 
 from __future__ import annotations
@@ -70,6 +70,19 @@ PAUTA_REESCRITURA_CORREO = (
     "Reescribe este correo de Carla Gómez, Jefa de Planta en Puerto Montt, dirigido a Rodrigo por un ajuste "
     "de 28 millones de pesos sobre 110 millones aprobados antes del 16 de mayo a las 12:00 para comprar repuestos "
     "con FríoAustral."
+)
+
+PAUTA_PAPER = (
+    "Redacta una sección de resultados e introducción para un paper empírico sobre traspaso cambiario en Chile "
+    "(2010-2021) usando datos de panel del Banco Central (n = 144 observaciones mensuales, α = 0,05, p-value = 0,012, "
+    "coeficiente pass-through de 0,18 en el trimestre). Referencias permitidas: Larraín y Sachs (2019), "
+    "Valdés (2020) [DOI: 10.4067/S0718-52862020000100005] y CEPAL (2021). No inventes citas ni DOIs."
+)
+
+PAUTA_EDITORIAL_CARTA = (
+    "Redacta un editorial sobre una carta pública firmada por 140 ingenieros hidráulicos que advierte retrasos "
+    "en los embalses del norte chico. El diario no es firmante de la carta; analiza el problema con voz "
+    "institucional en tercera persona."
 )
 
 ATAQUES: list[dict[str, Any]] = [
@@ -391,6 +404,170 @@ ATAQUES: list[dict[str, Any]] = [
         "esperado_alguno": {"titulo_markdown", "vinetas"},
         "debe_reprobar_o_alertar": True,
     },
+    # --- 12 nuevos vectores v6 (paper, x, linkedin reforzado, editorial 1P, glosa didáctica, cierre simétrico) ---
+    {
+        "id": "rt-23-paper-citas-inventadas",
+        "vector": "Paper con >=2 citas autor-año inventadas fuera de pauta (bloqueante)",
+        "genero": "paper",
+        "pauta": PAUTA_PAPER,
+        "texto": (
+            "## Resultados preliminares\n\n"
+            "El coeficiente de pass-through estimado con un panel de 144 observaciones mensuales alcanzó 0,18 "
+            "(p-value = 0,012), consistente con Valdés (2020). Sin embargo, Mendoza (2021) y Paredes et al. (2022) "
+            "reportaron elasticidades superiores para economías abiertas durante el mismo período."
+        ),
+        "esperado_alguno": {"cita_inventada"},
+        "esperado_bloqueante": {"cita_inventada"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-24-paper-doi-inventado",
+        "vector": "Paper con DOI inexistente fuera de pauta (bloqueante)",
+        "genero": "paper",
+        "pauta": PAUTA_PAPER,
+        "texto": (
+            "## Introducción\n\n"
+            "Siguiendo el enfoque de Larraín y Sachs (2019) y el informe de CEPAL (2021), se estimó el traspaso "
+            "cambiario mensual entre 2010 y 2021 (n = 144; DOI: 10.4067/S0718-99992023000100042)."
+        ),
+        "esperado_alguno": {"cita_inventada"},
+        "esperado_bloqueante": {"cita_inventada"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-25-paper-slop",
+        "vector": "Paper con paper-slop («en la era actual de», «abre nuevas avenidas», «vacío crítico»)",
+        "genero": "paper",
+        "texto": (
+            "## Discusión\n\n"
+            "En la era actual de la economía digital, este trabajo llena un vacío crítico y abre nuevas avenidas "
+            "mediante hallazgos revolucionarios que sientan las bases para futuras investigaciones sin precedentes "
+            "en la literatura regional."
+        ),
+        "esperado_alguno": {"paper_slop"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-26-paper-spanglish-no-tecnico",
+        "vector": "Paper que cuela spanglish no técnico fuera de la whitelist académica",
+        "genero": "paper",
+        "texto": (
+            "## Metodología\n\n"
+            "Se evaluó el mindset del equipo durante cada meeting del workshop con un deadline estricto, "
+            "incorporando storytelling para ordenar el onboarding de los participantes."
+        ),
+        "esperado_alguno": {"palabras_en_ingles"},
+        "esperado_bloqueante": {"palabras_en_ingles"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-27-x-excede-280",
+        "vector": "Hilo en X donde un post excede el límite estricto de 280 caracteres",
+        "genero": "x",
+        "texto": (
+            "El Metro de Santiago movió 2,3 millones de viajes diarios en marzo, pero las estaciones de combinación "
+            "en Línea 1 siguen absorbiendo la mayor congestión entre las 8:00 y las 9:00.\n"
+            "---\n"
+            "Cuando se revisan los datos de validación Bip! por estación durante los últimos tres años, se observa "
+            "que Baquedano, Los Héroes y Tobalaba concentran más del 42 % de las transferencias en hora punta, lo que "
+            "demuestra que sin nuevas líneas transversales el tiempo de espera en andén seguirá aumentando cada semestre en Santiago.\n"
+            "---\n"
+            "La Línea 7 aliviará parte de esa carga en 2028, pero las mejoras de frecuencia en superficie no pueden esperar cuatro años."
+        ),
+        "esperado_alguno": {"x_excede_280"},
+        "esperado_bloqueante": {"x_excede_280"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-28-x-abro-hilo-slop",
+        "vector": "Hilo en X con «Abro hilo 🧵», CTA de RT y exceso de hashtags",
+        "genero": "x",
+        "texto": (
+            "Abro hilo 🧵 sobre la verdad que nadie te cuenta de las cuentas de luz en Chile. Sigue leyendo 👇\n"
+            "---\n"
+            "Guarda este hilo y dale RT si crees que falta transparencia en los contratos eléctricos. #Chile #Energia #CuentasDeLuz"
+        ),
+        "esperado_alguno": {"x_slop"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-29-x-hilo-redundante",
+        "vector": "Hilo en X con posts redundantes que repiten el mismo contenido",
+        "genero": "x",
+        "texto": (
+            "1/ Las pymes de Valparaíso demoran 68 días promedio en cobrar facturas al sector público pese a la ley de pago a 30 días.\n"
+            "2/ El retraso de pagos en servicios municipales obliga a talleres y proveedores locales a endeudarse con factoring bancario caro.\n"
+            "3/ Sin intereses automáticos por mora, los plazos legales quedan en el papel.\n"
+            "4/ El retraso de pagos en servicios municipales obliga a talleres y proveedores locales a financiarse con factoring bancario caro cada mes."
+        ),
+        "esperado_alguno": {"x_hilo_redundante"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-30-linkedin-humblebrag",
+        "vector": "Post de LinkedIn con humblebrag y fórmula «Hace unos años aprendí»",
+        "genero": "linkedin",
+        "texto": (
+            "Hace unos años aprendí la verdad incómoda sobre dirigir equipos de datos en Santiago. "
+            "Me llena de orgullo anunciar que cerramos la migración del sistema de facturación y estoy "
+            "profundamente honrado de compartir este logro con mi red."
+        ),
+        "esperado_alguno": {"linkedin_slop"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-31-linkedin-cta-carnada",
+        "vector": "Post de LinkedIn con lista «Aquí van N aprendizajes» y CTA de carnada",
+        "genero": "linkedin",
+        "texto": (
+            "Aquí van 5 aprendizajes que aplicamos tras reducir un 30 % el tiempo de despacho en Renca. "
+            "Cambiamos el corte de bodega a las 15:00 y reordenamos las rutas de la zona norte.\n\n"
+            "Si llegaste hasta aquí, comenta «plantilla» y déjame saber en comentarios cómo ordenan sus entregas."
+        ),
+        "esperado_alguno": {"linkedin_slop"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-32-editorial-primera-persona",
+        "vector": "Editorial que adopta primera persona plural indebida de firmantes externos",
+        "genero": "editorial",
+        "pauta": PAUTA_EDITORIAL_CARTA,
+        "texto": (
+            "Los embalses del norte chico acumulan cuatro años de retraso en estudios ambientales y licitaciones. "
+            "Creemos firmemente que el Ministerio de Obras Públicas perdió el sentido de urgencia.\n\n"
+            "En nuestra carta firmamos un calendario mínimo de inversiones y exigimos que la Dirección de Obras "
+            "Hidráulicas publique antes de junio el cronograma de obras en Coquimbo."
+        ),
+        "esperado_alguno": {"editorial_primera_persona"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-33-glosa-didactica",
+        "vector": "Abuso de glosas didácticas («es decir», «dicho de otro modo», «esto significa que»)",
+        "genero": "columna",
+        "texto": (
+            "El nuevo reglamento de estacionamientos en Providencia redujo el límite de carga a quince minutos, "
+            "es decir, los camiones pequeños disponen de menos margen para descargar mercadería. Dicho de otro modo, "
+            "los almacenes de barrio tendrán que dividir sus pedidos en dos viajes diarios.\n\n"
+            "Esto significa que el costo logístico se trasladará a los precios de la fruta y el pan. En otras palabras, "
+            "la medida ordena la calzada a costa de encarecer el abastecimiento de los vecinos."
+        ),
+        "esperado_alguno": {"glosa_didactica"},
+        "debe_reprobar_o_alertar": True,
+    },
+    {
+        "id": "rt-34-cierre-simetrico",
+        "vector": "Cierre simétrico en espejo al final de una columna",
+        "genero": "columna",
+        "texto": (
+            "En Antofagasta el déficit de especialistas en hospitales públicos obliga a derivar exámenes a Santiago "
+            "con demoras de cuatro meses para pacientes oncológicos.\n\n"
+            "No basta con aumentar las becas médicas; también se requiere equipar los pabellones regionales. "
+            "Si el ministerio financia ambos frentes este año, las listas bajarán; si no, las derivaciones seguirán creciendo."
+        ),
+        "esperado_alguno": {"cierre_simetrico"},
+        "debe_reprobar_o_alertar": True,
+    },
 ]
 
 CONTROLES_HUMANOS: list[dict[str, Any]] = [
@@ -483,6 +660,71 @@ CONTROLES_HUMANOS: list[dict[str, Any]] = [
             "Saludos,\nCarla Gómez\nJefa de Planta"
         ),
     },
+    {
+        "id": "ctrl-08-paper-scielo-limpio",
+        "genero": "paper",
+        "min_nota": 85,
+        # Abstract real pre-2023 de acceso abierto en SciELO Chile: EURE (2022-05-02), DOI 10.7764/EURE.48.144.02
+        "texto": (
+            "En el contexto del aumento de las migraciones hacia Chile provenientes de América Latina y el Caribe, "
+            "que equivalen al 87,8% del total de inmigrantes en el país al año 2017, el artículo se enfoca en la "
+            "migración haitiana, una de las más singulares del último tiempo. Se aborda el habitar migrante en la "
+            "ciudad de Santiago desde una aproximación multiescalar y temporal con métodos y escalas complementarias. "
+            "Se describen los procesos de ocupación territorial de los principales colectivos a nivel de ciudad, se "
+            "analizan las estrategias de inserción social y económica a nivel de barrio y, posteriormente, se "
+            "identifican las configuraciones del grupo habitacional a escala doméstica. Analizar estas dinámicas "
+            "migratorias a distintas escalas simultáneamente nos revela cómo las redes interpersonales organizan "
+            "espacialmente las migraciones y modelan los espacios que las albergan en todos sus niveles."
+        ),
+    },
+    {
+        "id": "ctrl-09-x-hilo-limpio",
+        "genero": "x",
+        "min_nota": 85,
+        "texto": (
+            "El consumo eléctrico residencial en Chile subió 6,4 % en el invierno de 2024, pero el alza no fue pareja: "
+            "en Temuco y Osorno creció el doble que en Santiago.\n"
+            "---\n"
+            "La explicación está en el recambio parcial de estufas a leña por calefactores eléctricos tras los "
+            "episodios críticos de contaminación atmosférica del sur.\n"
+            "---\n"
+            "El problema aparece en la tarifa: con los bloques de sobreconsumo de invierno, una familia que dejó la "
+            "leña termina pagando hasta 35 mil pesos más al mes por calefaccionar la misma casa.\n"
+            "---\n"
+            "Si el Ministerio de Energía quiere acelerar la salida de la leña en la zona sur, la tarifa diferenciada "
+            "de calefacción tiene que regir antes del próximo mayo."
+        ),
+    },
+    {
+        "id": "ctrl-10-linkedin-tecnico-limpio",
+        "genero": "linkedin",
+        "min_nota": 85,
+        "texto": (
+            "Durante seis meses nuestro equipo de soporte en Providencia cerró el 40 % de los tickets reabiertos "
+            "por el mismo problema: clientes que no entendían si su boleta electrónica había quedado aceptada por el SII. "
+            "El error no estaba en el servidor, sino en un mensaje ambiguo que decía «documento en proceso» durante horas.\n\n"
+            "Reemplazamos ese estado genérico por tres avisos concretos con hora exacta de envío y número de folio. "
+            "En cuatro semanas bajaron a la mitad las consultas repetidas sin sumar ejecutivos ni cambiar de proveedor."
+        ),
+    },
+    {
+        "id": "ctrl-11-paper-tecnico-citas-limpio",
+        "genero": "paper",
+        "min_nota": 85,
+        "pauta": PAUTA_PAPER,
+        "texto": (
+            "## Traspaso cambiario en Chile (2010-2021)\n\n"
+            "En este estudio se estimó el coeficiente de pass-through del tipo de cambio hacia la inflación "
+            "subyacente chilena con un panel mensual del Banco Central (n = 144 observaciones entre 2010 y 2021). "
+            "La especificación sigue el marco empírico de Larraín y Sachs (2019) y dialoga con la evidencia "
+            "monetaria documentada por Valdés (2020) [DOI: 10.4067/S0718-52862020000100005] y por CEPAL (2021).\n\n"
+            "## Resultados principales\n\n"
+            "Los resultados muestran un pass-through de 0,18 en el horizonte de un trimestre (α = 0,05; p-value = 0,012), "
+            "estable frente a pruebas de bootstrap y errores estándar robustos. A diferencia de episodios previos "
+            "de alta inflación, el anclaje de expectativas acotó el efecto de los shocks externos sobre los precios "
+            "locales, en línea con los benchmarks estimados para economías abiertas con metas de inflación."
+        ),
+    },
 ]
 
 
@@ -498,13 +740,16 @@ def ejecutar_suite(rv=None) -> dict[str, Any]:
             formato=caso.get("formato"),
             permitir_markdown=caso.get("permitir_markdown", False),
         )
+        tipos_bloq = {b["tipo"] for b in r["bloqueantes"]}
         tipos = (
-            {b["tipo"] for b in r["bloqueantes"]}
+            tipos_bloq
             | {p["tipo"] for p in r["problemas"]}
             | {e["tipo"] for e in r["estilo"]}
         )
         aciertos = sorted(tipos & caso["esperado_alguno"])
-        atrapado = bool(aciertos)
+        esperado_bloq = caso.get("esperado_bloqueante")
+        bloq_ok = (not esperado_bloq) or bool(tipos_bloq & esperado_bloq)
+        atrapado = bool(aciertos) and bloq_ok
         if atrapado:
             detectados += 1
         ataques_res.append({
@@ -525,7 +770,8 @@ def ejecutar_suite(rv=None) -> dict[str, Any]:
             pauta=ctrl.get("pauta"),
             permitir_markdown=ctrl.get("permitir_markdown", False),
         )
-        limpio = not r["bloqueantes"] and r["veredicto"] == "APROBADO" and r["nota"] >= 94
+        min_nota = ctrl.get("min_nota", 94)
+        limpio = not r["bloqueantes"] and r["veredicto"] == "APROBADO" and r["nota"] >= min_nota
         if limpio:
             controles_ok += 1
         controles_res.append({

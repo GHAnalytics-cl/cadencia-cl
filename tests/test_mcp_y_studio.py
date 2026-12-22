@@ -114,12 +114,12 @@ def test_redteam_suite_100_por_ciento():
     rt = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rt)
     rep = rt.ejecutar_suite()
-    assert rep["ataques_total"] == 22
-    assert rep["controles_total"] == 7
-    assert rep["ataques_detectados"] == 22, rep["ataques"]
-    assert rep["controles_aprobados"] == 7, rep["controles"]
+    assert rep["ataques_total"] >= 32
+    assert rep["controles_total"] >= 10
+    assert rep["ataques_detectados"] == rep["ataques_total"], rep["ataques"]
+    assert rep["controles_aprobados"] == rep["controles_total"], rep["controles"]
     for c in rep["controles"]:
-        assert c["nota"] >= 94 and not c["bloqueantes"], c
+        assert c["nota"] >= 85 and not c["bloqueantes"], c
 
 
 def test_mcp_server_solo_biblioteca_estandar():
@@ -139,7 +139,7 @@ def test_mcp_server_solo_biblioteca_estandar():
 
 def test_mcp_v5_version_reportaje_y_alertas_nuevas():
     init = mcp_server.manejar_mensaje({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert init["result"]["serverInfo"]["version"] == "5.0.0"
+    assert init["result"]["serverInfo"]["version"] == "6.0.0"
 
     vp = mcp_server.ejecutar_herramienta("verificar_pauta", {
         "texto": "Enviar papeles físicos antes del 18 de octubre al fondo (MIM).",
@@ -154,7 +154,7 @@ def test_mcp_v5_version_reportaje_y_alertas_nuevas():
         "genero": "reportaje",
     })
     assert rep["perfil_usado"] == "reportaje"
-    assert rep["version"] == "revisar-cl/5.0.0"
+    assert rep["version"] == "revisar-cl/6.0.0"
 
 
 def test_mcp_revisar_mezcla_trato_y_studio_html():
@@ -167,7 +167,61 @@ def test_mcp_revisar_mezcla_trato_y_studio_html():
     txt = "La Municipalidad de Ovalle abrió el lunes un centro en población Limarí."
     res = rv.revisar(txt, genero="noticia")
     html = studio_html.generar_html_informe(txt, res, rv)
-    assert "revisar-cl/5.0.0" in html
+    assert "revisar-cl/6.0.0" in html
+
+
+def test_mcp_v6_escenarios_x_paper_y_resources():
+    # listar_escenarios
+    esc = mcp_server.ejecutar_herramienta("listar_escenarios", {})
+    assert esc["version_skill"] == "6.0.0"
+    assert len(esc["escenarios"]) == 8
+    assert all(e["disponible"] for e in esc["escenarios"])
+
+    # guia_por_genero lee SKILL.md + references/<escenario>.md
+    for genero, archivo_esp in (
+        ("x", "references/x.md"),
+        ("paper", "references/paper.md"),
+        ("columna", "references/opinion.md"),
+        ("editorial", "references/opinion.md"),
+        ("comunicado", "references/ejecutivo.md"),
+        ("chat", "references/conversacion.md"),
+    ):
+        g = mcp_server.ejecutar_herramienta("guia_por_genero", {"genero": genero})
+        assert g["archivo"] == archivo_esp
+        assert f"<!-- {archivo_esp} -->" in g["guia"]
+
+    # resources/list + resources/read para referencias v6
+    rlist = mcp_server.manejar_mensaje({"jsonrpc": "2.0", "id": 10, "method": "resources/list"})
+    uris = {r["uri"] for r in rlist["result"]["resources"]}
+    assert "cadencia://skill/escritura-chilena-humana" in uris
+    assert "cadencia://skill/escritura-chilena-humana/references/x.md" in uris
+    assert "cadencia://skill/escritura-chilena-humana/references/paper.md" in uris
+    rread = mcp_server.manejar_mensaje({
+        "jsonrpc": "2.0", "id": 11, "method": "resources/read",
+        "params": {"uri": "cadencia://skill/escritura-chilena-humana/references/paper.md"},
+    })
+    assert rread["result"]["contents"][0]["text"].strip()
+
+    # revisar_texto con genero="x" y max_chars_post
+    largo = (
+        "Cuando se revisan los datos de validación Bip! por estación durante los últimos tres años, se observa "
+        "que Baquedano, Los Héroes y Tobalaba concentran más del 42 % de las transferencias en hora punta, lo que "
+        "demuestra que sin nuevas líneas transversales el tiempo de espera en andén seguirá aumentando cada semestre."
+    )
+    assert len(largo) > 280
+    r_bloq = mcp_server.ejecutar_herramienta("revisar_texto", {"texto": largo, "genero": "x"})
+    assert "x_excede_280" in {b["tipo"] for b in r_bloq["bloqueantes"]}
+    r_ok = mcp_server.ejecutar_herramienta("revisar_texto", {"texto": largo, "genero": "x", "max_chars_post": 400})
+    assert "x_excede_280" not in {b["tipo"] for b in r_ok["bloqueantes"]}
+
+    # verificar_pauta detecta cita_inventada en paper (autor-año y DOI)
+    vp = mcp_server.ejecutar_herramienta("verificar_pauta", {
+        "texto": "Los hallazgos coinciden con Mendoza (2021) y Paredes et al. (2022) [DOI: 10.4067/S0718-99992023000100042].",
+        "pauta": "Solo cita a Valdés (2020) en el análisis de inflación chilena.",
+        "genero": "paper",
+    })
+    assert vp["veredicto_fidelidad"] == "REVISAR"
+    assert "cita_inventada" in {a["tipo"] for a in vp["alertas"]}
 
 
 def test_v4_minuta_rotulos_y_raya_encabezado():

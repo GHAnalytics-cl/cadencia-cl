@@ -1,8 +1,9 @@
-"""Instalador multi-agente de la Skill `escritura-chilena-humana` y configuración MCP.
+"""Instalador multi-agente de la Skill `escritura-chilena-humana` (v6) y configuración MCP.
 
-Copia la carpeta completa (`SKILL.md` + `scripts/revisar.py`) a los directorios de skills
-locales detectados o solicitados (Agentes/Antigravity, Claude Code, Codex, Cursor) e imprime
-la configuración lista para registrar el servidor MCP ``cadencia-mcp``.
+Copia la carpeta completa (`SKILL.md` núcleo + `references/<escenario>.md` + `scripts/revisar.py`)
+a los directorios de skills locales detectados o solicitados (Agentes/Antigravity, Claude Code,
+Codex, Cursor), verifica que la copia quedó íntegra e imprime la configuración lista para
+registrar el servidor MCP ``cadencia-mcp``.
 
 Uso::
 
@@ -21,6 +22,13 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 ORIGEN_SKILL = RAIZ / "skills" / "escritura-chilena-humana"
+VERSION_SKILL = "v6"
+
+# Módulos por escenario que el núcleo SKILL.md v6 enruta (ver tabla "Router de escenarios").
+REFERENCIAS_V6 = (
+    "noticia.md", "reportaje.md", "opinion.md", "linkedin.md",
+    "x.md", "paper.md", "ejecutivo.md", "conversacion.md",
+)
 
 DESTINOS_CONOCIDOS = {
     "agents": Path.home() / ".agents" / "skills",
@@ -30,14 +38,38 @@ DESTINOS_CONOCIDOS = {
 }
 
 
+def archivos_requeridos() -> list[Path]:
+    """Rutas relativas que toda instalación v6 debe contener."""
+    return (
+        [Path("SKILL.md"), Path("scripts") / "revisar.py"]
+        + [Path("references") / r for r in REFERENCIAS_V6]
+    )
+
+
+def verificar_skill(carpeta: Path) -> list[str]:
+    """Devuelve la lista de archivos requeridos ausentes o vacíos en `carpeta` (vacía = OK)."""
+    faltan = []
+    for rel in archivos_requeridos():
+        ruta = carpeta / rel
+        if not ruta.is_file() or ruta.stat().st_size == 0:
+            faltan.append(str(rel))
+    return faltan
+
+
 def instalar_en(destino_base: Path) -> Path:
+    faltan_origen = verificar_skill(ORIGEN_SKILL)
+    if faltan_origen:
+        raise FileNotFoundError(f"La Skill de origen está incompleta: faltan {faltan_origen}")
     destino_base.mkdir(parents=True, exist_ok=True)
     objetivo = destino_base / "escritura-chilena-humana"
     if objetivo.is_symlink() or objetivo.is_file():
         objetivo.unlink()
     elif objetivo.exists():
         shutil.rmtree(objetivo)
-    shutil.copytree(ORIGEN_SKILL, objetivo)
+    shutil.copytree(ORIGEN_SKILL, objetivo, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
+    faltan = verificar_skill(objetivo)
+    if faltan:
+        raise RuntimeError(f"Copia incompleta en {objetivo}: faltan {faltan}")
     return objetivo
 
 
@@ -54,7 +86,7 @@ def config_mcp() -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Instala escritura-chilena-humana en tus agentes locales.")
+    ap = argparse.ArgumentParser(description="Instala escritura-chilena-humana v6 en tus agentes locales.")
     ap.add_argument("--todos", action="store_true", help="Instala en todos los agentes cuyo directorio padre exista.")
     ap.add_argument("--agente", action="append", choices=sorted(DESTINOS_CONOCIDOS), help="Agente específico.")
     ap.add_argument("--destino", type=Path, help="Directorio de skills personalizado.")
@@ -73,7 +105,8 @@ def main(argv: list[str] | None = None) -> int:
 
     for dest in dict.fromkeys(objetivos):
         res = instalar_en(dest)
-        print(f"Instalada Skill v5 en: {res}")
+        n_refs = len(list((res / "references").glob("*.md")))
+        print(f"Instalada Skill {VERSION_SKILL} en: {res} (SKILL.md + {n_refs} módulos en references/ + scripts/revisar.py)")
 
     if args.imprimir_mcp:
         print(json.dumps(config_mcp(), ensure_ascii=False, indent=2))

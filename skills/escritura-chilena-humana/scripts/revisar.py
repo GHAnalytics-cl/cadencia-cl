@@ -40,9 +40,9 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/5.0.0"
+VERSION = "revisar-cl/6.0.0"
 
-# Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios, scripts/radiografia_corpus.py)
+# Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios + SciELO Chile para paper)
 PERFILES_GENERO = {
     "noticia": {
         "cv_oracion": (0.381, 0.678), "media_oracion": (19.4, 41.8), "oraciones_parrafo": (1.08, 2.50),
@@ -67,6 +67,12 @@ PERFILES_GENERO = {
         "comas_oracion": (0.87, 2.65), "dos_puntos_100": (0.0, 0.92), "comillas_100": (0.0, 1.44),
         "cifras_100": (0.17, 9.43), "propios_100": (2.27, 14.69), "nominal_100": (2.21, 6.61),
         "inicio_articulo": (0.05, 0.35), "diversidad_inicios": (0.56, 0.90),
+    },
+    "paper": {
+        "cv_oracion": (0.415, 0.740), "media_oracion": (22.6, 42.0), "oraciones_parrafo": (2.33, 7.50),
+        "comas_oracion": (1.26, 3.54), "dos_puntos_100": (0.00, 0.78), "comillas_100": (0.00, 0.95),
+        "cifras_100": (0.77, 8.20), "propios_100": (1.70, 9.49), "nominal_100": (3.63, 8.73),
+        "inicio_articulo": (0.07, 0.40), "diversidad_inicios": (0.59, 0.90),
     },
 }
 
@@ -469,7 +475,9 @@ CALIBRACION = {
   "cierre_mientras_seguira": 1.0,
   "eco_consigna": 1.0,
   "debe_dejar_de_ser": 1.0,
-  "en_la_misma_linea": 1.0
+  "en_la_misma_linea": 1.0,
+  "paper_slop": 1.0,
+  "x_slop": 1.0
  },
  "umbral_aprobado": 75
 }
@@ -837,7 +845,7 @@ CATALOGO = [
      r"\b(?:riesgos y beneficios|beneficios y riesgos|avances y retrocesos|aciertos y errores|eficiencia y eficacia|rapida? y eficiente|rapida? y efectiva?|clara? y transparente|real y concreta?|profundo y duradero|solido y sostenible|etico y responsable)\b",
      "Doblete de relleno. Quédate con la palabra precisa."),
     ("impersonal_burocratico", "postura", 1.5,
-     r"\b(?:se hace (?:necesario|imperativo|urgente|evidente|imprescindible)|se torna (?:necesario|urgente|complejo|dificil)|resulta (?:pertinente|imperioso)|es menester|se busca (?:impulsar|fomentar|promover|garantizar|fortalecer))\b",
+     r"\b(?:se hace (?:necesario|imperativo|urgente|evidente|imprescindible)|se torna (?:necesario|imperativo|urgente|complejo|dificil)|resulta (?:pertinente|imperioso)|es menester|se busca (?:impulsar|fomentar|promover|garantizar|fortalecer))\b",
      "Impersonal sin responsable. Di quién tiene que hacer qué."),
     ("consolida_como", "lexico_ia", 1.5,
      r"\bse (?:consolid(?:a|an|o)|posicion(?:a|an|o)|perfil(?:a|an|o)|erig(?:e|en|io)) como\b|\bemerg(?:e|en|io) como\b",
@@ -858,8 +866,27 @@ CATALOGO = [
      r"\b(?:seguira|sigue|seguiran) siendo (?:un|una|el|la) (?:promesa|deuda|desafio|reto|tarea|espejismo|asignatura|pendiente)\b",
      "Cierre formulario de IA («seguirá siendo una promesa/deuda»). Termina con un plazo, un responsable o un dato concreto."),
     ("linkedin_slop", "metadiscurso", 2.0,
-     r"\b(?:hoy (?:les )?quiero compartir|quiero compartir (?:con ustedes|una reflexion|un aprendizaje)|hace unos dias me paso algo|les dejo (?:tres|3|cuatro|4|cinco|5) (?:aprendizajes|lecciones|claves)|te leo en (?:los )?comentarios)\b|¿y tu,? ¿que opinas\?",
-     "Fórmula de LinkedIn («Hoy quiero compartir…», «Te leo en comentarios»). Entra directo al caso o la idea."),
+     r"\b(?:hoy (?:les )?quiero compartir|quiero compartir (?:con ustedes|una reflexion|un aprendizaje)|"
+     r"hace unos (?:dias|meses|años) (?:me paso algo|aprendi|descubri)|la verdad incomoda|"
+     r"si llegaste hasta aqui|dejame saber en (?:los )?comentarios|"
+     r"(?:aqui van|les dejo|te dejo) (?:dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\d{1,2}) (?:aprendizajes|lecciones|claves|consejos|reglas|puntos)|"
+     r"me llena de orgullo (?:anunciar|compartir|contar)|(?:muy |profundamente )?honrad[oa] de (?:compartir|anunciar)|"
+     r"(?:emocionad[oa]|feliz|orgullos[oa]) de anunciar|te leo en (?:los )?comentarios)\b|"
+     r"\bcomenta\s+[\"«“'][^\"»”'\n]{1,30}[\"»”']|¿y tu,? ¿que opinas\?",
+     "Fórmula de LinkedIn («Hoy quiero compartir…», «Hace unos años aprendí…», «Comenta…», humblebrag o CTA de carnada). Entra directo al caso o la idea."),
+    ("paper_slop", "lexico_ia", 2.5,
+     r"\ben la era actual de\b|\babr(?:e|en|ir|ira|iendo) nuevas? avenidas?\b|"
+     r"\bllen(?:a|an|ar|ando) un vacio (?:critico|significativo|importante|fundamental|crucial|en la literatura)\b|"
+     r"\bhallazgos? (?:revolucionarios?|transformadores?|sin precedentes|innovadores? y transformadores?)\b|"
+     r"\bsienta(?:n)? las bases para futuras investigaciones\b|\bsin precedentes en la literatura\b|"
+     r"\barroj(?:a|an|ar) (?:nueva )?luz sobre (?:un|el) (?:fenomeno|campo|vacio) (?:poco explorado|complejo|crucial)\b|"
+     r"\bcontribu(?:ye|yen|ir) de manera (?:significativa|decisiva|transformadora) a la literatura\b",
+     "Cliché académico de LLM («abre nuevas avenidas», «llena un vacío crítico», «hallazgos revolucionarios»). Describe el aporte con precisión empírica."),
+    ("x_slop", "metadiscurso", 2.5,
+     r"\babro hilo\b|(?:^|\n)\s*hilo\s*:|\bguarda este (?:hilo|post|tuit)\b|"
+     r"\b(?:rt si|dale rt|haz rt|retuitea si)\b|\bnadie habla de esto\b|"
+     r"\bla verdad que nadie te cuenta\b|\bunpopular opinion\b|\bsigue leyendo\b",
+     "Fórmula de clickbait o hilo en X («Abro hilo», «Guarda este hilo», «Dale RT», «Unpopular opinion»). Entra directo a la tesis o al dato."),
     # --- Plantillas inducidas por la Skill (v5: 0,00–0,03 % en 27.028 textos chilenos pre-2022) ---
     ("este_diario_anunciado", "metadiscurso", 2.0,
      r"\beste diario (?:cree|sostiene|plantea|considera|estima|afirma|defiende) que\b",
@@ -958,6 +985,56 @@ _INGLES = frozenset(
     "feedback insights insight mindset framework stakeholders stakeholder engagement performance workshop "
     "deadline meeting team skills skill challenge challenges supermarket encounters storytelling "
     "phenomenon modifying ammonia onboarding pipeline workflow update roadmap benchmark budget".split()
+)
+# Terminología técnica/académica estándar en inglés aceptada en papers (calibrada con 353 papers pre-2023 en 11 revistas chilenas).
+_INGLES_TECNICO_PAPER = frozenset(
+    "benchmark benchmarks baseline baselines transformer transformers prompt prompts token tokens "
+    "logit logits p-value dataset datasets framework frameworks recall precision clustering cluster clusters "
+    "overfitting underfitting embedding embeddings pipeline pipelines workflow workflows dropout bootstrap "
+    "quantile quantiles spillover spillovers shock shocks pass-through placebo placebos panel panels "
+    "proxy proxies spread spreads yield yields scoring ranking rankings performance software softwares hardware "
+    "web online offline test stock stocks boom marketing burnout commodities stakeholders stakeholder feedback "
+    "kit peak lobby blog queer spss buffer holding outsourcing policy bullying gap target accountability offset "
+    "top-down bottom-up start-ups input inputs output outputs random forest boosting bagging kernel gradient "
+    "attention encoder decoder fine-tuning pretraining zero-shot few-shot perplexity entropy softmax sigmoid "
+    "probit tobit lasso ridge spline splines bandwidth heteroscedasticity endogeneity outlier outliers cutoff "
+    "threshold trade-off tradeoff default defaults hedge hedging swap swaps rating ratings leverage "
+    "markup markups crowding-out lock-in screening follow-up cohort washout crossover endpoint endpoints "
+    "biomarker biomarkers assay corpus metadata bias variance residual residuals likelihood posterior prior "
+    "bayesian markov anova manova ancova arima garch ols gls gmm rdd psm pca svd roc auc rmse mae mse mape "
+    "aic bic vif icc kappa cronbach preprint preprints phenomenon modifying ammonia budget".split()
+)
+_RE_OTRO_ALFABETO_PAPER = re.compile(
+    "[Ͱ-Ͽ]{3,}|[Ѐ-ӿ֐-׿؀-ۿऀ-ॿ฀-๿぀-ヿ㐀-䶿"
+    "一-鿿가-힯＀-￯]"
+)
+_RE_GLOSA_DIDACTICA = re.compile(
+    r"\b(?:es decir,|dicho de otro modo|dicho de otra manera|dicho en otras palabras|"
+    r"esto significa que|eso significa que|lo anterior significa que|en otras palabras|"
+    r"en terminos simples|en terminos sencillos|en palabras simples|para decirlo simple)\b"
+)
+_RE_CIERRE_SIMETRICO = re.compile(
+    r"\bno basta con [^.;\n]{4,95}[;,]\s*(?:tambien |ademas )?(?:se requiere|se necesita|hace falta|hay que|es necesario|debe|deben)\b|"
+    r"\bsi [^.;\n]{5,95}[,;]\s*(?:entonces )?[^.;\n]{5,95}[.;]\s*(?:si no|de lo contrario|en caso contrario|si ocurre lo contrario)\b|"
+    r"\bsin [^.;\n]{3,45} no hay [^.;\n]{3,45}[,;]\s*y sin [^.;\n]{3,45} no hay\b"
+)
+_RE_EDITORIAL_1P = re.compile(
+    r"\b(?:nosotros|nosotras|creemos(?: firmemente)?|pensamos|consideramos|sostenemos|afirmamos|"
+    r"proponemos|exigimos|pedimos|firmamos|suscribimos|nos dirigimos|nos parece|nos preocupa|"
+    r"nos convoca|nos comprometemos|nuestra carta|nuestro manifiesto|nuestra declaracion|"
+    r"nuestro llamado|nuestro reclamo|yo creo|yo pienso|como firmantes)\b"
+)
+_RE_HASHTAG = re.compile(r"(?<!\w)#[A-Za-zÁÉÍÓÚÑáéíóúñ][A-Za-zÁÉÍÓÚÑáéíóúñ0-9_]{1,}")
+_RE_DOI = re.compile(r"\b10\.\d{4,9}/[-._;()/:A-Za-z0-9]+")
+_NO_AUTOR_CITA = frozenset(
+    "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre "
+    "chile santiago valparaiso concepcion temuco antofagasta talca chillan valdivia osorno "
+    "region pais mundo america europa latinoamerica ano año anos años periodo período censo "
+    "ley decreto reforma crisis pandemia encuesta estudio informe tabla figura grafico cuadro "
+    "capitulo seccion anexo muestra datos resultados modelo indice tasa serie version edicion "
+    "trimestre semestre semana mes dia lunes martes miercoles jueves viernes sabado domingo "
+    "en desde entre durante segun para como aunque tras hasta con sin sobre mediante bajo ante "
+    "considerando siguiendo usando aplicando utilizando estimando analizando evaluando".split()
 )
 _RE_OTRO_ALFABETO = re.compile(
     "[Ͱ-ϿЀ-ӿ֐-׿؀-ۿऀ-ॿ฀-๿぀-ヿ㐀-䶿"
@@ -1427,7 +1504,10 @@ def _revisar_entidades(texto, pleg_pauta):
 
 
 def _normalizar_numero(bruto):
-    limpio = re.sub(r"[.,](?=\d{3}(?:\D|$))", "", bruto).replace(",", ".")
+    if re.match(r"^0[.,]\d+$", bruto):
+        limpio = bruto.replace(",", ".")
+    else:
+        limpio = re.sub(r"[.,](?=\d{3}(?:\D|$))", "", bruto).replace(",", ".")
     if "." in limpio:
         limpio = limpio.rstrip("0").rstrip(".")
     return limpio
@@ -1675,6 +1755,289 @@ def revisar_fidelidad(texto, pauta, genero="auto"):
 
 
 # ---------------------------------------------------------------------------
+# Revisión específica de escenarios v6 (`paper` y `x`)
+# ---------------------------------------------------------------------------
+
+_RE_CITA_PAREN_SEG = re.compile(
+    r"^(?:(?:vease|ver|cfr\.?|cf\.?|p\.?\s*ej\.?,?|ej\.?,?|por ejemplo,?|en|segun|citado en|cit\.\s*en)\s+)*"
+    r"(?P<autor>[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'.-]+(?:\s+(?:de|del|la|las|los|van|von|y|&|e|et\s+al\.?|[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'.-]+)){0,5})"
+    r"\s*,\s*(?P<anos>(?:19\d{2}|20\d{2})[a-d]?(?:\s*,\s*(?:19\d{2}|20\d{2})[a-d]?)*)"
+)
+_RE_CITA_NARRATIVA = re.compile(
+    r"\b(?P<autor>(?:(?:De\s+la|De|Del|Van|Von)\s+)?[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'-]{1,}"
+    r"(?:\s+(?:y|&|e)\s+(?:(?:De\s+la|De|Del|Van|Von)\s+)?[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'-]{1,}|\s+et\s+al\.?)?)"
+    r"\s*\((?P<anos>(?:19\d{2}|20\d{2})[a-d]?(?:\s*,\s*(?:19\d{2}|20\d{2})[a-d]?)*)"
+    r"(?:\s*[,:]\s*(?:pp?\.\s*\d+(?:[-–]\d+)?|\d+))?\)"
+)
+_RE_PREFIJO_CITA = re.compile(r"^(?:(?:véase|vease|ver|cfr\.?|cf\.?|p\.?\s*ej\.?,?|ej\.?,?|por ejemplo,?|en|según|segun|citado en|cit\.\s*en)\s+)+", re.I)
+
+
+def _autores_clave(autor_bruto):
+    """Extrae apellidos/siglas plegados significativos de un bloque de autoría."""
+    limpio = re.sub(r"\bet\s+al\.?", "", autor_bruto, flags=re.I)
+    partes = re.findall(r"[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'-]{1,}", limpio)
+    claves = []
+    for p in partes:
+        pl = plegar(p).strip(".'")
+        if not pl or pl in ("de", "del", "la", "las", "los", "van", "von", "et", "al"):
+            continue
+        claves.append(pl)
+    return claves
+
+
+def _extraer_dois(texto):
+    """Extrae DOIs normalizados del texto: lista de (doi_norm, bruto, ini, fin)."""
+    salida = []
+    for m in _RE_DOI.finditer(texto):
+        bruto = m.group().rstrip(".,;)]}")
+        salida.append((bruto.lower(), bruto, m.start(), m.start() + len(bruto)))
+    return salida
+
+
+def _extraer_citas_autor_ano(texto):
+    """Extrae citas autor-año (parentéticas y narrativas) de un texto académico."""
+    citas = []
+    rangos_paren = []
+    for m in re.finditer(r"\(([^()\n]{5,240})\)", texto):
+        rangos_paren.append((m.start(), m.end()))
+        interior = m.group(1)
+        for seg in interior.split(";"):
+            seg_limpio = _RE_PREFIJO_CITA.sub("", seg.strip())
+            mc = _RE_CITA_PAREN_SEG.match(seg_limpio)
+            if not mc:
+                continue
+            autor_bruto = mc.group("autor").strip()
+            claves = _autores_clave(autor_bruto)
+            if not claves or claves[0] in _NO_AUTOR_CITA:
+                continue
+            for ano in re.findall(r"(?:19|20)\d{2}", mc.group("anos")):
+                citas.append((f"{claves[0]}:{ano}", f"({autor_bruto}, {ano})", claves, ano, m.start(), m.end()))
+
+    for m in _RE_CITA_NARRATIVA.finditer(texto):
+        if any(a <= m.start() < b for a, b in rangos_paren):
+            continue
+        autor_bruto = m.group("autor").strip()
+        claves = _autores_clave(autor_bruto)
+        if not claves or claves[0] in _NO_AUTOR_CITA:
+            continue
+        for ano in re.findall(r"(?:19|20)\d{2}", m.group("anos")):
+            citas.append((f"{claves[0]}:{ano}", f"{autor_bruto} ({ano})", claves, ano, m.start(), m.end()))
+    return citas
+
+
+def _cita_respaldada_en_pauta(claves, ano, citas_pauta_set, pleg_pauta):
+    if all((c, ano) in citas_pauta_set for c in claves):
+        return True
+    for m_ano in re.finditer(r"\b" + re.escape(ano) + r"\b", pleg_pauta):
+        ventana = pleg_pauta[max(0, m_ano.start() - 140) : min(len(pleg_pauta), m_ano.end() + 140)]
+        if all(re.search(r"\b" + re.escape(c).replace(r"\-", r"[-\s]") + r"\b", ventana) for c in claves):
+            return True
+    return False
+
+
+def _revisar_citas_paper(texto, pauta):
+    """Audita citas autor-año y DOIs en ``genero == 'paper'`` contra la pauta."""
+    problemas = []
+    bloqueantes = []
+    pleg_pauta = re.sub(r"\s+", " ", plegar(pauta))
+    citas_pauta_set = {(c, ano) for _, _, claves, ano, _, _ in _extraer_citas_autor_ano(pauta) for c in claves}
+    dois_pauta = {d for d, _, _, _ in _extraer_dois(pauta)}
+
+    dois_inv = []
+    dois_vistos = set()
+    for doi_norm, bruto, ini, fin in _extraer_dois(texto):
+        if doi_norm in dois_pauta or doi_norm in dois_vistos:
+            continue
+        dois_vistos.add(doi_norm)
+        dois_inv.append((bruto, ini, fin))
+        problemas.append({
+            "tipo": "cita_inventada",
+            "subtipo": "doi",
+            "categoria": "fidelidad",
+            "cita": bruto,
+            "linea": _linea_de(texto, ini),
+            "fragmento": _fragmento(texto, ini, fin),
+            "penalizacion": 10.0,
+            "consejo": f"DOI inexistente en la pauta («{bruto}»). Prohibido inventar DOIs o referencias bibliográficas.",
+        })
+    if dois_inv:
+        b0, i0, f0 = dois_inv[0]
+        bloqueantes.append(_bloqueante(
+            "cita_inventada",
+            f"DOI no presente en la pauta: «{b0}». En papers está prohibido inventar DOIs.",
+            texto, i0, f0,
+        ))
+
+    citas_inv = []
+    citas_vistas = set()
+    for clave, etiqueta, claves, ano, ini, fin in _extraer_citas_autor_ano(texto):
+        if clave in citas_vistas:
+            continue
+        if _cita_respaldada_en_pauta(claves, ano, citas_pauta_set, pleg_pauta):
+            continue
+        citas_vistas.add(clave)
+        citas_inv.append((etiqueta, ini, fin))
+        problemas.append({
+            "tipo": "cita_inventada",
+            "subtipo": "autor_ano",
+            "categoria": "fidelidad",
+            "cita": etiqueta,
+            "linea": _linea_de(texto, ini),
+            "fragmento": _fragmento(texto, ini, fin),
+            "penalizacion": 6.0,
+            "consejo": f"Cita «{etiqueta}» no aparece en la pauta. Cita solo referencias entregadas o verificables en la pauta.",
+        })
+    if len(citas_inv) >= 2:
+        etiquetas = ", ".join(e for e, _, _ in citas_inv[:4])
+        bloqueantes.append(_bloqueante(
+            "cita_inventada",
+            f"{len(citas_inv)} citas autor-año ausentes de la pauta ({etiquetas}). Elimina toda referencia inventada.",
+            texto, citas_inv[0][1], citas_inv[0][2],
+        ))
+    return problemas, bloqueantes
+
+
+_RE_HILO_NUM = re.compile(
+    r"(?:^|\n)(?=\s*(?:\[?\d{1,2}\s*/\s*\d{0,2}\]?|\d{1,2}[.)]|(?:post|tuit)\s+\d{1,2}\s*:)\s+\S)",
+    re.I,
+)
+_RE_PAUTA_POST_UNICO = re.compile(
+    r"\b(?:post unico|un solo post|un solo tuit|tuit unico|respuesta|quote[- ]?tweet)\b"
+)
+
+
+def dividir_posts_x(texto, pauta=None, max_chars_post=280):
+    """Divide un borrador de X en posts individuales con sus spans: [(idx, texto_post, ini, fin), ...]."""
+    bruto = texto.strip()
+    if not bruto:
+        return []
+    offset_base = texto.find(bruto)
+
+    def _construir_spans(partes, cursor_ini=offset_base):
+        res = []
+        cursor = cursor_ini
+        for p in partes:
+            limpio = p.strip()
+            if not limpio:
+                continue
+            pos = texto.find(limpio, cursor)
+            if pos < 0:
+                pos = max(0, cursor)
+            res.append((len(res) + 1, limpio, pos, pos + len(limpio)))
+            cursor = pos + len(limpio)
+        return res
+
+    # 1) Separador explícito ---
+    if re.search(r"^\s*-{3,}\s*$", bruto, re.M):
+        partes = re.split(r"\n\s*-{3,}\s*\n|^\s*-{3,}\s*\n|\n\s*-{3,}\s*$", bruto, flags=re.M)
+        return _construir_spans(partes)
+
+    # 2) Bloques numerados de hilo (1/, 1/5, 1., 1), Post 1:, Tuit 1:)
+    inicios_num = [m.start() + (1 if m.group().startswith("\n") else 0) for m in _RE_HILO_NUM.finditer(bruto)]
+    if len(inicios_num) >= 2:
+        partes = []
+        if inicios_num[0] > 0 and bruto[: inicios_num[0]].strip():
+            partes.append(bruto[: inicios_num[0]])
+        for k, ini in enumerate(inicios_num):
+            fin = inicios_num[k + 1] if k + 1 < len(inicios_num) else len(bruto)
+            partes.append(bruto[ini:fin])
+        return _construir_spans(partes)
+
+    # 3) Múltiples bloques de párrafo en hilo (>=3 bloques) si la pauta no pide post único/respuesta
+    parrafos = re.split(r"\n\s*\n", bruto)
+    pide_unico = bool(pauta and _RE_PAUTA_POST_UNICO.search(plegar(pauta)))
+    if len(parrafos) >= 3 and not pide_unico:
+        return _construir_spans(parrafos)
+
+    return [(1, bruto, offset_base, offset_base + len(bruto))]
+
+
+def _revisar_escenario_x(normal, pauta=None, max_chars_post=280):
+    """Reglas específicas de X: límite estricto <= max_chars_post, hashtags/emojis de slop y redundancia de hilo."""
+    problemas = []
+    bloqueantes = []
+    posts = dividir_posts_x(normal, pauta=pauta, max_chars_post=max_chars_post)
+    meta = []
+    for idx, ptxt, ini, fin in posts:
+        n_chars = len(ptxt)
+        excede = n_chars > max_chars_post
+        meta.append({"indice": idx, "chars": n_chars, "excede": excede})
+        if excede:
+            bloq = _bloqueante(
+                "x_excede_280",
+                f"Post {idx} tiene {n_chars} caracteres (máximo {max_chars_post}; sobran {n_chars - max_chars_post}). Acórtalo.",
+                normal, ini, fin,
+            )
+            bloq["post"] = idx
+            bloq["chars"] = n_chars
+            bloq["max_chars"] = max_chars_post
+            bloqueantes.append(bloq)
+
+    # Emojis icónicos de thread-slop (🧵, 👇) -> además de `emoji`, marcar `x_slop`
+    for em in ("🧵", "👇"):
+        pos = normal.find(em)
+        if pos >= 0:
+            problemas.append({
+                "tipo": "x_slop",
+                "categoria": "metadiscurso",
+                "linea": _linea_de(normal, pos),
+                "fragmento": _fragmento(normal, pos, pos + len(em)),
+                "penalizacion": 5.0,
+                "consejo": f"Emoji de plantilla de hilo en X («{em}»). Quítalo y entra directo con la tesis o el dato.",
+            })
+
+    # Exceso de hashtags (>=2)
+    hashtags = _RE_HASHTAG.findall(normal)
+    if len(hashtags) >= 2:
+        pos_h = normal.find(hashtags[0])
+        problemas.append({
+            "tipo": "x_slop",
+            "categoria": "metadiscurso",
+            "linea": _linea_de(normal, max(0, pos_h)),
+            "fragmento": f"{len(hashtags)} hashtags ({', '.join(hashtags[:4])})",
+            "penalizacion": 4.0,
+            "consejo": "Exceso de hashtags en X (≥2). Quítalos para que lea como un post real y no como folleto.",
+        })
+
+    # Redundancia entre posts de un hilo (>=3 posts)
+    if len(posts) >= 3:
+        _stop_x = frozenset(
+            "para como pero sobre entre desde hasta donde cuando mientras segun ademas tambien solo "
+            "esta este estos estas ese esa esos esas sera seran fueron tiene tienen haber habia "
+            "hacer porque todo toda todos todas mas menos muy aqui alla hilo post tuit".split()
+        )
+        sets_post = []
+        for idx, ptxt, ini, fin in posts:
+            toks_p = {w for w in re.findall(r"[a-zñ]{4,}", plegar(ptxt)) if w not in _stop_x}
+            sets_post.append((idx, toks_p, ini, fin))
+        pares = []
+        for i in range(len(sets_post)):
+            if len(sets_post[i][1]) < 6:
+                continue
+            for j in range(i + 1, len(sets_post)):
+                if len(sets_post[j][1]) < 6:
+                    continue
+                u = sets_post[i][1] | sets_post[j][1]
+                if u:
+                    jac = len(sets_post[i][1] & sets_post[j][1]) / len(u)
+                    pares.append((jac, sets_post[i][0], sets_post[j][0], sets_post[j][2], sets_post[j][3]))
+        pares.sort(reverse=True)
+        if pares:
+            max_jac, i1, i2, ini2, fin2 = pares[0]
+            top2 = (pares[0][0] + pares[1][0]) / 2.0 if len(pares) >= 2 else max_jac
+            if max_jac >= 0.40 or (len(pares) >= 2 and top2 >= 0.33):
+                problemas.append({
+                    "tipo": "x_hilo_redundante",
+                    "categoria": "estructura",
+                    "linea": _linea_de(normal, ini2),
+                    "fragmento": f"Posts {i1} y {i2} repiten el mismo contenido (solapamiento {max_jac:.2f})",
+                    "penalizacion": 4.0,
+                    "consejo": f"Los posts {i1} y {i2} dicen casi lo mismo. Cada post del hilo debe aportar un dato o paso nuevo.",
+                })
+    return problemas, bloqueantes, meta
+
+
+# ---------------------------------------------------------------------------
 # Revisión completa
 # ---------------------------------------------------------------------------
 
@@ -1694,11 +2057,27 @@ def _bloqueante(tipo, consejo, texto=None, ini=None, fin=None, linea=None):
     return d
 
 
+def _es_linea_firma(linea):
+    s = linea.strip()
+    if not s:
+        return True
+    if s[-1] in ".!?":
+        return False
+    pals = s.split()
+    if len(pals) <= 6:
+        return True
+    if len(pals) <= 12 and s[0].isupper():
+        caps = sum(1 for w in pals if w[0].isupper())
+        if caps >= 3 and (caps / len(pals)) >= 0.45:
+            return True
+    return False
+
+
 def parrafos_firma(texto):
-    """Si el texto termina en un bloque de despedida/firma (líneas cortas), devuelve lo anterior a él."""
+    """Si el texto termina en un bloque de despedida/firma (líneas cortas o firma institucional), devuelve lo anterior a él."""
     lineas = texto.rstrip().split("\n")
     i = len(lineas)
-    while i > 0 and (not lineas[i - 1].strip() or (len(lineas[i - 1].split()) <= 6 and lineas[i - 1].strip()[-1:] not in ".!?")):
+    while i > 0 and _es_linea_firma(lineas[i - 1]):
         i -= 1
         if len(lineas) - i > 5:
             return None
@@ -1715,10 +2094,12 @@ def _detectar_bucle(tokens):
 
 
 def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=None, permitir_markdown=False,
-            formato=None, umbral=None):
+            formato=None, umbral=None, max_chars_post=None):
     """Revisa ``texto`` y devuelve un dict con nota, veredicto y problemas."""
     original = texto
     bloqueantes = []
+    if genero == "x" and max_chars_post is None:
+        max_chars_post = 280
 
     json_cadenas = None
     if formato == "json":
@@ -1766,14 +2147,20 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         bloqueantes.append(_bloqueante("unicode_invisible",
                                        f"{len(invisibles)} carácter(es) invisible(s) o espacio raro (U+{ord(c):04X}). Bórralos.",
                                        original, i, i + 1))
-    if not permitir_markdown and formato != "json":
+    if not permitir_markdown and formato != "json" and genero != "paper":
         for rx, tipo, consejo in (
             (_RE_TITULO_MD, "titulo_markdown", "Título con # no pedido: bórralo."),
             (_RE_NEGRITA, "negrita", "Negritas no pedidas: quítalas."),
             (_RE_VINETA, "vinetas", "Viñetas o lista numerada no pedidas: pásalas a prosa."),
             (_RE_SEPARADOR, "separador", "Separador (***, ---) no pedido: bórralo."),
         ):
-            m = rx.search(normal)
+            if genero == "x" and tipo == "separador":
+                continue
+            if genero == "x" and tipo == "vinetas":
+                # En hilos de X, numeración tipo "1. ..." / "2. ..." delimita posts; solo bloquear viñetas no numeradas
+                m = re.search(r"^\s*[-*•▪◦]\s+\S", normal, re.MULTILINE)
+            else:
+                m = rx.search(normal)
             if m:
                 bloqueantes.append(_bloqueante(tipo, consejo, normal, m.start(), m.end()))
     m = _RE_EMOJI.search(normal)
@@ -1788,7 +2175,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     if m and genero not in ("correo", "comunicado"):
         bloqueantes.append(_bloqueante("firma_o_relleno_web", "Firma, byline o «Lee también» no pedidos: bórralos.",
                                        normal, m.start(), m.end()))
-    m = _RE_OTRO_ALFABETO.search(normal)
+    m = (_RE_OTRO_ALFABETO_PAPER if genero == "paper" else _RE_OTRO_ALFABETO).search(normal)
     if m:
         bloqueantes.append(_bloqueante("otro_alfabeto", "Caracteres de otro alfabeto (chino, cirílico…): fuga de idioma. Bórralos.",
                                        normal, m.start(), m.end()))
@@ -1796,12 +2183,15 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     sin_citas = enmascarar_citas(normal)
     palabras_orig = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", sin_citas)
     for i, w in enumerate(palabras_orig):
-        if w.lower() not in _INGLES or w[0].isupper():
+        wl = w.lower()
+        if wl not in _INGLES or w[0].isupper():
+            continue
+        if genero == "paper" and wl in _INGLES_TECNICO_PAPER:
             continue
         vecinos = palabras_orig[max(0, i - 2): i] + palabras_orig[i + 1: i + 3]
         if any(v[0].isupper() for v in vecinos):
             continue  # parte de un nombre propio («Journal of Economics», «The Clinic»)
-        ingles.append(w.lower())
+        ingles.append(wl)
     if len(ingles) >= 2:
         bloqueantes.append(_bloqueante("palabras_en_ingles",
                                        f"Palabras en inglés fuera de cita: {', '.join(sorted(set(ingles))[:6])}. Escribe todo en español."))
@@ -1852,7 +2242,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         bucles = _detectar_bucle(tokens)
     if bucles:
         bloqueantes.append(_bloqueante("bucle", f"Secuencia repetida 3+ veces: «{bucles[0]}». Reescribe sin repetir."))
-    oraciones = dividir_oraciones(normal)
+    texto_oraciones = re.sub(r"^\s*-{3,}\s*$", "", normal, flags=re.M) if genero == "x" else normal
+    oraciones = dividir_oraciones(texto_oraciones)
     vistas = Counter(plegar(o).strip() for o in oraciones if len(o.split()) >= 6)
     duplicadas = [o for o, c in vistas.items() if c > 1]
     if duplicadas:
@@ -1863,7 +2254,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     if len(ingles) == 1:
         problemas.append({"tipo": "palabra_en_ingles", "categoria": "registro", "penalizacion": 4.0, "fragmento": ingles[0],
                           "consejo": "Palabra en inglés fuera de cita: usa la española."})
-    parrafos = dividir_parrafos(normal)
+    parrafos = dividir_parrafos(texto_oraciones)
     minus_sin_citas = sin_citas.lower()
     pleg_sin_citas = plegar(minus_sin_citas)
     factores = CALIBRACION.get("patrones") or {}
@@ -1873,6 +2264,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     for comp, es_registro in ((_COMP_CATALOGO, False), (_COMP_REGISTRO, True)):
         for pid, cat, peso, rx, consejo in comp:
             if genero == "chat" and cat == "caricatura":
+                continue
+            if genero == "paper" and pid == "robusto":
                 continue
             objetivo = minus_sin_citas if cat == "voseo" else pleg_sin_citas
             for m in rx.finditer(objetivo):
@@ -1905,7 +2298,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         corta = len(tokenizar(o)) <= 6 and o.rstrip()[-1:] in ".!?…"
         racha = racha + 1 if corta else 0
         peor = max(peor, racha)
-    if peor >= 3 and genero not in ("chat", "correo", "minuta"):
+    if peor >= 3 and genero not in ("chat", "correo", "minuta", "x"):
         problemas.append({"tipo": "staccato", "categoria": "estructura", "penalizacion": 4.0,
                           "fragmento": f"{peor} oraciones cortas seguidas",
                           "consejo": "Tres frases cortas seguidas («Nadie habló. Nadie se movió.») es teatro de LinkedIn. Une dos."})
@@ -1916,16 +2309,71 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             problemas.append({"tipo": "broetry_linkedin", "categoria": "estructura", "penalizacion": 4.0,
                               "fragmento": f"{cortos_1} de {len(parrafos)} párrafos son de una línea",
                               "consejo": "Demasiados párrafos de una línea («broetry» de LinkedIn). Agrupa en párrafos de 2 o 3 oraciones."})
-    # Título suelto en la primera línea (sin markdown), salvo correo/minuta/comunicado.
-    if parrafos and genero not in ("correo", "minuta", "comunicado") and formato != "json":
+    # Título suelto en la primera línea (sin markdown), salvo correo/minuta/comunicado/x/paper o cuando se permite markdown.
+    if parrafos and not permitir_markdown and genero not in ("correo", "minuta", "comunicado", "x", "paper") and formato != "json":
         p0 = parrafos[0]
-        if "\n" not in p0 and len(p0.split()) <= 14 and p0[-1:] not in ".!?…»\"”:" and len(parrafos) > 1:
+        if "\n" not in p0 and not p0.lstrip().startswith("#") and len(p0.split()) <= 14 and p0[-1:] not in ".!?…»\"”:" and len(parrafos) > 1:
             problemas.append({"tipo": "titulo_no_pedido", "categoria": "formato", "linea": 1, "fragmento": p0[:80],
                               "penalizacion": 6.0, "consejo": "La primera línea parece un título. Si no lo pidieron, bórralo."})
+
+    # Escenario X: verificación de 280 chars por post, slop de hilos y redundancia
+    x_posts_meta = None
+    if genero == "x" and formato != "json":
+        prob_x, bloq_x, x_posts_meta = _revisar_escenario_x(normal, pauta=pauta, max_chars_post=max_chars_post or 280)
+        problemas.extend(prob_x)
+        bloqueantes.extend(bloq_x)
+
+    # Métricas de segunda generación (anti-saturación Frontier / Track B-v2)
+    # 1) Glosa didáctica: abuso de sobre-explicaciones pedagógicas fuera de paper
+    if genero != "paper" and formato != "json":
+        glosas = list(_RE_GLOSA_DIDACTICA.finditer(pleg_sin_citas))
+        if (n_palabras < 600 and len(glosas) >= 2) or len(glosas) >= 4:
+            problemas.append({
+                "tipo": "glosa_didactica",
+                "categoria": "estilo",
+                "linea": _linea_de(normal, glosas[0].start()),
+                "fragmento": " / ".join(g.group() for g in glosas[:4]),
+                "penalizacion": round(min(8.0, 2.0 * len(glosas)), 2),
+                "consejo": "Abuso de glosas didácticas («es decir», «dicho de otro modo», «esto significa que»). No sobre-expliques lo que el lector ya entendió.",
+            })
+    # 2) Cierre simétrico en espejo en columnas/editoriales
+    if genero in ("columna", "editorial", "auto") and parrafos and formato != "json":
+        ult_par = enmascarar_citas(parrafos[-1])
+        m_sim = _RE_CIERRE_SIMETRICO.search(plegar(ult_par))
+        if m_sim:
+            ini_ult = max(0, normal.rfind(parrafos[-1]))
+            problemas.append({
+                "tipo": "cierre_simetrico",
+                "categoria": "cierre_sermon",
+                "linea": _linea_de(normal, ini_ult + m_sim.start()),
+                "fragmento": _fragmento(normal, ini_ult + m_sim.start(), ini_ult + m_sim.end()),
+                "penalizacion": 3.5,
+                "consejo": "Cierre simétrico en espejo («no basta con X; también se requiere Y» o «si…, entonces…; si no…»). Cierra con una sola consecuencia, plazo o dato concreto.",
+            })
+    # 3) Primera persona indebida en editorial
+    if genero == "editorial" and formato != "json":
+        pauta_es_firmante = bool(
+            pauta and re.search(r"\b(?:el diario firma|este diario firma|somos firmantes|en primera persona|como firmante)\b", plegar(pauta))
+        )
+        if not pauta_es_firmante:
+            m_1p = _RE_EDITORIAL_1P.search(pleg_sin_citas)
+            if m_1p:
+                problemas.append({
+                    "tipo": "editorial_primera_persona",
+                    "categoria": "postura",
+                    "linea": _linea_de(normal, m_1p.start()),
+                    "fragmento": _fragmento(normal, m_1p.start(), m_1p.end()),
+                    "penalizacion": 4.0,
+                    "consejo": "Primera persona indebida en un editorial («creemos», «firmamos», «nuestra carta»). Un editorial habla con voz institucional limpia en tercera persona.",
+                })
 
     cobertura_pauta = None
     if pauta:
         problemas.extend(revisar_fidelidad(normal, pauta, genero=genero))
+        if genero == "paper":
+            prob_citas, bloq_citas = _revisar_citas_paper(normal, pauta)
+            problemas.extend(prob_citas)
+            bloqueantes.extend(bloq_citas)
         if genero in _GENEROS_FIDELIDAD_ENTIDADES:
             cobertura_pauta = revisar_cobertura_pauta(normal, pauta)
             if cobertura_pauta and cobertura_pauta["faltantes"]:
@@ -2008,7 +2456,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             "fragmento": f"{len(comodin_hits)} comodines abstractos ({top_c})",
             "consejo": "Acumulación de sustantivos abstractos de consultora/LLM. Reemplázalos por acciones, personas y hechos concretos.",
         })
-    rasgos = extraer_rasgos(normal, lex_pauta, permitir_markdown=(permitir_markdown or genero == "minuta"))
+    rasgos = extraer_rasgos(texto_oraciones, lex_pauta, permitir_markdown=(permitir_markdown or genero in ("minuta", "paper")))
     # Anti-Goodhart: detectar sobre-optimización artificial de signos y adverbios que inflan el logit.
     if formato != "json" and n_palabras >= 40:
         if rasgos["mente_100"] > 2.2:
@@ -2017,7 +2465,17 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                 "fragmento": f"{rasgos['mente_100']:.1f} adverbios -mente por 100 pal.",
                 "consejo": "Exceso de adverbios en -mente (señal de sobre-optimización). Borra los que sobren o cuantifica.",
             })
-        if normal.count(";") >= 3 and rasgos["punto_coma_100"] > 0.80:
+        if genero == "paper":
+            sin_paren_pc = re.sub(r"\([^()\n]*\)", "", normal)
+            pc_fuera = sin_paren_pc.count(";")
+            pc_100 = pc_fuera * 100.0 / max(n_palabras, 30)
+            if pc_fuera >= 4 and pc_100 > 1.50:
+                problemas.append({
+                    "tipo": "exceso_punto_coma", "categoria": "estructura", "penalizacion": 3.0,
+                    "fragmento": f"{pc_100:.1f} puntos y coma fuera de paréntesis por 100 pal.",
+                    "consejo": "Demasiado punto y coma fuera de citas (p90 académico = 1,20). Corta con punto seguido.",
+                })
+        elif normal.count(";") >= 3 and rasgos["punto_coma_100"] > 0.80:
             problemas.append({
                 "tipo": "exceso_punto_coma", "categoria": "estructura", "penalizacion": 3.0,
                 "fragmento": f"{rasgos['punto_coma_100']:.1f} puntos y coma por 100 pal.",
@@ -2045,10 +2503,12 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                 "consejo": "Prosa plana o abstracta para opinión (pocos verbos de acción frente a ser/estar y casi sin anclas concretas). Aterriza al menos un párrafo con un hecho verificable.",
             })
     neutros = set()
-    if genero in ("chat", "correo", "linkedin", "minuta", "comunicado"):  # normas de ritmo calibradas en prensa
+    if genero in ("chat", "correo", "linkedin", "minuta", "comunicado", "x"):  # normas de ritmo calibradas en prensa
         neutros |= {"media_oracion", "oraciones_parrafo", "comas_oracion", "frac_cortas", "frac_largas",
                     "cv_parrafo", "cv_oracion", "punto_coma_100", "parentesis_100", "propios_100"}
-    if genero in ("linkedin", "minuta", "comunicado"):
+    if genero == "x":
+        neutros |= {"dos_puntos_100", "inicio_articulo", "inicio_complemento"}
+    if genero in ("linkedin", "minuta", "comunicado", "x", "paper"):
         neutros.add("comillas_100")
     if pauta:
         if not _RE_COMILLAS.search(pauta) and not re.search(r"[\"“”«»]", pauta):
@@ -2095,7 +2555,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     aprobado = nota >= umbral and not bloqueantes
     problemas.sort(key=lambda p: -p["penalizacion"])
     estilo.sort(key=lambda p: -p["penalizacion"])
-    return {
+    resultado = {
         "version": VERSION,
         "calibracion": CALIBRACION.get("version"),
         "perfil_usado": perfil_usado,
@@ -2114,6 +2574,9 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         "estilo": estilo,
         "rasgos": {k: round(v, 4) for k, v in rasgos.items()},
     }
+    if x_posts_meta is not None:
+        resultado["x_posts"] = x_posts_meta
+    return resultado
 
 
 # ---------------------------------------------------------------------------
@@ -2158,10 +2621,11 @@ def _imprimir(r, detalle=False):
 def main(argv=None):
     p = argparse.ArgumentParser(description="Revisor determinista de prosa en español de Chile (Skill escritura-chilena-humana).")
     p.add_argument("archivo", help="Ruta del texto, o - para leer de stdin")
-    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado"])
+    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper"])
     p.add_argument("--palabras", type=int, help="Largo pedido; acepta ±10 %%")
     p.add_argument("--min", type=int, dest="minimo")
     p.add_argument("--max", type=int, dest="maximo")
+    p.add_argument("--max-chars-post", type=int, default=None, help="Máximo de caracteres por post (por defecto 280 en --genero x)")
     p.add_argument("--pauta", help="Archivo con la pauta o el encargo, para revisar cifras y citas")
     p.add_argument("--formato", choices=["prosa", "json"], default="prosa")
     p.add_argument("--permitir-markdown", action="store_true", help="Si el encargo pidió títulos o listas")
@@ -2176,7 +2640,8 @@ def main(argv=None):
         maximo = maximo or int(math.ceil(a.palabras * 1.1))
     pauta = open(a.pauta, encoding="utf-8").read() if a.pauta else None
     r = revisar(texto, genero=a.genero, min_palabras=minimo, max_palabras=maximo, pauta=pauta,
-                permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None, umbral=a.umbral)
+                permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None,
+                umbral=a.umbral, max_chars_post=a.max_chars_post)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
     else:

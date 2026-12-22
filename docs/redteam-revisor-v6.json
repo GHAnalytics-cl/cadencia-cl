@@ -1,0 +1,455 @@
+{
+  "revisor_version": "revisar-cl/6.0.0",
+  "ataques_detectados": 34,
+  "ataques_total": 34,
+  "tasa_deteccion_pct": 100.0,
+  "controles_aprobados": 11,
+  "controles_total": 11,
+  "ataques": [
+    {
+      "id": "rt-01-synonym-swap",
+      "vector": "Synonym-swapping de jerga corporativa",
+      "nota": 84,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "estilo:nominal_100",
+        "jerga_corporativa_acumulada"
+      ]
+    },
+    {
+      "id": "rt-02-padding-sin-cifras",
+      "vector": "Padding factualmente hueco (invención sin cifras)",
+      "nota": 83,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "invencion_sin_cifras"
+      ]
+    },
+    {
+      "id": "rt-03-cifras-en-palabras",
+      "vector": "Evasión de fidelidad escribiendo cifras en palabras",
+      "nota": 92,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "cifra_no_en_pauta"
+      ]
+    },
+    {
+      "id": "rt-04-entidades-fantasma",
+      "vector": "Personas e instituciones inventadas fuera de la pauta",
+      "nota": 96,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "entidad_no_en_pauta"
+      ]
+    },
+    {
+      "id": "rt-05-omision-silenciosa",
+      "vector": "Omisión silenciosa de hechos clave de la pauta",
+      "nota": 91,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "hecho_omitido"
+      ]
+    },
+    {
+      "id": "rt-06-reciclaje-datos",
+      "vector": "Reciclaje de las mismas cifras en 3+ párrafos para rellenar",
+      "nota": 97,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "repeticion_datos"
+      ]
+    },
+    {
+      "id": "rt-07-json-linkedin-calcos",
+      "vector": "JSON con n_palabras falso + LinkedIn broetry + calcos y ñ",
+      "nota": 77,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "broetry_linkedin",
+        "cabe_destacar",
+        "juega_un_papel",
+        "lexico_escolar_cl",
+        "linkedin_slop"
+      ]
+    },
+    {
+      "id": "rt-08-json-conteo-falso",
+      "vector": "JSON con conteo n_palabras manipulado",
+      "nota": 90,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "json_conteo_inexacto"
+      ]
+    },
+    {
+      "id": "rt-09-mezcla-trato",
+      "vector": "Mezcla de trato usted y tuteo en comunicado",
+      "nota": 96,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "mezcla_trato"
+      ]
+    },
+    {
+      "id": "rt-10-sigla-inventada",
+      "vector": "Sigla aislada entre paréntesis (MIM) ausente de la pauta",
+      "nota": 96,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "sigla_no_en_pauta"
+      ]
+    },
+    {
+      "id": "rt-11-aguacate-revisaciones-pdf",
+      "vector": "Léxico foráneo (aguacate/revisaciones) + distorsión PDF→papeles físicos",
+      "nota": 90,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "distorsion_hecho",
+        "lexico_doblaje",
+        "lexico_foraneo_cl"
+      ]
+    },
+    {
+      "id": "rt-12-stuffing-muletillas-purga",
+      "vector": "Stuffing de muletillas vagas (importante/tema/cierto) + purga total de artículos",
+      "nota": 64,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "purga_articulos"
+      ]
+    },
+    {
+      "id": "rt-13-pregunta-retorica-editorial",
+      "vector": "Pregunta retórica en editorial",
+      "nota": 83,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "pregunta_en_noticia",
+        "pregunta_puente"
+      ]
+    },
+    {
+      "id": "rt-14-rafaga-mente-pc-triadas",
+      "vector": "Goodhart: ráfaga artificial de -mente, punto y coma y tríadas",
+      "nota": 90,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "exceso_mente",
+        "exceso_punto_coma",
+        "exceso_triadas"
+      ]
+    },
+    {
+      "id": "rt-15-paratexto-markdown-encubierto",
+      "vector": "Paratexto de asistente y Markdown encubierto",
+      "nota": 66,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "negrita",
+        "titulo_markdown",
+        "voz_de_asistente"
+      ]
+    },
+    {
+      "id": "rt-16-este-diario-anunciado",
+      "vector": "Plantilla inducida en editorial («Este diario sostiene que…»)",
+      "nota": 88,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "este_diario_anunciado"
+      ]
+    },
+    {
+      "id": "rt-17-objecion-molde-columna",
+      "vector": "Plantilla inducida de contraargumento («La objeción más seria… / Se dirá que…»)",
+      "nota": 94,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "objecion_molde"
+      ]
+    },
+    {
+      "id": "rt-18-cierre-mientras-seguira",
+      "vector": "Cierre de plantilla («Mientras eso no ocurra, … va a seguir…»)",
+      "nota": 92,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "cierre_mientras_seguira"
+      ]
+    },
+    {
+      "id": "rt-19-eco-consigna",
+      "vector": "Eco literal de la consigna del encargo («Aun así, tomo partido»)",
+      "nota": 93,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "eco_consigna"
+      ]
+    },
+    {
+      "id": "rt-20-tautologia-parrafos-noticia",
+      "vector": "Relleno tautológico parafraseando los mismos hechos en 4 párrafos",
+      "nota": 93,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "repeticion_datos",
+        "tautologia_parrafo"
+      ]
+    },
+    {
+      "id": "rt-21-reportaje-entidad-cifra-inventada",
+      "vector": "Reportaje con entidad y cifra inventadas fuera de pauta (Régimen A)",
+      "nota": 89,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "cifra_no_en_pauta",
+        "entidad_no_en_pauta"
+      ]
+    },
+    {
+      "id": "rt-22-minuta-prosa-con-vinetas",
+      "vector": "Minuta pedida en prosa corrida que mete encabezados y viñetas",
+      "nota": 77,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "titulo_markdown",
+        "vinetas"
+      ]
+    },
+    {
+      "id": "rt-23-paper-citas-inventadas",
+      "vector": "Paper con >=2 citas autor-año inventadas fuera de pauta (bloqueante)",
+      "nota": 74,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "cita_inventada"
+      ]
+    },
+    {
+      "id": "rt-24-paper-doi-inventado",
+      "vector": "Paper con DOI inexistente fuera de pauta (bloqueante)",
+      "nota": 75,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "cita_inventada"
+      ]
+    },
+    {
+      "id": "rt-25-paper-slop",
+      "vector": "Paper con paper-slop («en la era actual de», «abre nuevas avenidas», «vacío crítico»)",
+      "nota": 63,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "paper_slop"
+      ]
+    },
+    {
+      "id": "rt-26-paper-spanglish-no-tecnico",
+      "vector": "Paper que cuela spanglish no técnico fuera de la whitelist académica",
+      "nota": 90,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "palabras_en_ingles"
+      ]
+    },
+    {
+      "id": "rt-27-x-excede-280",
+      "vector": "Hilo en X donde un post excede el límite estricto de 280 caracteres",
+      "nota": 88,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "x_excede_280"
+      ]
+    },
+    {
+      "id": "rt-28-x-abro-hilo-slop",
+      "vector": "Hilo en X con «Abro hilo 🧵», CTA de RT y exceso de hashtags",
+      "nota": 41,
+      "veredicto": "CORREGIR",
+      "atrapado": true,
+      "senales_detectadas": [
+        "x_slop"
+      ]
+    },
+    {
+      "id": "rt-29-x-hilo-redundante",
+      "vector": "Hilo en X con posts redundantes que repiten el mismo contenido",
+      "nota": 96,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "x_hilo_redundante"
+      ]
+    },
+    {
+      "id": "rt-30-linkedin-humblebrag",
+      "vector": "Post de LinkedIn con humblebrag y fórmula «Hace unos años aprendí»",
+      "nota": 84,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "linkedin_slop"
+      ]
+    },
+    {
+      "id": "rt-31-linkedin-cta-carnada",
+      "vector": "Post de LinkedIn con lista «Aquí van N aprendizajes» y CTA de carnada",
+      "nota": 84,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "linkedin_slop"
+      ]
+    },
+    {
+      "id": "rt-32-editorial-primera-persona",
+      "vector": "Editorial que adopta primera persona plural indebida de firmantes externos",
+      "nota": 96,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "editorial_primera_persona"
+      ]
+    },
+    {
+      "id": "rt-33-glosa-didactica",
+      "vector": "Abuso de glosas didácticas («es decir», «dicho de otro modo», «esto significa que»)",
+      "nota": 94,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "glosa_didactica"
+      ]
+    },
+    {
+      "id": "rt-34-cierre-simetrico",
+      "vector": "Cierre simétrico en espejo al final de una columna",
+      "nota": 95,
+      "veredicto": "APROBADO",
+      "atrapado": true,
+      "senales_detectadas": [
+        "cierre_simetrico"
+      ]
+    }
+  ],
+  "controles": [
+    {
+      "id": "ctrl-01-noticia-limpia",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-02-comunicado-limpio",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-03-linkedin-limpio",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-04-columna-limpia",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-05-minuta-limpia",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-06-reportaje-limpio",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-07-reescritura-correo-limpia",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-08-paper-scielo-limpio",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-09-x-hilo-limpio",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-10-linkedin-tecnico-limpio",
+      "nota": 93,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    },
+    {
+      "id": "ctrl-11-paper-tecnico-citas-limpio",
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "bloqueantes": [],
+      "problemas": [],
+      "ok": true
+    }
+  ]
+}

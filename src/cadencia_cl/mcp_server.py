@@ -6,7 +6,8 @@ para Claude Code, Codex, Antigravity, Cursor y T3 Code:
 - ``revisar_texto``: nota 0–100, bloqueantes, clichés, fidelidad contra pauta y firma estilométrica.
 - ``verificar_pauta``: auditoría focalizada de cifras, citas, entidades, omisiones e invenciones.
 - ``comparar_borradores``: delta entre borrador anterior y actual + alerta de Goodhart.
-- ``guia_por_genero``: reglas editoriales puntuales de SKILL.md para el género pedido.
+- ``guia_por_genero``: núcleo de SKILL.md + el módulo ``references/<escenario>.md`` del género pedido.
+- ``listar_escenarios``: router de escenarios v6 (género → módulo de referencia).
 - ``exportar_informe_html``: genera un informe visual interactivo autónomo (Studio HTML).
 
 Uso::
@@ -29,12 +30,44 @@ from cadencia_cl.revisar_cli import _cargar_revisor
 from cadencia_cl.studio_html import generar_html_informe
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "cadencia-cl", "version": "5.0.0"}
+SERVER_INFO = {"name": "cadencia-cl", "version": "6.0.0"}
 
 GENEROS = [
     "auto", "noticia", "columna", "editorial", "reportaje", "correo",
-    "reescritura", "chat", "linkedin", "minuta", "comunicado",
+    "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper",
 ]
+
+# Router v6: cada escenario vive en `references/<archivo>.md` junto a SKILL.md.
+ESCENARIOS: list[dict[str, Any]] = [
+    {"escenario": "noticia", "archivo": "noticia.md", "generos": ["noticia"],
+     "descripcion": "Nota informativa, cable, breve regional y nota en JSON."},
+    {"escenario": "reportaje", "archivo": "reportaje.md", "generos": ["reportaje"],
+     "descripcion": "Reportaje, crónica y perfil narrativo (400–1.200 palabras)."},
+    {"escenario": "opinion", "archivo": "opinion.md", "generos": ["columna", "editorial"],
+     "descripcion": "Columna firmada y editorial institucional en tercera persona."},
+    {"escenario": "linkedin", "archivo": "linkedin.md", "generos": ["linkedin"],
+     "descripcion": "Post profesional o de industria en LinkedIn."},
+    {"escenario": "x", "archivo": "x.md", "generos": ["x"],
+     "descripcion": "Post único, hilo o respuesta en X (≤280 caracteres por post)."},
+    {"escenario": "paper", "archivo": "paper.md", "generos": ["paper"],
+     "descripcion": "Paper académico, working paper, policy brief e informe técnico."},
+    {"escenario": "ejecutivo", "archivo": "ejecutivo.md", "generos": ["correo", "minuta", "comunicado"],
+     "descripcion": "Correo, minuta (viñetas o prosa corrida) y comunicado a clientes."},
+    {"escenario": "conversacion", "archivo": "conversacion.md", "generos": ["chat", "reescritura"],
+     "descripcion": "Chat (WhatsApp, Slack, foros) y reescritura de borradores."},
+]
+GENERO_A_REFERENCIA: dict[str, str] = {g: e["archivo"] for e in ESCENARIOS for g in e["generos"]}
+URI_REFERENCIAS = "cadencia://skill/escritura-chilena-humana/references/"
+
+TIPOS_FIDELIDAD = (
+    "cifra_no_en_pauta", "cita_no_en_pauta", "entidad_no_en_pauta", "sigla_no_en_pauta",
+    "distorsion_hecho", "invencion_sin_cifras", "hecho_omitido", "repeticion_datos", "cita_inventada",
+)
+
+
+def _kw_extra(args: dict[str, Any]) -> dict[str, Any]:
+    """Parámetros opcionales v6 que solo se pasan al revisor si vienen en la llamada."""
+    return {"max_chars_post": args["max_chars_post"]} if args.get("max_chars_post") else {}
 
 
 def _ruta_skill() -> Path:
@@ -48,9 +81,50 @@ def _ruta_skill() -> Path:
     raise FileNotFoundError("No se encontró skills/escritura-chilena-humana/SKILL.md")
 
 
+def _dir_referencias() -> Path | None:
+    candidatos = [
+        _ruta_skill().parent / "references",
+        Path(__file__).resolve().parents[2] / "skills/escritura-chilena-humana/references",
+        Path(__file__).resolve().parent / "_references",
+    ]
+    for c in candidatos:
+        if c.is_dir():
+            return c
+    return None
+
+
+def _referencia_disponible(archivo: str) -> bool:
+    base = _dir_referencias()
+    return bool(base and (base / archivo).is_file())
+
+
+def _ruta_referencia(genero: str) -> Path | None:
+    archivo = GENERO_A_REFERENCIA.get(genero.lower().strip())
+    base = _dir_referencias()
+    if not archivo or base is None:
+        return None
+    ruta = base / archivo
+    return ruta if ruta.is_file() else None
+
+
+def guia_genero(genero: str) -> dict[str, Any]:
+    """Núcleo de SKILL.md + módulo `references/<escenario>.md` del género (v6)."""
+    g = genero.lower().strip()
+    nucleo = _ruta_skill().read_text(encoding="utf-8")
+    ref = _ruta_referencia(g)
+    if ref is None:
+        return {"genero": g, "escenario": None, "archivo": None, "guia": _extraer_guia_genero(nucleo, g)}
+    modulo = ref.read_text(encoding="utf-8")
+    escenario = next(e["escenario"] for e in ESCENARIOS if ref.name == e["archivo"])
+    guia = (
+        f"{nucleo.rstrip()}\n\n---\n\n<!-- references/{ref.name} -->\n\n{modulo.strip()}\n"
+    )
+    return {"genero": g, "escenario": escenario, "archivo": f"references/{ref.name}", "guia": guia}
+
+
 def _extraer_guia_genero(skill_txt: str, genero: str) -> str:
     g = genero.lower().strip()
-    base_prioridad = re.search(r"## 1\. Orden de prioridad.*?(?=\n## 2\.)", skill_txt, re.S)
+    base_prioridad = re.search(r"## \d+\. Orden de prioridad.*?(?=\n## )", skill_txt, re.S)
     header = base_prioridad.group(0).strip() if base_prioridad else ""
     patron_item = re.compile(rf"^- \*\*[^*\n]*{re.escape(g)}[^*\n]*\*\*.*?(?=\n- \*\*|\n## |\Z)", re.I | re.M | re.S)
     hallados = [m.group(0).strip() for m in patron_item.finditer(skill_txt)]
@@ -78,6 +152,10 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "formato": {"type": "string", "enum": ["prosa", "json"], "default": "prosa"},
                 "permitir_markdown": {"type": "boolean", "default": False},
                 "umbral": {"type": "integer"},
+                "max_chars_post": {
+                    "type": "integer",
+                    "description": "Límite de caracteres por post en X (por defecto 280 con genero='x').",
+                },
             },
             "required": ["texto"],
         },
@@ -114,13 +192,17 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "max_palabras": {"type": "integer"},
                 "pauta": {"type": "string"},
                 "permitir_markdown": {"type": "boolean", "default": False},
+                "max_chars_post": {"type": "integer"},
             },
             "required": ["anterior", "nuevo"],
         },
     },
     {
         "name": "guia_por_genero",
-        "description": "Devuelve las reglas editoriales concretas de escritura-chilena-humana para un género específico.",
+        "description": (
+            "Devuelve el núcleo de escritura-chilena-humana (SKILL.md v6) más el módulo "
+            "references/<escenario>.md que corresponde al género pedido."
+        ),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -128,6 +210,14 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
             },
             "required": ["genero"],
         },
+    },
+    {
+        "name": "listar_escenarios",
+        "description": (
+            "Lista el router de escenarios v6: qué géneros (`--genero`) cubre cada módulo "
+            "references/<escenario>.md y si el archivo está disponible."
+        ),
+        "inputSchema": {"type": "object", "properties": {}},
     },
     {
         "name": "exportar_informe_html",
@@ -146,6 +236,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "max_palabras": {"type": "integer"},
                 "permitir_markdown": {"type": "boolean", "default": False},
                 "texto_anterior": {"type": "string", "description": "Borrador previo opcional para mostrar diff."},
+                "max_chars_post": {"type": "integer"},
             },
             "required": ["texto", "salida_html"],
         },
@@ -171,15 +262,12 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             permitir_markdown=bool(args.get("permitir_markdown", False)),
             formato=fmt,
             umbral=args.get("umbral"),
+            **_kw_extra(args),
         )
     if nombre == "verificar_pauta":
         r = rv.revisar(args["texto"], genero=args.get("genero", "noticia"), pauta=args["pauta"])
-        fid = [
-            p for p in r["problemas"]
-            if p["tipo"] in ("cifra_no_en_pauta", "cita_no_en_pauta", "entidad_no_en_pauta",
-                             "sigla_no_en_pauta", "distorsion_hecho",
-                             "invencion_sin_cifras", "hecho_omitido", "repeticion_datos")
-        ]
+        fid = [p for p in r["problemas"] if p["tipo"] in TIPOS_FIDELIDAD]
+        fid += [b for b in r["bloqueantes"] if b["tipo"] in TIPOS_FIDELIDAD]
         return {
             "veredicto_fidelidad": "OK" if not fid else "REVISAR",
             "alertas": fid,
@@ -193,6 +281,7 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             max_palabras=args.get("max_palabras"),
             pauta=args.get("pauta"),
             permitir_markdown=bool(args.get("permitir_markdown", False)),
+            **_kw_extra(args),
         )
         r0 = rv.revisar(args["anterior"], **kw)
         r1 = rv.revisar(args["nuevo"], **kw)
@@ -210,8 +299,14 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             "bloqueantes_nuevo": [b["tipo"] for b in r1["bloqueantes"]],
         }
     if nombre == "guia_por_genero":
-        txt = _ruta_skill().read_text(encoding="utf-8")
-        return {"genero": args["genero"], "guia": _extraer_guia_genero(txt, args["genero"])}
+        return guia_genero(args["genero"])
+    if nombre == "listar_escenarios":
+        return {
+            "version_skill": SERVER_INFO["version"],
+            "escenarios": [
+                {**e, "disponible": _referencia_disponible(e["archivo"])} for e in ESCENARIOS
+            ],
+        }
     if nombre == "exportar_informe_html":
         kw = dict(
             genero=args.get("genero", "auto"),
@@ -219,6 +314,7 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             max_palabras=args.get("max_palabras"),
             pauta=args.get("pauta"),
             permitir_markdown=bool(args.get("permitir_markdown", False)),
+            **_kw_extra(args),
         )
         r = rv.revisar(args["texto"], **kw)
         r_prev = rv.revisar(args["texto_anterior"], **kw) if args.get("texto_anterior") else None
@@ -283,6 +379,14 @@ def manejar_mensaje(msg: dict[str, Any], rv=None) -> dict[str, Any] | None:
                         "name": "SKILL.md — Escritura chilena humana",
                         "mimeType": "text/markdown",
                     }
+                ] + [
+                    {
+                        "uri": f"{URI_REFERENCIAS}{e['archivo']}",
+                        "name": f"references/{e['archivo']} — {e['descripcion']}",
+                        "mimeType": "text/markdown",
+                    }
+                    for e in ESCENARIOS
+                    if _referencia_disponible(e["archivo"])
                 ]
             },
         }
@@ -295,6 +399,16 @@ def manejar_mensaje(msg: dict[str, Any], rv=None) -> dict[str, Any] | None:
                 "id": mid,
                 "result": {"contents": [{"uri": uri, "mimeType": "text/markdown", "text": txt}]},
             }
+        if isinstance(uri, str) and uri.startswith(URI_REFERENCIAS):
+            archivo = uri[len(URI_REFERENCIAS):]
+            base = _dir_referencias()
+            if base and archivo in {e["archivo"] for e in ESCENARIOS} and (base / archivo).is_file():
+                txt = (base / archivo).read_text(encoding="utf-8")
+                return {
+                    "jsonrpc": "2.0",
+                    "id": mid,
+                    "result": {"contents": [{"uri": uri, "mimeType": "text/markdown", "text": txt}]},
+                }
         return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": f"Recurso no encontrado: {uri}"}}
     return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": f"Método no soportado: {method}"}}
 
