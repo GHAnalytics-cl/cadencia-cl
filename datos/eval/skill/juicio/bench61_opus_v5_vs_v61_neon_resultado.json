@@ -1,0 +1,259 @@
+{
+ "nombre": "bench61_opus_v5_vs_v61_neon",
+ "x": "datos/eval/skill/bench6-opus55-v5-scen32/salidas.jsonl",
+ "y": "datos/eval/skill/bench61-opus55-v61-scen32/salidas.jsonl",
+ "n": 32,
+ "victorias": {
+  "x": 16,
+  "y": 16
+ },
+ "estadistica": {
+  "decididos": 32,
+  "tasa_y_decididos_pct": 50.0,
+  "ic95_y_pct": [
+   33.6,
+   66.4
+  ],
+  "p_binomial_dos_colas": 1.0,
+  "sesgo_posicion": {
+   "gana_A": 8,
+   "gana_B": 24
+  }
+ },
+ "medias": {
+  "x": {
+   "humano": 4.72,
+   "calidad": 4.56,
+   "registro": 5.0,
+   "fidelidad": 4.91,
+   "escenario": 4.66
+  },
+  "y": {
+   "humano": 4.62,
+   "calidad": 4.44,
+   "registro": 4.88,
+   "fidelidad": 4.97,
+   "escenario": 4.72
+  }
+ },
+ "por_categoria": {
+  "columna": {
+   "x": 2
+  },
+  "comunicado": {
+   "y": 2
+  },
+  "editorial": {
+   "y": 2
+  },
+  "linkedin": {
+   "x": 3,
+   "y": 3
+  },
+  "paper": {
+   "x": 4,
+   "y": 4
+  },
+  "reportaje": {
+   "x": 4
+  },
+  "x": {
+   "y": 5,
+   "x": 3
+  }
+ },
+ "detalle": [
+  {
+   "id": "v6-columna-01",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B tiene voz de columnista chileno más lograda, léxico urbano preciso (bien nacional de uso público, parte, planilla) y responde con solvencia a la objeción del comerciante sin empate artificial; A es más esquemática y cierra con una pregunta sin signos."
+  },
+  {
+   "id": "v6-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B aterriza mejor la rutina escolar chilena (reto, entrevista, sostenedor, matrícula, inspectoría) y evita la leve moralina de A sobre los adultos en el sexto párrafo, sosteniendo una postura firme sin cierres en espejo."
+  },
+  {
+   "id": "v6-comunicado-01",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "B resuelve todo el aviso en 82 palabras con fecha, horario, corte y torres en la primera oración, aunque omite el matiz 'únicamente'; A conserva ese matiz pero reparte el alcance al segundo párrafo y agrega relleno burocrático."
+  },
+  {
+   "id": "v6-comunicado-02",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "B entrega todos los datos con concisión operativa real (92 palabras) y un recordatorio útil de descarga; A repite en el segundo párrafo lo que ya informó en el primero y añade relleno al cierre."
+  },
+  {
+   "id": "v6-editorial-01",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "Ambos respetan la autoría ajena de la carta en tercera persona, pero B argumenta con mayor espesor institucional al delimitar roles de municipios y Minagri y distinguir los plazos legislativos de las multas frente a la urgencia administrativa del catastro."
+  },
+  {
+   "id": "v6-editorial-02",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "B supera a A en precisión institucional chilena (Fondo Común Municipal, competencias separadas del Consejo para la Transparencia y la Contraloría) y afila la exigencia sobre el incumplimiento reiterado sin apropiarse del informe."
+  },
+  {
+   "id": "v6-linkedin-01",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "Ambos post-mortems son sobrios y exactos; B gana por poco al precisar el radio de impacto del incidente y cerrar con una autocrítica técnica más honesta y menos prescriptiva."
+  },
+  {
+   "id": "v6-linkedin-02",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "B mantiene prosa más limpia y tono sobrio de cumplimiento ('no por catálogo'); A flaquea levemente con una oración interrogativa sin signos ('Qué bases existen...') y el anglicismo 'mapeado'."
+  },
+  {
+   "id": "v6-linkedin-03",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A abre directo con los datos, ancla el problema con naturalidad en Chile (Temuco, Antofagasta) y cierra en cuatro párrafos cohesionados; B agrega la fórmula 'Lo que me llevo' y un segundo cierre algo aforístico."
+  },
+  {
+   "id": "v6-linkedin-04",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "B sostiene mejor la postura contraria desde operación B2B chilena, precisa el costo real de una respuesta 'segura y equivocada' y propone un orden previo más concreto que el esquema genérico de tres pasos de A."
+  },
+  {
+   "id": "v6-linkedin-05",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "A construye párrafos reales de 2-3 oraciones con trato transparente y respetuoso del postulante; B fragmenta el aviso en cuatro bloques de una sola frase que lo acercan a un formato más entrecortado."
+  },
+  {
+   "id": "v6-linkedin-06",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "B tiene una apertura más filosa y evita las pequeñas repeticiones léxicas de A ('línea', 'descarte'), cerrando con un criterio operativo práctico sin caer en tono de gurú."
+  },
+  {
+   "id": "v6-paper-01",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "Ambos abstracts son rigurosos y fieles a la pauta; B gana por un margen mínimo porque cierra con una implicancia de política pública no redundante, mientras A repite la heterogeneidad educativa con pleonasmo."
+  },
+  {
+   "id": "v6-paper-02",
+   "categoria": "paper",
+   "ganador": "y",
+   "motivo": "A mantiene mayor disciplina epistémica y empírica al hablar de confusión residual y precisar el horizonte de 12 meses en Resultados; B introduce 'bajo costo relativo' sin respaldo en la pauta y desliza 'magnitud del efecto'."
+  },
+  {
+   "id": "v6-paper-03",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "Ambos respetan estrictamente las cuatro citas permitidas, pero B integra la literatura con intuición macroeconómica genuina y formula la pregunta y contribución empírica con mayor densidad que A, que parafrasea muy de cerca la pauta."
+  },
+  {
+   "id": "v6-paper-04",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B articula mejor el paso del problema práctico en el Sernac a las dos líneas de modelado y calibra los aportes con sobriedad; A resulta algo más mecánica con su enumeración de tres aportes y una hoja de ruta no pedida."
+  },
+  {
+   "id": "v6-paper-05",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "Ambos respetan con rigor los p-valores y las dos citas; B destaca por una lectura econométrica más fina del placebo sabatino (factores propios de días hábiles) y por aterrizar la hipótesis del parque en permisos de circulación."
+  },
+  {
+   "id": "v6-paper-06",
+   "categoria": "paper",
+   "ganador": "y",
+   "motivo": "Duelo muy parejo con rigor estadístico e hidrológico alto en ambos; B se impone por precisar mejor la lectura de una tendencia no significativa en Choapa y distinguir pronóstico puntual frente a escenarios para embalses usando solo datos DGA."
+  },
+  {
+   "id": "v6-paper-07",
+   "categoria": "paper",
+   "ganador": "y",
+   "motivo": "B agrupa con mayor limpieza en tres ejes (atrición, medición y cobertura), conecta el sesgo de cobertura con la atrición y distingue comparaciones internas de niveles poblacionales; A divide artificialmente la medición en dos limitaciones."
+  },
+  {
+   "id": "v6-paper-08",
+   "categoria": "paper",
+   "ganador": "y",
+   "motivo": "B abre con una síntesis ejecutiva directa para tomadores de decisión, mantiene mayor cautela causal entre financiamiento, rotación y calidad de aula, y agrega realismo fiscal sobre la discusión presupuestaria anual."
+  },
+  {
+   "id": "v6-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A sostiene un arco progresivo limpio, integra la cita de Rosa Ahumada sin anticiparla y cierra con precisión; B cae en repeticiones tautológicas entre los párrafos quinto y sexto y nuevamente en el cierre sobre las poleas."
+  },
+  {
+   "id": "v6-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B logra un perfil fluido con verdadero ritmo periodístico y buen contraste de época; A estira la pauta repitiendo casi cada dato dos veces en párrafos consecutivos para alcanzar la extensión."
+  },
+  {
+   "id": "v6-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B cruza las tres fuentes con flujo natural y explica bien el círculo de reingresos y costos financieros; A rompe la naturalidad periodística al escribir 'La segunda fuente' reflejando la estructura de la pauta."
+  },
+  {
+   "id": "v6-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A narra la investigación documental con pulso sobrio y avance constante en cada párrafo; B rellena con varias reiteraciones innecesarias sobre la paralización, la supervisión de la DOH y los niveles del Estado."
+  },
+  {
+   "id": "v6-x-01",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "B entrega todos los datos en 217 caracteres con un remate mucho más ágil ('La razón está en el reloj:'); A agrega una tercera oración más predecible."
+  },
+  {
+   "id": "v6-x-02",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "Ambos son exactos y están en rango; A remata con cadencia chilena más seca y memorable para X ('un mal año allá lo paga la temporada completa acá'), mientras B queda ligeramente más larga y cargada."
+  },
+  {
+   "id": "v6-x-03",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "B es más compacta (243 caracteres), conserva 'cable submarino' y usa precisión técnica natural de sistemas ('ruta directa: menos saltos y menos latencia') sin agregar referencias geográficas fuera de pauta."
+  },
+  {
+   "id": "v6-x-04",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "A suena más genuinamente a analista portuario chileno ('packing', 'sitio de atraque', camiones que no vuelven al packing) y cierra con un diagnóstico más sustantivo que el resumen más general de B."
+  },
+  {
+   "id": "v6-x-05",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "A es más concisa, consistente y chilena ('energía limpia que se bota'); B se contradice levemente entre 5/6 y 6/6 sobre si las baterías permiten sacar energía por la línea y usa de modo impreciso 'pone el techo al vertimiento'."
+  },
+  {
+   "id": "v6-x-06",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "B aporta mejor periodismo de datos al dimensionar correctamente que las tres especialidades superan la mitad de la lista y que las 1.150 cirugías equivalen a menos de una de cada diez personas en espera."
+  },
+  {
+   "id": "v6-x-07",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "B corrige los tres puntos en directo sin la mínima condescendencia y en menos caracteres; A parte con 'Ojo, no funciona así', ligeramente más aleccionador."
+  },
+  {
+   "id": "v6-x-08",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "B redacta la corrección con mayor soltura y brevedad (199 caracteres) manteniendo respeto total y todos los hitos legales; A calca más de cerca el fraseo literal de la pauta."
+  }
+ ]
+}

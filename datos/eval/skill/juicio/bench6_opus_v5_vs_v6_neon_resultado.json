@@ -1,0 +1,260 @@
+{
+ "nombre": "bench6_opus_v5_vs_v6_neon",
+ "x": "datos/eval/skill/bench6-opus55-v5-scen32/salidas.jsonl",
+ "y": "datos/eval/skill/bench6-opus55-v6-scen32/salidas.jsonl",
+ "n": 32,
+ "victorias": {
+  "x": 14,
+  "y": 18
+ },
+ "estadistica": {
+  "decididos": 32,
+  "tasa_y_decididos_pct": 56.2,
+  "ic95_y_pct": [
+   39.3,
+   71.8
+  ],
+  "p_binomial_dos_colas": 0.5966,
+  "sesgo_posicion": {
+   "gana_A": 13,
+   "gana_B": 19
+  }
+ },
+ "medias": {
+  "x": {
+   "humano": 4.53,
+   "calidad": 4.44,
+   "registro": 4.78,
+   "fidelidad": 4.81,
+   "escenario": 4.56
+  },
+  "y": {
+   "humano": 4.66,
+   "calidad": 4.56,
+   "registro": 4.66,
+   "fidelidad": 4.94,
+   "escenario": 4.47
+  }
+ },
+ "por_categoria": {
+  "columna": {
+   "x": 2
+  },
+  "comunicado": {
+   "y": 2
+  },
+  "editorial": {
+   "y": 2
+  },
+  "linkedin": {
+   "y": 4,
+   "x": 2
+  },
+  "paper": {
+   "x": 6,
+   "y": 2
+  },
+  "reportaje": {
+   "y": 2,
+   "x": 2
+  },
+  "x": {
+   "y": 6,
+   "x": 2
+  }
+ },
+ "detalle": [
+  {
+   "id": "v6-columna-01",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B sostiene voz urbana chilena nítida en párrafos bien encadenados y remata en seco sin relleno. A inventa una anécdota personal y un plazo de quince años, además de repetir casi igual el ejemplo del camión en doble fila con la micro atrapada."
+  },
+  {
+   "id": "v6-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "B aterriza la postura en mecanismos reales de colegios chilenos (curso de cuarenta, videos en el patio, cadena en el WhatsApp de apoderados) y cierra con tensión práctica en abril. A es clara y sin empate diplomático, pero suena más plana y termina con un cierre procedimental."
+  },
+  {
+   "id": "v6-comunicado-01",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "B pone el corte en la primera frase y elimina rodeos burocráticos, aunque queda cuatro palabras bajo el mínimo de 80. A cumple el rango pero agrega fórmulas de relleno ('Les informamos', 'a la brevedad', 'Agradecemos su comprensión') y detalles fuera de pauta ('departamentos o espacios comunes')."
+  },
+  {
+   "id": "v6-comunicado-02",
+   "categoria": "comunicado",
+   "ganador": "y",
+   "motivo": "B entrega todos los datos con concisión operativa limpia y sin relleno (solo cinco palabras bajo el mínimo de 85). A alarga el aviso con una oración redundante que repite lo del primer párrafo sobre el nuevo portal y añade cierre de cortesía innecesario."
+  },
+  {
+   "id": "v6-editorial-01",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "Ambos respetan la autoría ajena de la carta en tercera persona, pero B logra mejor ritmo institucional en párrafos breves y un cierre mucho más exigente y concreto (publicar el catastro en septiembre para fiscalizar en octubre). A afirma sin respaldo que hoy no existe registro único y cierra con una frase menos incisiva."
+  },
+  {
+   "id": "v6-editorial-02",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "A ofrece mejor contraste argumental ('En una sola municipalidad... En 68'), mantiene fidelidad temporal estricta ('trimestre tras trimestre') y cierra con un plazo operativo concreto antes del próximo trimestre, pese a quedar una palabra bajo 350. B aporta el buen punto del presupuesto anual, pero extrapola 'año tras año' fuera de 2024 y cierra más genérico."
+  },
+  {
+   "id": "v6-linkedin-01",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "A tiene voz técnica muy natural ('Al principio sospechamos del SII, y no era') y un remate excelente sobre simular latencias y no solo errores. B es sólido y fiel, pero repite 'de modo que' en oraciones seguidas y cierra con una reflexión menos precisa."
+  },
+  {
+   "id": "v6-linkedin-02",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "A abre con una tesis inmediata y afilada sobre las planillas Excel, evita anglicismos ('contado' frente al 'mapeado' de B) y cierra con mayor filo práctico. B está bien escrito y es sobrio, pero arranca de forma más convencional y menos memorable."
+  },
+  {
+   "id": "v6-linkedin-03",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "B arma cuatro párrafos reales, fluye con naturalidad chilena (Temuco o Antofagasta) y cierra sin sermón. A abre con una frase suelta de broetry y fragmenta el texto en seis párrafos cortos de tono algo más rígido."
+  },
+  {
+   "id": "v6-linkedin-04",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A respeta el largo (232 palabras), mantiene cuatro párrafos consistentes, ancla el argumento en empresas B2B chilenas y explica el orden previo con precisión. B abre con párrafo de una sola oración, usa la muletilla 'Lo digo con un dato propio' y sobrepasa ligeramente el tope de 250 palabras."
+  },
+  {
+   "id": "v6-linkedin-05",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "A organiza todos los datos obligatorios en cinco párrafos sobrios con tono cercano y chileno ('pega', 'avances o no', 'No necesitas carta de presentación'). B se fragmenta en siete párrafos, cuatro de ellos de una sola oración, con aire de broetry."
+  },
+  {
+   "id": "v6-linkedin-06",
+   "categoria": "linkedin",
+   "ganador": "y",
+   "motivo": "A transmite con mucho más oficio de planta por qué fallaban los reportes ('cuando el daño ya estaba embalado', 'corregir el martes lo del jueves', 'bins de desecho') y explica el cambio sin tono de gurú. B es correcto y sobrio, pero más plano y repite 'descarte... como descarte'."
+  },
+  {
+   "id": "v6-paper-01",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B mantiene un registro académico impecable, calibración exacta del resultado nulo (p = 0,518) y una implicancia de política pública bien acotada. A cumple las cifras pero desliza giros coloquiales impropios de un abstract científico ('no es parejo', 'llega poco')."
+  },
+  {
+   "id": "v6-paper-02",
+   "categoria": "paper",
+   "ganador": "y",
+   "motivo": "Ambos calibran bien el diseño observacional y cumplen el formato IMRaD, pero A se ciñe con rigor estricto a los datos sin agregar supuestos no medidos. B redacta con gran fluidez clínica, aunque introduce una afirmación de 'bajo costo relativo' que no está respaldada por datos de costos en la pauta."
+  },
+  {
+   "id": "v6-paper-03",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B integra solo las cuatro citas permitidas dentro del límite de palabras (465 vs. 476 de A) y ofrece intuición macroeconómica más afilada, tanto sobre la holgura monetaria como sobre por qué la desagregación del IPC evita compensaciones ocultas."
+  },
+  {
+   "id": "v6-paper-04",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B respeta las cuatro citas exactas y el rango de palabras (462 vs. 481 de A), y destaca por su sobriedad metodológica al plantear el benchmark como prueba empírica ('en lugar de suponer esa ventaja') sin exagerar alcances."
+  },
+  {
+   "id": "v6-paper-05",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "Ambos respetan con rigor p > 0,05 y el placebo, pero B aporta dos finuras metodológicas adicionales: contrastar la antigüedad del parque con registros de permisos de circulación y advertir que calefacción y ventilación podrían confundir la heterogeneidad espacial."
+  },
+  {
+   "id": "v6-paper-06",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B se mantiene dentro del límite (490 palabras vs. 501 de A), evita el adjetivo periodístico 'alarmista' y vincula con precisión el sesgo de deshielo tardío del HBV con el ascenso de la isoterma cero de Garreaud et al. (2020), sin sobreafirmar la tendencia de Choapa."
+  },
+  {
+   "id": "v6-paper-07",
+   "categoria": "paper",
+   "ganador": "y",
+   "motivo": "B agrupa con mayor limpieza lógica en tres limitaciones (atrición, medición y cobertura), señala con agudeza que el panel sobreviviente refleja hogares estabilizados y distingue con rigor validez interna frente a niveles y extrapolación."
+  },
+  {
+   "id": "v6-paper-08",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B estructura todo el resumen ejecutivo en cuatro bloques equilibrados sin reciclar cifras y ofrece recomendaciones fiscales y operativas concretas. A anida un subtítulo 'Resumen ejecutivo' dentro del propio resumen y repite el dato de 0,025% del PIB en una mini-sección de dos oraciones."
+  },
+  {
+   "id": "v6-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "B logra un verdadero pulso de crónica porteña desde la primera línea ('el plan y el cerro Cordillera'), buen ritmo ('Tres de nueve') y un cierre narrativo redondo, con el único reparo menor de repetir 1.400 una vez. A duplica la explicación de las piezas artesanales en los dos párrafos finales y cierra más plano."
+  },
+  {
+   "id": "v6-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "y",
+   "motivo": "A abre con la imagen concreta de los cajones de madera y deja respirar la cita de Villalobos sin explicarla después, aunque tiene un párrafo breve suelto hacia el cierre. B parafrasea la cita inmediatamente tras entregarla ('La frase resume...') y agrega glosas didácticas sobre qué hace una máquina recta o una overlock."
+  },
+  {
+   "id": "v6-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A cruza las tres fuentes con ritmo limpio, sin repetir cifras y distinguiendo con claridad el factor de discrepancia de criterios. B repite 'En cinco años' en oraciones seguidas y recicla al cierre cifras ya entregadas (9.400 UF, 18,6 meses, cinco municipios y marzo de 2025)."
+  },
+  {
+   "id": "v6-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "Aunque ambos incluyen una breve definición técnica prescindible y A hace buenas cuentas sobre el desfase financiero, B cumple el largo pedido (450 vs. 435 palabras), agrupa mejor el informe de la DOH y evita el desliz factual de A al ubicar las zanjas 'frente a la posta' (la cita refería a fosas sépticas)."
+  },
+  {
+   "id": "v6-x-01",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "Ambos cumplen el tope de 280 caracteres con todos los datos exactos, pero A es ligeramente más ágil ('ganó 68.000 pasajeros diarios') y remata con referente inequívoco ('la demanda se explica sola' frente al más ambiguo 'la cifra' de B)."
+  },
+  {
+   "id": "v6-x-02",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "B es más breve (238 caracteres) y remata con mucho más filo económico y concreto para el rubro cerecero ('una mala semana de precios allá golpea la temporada entera'). A queda cerca del límite y redunda entre 'allá' y 'en destino', además de repetir 'temporada'."
+  },
+  {
+   "id": "v6-x-03",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "A respeta el carácter estimado de la inversión ('unos 400 millones') y cierra con síntesis técnica más afilada para un ingeniero ('Menos saltos, menos latencia'). B omite el matiz de estimación y cierra más plano ('y eso es menos latencia')."
+  },
+  {
+   "id": "v6-x-04",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "Ambos respetan <=280 caracteres por bloque y todos los datos sin thread-slop, pero B fluye más nativo en X sin el esquema enumerativo 'Primero... Segundo... Tercero...' de A y remata con medidas operativas concretas antes de diciembre."
+  },
+  {
+   "id": "v6-x-05",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "A mantiene una idea nueva por bloque sin repetir ni una sola cifra y distingue bien en el cierre entre mover energía en el día y sacarla del norte. B tiene buen tono chileno, pero recicla en el último tuit tres datos ya entregados (420 MW, 3.000 MW y 2029)."
+  },
+  {
+   "id": "v6-x-06",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "B explica la mediana con mayor rigor matemático ('casi un año esperando o más'), usa vocabulario hospitalario chileno muy natural ('Dicho en simple', 'a media máquina') y logra un remate memorable ('la lista crece por la mañana lo que se opera en la tarde')."
+  },
+  {
+   "id": "v6-x-07",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "Ambos corrigen los tres puntos sin condescendencia dentro de 280 caracteres, pero A suena más natural y menos tajante ('Ojo, no funciona así') y expone con más nitidez la cadena entre dividendo en pesos, UF y variación del IPC mensual."
+  },
+  {
+   "id": "v6-x-08",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "B ofrece un tono de contador auditor más preciso ('financiar cotizaciones previsionales'), abre más ágil ('Ya no.') y evita el encadenamiento 'y a 14,5%..., y llegará' de A."
+  }
+ ]
+}

@@ -440,7 +440,7 @@ def test_v31_regimen_b_duracion_horaria_y_anti_goodhart(rv):
 
 
 def test_v5_version_y_lexico_sin_muletillas_vagas(rv):
-    assert rv.VERSION == "revisar-cl/5.0.0"
+    assert rv.VERSION == "revisar-cl/6.0.0"
     assert rv.CALIBRACION["version"] == "cl-2026-12-v5"
     lex = rv.CALIBRACION["lexico"]
     for vaga in ("importante", "tema", "completamente", "cierto", "situacion", "efectos", "hacer", "tenemos", "also", "that"):

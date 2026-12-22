@@ -1,6 +1,7 @@
 # Datos crudos y corpus de medios (no redistribuir textos con copyright)
 datos/crudo/
 datos/limpio/
+datos/papers_cl/
 datos/sft/
 datos/sft_*/
 datos/dpo/

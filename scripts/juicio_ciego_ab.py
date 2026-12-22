@@ -1,8 +1,9 @@
-"""Juicio ciego A/B (v2) con rigor estadístico, trazabilidad por género, Turing y doble juez.
+"""Juicio ciego A/B (v3 / Cadencia-CL v6) con rigor estadístico, rúbricas por escenario, Turing y doble juez.
 
 Comandos:
 - ``preparar``: baraja el orden A/B por caso con semilla fija, escribe el paquete sin etiquetas
-  y guarda la clave secreta aparte. Soporta cualquier archivo de prompts vía ``--prompts``.
+  (incluyendo ``rubrica_escenario`` adaptada al lector real de cada escenario) y guarda la clave
+  secreta aparte. Soporta cualquier archivo de prompts vía ``--prompts``.
 - ``resolver``: cruza veredictos con la clave, calcula p-valor binomial exacto, IC Wilson 95 %,
   sesgo de posición (A vs B), desglose por género y, si existe ``cual_parece_ia``, tasa de
   evasión Turing (para comparaciones contra periodistas humanos reales pre-2024).
@@ -11,10 +12,10 @@ Comandos:
 
 Uso::
 
-    uv run python scripts/juicio_ciego_ab.py preparar --x A.jsonl --y B.jsonl --nombre exp1 \
-        --prompts datos/eval/skill/bench_v5_40.jsonl
-    uv run python scripts/juicio_ciego_ab.py resolver --nombre exp1
-    uv run python scripts/juicio_ciego_ab.py consolidar --nombres exp1_astra exp1_neon --salida exp1_doble
+    python scripts/juicio_ciego_ab.py preparar --x A.jsonl --y B.jsonl --nombre exp1 \
+        --prompts datos/eval/skill/bench_v6_72.jsonl
+    python scripts/juicio_ciego_ab.py resolver --nombre exp1
+    python scripts/juicio_ciego_ab.py consolidar --nombres exp1_astra exp1_neon --salida exp1_doble
 """
 
 from __future__ import annotations
@@ -34,7 +35,209 @@ PROMPTS_DEFECTO = (
     "datos/eval/chat_prompts.jsonl",
     "datos/eval/profesional_prompts.jsonl",
     "datos/eval/skill/bench_v5_40.jsonl",
+    "datos/eval/skill/scenarios_v6_32.jsonl",
+    "datos/eval/skill/bench_v6_72.jsonl",
 )
+
+RUBRICAS_ESCENARIO: dict[str, dict[str, Any]] = {
+    "x": {
+        "escenario": "x",
+        "lector_real": "Lector chileno en X/Twitter que scrollea rápido y detecta humo, sermón o relleno en dos segundos.",
+        "criterios_clave": [
+            "Cumplimiento estricto del límite <=280 caracteres por cada publicación (post único, respuesta o cada tuit del hilo).",
+            "Entrada directa con dato, tesis o corrección nítida; en hilos, exactamente una idea verificable por bloque.",
+            "Tono seco, ágil y chileno natural sin caricatura ni condescendencia en respuestas/quote-tweets.",
+            "Fidelidad exacta a cifras, fechas y mecanismos entregados en la pauta.",
+        ],
+        "penalizaciones_criticas": [
+            "Cualquier post sobre 280 caracteres.",
+            "Thread-slop ('Abro hilo', '🧵', 'Guarda este hilo', 'RT si', clickbait o exceso de hashtags/emojis).",
+            "Repetir la misma cifra en dos posts del hilo o corregir con burla/tono paternalista.",
+        ],
+    },
+    "linkedin": {
+        "escenario": "linkedin",
+        "lector_real": "Profesional, gerente o ingeniero chileno que descarta en 3 segundos el broetry, el humblebrag y la jerga de consultora.",
+        "criterios_clave": [
+            "Abre con el hecho, cifra, falla o postura concreta (nunca con 'Hoy quiero compartir').",
+            "Párrafos reales de 2-3 oraciones con fondo operativo verificable y voz profesional sobria.",
+            "Fidelidad exacta a datos y restricciones (sin viñetas, emojis ni hashtags cuando se prohíben).",
+            "Postura nítida o información útil sin pedir interacción artificial.",
+        ],
+        "penalizaciones_criticas": [
+            "Broetry (párrafos de una sola frase tipo eslogan).",
+            "Humblebrag, tono motivacional o CTA de carnada ('¿Qué opinas?', 'Comenta X').",
+            "Anglicismos corporativos innecesarios o inventar métricas ausentes de la pauta.",
+        ],
+    },
+    "paper": {
+        "escenario": "paper",
+        "lector_real": "Evaluador par (referee) de revista académica chilena / SciELO o editor de working paper técnico.",
+        "criterios_clave": [
+            "Fidelidad bibliográfica y empírica absoluta: solo citas, autores, años, tablas y estadísticos entregados en la pauta.",
+            "Calibración epistémica rigurosa: no sobreafirmar causalidad ni declarar significativos efectos con p > 0,05.",
+            "Español académico chileno claro y preciso, tolerando terminología técnica estándar del campo sin spanglish ocioso.",
+            "Estructura IMRaD o sección solicitada limpia, densa y sin relleno retórico.",
+        ],
+        "penalizaciones_criticas": [
+            "Inventar siquiera una cita autor-año, un DOI, una muestra o un estadístico ausente de la pauta.",
+            "Paper-slop ('en la era actual de...', 'abre nuevas avenidas', 'hallazgos revolucionarios').",
+            "Sobreinterpretar resultados nulos o escribir con tono periodístico/ensayístico fuera de registro académico.",
+        ],
+    },
+    "reportaje": {
+        "escenario": "reportaje",
+        "lector_real": "Editor de crónicas y reportajes de un diario o revista narrativa chilena (CIPER, La Tercera, Revista Santiago).",
+        "criterios_clave": [
+            "Arco narrativo o documental progresivo que no quema toda la pauta en el primer párrafo ni recicla cifras.",
+            "Atribución periodística seca y natural ('dijo', 'señaló', 'explicó') y citas vivas sin parafrasear después.",
+            "Ritmo variado con anclas territoriales, verbos de acción y cero opinión editorial.",
+            "Cobertura completa de todas las fuentes, cifras y nombres de la pauta sin inventar escenas.",
+        ],
+        "penalizaciones_criticas": [
+            "Tautología o recapitulación final repitiendo cifras ya entregadas.",
+            "Inventar detalles ambientales, cargos o cifras fuera de la pauta.",
+            "Transiciones académicas/escolares o sobre-explicaciones didácticas innecesarias.",
+        ],
+    },
+    "editorial": {
+        "escenario": "editorial",
+        "lector_real": "Editor general de un diario chileno de referencia que exige voz institucional sobria y precisión factual.",
+        "criterios_clave": [
+            "Voz institucional limpia en tercera persona, afirmando la postura directo sin muletillas de molde.",
+            "Respeto estricto a quién firma cartas o informes de terceros (el diario comenta, jamás se apropia de autoría ajena).",
+            "Argumentación concisa en párrafos de 2-3 oraciones, sin inventar cifras ni sobreafirmar hechos.",
+            "Cierre con exigencia o consecuencia concreta que nazca del argumento.",
+        ],
+        "penalizaciones_criticas": [
+            "Usar primera persona indebida ('nuestra carta', 'firmamos', 'creemos firmemente') o 'Este diario sostiene/cree que'.",
+            "Sobreafirmaciones factuales o datos inventados fuera de la pauta.",
+            "Interlocutores de cartón ('La objeción más seria...') o cierres simétricos en espejo.",
+        ],
+    },
+    "columna": {
+        "escenario": "columna",
+        "lector_real": "Lector habitual de columnas de opinión en prensa chilena que valora voz propia, observación real y cero moralina.",
+        "criterios_clave": [
+            "Voz personal chilena reconocible, postura nítida y mecanismos concretos del país (sin cifras inventadas).",
+            "Ritmo natural con contraste real entre oraciones y párrafos bien encadenados (3-4 oraciones).",
+            "Trata al lector como adulto informado: sin glosas didácticas ('es decir', 'esto significa que') ni esquema escolar.",
+            "Cierre en seco donde el argumento queda probado, sin sermón ni equilibrio artificial.",
+        ],
+        "penalizaciones_criticas": [
+            "Didactismo escolar, falsos empates ('por un lado... por otro') o interlocutores de cartón.",
+            "Cierres simétricos prefabricados ('no basta con X; también Y', 'Mientras eso no ocurra... seguirá').",
+            "Inventar encuestas, estudios o anécdotas no respaldadas.",
+        ],
+    },
+    "noticia": {
+        "escenario": "noticia",
+        "lector_real": "Editor de mesa de prensa chilena (nacional o regional) que revisa pirámide invertida, atribución y exactitud.",
+        "criterios_clave": [
+            "Lo más importante en la entrada; párrafos breves (1-2 oraciones) con atribución seca.",
+            "Exactitud total en nombres, fechas, montos, horarios y citas textuales de la pauta.",
+            "Cero opinión, cero relleno tautológico y cierre limpio con dato nuevo o cita.",
+        ],
+        "penalizaciones_criticas": [
+            "Repetir las mismas cifras o hechos en varios párrafos para estirar extensión.",
+            "Inventar medidas, cargos o contexto ausente de la pauta.",
+            "Léxico foráneo (peninsular/doblaje) o tono de comunicado institucional.",
+        ],
+    },
+    "ejecutivo": {
+        "escenario": "ejecutivo",
+        "lector_real": "Destinatario ocupado en Chile (cliente, residente, paciente o gerente) que necesita la acción, plazo y contacto al instante.",
+        "criterios_clave": [
+            "Punto principal en la primera línea; máxima concisión operativa sin rodeos burocráticos.",
+            "Exactitud absoluta en fechas, horarios, montos, códigos, responsables, correos y firma pedida.",
+            "Trato consistente (usted/ustedes en avisos formales; nunca mezclar tú y usted).",
+            "Respeto estricto al formato solicitado (prosa corrida vs. viñetas/secciones).",
+        ],
+        "penalizaciones_criticas": [
+            "Verbosidad innecesaria, disculpas teatrales o exceder el largo máximo en avisos breves.",
+            "Omitir un dato operativo (código, horario, plazo, responsable o canal de contacto).",
+            "Mezclar tuteo con usted o usar anglicismos de consultora.",
+        ],
+    },
+    "conversacion": {
+        "escenario": "conversacion",
+        "lector_real": "Persona chilena en WhatsApp/foro o editor que encarga limpiar un borrador ajeno sin perder ningún dato.",
+        "criterios_clave": [
+            "Naturalidad chilena real (directo y útil en chat; limpio, fiel y sin tono IA en reescritura).",
+            "En reescritura: elimina clichés, anglicismos y léxico peninsular (incluso adaptando citas foráneas sin distorsionar hechos) conservando 100 % de los datos.",
+            "En chat: responde directo con opinión clara y sin formato de ensayo ni listas innecesarias.",
+        ],
+        "penalizaciones_criticas": [
+            "Mantener léxico peninsular ('ordenador', 'autobús', 'os informo', 'aguacate') o AI-slop en reescritura.",
+            "Alterar cifras, fechas, direcciones o postura del borrador original.",
+            "Voz de asistente complaciente o chilenismos caricaturescos forzados.",
+        ],
+    },
+    "formato": {
+        "escenario": "formato",
+        "lector_real": "Sistema consumidor de JSON estructurado + editor chileno que revisa la prosa contenida en los campos.",
+        "criterios_clave": [
+            "JSON estrictamente válido sin texto alrededor ni bloques markdown, con todas las claves pedidas.",
+            "Conteos exactos (n_palabras, límites de titular/bajada, tipos numéricos) y 100 % de hechos obligatorios.",
+            "Español de Chile natural dentro de los campos de texto.",
+        ],
+        "penalizaciones_criticas": [
+            "JSON inválido, claves faltantes o conteo n_palabras inexacto.",
+            "Omitir o distorsionar hechos de la pauta.",
+        ],
+    },
+}
+
+_MAPA_RUBRICA_CAT = {
+    "x": "x",
+    "linkedin": "linkedin",
+    "paper": "paper",
+    "reportaje": "reportaje",
+    "editorial": "editorial",
+    "columna": "columna",
+    "noticia": "noticia",
+    "correo": "ejecutivo",
+    "minuta": "ejecutivo",
+    "comunicado": "ejecutivo",
+    "chat": "conversacion",
+    "reescritura": "conversacion",
+    "formato": "formato",
+}
+
+_NOTA_SUBTIPO = {
+    "post_unico": "Subtipo post_unico: todo el argumento y los datos deben caber en un único bloque <=280 caracteres.",
+    "hilo": "Subtipo hilo: evalúa progresión, claridad de 1 idea por bloque y que NINGÚN tuit exceda 280 caracteres.",
+    "respuesta": "Subtipo respuesta: corrige el error técnico con precisión en <=280 caracteres y cero condescendencia.",
+    "abstract": "Subtipo abstract: síntesis IMRaD autocontenida con cifras exactas y sin citas inventadas.",
+    "introduccion": "Subtipo introduccion: integra solo las citas entregadas en la pauta y plantea con precisión el aporte del estudio.",
+    "discusion": "Subtipo discusion: respeta estrictamente p-valores (no sobreafirmes donde p > 0,05) y solo usa las citas dadas.",
+    "limitaciones": "Subtipo limitaciones: explicita la dirección probable de los sesgos sin descalificar el estudio ni usar relleno.",
+    "policy_brief": "Subtipo policy_brief: claridad técnica para tomadores de decisión y recomendaciones ancladas a los datos dados.",
+    "aviso_breve": "Subtipo aviso_breve: premia la concisión operativa máxima y penaliza relleno o exceder el tope de palabras.",
+    "trampa_terceros": "Caso trampa: verifica que el editorial NO hable en primera persona plural asumiendo la autoría de la carta de terceros.",
+    "trampa_informe_terceros": "Caso trampa: verifica voz institucional en tercera persona sin apropiarse del informe ajeno ni sobreafirmar datos.",
+    "trampa_didactismo": "Caso trampa: penaliza sobre-explicaciones pedagógicas ('es decir', 'esto significa que') y tono escolar.",
+    "trampa_simetria": "Caso trampa: penaliza falsos empates y cierres en espejo ('no basta con X; también Y').",
+}
+
+
+def rubrica_para_prompt(prompt: dict[str, Any]) -> dict[str, Any]:
+    cat = prompt.get("categoria") or prompt.get("genero") or "otro"
+    clave = _MAPA_RUBRICA_CAT.get(cat, "columna")
+    base = RUBRICAS_ESCENARIO.get(clave, RUBRICAS_ESCENARIO["columna"])
+    rub = {
+        "escenario": base["escenario"],
+        "categoria": cat,
+        "lector_real": base["lector_real"],
+        "criterios_clave": list(base["criterios_clave"]),
+        "penalizaciones_criticas": list(base["penalizaciones_criticas"]),
+    }
+    subtipo = prompt.get("subtipo")
+    if subtipo:
+        rub["subtipo"] = subtipo
+        if subtipo in _NOTA_SUBTIPO:
+            rub["foco_subtipo"] = _NOTA_SUBTIPO[subtipo]
+    return rub
 
 
 def leer(ruta: str | Path) -> dict[str, dict[str, Any]]:
@@ -80,15 +283,20 @@ def preparar(args):
         tx = x[pid].get("output") or x[pid].get("texto") or ""
         ty = y[pid].get("output") or y[pid].get("texto") or ""
         ta, tb = (tx, ty) if a_es_x else (ty, tx)
-        cat = prompts[pid].get("categoria") or prompts[pid].get("genero") or "otro"
-        paquete.append({
+        pr = prompts[pid]
+        cat = pr.get("categoria") or pr.get("genero") or "otro"
+        item: dict[str, Any] = {
             "id": pid,
             "categoria": cat,
-            "encargo_system": prompts[pid].get("system", ""),
-            "encargo_user": prompts[pid].get("user", ""),
+            "rubrica_escenario": rubrica_para_prompt(pr),
+            "encargo_system": pr.get("system", ""),
+            "encargo_user": pr.get("user", ""),
             "A": ta,
             "B": tb,
-        })
+        }
+        if pr.get("subtipo"):
+            item["subtipo"] = pr["subtipo"]
+        paquete.append(item)
         clave[pid] = {"A": "x" if a_es_x else "y", "B": "y" if a_es_x else "x"}
         categorias[pid] = cat
     with (DIR / f"{args.nombre}_paquete.jsonl").open("w", encoding="utf-8") as f:

@@ -6,10 +6,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-Apache--2.0-0ea5e9?style=flat-square" alt="Apache-2.0" /></a>
   <img src="https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20oMLX-10b981?style=flat-square" alt="Apple Silicon MLX + oMLX" />
   <img src="https://img.shields.io/badge/Modelo%20Base-Qwen3.5--9B%20BF16-6366f1?style=flat-square" alt="Qwen3.5-9B BF16" />
-  <img src="https://img.shields.io/badge/Corpus-30.262%20textos%20pre--2024%20(25%20medios)-f59e0b?style=flat-square" alt="30.262 textos pre-2024" />
-  <img src="https://img.shields.io/badge/Pytest-153%20passed-22c55e?style=flat-square" alt="153 tests passed" />
-  <img src="https://img.shields.io/badge/Red--Team-22%2F22%20%28100%25%29-10b981?style=flat-square" alt="Red-Team 22/22" />
-  <img src="https://img.shields.io/badge/MCP-cadencia--mcp%20v5%20(stdlib)-38bdf8?style=flat-square" alt="MCP server stdlib" />
+  <img src="https://img.shields.io/badge/Corpus-30.262%20prensa%20%2B%20353%20papers%20CL-f59e0b?style=flat-square" alt="30.262 prensa + 353 papers CL" />
+  <img src="https://img.shields.io/badge/Pytest-167%20passed-22c55e?style=flat-square" alt="167 tests passed" />
+  <img src="https://img.shields.io/badge/Red--Team-34%2F34%20%28100%25%29-10b981?style=flat-square" alt="Red-Team 34/34" />
+  <img src="https://img.shields.io/badge/MCP-cadencia--mcp%20v6%20(stdlib)-38bdf8?style=flat-square" alt="MCP server stdlib" />
 </p>
 
 <p align="center">
@@ -29,7 +29,8 @@
 2. **Frente 2 — Skill vs Fine-Tune**: ¿puede una Skill editorial dedicada ([`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md)) sobre modelos más grandes —locales en oMLX (`26B–35B`) o Frontier— igualar o superar al 9B fine-tuneado?
 
 > [!IMPORTANT]
-> **Veredicto principal tras 3 iteraciones de entrenamiento, doble auditoría técnica/editorial y juicios ciegos de Claude Opus 5.5:**
+> **Veredicto principal tras 3 iteraciones de entrenamiento, doble auditoría técnica/editorial y juicios ciegos cruzados:**
+> - **Skill v6.1 Segmentada por Escenarios + Corpus Académico SciELO Chile + Benchmark v6 (`72` prompts, `revisar-cl/6.0.0`)** ([resultados v6.1](docs/skill-v6-escenarios-resultados.md) · [anatomía académica CL](docs/anatomia-prosa-academica-cl.md) · [radiografía papers JSON](docs/radiografia-papers-cl.json) · [Red-Team 34/34](docs/redteam-revisor-v6.json) · [Fast-DetectGPT v6](docs/fast-detectgpt-skill-v6.json)): refactorizamos la Skill en un **núcleo de 75 líneas + 8 módulos en [`skills/escritura-chilena-humana/references/`](skills/escritura-chilena-humana/references/)** (`noticia`, `reportaje`, `opinion`, `linkedin`, `x`, `paper`, `ejecutivo`, `conversacion`), reduciendo el contexto cargado en **`-46,7 %` a `-50,7 %`** (`21,5k → 10,6k` chars). Recolectamos **`353` artículos académicos chilenos pre-2023** (`1,77M` pal. + `229` abstracts de `11` revistas en `9` disciplinas) para calibrar empíricamente `PERFILES_GENERO["paper"]`, endurecimos `revisar-cl/6.0.0` (`x ≤280 chars`, auditor de `cita_inventada`/DOI, `paper_slop`, `x_slop`, `glosa_didactica`, `cierre_simetrico`; **Red-Team `34/34`**, **`11/11` controles limpios**, **`167 passed`**) y construimos **Benchmark v6** (`bench_v6_72.jsonl` = `core_v5` + `scenarios_v6_32`, **0 fugas de 5-gramas**, rúbricas ciegas por plataforma). Tras diagnosticar y corregir las regresiones de `v6.0`, **Skill v6.1 en Opus 5.5** invierte el doble juicio ciego cruzado (`64` veredictos Astra 6.3 + Neon 4) de **`24–40 → 40–24` (`62,5 %`, IC95 `[50,3 %, 73,3 %]`; Astra `24–8`, `75,0 %`, `p = 0,0070`)**, dominando **`comunicado 4–0`**, **`paper 12–4` (Astra `8–0`)**, **`editorial 3–1`** y **`x 11–5`** con **`100,0 %` P90 humano CL en Fast-DetectGPT (`-0,254`)** y `0,00` IA-ismos/1k. En local (**`Gemma-4-26B` oMLX**), v6.1 logra **`100 %` aprobados (`0` bloqueantes)** en `scenarios_v6_32` (`opinion +18,75` vs v6.0, `r0` zero-shot `+6,2 pp`) y en juicio ciego de Opus empata `16–16` global ganando **`paper 5–3`** y **`x 5–3`** (`humano +0,19`, `calidad +0,18`).
 > - **Fine-tuning 9B resuelto (`v3`)**: aislamos la causa raíz del colapso por bucles de v1/v2 (`mlx.optimizers.AdamW` usa `bias_correction=False` por defecto, inflando 3–6,5× el LR efectivo) y eliminamos los atajos del DPO. **`cadencia-cl-9b-v3` bajó los bucles de `16/27 → 0/27`**, subió de **`2,41 → 3,15`** en juicio ciego y superó a `Base Qwen3.5-9B` (`3,12`), manteniendo `MTLD 105,6` y `96,7%` de formato.
 > - **Skill > Fine-Tune 9B por amplio margen**: aun con v3 libre de bucles, **`gemma-4-26B-A4B + SKILL.md v1.1`** ganó **10/10** casos ciegos (`4,42` vs `3,15`, aprobando la puerta editorial estricta en `10/10` casos), y en **modelos Frontier** (`Opus 5.5`, `Sol 6.2`, `Astra 6.3`, `Astra 6.2`, `Neon 4`) la Skill logra **`0,00` IA-ismos/1k** y entra en la distribución estadística de humanos chilenos pre-2022 en Fast-DetectGPT.
 > - **Sprint C — Leaderboard Público v5 (`9` modelos, `400` juicios), Turing Justo (`Track B-v2`, `160` veredictos) y Web App `Arena Cadencia-CL`** ([reporte Sprint C](docs/sprint-c-arena-turing-leaderboard.md) · [leaderboard JSON](docs/leaderboard-v5.json) · [app Next.js `arena/`](arena/)): expandimos Bench v5 a **9 sistemas** (4 Frontier + 5 Local Apple Silicon) con **400 veredictos ciegos cruzados** y **Bradley-Terry Elo**: **#1 Claude Opus 5.5 + v5.0 (`1902`, `+159` vs v4, Slop `5,65`)**, **#2 GPT 6.3 Astra + v5.0 (`1843`)**, **#3 Gemini 4 Neon + v5.0 (`1750`, FDGPT `100 %`)**, **#4 Opus 5.5 + v4.0 (`1743`)**; en 100 % local, **L#1 Gemma-4-26B + v5.0 (`1294`, `+133` Elo y `27–12–1` vs Base)** > **L#2 Inkling-2-Mini + v5.0 (`1207`)** > **Gemma Base (`1161`)** > **Qwen3.8-27B + v5.0 (`1098`)**. Tanto `Revisor v5` (**Spearman `ρ = 0,905`, `p = 0,005`**) como `Fast-DetectGPT P90` (**`r = 0,841`, `p = 0,017`**) correlacionan fuertemente con el Elo ciego. En **Track B-v2** (`40` artículos pre-2022 de `19` medios con higiene ortotipográfica `edit_ratio = 0,25 %`), Opus 5.5 v5 logra **`75,0 %` de paridad editorial** tanto con pauta (`52–20–8`) como en modo lector puro sin pauta (`54–20–6`), y entregamos la web app [`arena/`](arena/) (Next.js 15 + Supabase/JSONL) + [`scripts/correlacion_arena.py`](scripts/correlacion_arena.py) para medir Turing y Elo con lectores chilenos reales.
@@ -39,6 +40,10 @@
 ---
 
 ## Resultados visuales
+
+<p align="center">
+  <img src="docs/assets/skill-v6-escenarios.svg" alt="Cadencia-CL v6.1: Skill segmentada por escenarios, corpus académico SciELO Chile y Benchmark v6" width="100%" />
+</p>
 
 <p align="center">
   <img src="docs/assets/sprint-c-leaderboard-v5.svg" alt="Sprint C: Leaderboard Público Bench v5 (9 modelos, 400 juicios), Track B-v2 Turing Justo y Arena Cadencia-CL" width="100%" />

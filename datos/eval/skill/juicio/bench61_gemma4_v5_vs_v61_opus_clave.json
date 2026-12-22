@@ -1,0 +1,168 @@
+{
+ "x": "datos/eval/skill/bench6-gemma4-v5-scen32/salidas.jsonl",
+ "y": "datos/eval/skill/bench61-gemma4-v61-scen32/salidas.jsonl",
+ "clave": {
+  "v6-columna-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-columna-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-comunicado-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-comunicado-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-editorial-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-editorial-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-linkedin-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-linkedin-02": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-linkedin-03": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-linkedin-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-linkedin-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-linkedin-06": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-paper-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-paper-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-paper-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-paper-04": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-paper-05": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-paper-06": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-paper-07": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-paper-08": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-reportaje-01": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-reportaje-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-reportaje-03": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-reportaje-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-x-01": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-x-02": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-x-03": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-x-04": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-x-05": {
+   "A": "y",
+   "B": "x"
+  },
+  "v6-x-06": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-x-07": {
+   "A": "x",
+   "B": "y"
+  },
+  "v6-x-08": {
+   "A": "y",
+   "B": "x"
+  }
+ },
+ "categorias": {
+  "v6-columna-01": "columna",
+  "v6-columna-02": "columna",
+  "v6-comunicado-01": "comunicado",
+  "v6-comunicado-02": "comunicado",
+  "v6-editorial-01": "editorial",
+  "v6-editorial-02": "editorial",
+  "v6-linkedin-01": "linkedin",
+  "v6-linkedin-02": "linkedin",
+  "v6-linkedin-03": "linkedin",
+  "v6-linkedin-04": "linkedin",
+  "v6-linkedin-05": "linkedin",
+  "v6-linkedin-06": "linkedin",
+  "v6-paper-01": "paper",
+  "v6-paper-02": "paper",
+  "v6-paper-03": "paper",
+  "v6-paper-04": "paper",
+  "v6-paper-05": "paper",
+  "v6-paper-06": "paper",
+  "v6-paper-07": "paper",
+  "v6-paper-08": "paper",
+  "v6-reportaje-01": "reportaje",
+  "v6-reportaje-02": "reportaje",
+  "v6-reportaje-03": "reportaje",
+  "v6-reportaje-04": "reportaje",
+  "v6-x-01": "x",
+  "v6-x-02": "x",
+  "v6-x-03": "x",
+  "v6-x-04": "x",
+  "v6-x-05": "x",
+  "v6-x-06": "x",
+  "v6-x-07": "x",
+  "v6-x-08": "x"
+ }
+}

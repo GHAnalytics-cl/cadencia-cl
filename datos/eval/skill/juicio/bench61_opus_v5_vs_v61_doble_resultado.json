@@ -1,0 +1,68 @@
+{
+ "nombre": "bench61_opus_v5_vs_v61_doble",
+ "jueces": [
+  "bench61_opus_v5_vs_v61_astra",
+  "bench61_opus_v5_vs_v61_neon"
+ ],
+ "n_casos_comunes": 32,
+ "n_juicios_totales": 64,
+ "victorias_totales": {
+  "x": 24,
+  "y": 40
+ },
+ "estadistica": {
+  "decididos": 64,
+  "tasa_y_decididos_pct": 62.5,
+  "ic95_y_pct": [
+   50.3,
+   73.3
+  ],
+  "p_binomial_dos_colas": 0.0599,
+  "acuerdo_entre_jueces_pct": 43.8,
+  "kappa_cohen": -0.125
+ },
+ "medias": {
+  "x": {
+   "humano": 4.39,
+   "calidad": 4.25,
+   "registro": 4.49,
+   "fidelidad": 4.07,
+   "escenario": 4.21
+  },
+  "y": {
+   "humano": 4.34,
+   "calidad": 4.24,
+   "registro": 4.64,
+   "fidelidad": 4.44,
+   "escenario": 4.4
+  }
+ },
+ "por_categoria": {
+  "columna": {
+   "x": 4
+  },
+  "comunicado": {
+   "y": 4
+  },
+  "editorial": {
+   "x": 1,
+   "y": 3
+  },
+  "linkedin": {
+   "y": 6,
+   "x": 6
+  },
+  "paper": {
+   "y": 12,
+   "x": 4
+  },
+  "reportaje": {
+   "y": 4,
+   "x": 4
+  },
+  "x": {
+   "y": 11,
+   "x": 5
+  }
+ }
+}

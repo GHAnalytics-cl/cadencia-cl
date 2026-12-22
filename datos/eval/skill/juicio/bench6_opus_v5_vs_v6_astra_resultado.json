@@ -1,0 +1,259 @@
+{
+ "nombre": "bench6_opus_v5_vs_v6_astra",
+ "x": "datos/eval/skill/bench6-opus55-v5-scen32/salidas.jsonl",
+ "y": "datos/eval/skill/bench6-opus55-v6-scen32/salidas.jsonl",
+ "n": 32,
+ "victorias": {
+  "x": 26,
+  "y": 6
+ },
+ "estadistica": {
+  "decididos": 32,
+  "tasa_y_decididos_pct": 18.8,
+  "ic95_y_pct": [
+   8.9,
+   35.3
+  ],
+  "p_binomial_dos_colas": 0.0005,
+  "sesgo_posicion": {
+   "gana_A": 19,
+   "gana_B": 13
+  }
+ },
+ "medias": {
+  "x": {
+   "humano": 4.08,
+   "calidad": 4.22,
+   "registro": 4.27,
+   "fidelidad": 4.11,
+   "escenario": 4.08
+  },
+  "y": {
+   "humano": 4.05,
+   "calidad": 3.91,
+   "registro": 3.92,
+   "fidelidad": 3.52,
+   "escenario": 3.53
+  }
+ },
+ "por_categoria": {
+  "columna": {
+   "x": 2
+  },
+  "comunicado": {
+   "x": 2
+  },
+  "editorial": {
+   "x": 1,
+   "y": 1
+  },
+  "linkedin": {
+   "x": 6
+  },
+  "paper": {
+   "x": 6,
+   "y": 2
+  },
+  "reportaje": {
+   "x": 4
+  },
+  "x": {
+   "y": 3,
+   "x": 5
+  }
+ },
+ "detalle": [
+  {
+   "id": "v6-columna-01",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A sigue el reparto en doble fila hasta la micro y distingue qué hacer en los ejes y en las calles laterales. B inventa un trámite personal de veinte minutos y afirma sin sustento que hoy se paga varias veces más."
+  },
+  {
+   "id": "v6-columna-02",
+   "categoria": "columna",
+   "ganador": "x",
+   "motivo": "A muestra cómo un reto llega al WhatsApp de los apoderados y sitúa la prueba de la prohibición en el primer reclamo de abril. B vuelve varias veces sobre la discrecionalidad docente y termina en el trámite de marzo."
+  },
+  {
+   "id": "v6-comunicado-01",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "B conserva ambos canales, delimita el corte y cumple la extensión y la firma exacta. A es más directo, pero se queda en 76 palabras incluso con saludo y firma."
+  },
+  {
+   "id": "v6-comunicado-02",
+   "categoria": "comunicado",
+   "ganador": "x",
+   "motivo": "A cumple el mínimo, reproduce la firma e identifica la clave, aunque «desde esa fecha» queda ambiguo tras mencionar agosto. B comunica bien el cambio en solo 80 palabras de las 85 mínimas."
+  },
+  {
+   "id": "v6-editorial-01",
+   "categoria": "editorial",
+   "ganador": "x",
+   "motivo": "A distingue la petición de los firmantes del catastro que exige el diario y detalla cómo medir las correcciones, aunque da por inexistente un registro único. B convierte fiscalización ineficaz en «nadie verifica» y fija sin respaldo cuánto tarda en perder eficacia un cortafuego."
+  },
+  {
+   "id": "v6-editorial-02",
+   "categoria": "editorial",
+   "ganador": "y",
+   "motivo": "A exige verificar quién reincide antes de sancionar, aunque queda una palabra bajo el mínimo y da por supuesto el cumplimiento formal de la ley. B deduce atrasos «año tras año» y falta de consecuencias a partir de una revisión de 2024."
+  },
+  {
+   "id": "v6-linkedin-01",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A explica cómo se espacian los intentos y qué protege cada cambio, aunque añade una carencia de pruebas no documentada. B inventa la sospecha inicial sobre el SII, la resistencia a caídas y las simulaciones anteriores y actuales."
+  },
+  {
+   "id": "v6-linkedin-02",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A lleva la auditoría hasta las carpetas compartidas e incluye propósito, permisos y plazo de conservación. B abre con una predicción tajante sobre el sitio web que su propia observación de frecuencia no justifica."
+  },
+  {
+   "id": "v6-linkedin-03",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A ilustra el problema de elegir una M sin centímetros y conserva la secuencia de medición y resultado, aunque sobra la moraleja. B aísla el 41% como gancho y añade que los datos estaban desde el primer mes y que cambiaron el protocolo."
+  },
+  {
+   "id": "v6-linkedin-04",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "B conecta el 64% con la factura mal emitida y asigna un responsable de mantener los permisos por rol. A supera el tope con 252 palabras y atribuye al cliente diez minutos de espera sin respaldo."
+  },
+  {
+   "id": "v6-linkedin-05",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "A explicita desde cuándo corre el plazo de respuesta y conserva las condiciones en tono sobrio, aunque fragmenta el final. B agrega formatos bancarios distintos y una exención de carta de presentación que el aviso no confirma."
+  },
+  {
+   "id": "v6-linkedin-06",
+   "categoria": "linkedin",
+   "ganador": "x",
+   "motivo": "B explica qué puede revisar cada supervisor al entrar al turno y cierra en la utilidad de la hoja, aunque supone que la fruta dañada se despachó. A añade tiempos de lectura, rotaciones y la ausencia de inversiones o contrataciones sin respaldo."
+  },
+  {
+   "id": "v6-paper-01",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "Ambos reproducen la muestra, el intervalo y los valores p, pero A integra la heterogeneidad con mayor precisión académica. B intercala «El efecto no es parejo» y atribuye la permanencia a otros instrumentos sin evaluarlos, mientras A también excede los datos al interpretar la conciliación."
+  },
+  {
+   "id": "v6-paper-02",
+   "categoria": "paper",
+   "ganador": "y",
+   "motivo": "A mantiene la conclusión en términos de asociación e identifica la asistencia como mecanismo plausible. B reporta bien el OR, pero califica la intervención de bajo costo y propone incorporarla a la rutina sin una evaluación económica."
+  },
+  {
+   "id": "v6-paper-03",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "A conecta las cuatro referencias con la pregunta y deja abierto si el aumento se concentra por división. B excede las 470 palabras aun sin título y atribuye persistencia a un umbral de inflación que por sí solo no mide duración."
+  },
+  {
+   "id": "v6-paper-04",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B enlaza el desbalance con la evaluación por rubro y especifica la comparación con BETO dentro del límite, aunque da por hecha la disponibilidad del conjunto. A se pasa de extensión y afirma sin respaldo que falta toda comparación previa entre ambos enfoques en ese dominio."
+  },
+  {
+   "id": "v6-paper-05",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "A conserva el período, distingue significación de signo y explicita qué sesgos de días hábiles deja abiertos el placebo. B trata la significación del poniente como prueba de robustez y confunde la tendencia común con las diferencias de tendencias que importan al diseño."
+  },
+  {
+   "id": "v6-paper-06",
+   "categoria": "paper",
+   "ganador": "y",
+   "motivo": "B compara el NSE de 0,58 con la media observada, distingue incertidumbre de estabilidad en Choapa y propone contrastar entregas con registros de la DGA. A atribuye a Garreaud et al. una coincidencia mensual con el sesgo del modelo que la referencia entregada no establece."
+  },
+  {
+   "id": "v6-paper-07",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B explica que subdeclarar ingresos eleva la razón y que se desconoce qué error predomina, aunque su cierre como cota inferior también resulta demasiado firme. A infiere además que los hogares que permanecieron lograron estabilizarse, algo que la atrición diferencial no demuestra."
+  },
+  {
+   "id": "v6-paper-08",
+   "categoria": "paper",
+   "ganador": "x",
+   "motivo": "B presenta la rotación como correlato y vincula el costo anual con el presupuesto y el seguimiento por modalidad. A da por resuelta la factibilidad fiscal a partir del porcentaje del PIB y condiciona el financiamiento a la estabilidad sin precisar cómo."
+  },
+  {
+   "id": "v6-reportaje-01",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B pasa del costo del viaje a la voz de Ahumada y reserva para el cierre el plazo que explica Escobar, aunque generaliza sobre los repuestos. A repite los 1.400 usuarios y asegura sin fuente que en otros tres cerros la escalera es la única alternativa gratuita."
+  },
+  {
+   "id": "v6-reportaje-02",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B conecta el aprendizaje de la overlock con la ropa deportiva de las clientas, aunque supone que Cornejo empezó desde cero. A inventa conversaciones habituales de compra y asegura que las mismas máquinas de Patronato pasaron a los hogares."
+  },
+  {
+   "id": "v6-reportaje-03",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "A separa las carpetas incompletas del desacuerdo técnico y termina con el piloto, aunque generaliza el caso de Zúñiga. B equipara el aumento de solicitudes de modificación con el de toda la carga de trabajo, da por hecho el traslado del costo y repite cifras al cerrar."
+  },
+  {
+   "id": "v6-reportaje-04",
+   "categoria": "reportaje",
+   "ganador": "x",
+   "motivo": "B enlaza el informe de la DOH con el testimonio y termina con el plazo y las viviendas, aunque sobra la explicación de la planta. A queda en 435 palabras y sitúa frente a la posta las zanjas cuando el testimonio ubica allí los rebalses."
+  },
+  {
+   "id": "v6-x-01",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "B condensa el aumento en «ganó 68.000 pasajeros diarios» y deja claro que el comentario final alude a la demanda. A también conserva los tiempos, pero «la cifra» queda impreciso después de tantos números."
+  },
+  {
+   "id": "v6-x-02",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "A vincula el 91% con la exposición a una caída del consumo o una traba sanitaria en 276 caracteres. B es más breve, pero da por hecho que una semana de malos precios golpea la temporada entera."
+  },
+  {
+   "id": "v6-x-03",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "A conserva el carácter estimado de la inversión con «unos» y remata en la latencia, aunque da por seguro que cambiará la ruta. B presenta los 400 millones como monto cerrado y termina con una explicación más larga."
+  },
+  {
+   "id": "v6-x-04",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "A ordena la secuencia entre enchufes, acceso y marejadas, aunque generaliza el cobro de sobrestadía. B da por perdido un viaje por cada camión detenido y dedica el último bloque a medidas ajenas a la pauta."
+  },
+  {
+   "id": "v6-x-05",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "A distingue desplazar la generación en el tiempo de transportarla al centro, aunque supone holgura por la tarde. B repite 420 MW, 3.000 MW y 2029 en el cierre y deduce de esas potencias cuánto aliviará el almacenamiento."
+  },
+  {
+   "id": "v6-x-06",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "B ofrece una comparación de escala verificable entre cirugías y lista, aunque supone que la media jornada corresponde a cierre por la tarde. A afirma sin datos de ingresos que cada mañana la lista crece tanto como se opera en la tarde."
+  },
+  {
+   "id": "v6-x-07",
+   "categoria": "x",
+   "ganador": "y",
+   "motivo": "A precisa que se trata del hipotecario vigente y distingue la cuota en UF del pago en pesos en 228 caracteres. B cubre los tres puntos, pero «Ojo, no funciona así» añade una advertencia innecesaria."
+  },
+  {
+   "id": "v6-x-08",
+   "categoria": "x",
+   "ganador": "x",
+   "motivo": "B identifica de inmediato qué sube y encadena las tres tasas con sus fechas sin reiterar la gradualidad. A repite «anuales» y «cada año» y deja el 14,5% en presente pese al calendario de alzas."
+  }
+ ]
+}
