@@ -2303,19 +2303,31 @@ def _periodo(texto):
     return None
 
 
+_DENOMINADORES = {"s": "segundo", "seg": "segundo", "min": "minuto", "h": "hora",
+                  "hr": "hora", "dia": "dia", "mes": "mes", "semana": "semana", "año": "año"}
+_TASA_ABREVIADA = re.compile(
+    r"(?<=\d)(\s*(?:km|m|kg|g|l|lt|lts|ml|m²|m³|km²|km³))\s*/\s*("
+    + "|".join(_DENOMINADORES) + r")\b")
+
+
 def _medidas(frase):
     ignorar = {"y", "o", "a", "en", "de", "del", "que", "por", "para", "con", "al", "no", "se", "son",
                "eran", "sin", "llevan", "tienen", "estan", "fueron", "quedan", "segun", "entre", "como"}
     frase = re.sub(r"\bunidad(?:es)? de fomento\b", "uf", frase)
     frase = re.sub(r"\bunidad(?:es)? tributarias? mensual(?:es)?\b", "utm", frase)
+    # Expandir primero la tasa para conservar el denominador de «m³/s».
+    frase = _TASA_ABREVIADA.sub(lambda m: m[1] + " por " + _DENOMINADORES[m[2]], frase)
+    frase = re.sub(r"(?<=\d)(\s*k?m)([²³])\b",
+                   lambda m: m[1] + (" cuadrados" if m[2] == "²" else " cubicos"), frase)
     for m in _MEDIDA_DATOS.finditer(frase):
         n, u = m.groups()
-        if u in ignorar or u.endswith(("aron", "ieron")) or _FECHA_DATOS.fullmatch(n):
+        if u in ignorar or u.endswith(("aron", "ieron", "aban", "ian")) or _FECHA_DATOS.fullmatch(n):
             continue
         u = _FRECUENCIA.sub("", u).strip().replace("por ciento", "%")
         base, espacio, dimension = u.partition(" ")
         base = {"kilogramos": "kilos", "kg": "kilos", "km": "kilometros",
-                "mts": "metros", "m": "metros", "ha": "hectareas", "lts": "litros"}.get(base, base)
+                "mts": "metros", "m": "metros", "ha": "hectareas", "g": "gramos", "ml": "mililitros",
+                "l": "litros", "lt": "litros", "lts": "litros"}.get(base, base)
         # La frecuencia puede seguir al complemento, p. ej. toneladas de residuos al día.
         ventana = re.split(r"[,.;:\d]|\b(?:y|pero)\b", frase[m.start(2):m.end(2)+42])[0]
         yield n, base + espacio + dimension, _periodo(ventana)
@@ -3399,12 +3411,22 @@ def _act_sujeto_foco(texto):
     return ""
 
 
+_ACT_FECHA_INICIAL = re.compile(r"^(?:durante|en) (" + _FECHA_DATOS.pattern + r"), +")
+_ACT_FECHA_FINAL = re.compile(r" (?:durante|en) (" + _FECHA_DATOS.pattern + r")$")
+
+
 def _act_predicado_literal(frase):
-    """Reconoce sujetos simples incluso si el verbo queda fuera del léxico."""
-    m = re.match(r"^(?:(?:el|la|los|las) )?([a-zñ]+) (.+)$", frase.rstrip(" .!?"))
-    if m and _ACTOR_DATOS.fullmatch(m[1]) and len(m[2].split()) >= 3:
-        return m[1], m[2]
-    return None
+    """Separa la fecha de un predicado simple sin perder negaciones ni cifras."""
+    frase = re.sub(r"^(?:por su parte|ademas|asimismo), +", "", frase.rstrip(" .!?"))
+    inicio = _ACT_FECHA_INICIAL.match(frase)
+    if inicio:
+        frase = frase[inicio.end():]
+    m = re.match(r"^(?:(?:el|la|los|las) )?([a-zñ]+) (?:tambien )?(.+)$", frase)
+    if not m or not _ACTOR_DATOS.fullmatch(m[1]) or len(m[2].split()) < 3:
+        return None
+    final = _ACT_FECHA_FINAL.search(m[2]) if not inicio else None
+    fecha = inicio or final
+    return m[1], m[2][:final.start()] if final else m[2], fecha[1] if fecha else None
 
 
 def _act_preparar_fuentes(originales):
@@ -3419,9 +3441,9 @@ def _act_preparar_fuentes(originales):
             continue
         simple = _act_predicado_literal(s)
         if simple:
-            sujeto, predicado = simple
+            sujeto, predicado, fecha = simple
             sujetos.add(sujeto)
-            predicados.setdefault(predicado, {})[sujeto] = i
+            predicados.setdefault(predicado, []).append((sujeto, fecha, i))
         if len(originales) >= 6 and _ACT_RE_ENCABEZADO.search(s) and len(s) < 160:
             parte_hdr = re.sub(r"\ba\s+(?:clubes|vecinos|usuarios|escuelas|familias)\b", "", s)
             ents_hdr = [e for e in _act_extraer_actores_texto("el " + parte_hdr, explicito=False) if not e["interno"] and e["heads"]]
@@ -3480,12 +3502,16 @@ def _v8_actor(originales, f, contexto=None):
      sujetos, predicados) = estado
     simple = _act_predicado_literal(f)
     if simple and simple[0] in sujetos:
-        sujeto, predicado = simple
-        origen = predicados.get(predicado, {})
-        if len(origen) == 1 and sujeto not in origen:
-            otro, indice = next(iter(origen.items()))
-            if otro not in _ACT_HIPERONIMOS.get(sujeto, ()) and sujeto not in _ACT_HIPERONIMOS.get(otro, ()):
-                return indice
+        sujeto, predicado, fecha = simple
+        # La misma acción puede constar para varios sujetos. Buscar primero
+        # respaldo propio, incluso si la síntesis omite una fecha de la fuente.
+        origen = {actor: i for actor, cuando, i in predicados.get(predicado, ())
+                  if not fecha or fecha == cuando}
+        if any(otro == sujeto or otro in _ACT_HIPERONIMOS.get(sujeto, ())
+               or sujeto in _ACT_HIPERONIMOS.get(otro, ()) for otro in origen):
+            return None
+        if len(origen) == 1:
+            return next(iter(origen.values()))
     if not marcos:
         return None
     alias_f = _act_mapa_siglas([f])
@@ -3871,6 +3897,13 @@ def _contrastar_oraciones(texto, referencia, capa):
                    "consejo": _PREGUNTA_COTEJO.get(tipo, "Comprueba la afirmación contra la fuente.")}
 
 
+def _sin_duplicados(pares):
+    objeto = dict(pares)
+    if len(objeto) != len(pares):
+        raise ValueError("El JSON contiene claves duplicadas.")
+    return objeto
+
+
 def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=None, permitir_markdown=False,
             formato=None, umbral=None, max_chars_post=None, evidencia=None, capas=None,
             min_resumen=None, max_resumen=None):
@@ -3922,7 +3955,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             bloqueantes.append(_bloqueante("json_en_bloque_de_codigo", "Entrega solo el objeto JSON, sin ``` alrededor."))
             bruto = re.sub(r"^```[a-z]*\s*|\s*```$", "", bruto)
         try:
-            obj = json.loads(bruto)
+            obj = json.loads(bruto, object_pairs_hook=_sin_duplicados)
             cadenas = []
 
             def _juntar(o):
@@ -4502,7 +4535,7 @@ def main(argv=None, *, al_revisar=None):
         if ruta is None:
             return None
         with open(ruta, encoding="utf-8") as archivo:
-            valor = json.load(archivo)
+            valor = json.load(archivo, object_pairs_hook=_sin_duplicados)
         if not isinstance(valor, dict):
             raise ValueError(f"{ruta} debe contener un objeto JSON")
         return valor

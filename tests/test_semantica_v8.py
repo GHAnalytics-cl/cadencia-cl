@@ -164,3 +164,69 @@ def test_pasaje_entre_fuentes_ajenas(separador):
     assert not list(rv._contrastar_oraciones(fiel, pauta, "bajada"))
     alerta, = rv._contrastar_oraciones(fiel.replace("jueves", "lunes"), pauta, "bajada")
     assert alerta["tipo"] == "posible_cambio_fecha"
+
+
+@pytest.mark.parametrize("unidad,abreviada,otra", [
+    ("km por hora", "km/h", "km/s"),
+    ("litros por segundo", "L/s", "L/min"),
+    ("metros cúbicos por segundo", "m³/s", "m³/h"),
+    ("metros cuadrados", "m²", "m³"),
+    ("kilómetros cuadrados", "km²", "m²"),
+    ("metros por segundo", "m/s", "m/min"),
+    ("kilogramos al día", "kg/día", "kg/mes"),
+])
+def test_tasas_y_dimensiones_abreviadas(unidad, abreviada, otra):
+    def frase(u):
+        return f"La medición llegó a 80 {u}."
+
+    for a, b in [(unidad, abreviada), (abreviada, unidad)]:
+        assert not rv.revisar(frase(a), genero="reportaje_datos", pauta=frase(b))["alertas_fidelidad"]
+        alerta, = rv.revisar(frase(otra), genero="reportaje_datos", pauta=frase(b))["alertas_fidelidad"]
+        assert alerta["tipo"] == "posible_cambio_unidad"
+
+
+def test_peticiones_en_imperfecto():
+    a = "En el comité, 23 pedían el permiso de feria."
+    assert not list(rv._contrastar_oraciones(a.replace("pedían", "solicitaban"), a, "titulo"))
+
+
+@pytest.mark.parametrize("extra,respaldo", [
+    ("El municipio también registró 25 ingresos durante marzo.", True),
+    ("Por su parte, el municipio registró 25 ingresos durante marzo.", True),
+    ("Durante marzo, el municipio registró 25 ingresos.", True),
+    ("El municipio no registró 25 ingresos durante marzo.", False),
+    ("El municipio también registró 25 ingresos durante abril.", False),
+    ("El municipio también registró 27 ingresos durante marzo.", False),
+    ("", False),
+])
+def test_predicado_con_dos_actores_y_fecha(extra, respaldo):
+    pauta = "El hospital registró 25 ingresos durante marzo. El municipio preparó el operativo de invierno. " + extra
+    for periodo in ("en marzo", "durante marzo"):
+        alertas = list(rv._contrastar_oraciones(f"El municipio registró 25 ingresos {periodo}.", pauta, "titulo"))
+        assert [a["tipo"] for a in alertas] == ([] if respaldo else ["posible_cambio_atribucion"])
+
+
+def test_dos_entidades_pagaron_la_misma_obra():
+    pauta = ("El municipio pagó la obra de riego. En abril, la universidad pagó la obra de riego. "
+             "La universidad donó los planos.")
+    assert not list(rv._contrastar_oraciones("La universidad pagó la obra de riego.", pauta, "titulo"))
+
+
+@pytest.mark.parametrize("opcion,valor", [
+    ("--capas", '{"titulo":"El tren transportó 90 pasajeros.","titulo":"El tren transportó 19 pasajeros."}'),
+    ("--evidencia", '{"hechos":[{"id":"anterior","id":"nuevo"}]}'),
+])
+def test_revisor_rechaza_claves_duplicadas(tmp_path, capsys, opcion, valor):
+    texto, archivo = tmp_path / "cuerpo", tmp_path / "datos.json"
+    texto.write_text("El tren transportó 19 pasajeros.", encoding="utf-8")
+    archivo.write_text(valor, encoding="utf-8")
+    with pytest.raises(SystemExit) as error:
+        rv.main([str(texto), "--genero", "reportaje_datos", "--pauta", str(texto), opcion, str(archivo)])
+    assert error.value.code == 2
+    assert "claves duplicadas" in capsys.readouterr().err
+
+
+def test_revisor_json_sin_campos_ocultos():
+    r = rv.revisar('{"texto":"Hay 90 pasajeros.","texto":"Hay 19 pasajeros."}', formato="json")
+    assert r["veredicto"] == "CORREGIR"
+    assert any(b["tipo"] == "json_invalido" for b in r["bloqueantes"])

@@ -27,7 +27,7 @@ Tras abrir el banco, repetimos cada par con dos pautas anteriores y dos posterio
 | Cinco fuentes en párrafos separados | 4 | 7 | 14 |
 | Las mismas cinco en texto continuo | 4 | 4 | 13 |
 
-Ahora el revisor busca el pasaje que concentra las palabras y las cifras de la afirmación. Para reasignar una acción entre dos actores exige indicios propios de ambas oraciones o un predicado idéntico ligado a otro sujeto. Se corrigieron también las perífrasis negadas y las abreviaturas de unidades. En la repetición breve, v8 detectó 16 alteraciones, dejó pasar 20 y alertó sobre una paráfrasis fiel. En ambas pruebas largas detectó cuatro de las seis atribuciones cambiadas y dejó pasar las seis atribuciones fieles. Las pruebas largas mantienen breve el texto revisado y solo amplían la fuente.
+Ahora el revisor busca el pasaje que concentra las palabras y las cifras de la afirmación. Para reasignar una acción entre dos actores exige indicios propios de ambas oraciones o un predicado idéntico ligado a otro sujeto. Antes de alertar, comprueba si la misma acción consta también para el segundo sujeto. Admite que la fecha cambie de posición o que «durante marzo» se escriba «en marzo». Se corrigieron también las perífrasis negadas y las abreviaturas de unidades, incluidas tasas como km/h y m³/s. En la repetición breve, v8 detectó 16 alteraciones, dejó pasar 20 y alertó sobre una paráfrasis fiel. En ambas pruebas largas detectó cuatro de las seis atribuciones cambiadas y dejó pasar las seis atribuciones fieles. Las pruebas largas mantienen breve el texto revisado y solo amplían la fuente.
 
 ### Carga de revisión de reportajes completos
 
@@ -61,7 +61,7 @@ El programa trabaja localmente. No llama a modelos ni consulta fuentes externas.
 
 ## Uso local
 
-Desde la raíz del repositorio, con el paquete instalado, entrega las fuentes en UTF-8 y las piezas adicionales en un objeto JSON con las claves que procedan entre `titulo`, `bajada`, `grafico` y `resumen`. Si solo tienes el cuerpo, omite `--capas piezas.json`.
+Desde la raíz del repositorio, con el paquete instalado, entrega las fuentes en UTF-8 y las piezas adicionales en un objeto JSON con las claves que procedan entre `titulo`, `bajada`, `grafico` y `resumen`. Si solo tienes el cuerpo, omite `--capas piezas.json`. El revisor rechaza claves JSON duplicadas para evitar que una versión de un título o una regla oculte otra.
 
 ```sh
 cadencia-revisar cuerpo.md --genero reportaje_datos --pauta fuentes.txt --capas piezas.json --json
