@@ -201,11 +201,17 @@ def generar_html_informe(
     clase, etiqueta, ayuda = mensajes.get(estado, mensajes["sin_verificar"])
     largo = {True: "En rango", False: "Fuera de rango", None: "Sin rango solicitado"}[resultado.get("cumple_largo")]
     estado_estilo = "Aprobado" if resultado.get("estilo_aprobado", veredicto == "APROBADO") else "Por revisar"
+    capas = resultado.get("palabras_capas") or {}
+    resumen = {True: "En rango", False: "Fuera de rango", None: ""}[resultado.get("cumple_largo_resumen")]
+    conteo = " · ".join(f"{html.escape(k.capitalize())} {int(n)}" for k, n in capas.items())
+    if resumen:
+        conteo = " · ".join(filter(None, (conteo, f"Resumen {resumen.lower()}")))
     fidelidad_html = (
         "<section class='card'>"
         f"<h2>Fidelidad · <span class='{clase}'>{etiqueta}</span></h2>"
         f"<p>{ayuda}</p>"
         f"<p class='muted'>Estilo · {estado_estilo} &nbsp; Largo · {largo}</p>"
+        + (f"<p>Palabras por pieza · {conteo}</p>" if conteo else "")
         + (_lista_items(alertas, "prob") if alertas else "")
         + "</section>"
     )

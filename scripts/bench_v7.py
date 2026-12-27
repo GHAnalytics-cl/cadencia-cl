@@ -60,24 +60,41 @@ def _indexar(path: Path) -> dict[str, dict]:
     return registros
 
 
-def rango_literal(p: dict) -> tuple[int, int] | None:
-    """Un JSON puede tener límites por campo. No medirlo como prosa corrida."""
-    if p["categoria"] == "formato" or (
-        p["categoria"] != "reportaje_datos" and p.get("restricciones", {}).get("formato_json")
-    ):
-        return None
-    rangos = _RANGO.findall(p["user"])
+_PREFIJO = r"\s+(?:(?:breve|final|de cierre|de prosa)\s+)?(?:(?:de|con)\s+)?(?:entre\s+)?"
+_RESUMEN = re.compile(r"\bresumen" + _PREFIJO + _RANGO.pattern, re.I)
+_CUERPO = re.compile(r"\b(?:cuerpo|prosa)" + _PREFIJO + _RANGO.pattern, re.I)
+
+
+def _intervalo(rangos):
     if not rangos:
         return None
-    if len(set(rangos)) > 1:
-        # El rango del cuerpo puede convivir con otro para el resumen.
-        rangos = re.findall(rf"\b(?:cuerpo|prosa)\s+(?:de|entre)\s+{_RANGO.pattern}", p["user"], re.I)
-        if len(set(rangos)) != 1:
-            raise ValueError("varios rangos de palabras sin identificar el cuerpo")
+    if len(set(rangos)) != 1:
+        raise ValueError("varios rangos de palabras sin identificar la pieza")
     lo, hi = (int(n.replace(".", "")) for n in rangos[0])
     if lo > hi:
         raise ValueError("rango de palabras invertido")
     return lo, hi
+
+
+def rango_resumen(p: dict) -> tuple[int, int] | None:
+    if p["categoria"] != "reportaje_datos":
+        return None
+    return _intervalo(_RESUMEN.findall(p["user"]))
+
+
+def rango_literal(p: dict) -> tuple[int, int] | None:
+    """Nunca tomar como límite del cuerpo un rango que solo rige el resumen."""
+    if p["categoria"] == "formato" or (
+        p["categoria"] != "reportaje_datos" and p.get("restricciones", {}).get("formato_json")
+    ):
+        return None
+    texto = p["user"]
+    if p["categoria"] == "reportaje_datos":
+        texto = _RESUMEN.sub(" ", texto)
+    rangos = _RANGO.findall(texto)
+    if len(set(rangos)) > 1 and _CUERPO.search(texto):
+        rangos = _CUERPO.findall(texto)
+    return _intervalo(rangos)
 
 
 def _capas(s: dict) -> dict[str, str]:
@@ -136,10 +153,13 @@ def _evaluar(rv: Any, p: dict, s: dict) -> dict:
         "formato": "json" if es_json else None,
         "max_chars_post": res.get("max_chars_por_post", p.get("max_chars_por_post")),
     }
+    limites_resumen = rango_resumen(p)
     estilo = rv.revisar(texto, **opciones)
     r = rv.revisar(
         texto, **opciones, min_palabras=minimo, max_palabras=maximo,
         pauta=p["user"], evidencia=p.get("evidencia"), capas=capas or None,
+        min_resumen=limites_resumen[0] if limites_resumen else None,
+        max_resumen=limites_resumen[1] if limites_resumen else None,
     )
     n = r["palabras"]
     slop = None if es_json or error else analizar_texto(texto, permitir_markdown=opciones["permitir_markdown"])
@@ -168,6 +188,9 @@ def _evaluar(rv: Any, p: dict, s: dict) -> dict:
         "hechos_faltantes_literales": faltantes,
         "cobertura_literal": round(1 - len(faltantes) / len(hechos), 3) if hechos else None,
         "capas_presentes": sorted(capas),
+        "palabras_capas": r["palabras_capas"],
+        "rango_resumen": list(limites_resumen) if limites_resumen else None,
+        "cumple_largo_resumen": r["cumple_largo_resumen"],
         "capas_ausentes": ausentes, "cumple_contrato": cumple,
     }
 
@@ -184,6 +207,8 @@ def _resumen(filas: list[dict]) -> dict:
         "slop_medio": round(statistics.fmean(slop), 3) if slop else None,
         "aprobados_revisor": sum(f["veredicto"] == "APROBADO" for f in filas),
         "con_rango_literal": len(con_rango),
+        "con_rango_resumen": sum(f["rango_resumen"] is not None for f in filas),
+        "cumplen_largo_resumen": sum(f["cumple_largo_resumen"] is True for f in filas),
         "cumplen_largo_literal": sum(f["cumple_largo_literal"] for f in con_rango),
         "discrepancias_largo": sum(f["discrepancia_largo"] for f in con_rango),
         "aprobados_fuera_de_rango": sum(
@@ -212,7 +237,7 @@ def evaluar_lote(salidas_path: Path, prompts_path: Path) -> dict:
     generos = sorted({f["categoria"] for f in filas})
     dominios = sorted({f["dominio"] for f in filas if f["dominio"]})
     return {
-        "version": "bench-v7/1.0", "revisor_version": rv.VERSION,
+        "version": "bench-v7/1.1", "revisor_version": rv.VERSION,
         "resumen": _resumen(filas),
         "por_genero": {g: _resumen([f for f in filas if f["categoria"] == g]) for g in generos},
         "por_dominio": {d: _resumen([f for f in filas if f["dominio"] == d]) for d in dominios},

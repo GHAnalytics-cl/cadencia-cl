@@ -6,7 +6,9 @@ Piezas que responden una pregunta con registros, documentos, bases de datos o so
 
 - Antes de redactar, formula la pregunta que la evidencia puede contestar y su respuesta en una oración. Esa oración gobierna el título, el orden y los cortes.
 - Lo que no ayuda a responderla, a dimensionarla o a limitarla sale, aunque haya costado conseguirlo.
-- Entra por el hallazgo, un documento o un caso que lo muestre. Si abres con un caso, di pronto si es típico, extremo o solo ilustrativo.
+- Abre con lo que mejor explica el hallazgo. Puede ser una comparación, un documento o una acción registrada que muestre cómo se obtuvo el dato o por qué está sesgado. No reconstruyas escenas ni intenciones. Si abres con un caso, di pronto si es típico, extremo o solo ilustrativo.
+- La entrada no posterga la respuesta. Tras una acción o un caso, el hallazgo y su límite principal llegan enseguida. Si el lector puede malinterpretar la cifra sin saber quién quedó fuera, dilo antes o junto a ella.
+- Procura que la primera oración lleve una sola idea. Si necesita cifras, elige una o una comparación. Pon como sujeto a quien actúa o lo que cambió, y reparte después institución, programa, período y fuente, salvo lo que evite una lectura falsa.
 
 ## Qué entra y qué sirve de apoyo
 
@@ -31,21 +33,24 @@ Piezas que responden una pregunta con registros, documentos, bases de datos o so
 - Sostienen el mismo hallazgo, con igual alcance, período y grado de certeza que el cuerpo. Si el cuerpo dice *entre quienes respondieron*, el título no puede hablar de todos.
 - El título afirma lo más importante que se puede probar. La bajada agrega universo, período o consecuencia; no lo parafrasea.
 - El título del gráfico dice qué se ve. Alrededor van unidad, período, fuente y casos sin dato. Un eje recortado que exagera la diferencia se corrige o se advierte.
+- El resumen se entiende sin el título ni el cuerpo. Antes de escribirlo pregúntate qué podría concluir por error el lector. Junto al hallazgo incluye la salvedad que impide esa lectura. Di qué quedó fuera y cómo cambia la interpretación.
+- Antes de cortar una cifra, comprueba si es la que da sentido a otra. Si hablas de cambio, ¿desde cuánto? Si cuentas una parte, ¿de cuántos y cuántos se revisaron? Si hay un acuerdo pendiente, ¿qué permite hacer hoy y qué paso falta? Responde solo lo que corresponda y tenga respaldo.
+- Recorta primero cifras y nombres secundarios. Conserva la atribución y el período que acotan el dato. Si se pide un resumen breve sin rango, usa 35–45 palabras como orientación. Amplíalo si hace falta para mantener la precisión.
 - Entrega solo las piezas pedidas. Si no pueden ir gráficos, no escribas *como muestra el gráfico*.
 
 ## Lectura autónoma
 
 - Quien llega desde un buscador debe entender el texto sin abrir la base, el enlace ni la nota anterior. Presenta cada sigla, institución poco conocida o indicador una vez, donde se necesita.
-- **Repetir puede ser útil:** la cifra central puede estar en el título, el cuerpo y el gráfico, y una limitación puede volver donde evita un error. Sobra la repetición que no ubica, no precisa ni agrega.
+- **Repetir puede ser útil:** la cifra central puede estar en el título, el cuerpo y el gráfico, y una limitación puede volver donde evita un error. Sobra la repetición que no ubica, no precisa ni agrega. Dentro del cuerpo, cada párrafo aporta un hecho, un contraste o un límite nuevo. Si solo reformula el anterior, fúndelo o córtalo.
 - Los subtítulos, si se piden, anticipan el contenido (*Nueve municipios no contestaron*), no el tipo de sección (*Análisis de los datos*).
 - El método ocupa en el cuerpo lo que el lector necesita para confiar en el hallazgo. El detalle va al final si el encargo da espacio.
 - Alterna cifras con hechos, documentos y voces. Evita el párrafo que recita una tabla y la secuencia fija de dato, cita y explicación en cada bloque.
 
 ## Prueba de lectura sin contexto
 
-Relee por separado la portada, el resumen y el pie. Tapa el cuerpo. Pregúntate qué entendería alguien que solo vio esa pieza y en qué se podría equivocar. Conserva la respuesta central y el límite que le cambia el sentido. Los detalles secundarios pueden quedar para el cuerpo.
+Relee por separado la portada, el resumen y el pie. Tapa el cuerpo. Pregúntate qué entendería alguien que solo vio esa pieza y en qué se podría equivocar. Si cuesta explicar qué se descubrió y qué sigue sin saberse, cambia un detalle accesorio por la información que falta.
 
-Antes de entregar, haz una segunda pasada con la fuente a la vista, aunque la nota sea alta. Para cada afirmación importante identifica el pasaje que la respalda y comprueba qué se contó, en qué unidad, dentro de qué grupo, quién lo sostuvo, cuándo y en qué estado quedó. Busca también negaciones y excepciones perdidas. Reescribe lo que el pasaje no permite asegurar. Hazlo por tu cuenta si trabajas sin otro editor.
+Antes de entregar, haz una segunda pasada con la fuente a la vista, aunque la nota sea alta. Para cada afirmación importante identifica el pasaje que la respalda y comprueba qué se contó, en qué unidad, dentro de qué grupo, quién lo sostuvo, cuándo y en qué estado quedó. Busca también negaciones y excepciones perdidas. Al sintetizar en el resumen o el pie, verifica que lo atribuido no pase por dato propio y que cada fecha quede ligada al hecho, medición, corte o documento que corresponde. Reescribe lo que el pasaje no permite asegurar. Hazlo por tu cuenta si trabajas sin otro editor.
 
 Con MCP puedes usar `preparar_cotejo` con `texto`, `pauta` (solo las fuentes) y las `capas` disponibles. Prepara el material sin nota ni clave y lo deja pendiente de lectura. Si tienes un editor independiente autorizado, dale una pieza a la vez con la fuente. Para cada alerta, compara la afirmación con el pasaje concreto y haz la corrección mínima. No envíes documentos a terceros sin autorización.
 
@@ -53,11 +58,12 @@ Si hay un total y una parte revisada, reconstruye la relación en una frase brev
 
 ## Final
 
-Cierra con lo que quedó sin respuesta, el próximo hito documentado, la respuesta del aludido o un hecho que devuelva a la pregunta. Puede retomar la cifra central si le da otro sentido. No agregues una recomendación ni una sospecha que la evidencia no sostiene.
+Cierra con lo que quedó sin respuesta, el próximo hito documentado, la respuesta del aludido o un hecho que devuelva a la pregunta. Puede retomar la cifra central si le da otro sentido. Si vuelves a una escena, comprueba qué aclara del hallazgo. Un trámite o una anécdota sin esa conexión debilitan el cierre. Tapa el último párrafo. Si el penúltimo ya cierra con un hecho o una advertencia de peso, mueve antes los datos imprescindibles del último y elimina ese párrafo sobrante. Si falta largo, desarrolla evidencia en el medio. No agregues una recomendación ni una sospecha que la evidencia no sostiene.
 
 ## Revisión
 
 - `--min` y `--max` se aplican literalmente en este género, sin margen. Para llegar al mínimo, desarrolla evidencia pertinente; para bajar del máximo, corta apoyo antes que límites o atribuciones.
+- Si el encargo fija límites para el resumen, pásalos con `--min-resumen` y/o `--max-resumen` junto con `--capas`. El revisor cuenta cada pieza por separado y solo exige los límites indicados.
 - `--evidencia archivo.json` es opcional. Úsalo solo si recibiste ese archivo o la documentación de su formato; no inventes campos. Que el revisor no alerte tampoco prueba que el dato sea cierto.
 - Contrasta cada cifra, nombre y verbo de causa con su fuente antes de mirar la nota. **Una corrección factual se conserva aunque baje el puntaje**; después se arregla la prosa sin deshacerla.
 

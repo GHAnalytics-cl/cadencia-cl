@@ -8,7 +8,7 @@ para Claude Code, Codex, Antigravity, Cursor y T3 Code:
 - ``preparar_cotejo``: separa las piezas y su fuente para una segunda lectura independiente.
 - ``comparar_borradores``: delta entre borrador anterior y actual + alerta de Goodhart.
 - ``guia_por_genero``: núcleo de SKILL.md + el módulo ``references/<escenario>.md`` del género pedido.
-- ``listar_escenarios``: router de escenarios v7 (género → módulo de referencia).
+- ``listar_escenarios``: router de escenarios v7.1 (género → módulo de referencia).
 - ``exportar_informe_html``: genera un informe visual interactivo autónomo (Studio HTML).
 
 Uso::
@@ -31,14 +31,14 @@ from cadencia_cl.revisar_cli import _cargar_revisor
 from cadencia_cl.studio_html import generar_html_informe
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "cadencia-cl", "version": "7.0.0"}
+SERVER_INFO = {"name": "cadencia-cl", "version": "7.1.0"}
 
 GENEROS = [
     "auto", "noticia", "columna", "editorial", "reportaje", "reportaje_datos", "correo",
     "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper",
 ]
 
-# Router v7: cada escenario vive en `references/<archivo>.md` junto a SKILL.md.
+# Router v7.1: cada escenario vive en `references/<archivo>.md` junto a SKILL.md.
 ESCENARIOS: list[dict[str, Any]] = [
     {"escenario": "noticia", "archivo": "noticia.md", "generos": ["noticia"],
      "descripcion": "Nota informativa, cable, breve regional y nota en JSON."},
@@ -106,7 +106,7 @@ _CAPAS_ANTERIORES = {
 
 def _kw_extra(args: dict[str, Any]) -> dict[str, Any]:
     """La validación de los hechos y sus capas es común al revisor, CLI y MCP."""
-    return {k: args[k] for k in ("max_chars_post", "evidencia", "capas") if k in args}
+    return {k: args[k] for k in ("max_chars_post", "evidencia", "capas", "min_resumen", "max_resumen") if k in args}
 
 
 def _recomendacion(anterior: dict[str, Any], nuevo: dict[str, Any]) -> str:
@@ -156,7 +156,7 @@ def _ruta_referencia(genero: str) -> Path | None:
 
 
 def guia_genero(genero: str) -> dict[str, Any]:
-    """Núcleo de SKILL.md + módulo `references/<escenario>.md` del género (v7)."""
+    """Núcleo de SKILL.md + módulo `references/<escenario>.md` del género (v7.1)."""
     g = genero.lower().strip()
     nucleo = _ruta_skill().read_text(encoding="utf-8")
     ref = _ruta_referencia(g)
@@ -196,6 +196,8 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "palabras": {"type": "integer", "description": "Largo objetivo (±10%)."},
                 "min_palabras": {"type": "integer"},
                 "max_palabras": {"type": "integer"},
+                "min_resumen": {"type": "integer", "minimum": 1, "description": "Mínimo del resumen en reportaje_datos."},
+                "max_resumen": {"type": "integer", "minimum": 1, "description": "Máximo del resumen en reportaje_datos."},
                 **_ENTRADAS_EDITORIALES,
                 "pauta": {"type": "string", "description": "Encargo o pauta original para verificar fidelidad y omisiones."},
                 "formato": {"type": "string", "enum": ["prosa", "json"], "default": "prosa"},
@@ -257,6 +259,8 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "genero": {"type": "string", "enum": GENEROS, "default": "auto"},
                 "min_palabras": {"type": "integer"},
                 "max_palabras": {"type": "integer"},
+                "min_resumen": {"type": "integer", "minimum": 1, "description": "Mínimo del resumen en reportaje_datos."},
+                "max_resumen": {"type": "integer", "minimum": 1, "description": "Máximo del resumen en reportaje_datos."},
                 **_ENTRADAS_EDITORIALES,
                 "pauta": {"type": "string"},
                 "permitir_markdown": {"type": "boolean", "default": False},
@@ -268,7 +272,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "guia_por_genero",
         "description": (
-            "Devuelve el núcleo de escritura-chilena-humana (SKILL.md v7) más el módulo "
+            "Devuelve el núcleo de escritura-chilena-humana (SKILL.md v7.1) más el módulo "
             "references/<escenario>.md que corresponde al género pedido."
         ),
         "inputSchema": {
@@ -282,7 +286,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "listar_escenarios",
         "description": (
-            "Lista el router de escenarios v7: qué géneros (`--genero`) cubre cada módulo "
+            "Lista el router de escenarios v7.1: qué géneros (`--genero`) cubre cada módulo "
             "references/<escenario>.md y si el archivo está disponible."
         ),
         "inputSchema": {"type": "object", "properties": {}},
@@ -303,6 +307,8 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "pauta": {"type": "string"},
                 "min_palabras": {"type": "integer"},
                 "max_palabras": {"type": "integer"},
+                "min_resumen": {"type": "integer", "minimum": 1, "description": "Mínimo del resumen en reportaje_datos."},
+                "max_resumen": {"type": "integer", "minimum": 1, "description": "Máximo del resumen en reportaje_datos."},
                 "permitir_markdown": {"type": "boolean", "default": False},
                 "capas_anteriores": _CAPAS_ANTERIORES,
                 "texto_anterior": {"type": "string", "description": "Borrador previo opcional para mostrar diff."},
@@ -392,6 +398,8 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             "nota_nueva": r1["nota"],
             "delta": delta,
             "recomendacion": _recomendacion(r0, r1),
+            "palabras_capas_anteriores": r0["palabras_capas"],
+            "palabras_capas_nuevas": r1["palabras_capas"],
             "fidelidad_anterior": r0["estado_fidelidad"],
             "fidelidad_nueva": r1["estado_fidelidad"],
             "alertas_anteriores": r0["alertas_fidelidad"],
@@ -424,6 +432,7 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
         return {
             "ruta": str(destino), "nota": r["nota"], "veredicto": r["veredicto"],
             "estado_fidelidad": r["estado_fidelidad"], "cumple_largo": r["cumple_largo"],
+            "palabras_capas": r["palabras_capas"], "cumple_largo_resumen": r["cumple_largo_resumen"],
         }
     raise ValueError(f"Herramienta desconocida: {nombre}")
 

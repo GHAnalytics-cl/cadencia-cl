@@ -40,7 +40,7 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/7.0.0"
+VERSION = "revisar-cl/7.1.0"
 
 # Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios + SciELO Chile para paper)
 PERFILES_GENERO = {
@@ -2328,7 +2328,8 @@ def _contrastar_oraciones(texto, referencia, capa):
 
 
 def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=None, permitir_markdown=False,
-            formato=None, umbral=None, max_chars_post=None, evidencia=None, capas=None):
+            formato=None, umbral=None, max_chars_post=None, evidencia=None, capas=None,
+            min_resumen=None, max_resumen=None):
     """Revisa ``texto`` y devuelve un dict con nota, veredicto y problemas."""
     datos = genero == "reportaje_datos"
     if capas is None:
@@ -2344,6 +2345,27 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         raise ValueError("El mínimo supera al máximo")
     original = texto
     bloqueantes = []
+    palabras_capas = {k: contar_palabras(unicodedata.normalize("NFC", valor)) for k, valor in capas.items()}
+    cumple_resumen = None
+    if min_resumen is not None or max_resumen is not None:
+        if not datos:
+            raise ValueError("Los límites del resumen requieren el género reportaje_datos.")
+        if any(x is not None and (type(x) is not int or x < 1) for x in (min_resumen, max_resumen)):
+            raise ValueError("Los límites del resumen deben ser enteros positivos.")
+        if min_resumen is not None and max_resumen is not None and min_resumen > max_resumen:
+            raise ValueError("El mínimo del resumen supera al máximo.")
+        n = palabras_capas.get("resumen", 0)
+        cumple_resumen = bool(n) and (min_resumen is None or n >= min_resumen) and (
+            max_resumen is None or n <= max_resumen)
+        if not cumple_resumen:
+            if not n:
+                consejo = "Falta el resumen solicitado en las capas."
+            elif min_resumen and n < min_resumen:
+                consejo = f"El resumen tiene {n} palabras. El mínimo es {min_resumen}. Aclara el alcance o la fuente."
+            else:
+                consejo = (f"El resumen tiene {n} palabras. El máximo es {max_resumen}. "
+                           "Recorta contexto secundario y conserva el límite que cambia la conclusión.")
+            bloqueantes.append(dict(_bloqueante("largo_resumen", consejo), capa="resumen", penalizacion=0.0))
     if datos and not texto.strip():
         bloqueantes.append(_bloqueante("cuerpo_vacio", "Falta el cuerpo del reportaje."))
     if genero == "x" and max_chars_post is None:
@@ -2810,7 +2832,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     pen_firma = (1.0 - p_humano) * 40.0 * peso_firma if CALIBRACION.get("rasgos") else 0.0
     pen_catalogo = min(40.0, sum(p["penalizacion"] for p in problemas
                                  if not datos or p.get("categoria") != "fidelidad"))
-    bloq_estilo = [b for b in bloqueantes if not datos or b["tipo"] not in {"muy_corto", "muy_largo"}]
+    bloq_estilo = [b for b in bloqueantes if not datos or b["tipo"] not in {"muy_corto", "muy_largo", "largo_resumen"}]
     pen_bloq = sum(b["penalizacion"] for b in bloq_estilo)
     nota = max(0.0, 100.0 - pen_firma - pen_catalogo - pen_bloq)
     nota = int(round(nota))
@@ -2838,6 +2860,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         "alertas_fidelidad": alertas,
         "estilo_aprobado": estilo_aprobado,
         "cumple_largo": cumple_largo,
+        "palabras_capas": palabras_capas,
+        "cumple_largo_resumen": cumple_resumen,
         "nota": nota,
         "umbral": umbral,
         "veredicto": "APROBADO" if aprobado else "CORREGIR",
@@ -2874,6 +2898,8 @@ def _imprimir(r, detalle=False):
     print(f"  {r['palabras']} palabras · {r['oraciones']} oraciones · {r['parrafos']} párrafos")
     largo = {True: "cumple", False: "fuera de rango", None: "sin rango"}[r["cumple_largo"]]
     print(f"  Fidelidad: {r['estado_fidelidad']} · largo literal: {largo}")
+    if r["palabras_capas"]:
+        print("  Palabras por pieza · " + " · ".join(f"{k} {n}" for k, n in r["palabras_capas"].items()))
     for alerta in r["alertas_fidelidad"]:
         print(f"  - [{alerta['capa']}] {alerta.get('fragmento', '')} → {alerta['consejo']}")
     if r["bloqueantes"]:
@@ -2908,6 +2934,8 @@ def main(argv=None, *, al_revisar=None):
     p.add_argument("--palabras", type=int, help="Largo pedido; acepta ±10 %%")
     p.add_argument("--min", type=int, dest="minimo")
     p.add_argument("--max", type=int, dest="maximo")
+    p.add_argument("--min-resumen", type=int, help="Mínimo explícito de palabras del resumen en reportaje_datos")
+    p.add_argument("--max-resumen", type=int, help="Máximo explícito de palabras del resumen en reportaje_datos")
     p.add_argument("--max-chars-post", type=int, default=None, help="Máximo de caracteres por post (por defecto 280 en --genero x)")
     p.add_argument("--pauta", help="Archivo con la pauta o el encargo, para revisar cifras y citas")
     p.add_argument("--evidencia", help="JSON con hechos, fuente y reglas por capa")
@@ -2937,7 +2965,7 @@ def main(argv=None, *, al_revisar=None):
         r = revisar(texto, genero=a.genero, min_palabras=minimo, max_palabras=maximo, pauta=pauta,
                     permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None,
                     umbral=a.umbral, max_chars_post=a.max_chars_post, evidencia=objeto(a.evidencia),
-                    capas=objeto(a.capas))
+                    capas=objeto(a.capas), min_resumen=a.min_resumen, max_resumen=a.max_resumen)
     except (ValueError, OSError) as exc:
         p.error(str(exc))
     if al_revisar:

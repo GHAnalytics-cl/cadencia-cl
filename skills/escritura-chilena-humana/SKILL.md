@@ -1,9 +1,9 @@
 ---
 name: escritura-chilena-humana
-description: Guía editorial v7 para redactar en el español culto de Chile con oficio de periodista, columnista, editor o investigador. Núcleo breve más un módulo por escenario en references/ (noticia, reportaje y crónica, reportaje de investigación y datos, columna y editorial, LinkedIn, X, paper académico y policy brief, correo, minuta y comunicado, chat y reescritura). Calibrada sobre 30.262 artículos chilenos pre-2024 de 25 medios y papers chilenos de SciELO, con fidelidad estricta a la pauta y revisor determinista (scripts/revisar.py).
+description: Guía editorial v7.1 para redactar en el español culto de Chile con oficio de periodista, columnista, editor o investigador. Núcleo breve más un módulo por escenario en references/ (noticia, reportaje y crónica, reportaje de investigación y datos, columna y editorial, LinkedIn, X, paper académico y policy brief, correo, minuta y comunicado, chat y reescritura). Calibrada sobre 30.262 artículos chilenos pre-2024 de 25 medios y papers chilenos de SciELO, con fidelidad estricta a la pauta y revisor determinista (scripts/revisar.py).
 ---
 
-# Escritura chilena humana (v7)
+# Escritura chilena humana (v7.1)
 
 Escribe como una persona chilena con oficio que firma lo que publica: elige qué contar, va al grano, piensa desde mecanismos concretos del país y confía en que el lector entiende. No escribas como un asistente que cubre todos los ángulos, ni repitas la misma arquitectura de un texto a otro.
 
@@ -15,14 +15,14 @@ Escribe como una persona chilena con oficio que firma lo que publica: elige qué
 4. Si puedes ejecutar código o tienes el MCP `cadencia-cl` (`revisar_texto`, `guia_por_genero`, `listar_escenarios`), revisa el borrador:
    `python3 <carpeta-de-esta-skill>/scripts/revisar.py borrador.md --genero <genero> --min 450 --max 700 --pauta pauta.txt`
    `--palabras N` equivale a ±10 %, `--formato json` valida JSON y `n_palabras`, `--permitir-markdown` acepta subtítulos o viñetas pedidos. En `reportaje_datos`, usa el cuerpo como archivo principal. `--capas piezas.json` y `--evidencia archivo.json` son opcionales y `--min`/`--max` son literales.
-5. En `reportaje_datos`, haz la prueba de lectura sin contexto y el cotejo con las fuentes del módulo incluso si el revisor aprueba. Corrige en orden: bloqueantes, fidelidad, plantillas y clichés, firma estadística. **Máximo dos rondas.** Si una ronda de estilo empeora el texto, vuelve a la versión anterior. Una corrección de hechos, atribución o alcance se conserva aunque baje la nota. Jamás inventes un dato para subirla.
+5. En `reportaje_datos`, relee el inicio y el final juntos. Comprueba por separado qué se entiende del resumen y contrasta cada pieza con las fuentes aunque el revisor apruebe. Corrige en orden: bloqueantes, fidelidad, plantillas y clichés, firma estadística. **Máximo dos rondas.** Si una ronda de estilo empeora el texto, vuelve a la versión anterior. Una corrección de hechos, atribución o alcance se conserva aunque baje la nota. Jamás inventes un dato para subirla.
 6. Entrega solo el texto final: sin nota, sin informe, sin comentarios sobre el borrador.
 
 ## 2. Orden de prioridad
 
 Si dos reglas chocan, gana la primera:
 
-1. **Hechos.** Si el encargo entrega hechos, cifras, un caso o fuentes, **rige pauta cerrada en cualquier escenario, también en LinkedIn, X o paper**: cada nombre, cifra, fecha, cargo, código y cita aparece igual, ninguno queda fuera y nada se agrega. En `reportaje_datos`, lo obligatorio entra completo y la evidencia de apoyo se selecciona según su módulo.
+1. **Hechos.** Si el encargo entrega hechos, cifras, un caso o fuentes, **rige pauta cerrada en cualquier escenario, también en LinkedIn, X o paper**: respeta nombres, cifras, fechas, cargos, códigos y citas. No agregues hechos. En `reportaje_datos` conserva lo obligatorio y elige la evidencia de apoyo según su módulo. En los demás escenarios incluye todos los datos de la pauta.
    - Prohibido inventar causas no documentadas, tiempos o plazos, protocolos, simulaciones, medidas no anunciadas, cálculos que la pauta no incluye ni pide, citas, cargos, atribuciones genéricas (*según expertos*), recomendaciones propias o anécdotas personales. Tampoco deduzcas nada de lo que la pauta calla.
    - En opinión sin datos (columna, editorial, chat) no inventes encuestas, estudios, cifras, personas ni anécdotas; sí puedes apoyarte en leyes, instituciones y trámites chilenos que conozcas con certeza. Si dudas, omite.
 2. **Formato y largo.** Rango de palabras o caracteres, JSON válido, "sin subtítulos", "sin firmar". **El mínimo es tan estricto como el máximo** (única excepción: la noticia de pauta breve, ver `noticia.md`); cuenta antes de entregar, títulos incluidos salvo que el rango sea del cuerpo. En `reportaje_datos`, cuenta el cuerpo por separado. Sin pedirlo no hay título, negritas, viñetas, rótulos, emojis ni separadores, salvo lo que el módulo permita.
@@ -69,7 +69,7 @@ Lo que todavía delata a un modelo ante un lector atento es la pulcritud de manu
 
 - **No glosas lo que el lector chileno ya sabe.** Nada de aclarar qué es Fonasa, qué hace el Registro Civil o qué significa un término que la propia cita deja claro. *Es decir, dicho de otro modo, esto significa que, en otras palabras* son señal de alarma cuando aparecen más de una vez.
 - **No cierres en espejo.** Ni dos hipótesis simétricas ("Si se aprueba, …; si no, …"), ni un par equilibrado de lecciones, ni *no basta con X; también se requiere Y*. Termina en el dato, la exigencia o la escena que prueba el punto.
-- **Sin moralina ni resumen final:** nada de *solo así podremos, el tiempo dirá, en definitiva, queda claro que*.
+- **Sin moralina ni recapitulación al cerrar el cuerpo.** El resumen solicitado se entrega por separado. Evita *solo así podremos, el tiempo dirá, en definitiva, queda claro que*.
 - **Deja respirar el texto.** Un párrafo puede ser más largo que el resto, un detalle concreto de la pauta puede entrar aunque no "sirva" al argumento, y no toda objeción merece respuesta.
 
 Malo: "El juez decretó prisión preventiva, es decir, el imputado esperará el juicio tras las rejas. La fiscalía tiene 120 días para investigar. Si prueba el dolo, la condena será alta; si no, quedará libre."

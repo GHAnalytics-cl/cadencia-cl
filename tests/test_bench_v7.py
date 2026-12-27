@@ -160,3 +160,36 @@ def test_lectura_aislada_sin_clave_ni_autor(tmp_path):
     assert vistas["portada"]["pieza"] == _salida()["titulo"] + "\n" + _salida()["bajada"]
     assert "Versión corta." in vistas["completa"]["pieza"]
     assert "CLAVE" not in str(vistas) and "AUTOR" not in str(vistas) and "Escribe" not in str(vistas)
+
+
+@pytest.mark.parametrize("frase", ["resumen de 35 a 45 palabras", "resumen final de entre 35 y 45 palabras",
+                                   "resumen breve entre 35–45 palabras"])
+def test_rango_aislado_resumen(frase):
+    p = dict(_caso(), user=f"Escribe un {frase}.")
+    assert bench.rango_literal(p) is None
+    assert bench.rango_resumen(p) == (35, 45)
+    p["user"] += " Cuerpo de entre 500 y 600 palabras."
+    assert bench.rango_literal(p) == (500, 600)
+
+
+def test_benchmark_no_aprueba_resumen_largo(tmp_path):
+    p = _jsonl(tmp_path / "p", [dict(_caso(), user="Cuerpo de 5 a 6 palabras y resumen de 1 a 3 palabras.")])
+    s = _jsonl(tmp_path / "s", [_salida()])
+    r = bench.evaluar_lote(s, p)
+    assert r["resumen"]["cumplen_largo_literal"] == 1
+    assert r["resumen"]["cumplen_largo_resumen"] == r["resumen"]["cumplen_contrato"] == 0
+    assert r["filas"][0]["bloqueantes"] == ["largo_resumen"]
+
+
+def test_banco_piloto_v71():
+    from collections import Counter
+
+    banco = bench._indexar(RAIZ / "datos/eval/skill/bench_v71_12.jsonl")
+    assert set(banco) == {f"caso-{i:02}" for i in range(1, 13)}
+    assert sorted(Counter(p["dominio"] for p in banco.values()).values()) == [4, 4, 4]
+    for p in banco.values():
+        assert bench.rango_literal(p) == (310, 400)
+        assert bench.rango_resumen(p) == (35, 45)
+        assert len(p["comprension"]) == 2
+        for c in p["comprension"]:
+            assert c["pregunta"] and c["respuesta"] and c["pregunta"] not in p["user"]

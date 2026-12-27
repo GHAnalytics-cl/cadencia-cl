@@ -45,7 +45,7 @@ import httpx
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(RAIZ / "scripts"))
-from bench_v7 import CAPAS, hechos_faltantes, rango_literal  # noqa: E402
+from bench_v7 import CAPAS, hechos_faltantes, rango_literal, rango_resumen  # noqa: E402
 from cadencia_cl.slopbench import analizar_texto, plegar  # noqa: E402
 
 PROMPTS_DEFECTO = ["datos/eval/ood_prompts.jsonl", "datos/eval/chat_prompts.jsonl"]
@@ -274,6 +274,9 @@ def _llamar_revisar(
         texto = salida["output"]
         kwargs["capas"] = {k: salida[k] for k in CAPAS}
         kwargs["evidencia"] = p.get("evidencia")
+        limites = rango_resumen(p)
+        if limites and "min_resumen" in params:
+            kwargs["min_resumen"], kwargs["max_resumen"] = limites
         kwargs["min_palabras"], kwargs["max_palabras"] = rango_literal(p) or (min_palabras, max_palabras)
     if max_chars is not None:
         if "max_chars_post" in params:
@@ -328,6 +331,8 @@ def revisar_salida(rv, p: dict[str, Any], texto: str) -> dict[str, Any]:
         "fidelidad": _contar_alertas_fidelidad(r),
         "estado_fidelidad": r.get("estado_fidelidad"),
         "cumple_largo": r.get("cumple_largo"),
+        "cumple_largo_resumen": r.get("cumple_largo_resumen"),
+        "palabras_capas": r.get("palabras_capas"),
     }
 
 

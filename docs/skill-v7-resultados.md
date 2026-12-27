@@ -56,7 +56,9 @@ El [banco histórico de ataques](redteam-revisor-v7.json) conserva 34 deteccione
 
 Se volvieron a puntuar 72 salidas de Gemma 4 y 32 de Opus 5.5, ambas series escritas con v6.1. En Gemma, 22 de 51 cuerpos con rango explícito cumplieron literalmente y 13 aprobados quedaron fuera de rango. En Opus cumplieron los 24 con rango explícito. Las restricciones guardadas diferían del pedido literal en los 75 casos con rango. El benchmark v7 distingue aprobación, rango del encargo, cobertura y piezas ausentes. Estos archivos históricos no son nuevas generaciones.
 
-La [reserva de 24 investigaciones](../datos/eval/skill/bench_v7_reserva_24.jsonl) solo pasó controles de estructura y solapamiento. No se usó para ajustar reglas ni generar artículos. Para decidir si reemplazar la versión instalada, comparar v6.1, módulo de datos y módulo con cotejo manteniendo escritor, pauta, largo y rondas. Separar la lectura sin clave del juicio editorial que sí la recibe. Registrar los errores que cambian la respuesta central y el costo de revisar antes de interpretar las notas de estilo.
+**Estado al cierre del piloto original.** La [reserva de 24 investigaciones](../datos/eval/skill/bench_v7_reserva_24.jsonl) solo pasó controles de estructura y solapamiento. No se usó para ajustar reglas ni generar artículos. Para decidir si reemplazar la versión instalada, comparar v6.1, módulo de datos y módulo con cotejo manteniendo escritor, pauta, largo y rondas. Separar la lectura sin clave del juicio editorial que sí la recibe. Registrar los errores que cambian la respuesta central y el costo de revisar antes de interpretar las notas de estilo.
+
+**Actualización posterior.** Los 24 casos ya se utilizaron en la comparación ciega v7 frente a v6.1. Para [v7.1](skill-v71-resultados.md) se conservaron como prueba de regresión y se redactaron doce encargos nuevos.
 
 ## Reproducción local
 
