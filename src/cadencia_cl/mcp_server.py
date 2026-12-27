@@ -527,6 +527,7 @@ def manejar_mensaje(msg: dict[str, Any], rv=None) -> dict[str, Any] | None:
 
 def main() -> int:
     rv = _cargar_revisor()
+    sin_duplicados = _cargar_script("cotejo")._sin_duplicados
     stdin = sys.stdin.buffer
     stdout = sys.stdout.buffer
     while True:
@@ -537,19 +538,25 @@ def main() -> int:
             n = int(linea.split(b":", 1)[1].strip())
             while stdin.readline() not in (b"\r\n", b"\n", b""):
                 pass
-            cuerpo = stdin.read(n).decode("utf-8")
+            cuerpo = stdin.read(n)
             framed = True
         else:
-            texto = linea.decode("utf-8").strip()
+            texto = linea.strip()
             if not texto:
                 continue
             cuerpo = texto
             framed = False
         try:
-            msg = json.loads(cuerpo)
-        except json.JSONDecodeError:
-            continue
-        resp = manejar_mensaje(msg, rv=rv)
+            msg = json.loads(cuerpo.decode("utf-8"), object_pairs_hook=sin_duplicados)
+        except ValueError:
+            resp = {"jsonrpc": "2.0", "id": None,
+                    "error": {"code": -32700, "message": "JSON inválido o con claves repetidas."}}
+        else:
+            if not isinstance(msg, dict):
+                resp = {"jsonrpc": "2.0", "id": None,
+                        "error": {"code": -32600, "message": "Se esperaba un objeto JSON."}}
+            else:
+                resp = manejar_mensaje(msg, rv=rv)
         if resp is None:
             continue
         payload = json.dumps(resp, ensure_ascii=False).encode("utf-8")

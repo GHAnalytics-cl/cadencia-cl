@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20oMLX-10b981?style=flat-square" alt="Apple Silicon MLX + oMLX" />
   <img src="https://img.shields.io/badge/Modelo%20Base-Qwen3.5--9B%20BF16-6366f1?style=flat-square" alt="Qwen3.5-9B BF16" />
   <img src="https://img.shields.io/badge/Corpus-30.262%20prensa%20%2B%20353%20papers%20CL-f59e0b?style=flat-square" alt="30.262 prensa + 353 papers CL" />
-  <img src="https://img.shields.io/badge/Pytest-509%20passed-22c55e?style=flat-square" alt="509 tests passed" />
+  <img src="https://img.shields.io/badge/Pytest-525%20passed-22c55e?style=flat-square" alt="525 tests passed" />
   <img src="https://img.shields.io/badge/Red--Team-34%2F34%20%28100%25%29-10b981?style=flat-square" alt="Red-Team 34/34" />
   <img src="https://img.shields.io/badge/MCP-cadencia--mcp%20v8%20(stdlib)-38bdf8?style=flat-square" alt="MCP server stdlib" />
 </p>

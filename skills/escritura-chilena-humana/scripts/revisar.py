@@ -2217,7 +2217,7 @@ _HITOS = [
     r"public(?:o|aron|ad[ao]s?|ara|acion|an|ar)|difund\w*|anunci\w*",
     r"promulg\w*",
     r"vigor|vigencia|cambio|regir\w*|rige\w*",
-    r"levant\w*|recog\w*|capt\w*|tomo|toma|midio|medicion",
+    r"levant\w*|recog\w*|capt\w*|tomo|toma|tomaron|midio|medicion",
     r"comenz\w*|empez\w*|abrio|abrieron|inici\w*|desde|comienza|apertura",
     r"cobr(?:ar|o|aron)|pagar(?:on)?|pago|pagos",
     r"estren\w*|debut\w*",
@@ -2306,17 +2306,19 @@ def _periodo(texto):
 def _medidas(frase):
     ignorar = {"y", "o", "a", "en", "de", "del", "que", "por", "para", "con", "al", "no", "se", "son",
                "eran", "sin", "llevan", "tienen", "estan", "fueron", "quedan", "segun", "entre", "como"}
-    frase = re.sub(r"\bunidades? de fomento\b", "uf", frase)
-    frase = re.sub(r"\bunidades? tributarias? mensuales?\b", "utm", frase)
+    frase = re.sub(r"\bunidad(?:es)? de fomento\b", "uf", frase)
+    frase = re.sub(r"\bunidad(?:es)? tributarias? mensual(?:es)?\b", "utm", frase)
     for m in _MEDIDA_DATOS.finditer(frase):
         n, u = m.groups()
-        if u in ignorar or _FECHA_DATOS.fullmatch(n):
+        if u in ignorar or u.endswith(("aron", "ieron")) or _FECHA_DATOS.fullmatch(n):
             continue
-        u = {"por ciento": "%", "kilogramos": "kilos", "kg": "kilos", "km": "kilometros",
-             "mts": "metros", "m": "metros", "ha": "hectareas", "lts": "litros"}.get(u, u)
+        u = _FRECUENCIA.sub("", u).strip().replace("por ciento", "%")
+        base, espacio, dimension = u.partition(" ")
+        base = {"kilogramos": "kilos", "kg": "kilos", "km": "kilometros",
+                "mts": "metros", "m": "metros", "ha": "hectareas", "lts": "litros"}.get(base, base)
         # La frecuencia puede seguir al complemento, p. ej. toneladas de residuos al día.
         ventana = re.split(r"[,.;:\d]|\b(?:y|pero)\b", frase[m.start(2):m.end(2)+42])[0]
-        yield n, _FRECUENCIA.sub("", u).strip(), _periodo(ventana)
+        yield n, base + espacio + dimension, _periodo(ventana)
 
 
 _PLAZOS = re.compile(
@@ -2370,7 +2372,7 @@ _ALC_VACIAS = frozenset(
 _ALC_CORTE = re.compile(r"[,;:.()«»\"“”?¿]|\b(?:pero|aunque|mientras|sino|porque|y|e|ademas)\b")
 _ALC_DET = re.compile(r"\b(?:el|un|una|la|los|las|del|al|su|sus|este|esta|ese|esa|cada|de|segun|con|en|por|como)\s+$")
 _ALC_AUX = (r"(?:(?:se|lo|la|le|los|las|les|me|nos|ha|han|habia|habian|haya|hayan|fue|fueron|es|son|era|eran|esta|estan|"
-            r"sido|haber|haberse|pudo|pudieron|logro|lograron|aun|todavia)\s+){0,4}")
+            r"sido|haber|haberse|podido|pudo|pudieron|logro|lograron|aun|todavia)\s+){0,4}")
 _ALC_NEGADO = re.compile(
     r"\b(?:(?:no|nunca|jamas|tampoco|ni|sin)\s+" + _ALC_AUX + r"|(?<!no )(?:dejo|dejaron|ceso|cesaron|carec\w+) de\s+|evit\w+\s+)$")
 _ALC_NADIE = _alc_rx(r"ningun\w*|nadie|nunca|jamas|tampoco")
@@ -3397,15 +3399,29 @@ def _act_sujeto_foco(texto):
     return ""
 
 
+def _act_predicado_literal(frase):
+    """Reconoce sujetos simples incluso si el verbo queda fuera del léxico."""
+    m = re.match(r"^(?:(?:el|la|los|las) )?([a-zñ]+) (.+)$", frase.rstrip(" .!?"))
+    if m and _ACTOR_DATOS.fullmatch(m[1]) and len(m[2].split()) >= 3:
+        return m[1], m[2]
+    return None
+
+
 def _act_preparar_fuentes(originales):
     alias_base = _act_mapa_siglas(originales)
     marcos, actores_doc, duenos_actuales = [], [], []
     df_nums, df_pals, df_verbos = Counter(), Counter(), Counter()
     topicos_por_idx, duenos_por_idx = {}, {}
+    sujetos, predicados = set(), {}
 
     for i, s in enumerate(originales):
         if s.startswith(("¿", "escribe ", "distingue ", "prepara ", "cuenta ", "redacta ", "arma ", "desarrolla ")) or "incluye literalmente" in s:
             continue
+        simple = _act_predicado_literal(s)
+        if simple:
+            sujeto, predicado = simple
+            sujetos.add(sujeto)
+            predicados.setdefault(predicado, {})[sujeto] = i
         if len(originales) >= 6 and _ACT_RE_ENCABEZADO.search(s) and len(s) < 160:
             parte_hdr = re.sub(r"\ba\s+(?:clubes|vecinos|usuarios|escuelas|familias)\b", "", s)
             ents_hdr = [e for e in _act_extraer_actores_texto("el " + parte_hdr, explicito=False) if not e["interno"] and e["heads"]]
@@ -3440,7 +3456,8 @@ def _act_preparar_fuentes(originales):
             actores_doc.extend((i, ext) for ext in _act_extraer_actores_texto(cl, explicito=False))
         df_verbos.update(verbos_en_s)
 
-    estado = (alias_base, marcos, actores_doc, df_nums, df_pals, df_verbos, topicos_por_idx, duenos_por_idx)
+    estado = (alias_base, marcos, actores_doc, df_nums, df_pals, df_verbos, topicos_por_idx, duenos_por_idx,
+              sujetos, predicados)
     return estado
 
 
@@ -3459,7 +3476,16 @@ def _v8_actor(originales, f, contexto=None):
     if not originales or not f or len(f) < 12 or f in originales:
         return None
     estado = contexto if contexto is not None else _act_preparar_fuentes(originales)
-    alias_base, marcos, actores_doc, df_nums, df_pals, df_verbos, topicos_por_idx, duenos_por_idx = estado
+    (alias_base, marcos, actores_doc, df_nums, df_pals, df_verbos, topicos_por_idx, duenos_por_idx,
+     sujetos, predicados) = estado
+    simple = _act_predicado_literal(f)
+    if simple and simple[0] in sujetos:
+        sujeto, predicado = simple
+        origen = predicados.get(predicado, {})
+        if len(origen) == 1 and sujeto not in origen:
+            otro, indice = next(iter(origen.items()))
+            if otro not in _ACT_HIPERONIMOS.get(sujeto, ()) and sujeto not in _ACT_HIPERONIMOS.get(otro, ()):
+                return indice
     if not marcos:
         return None
     alias_f = _act_mapa_siglas([f])
@@ -3700,6 +3726,51 @@ def _alcance_compuesto(originales, frase, candidatos):
     return None
 
 
+def _foco_local(i, tokens, candidatos, claves, pasajes, fuentes, por_lineas, valor):
+    """Recupera un pasaje con vocabulario distintivo, sin cruzar documentos."""
+    if i in pasajes:
+        inicio, linea = pasajes[i]
+        grupo = [inicio]
+        while pasajes.get(grupo[-1]+1) == pasajes[i]:
+            grupo.append(grupo[-1]+1)
+    elif not por_lineas:
+        grupo = sorted(k for k, n in candidatos.items() if n >= 2)
+        if not grupo or grupo[-1] - grupo[0] > 2 or i not in grupo:
+            return None
+        grupo = list(range(grupo[0], grupo[-1]+1))
+        linea = " ".join(fuentes[k] for k in grupo)
+    else:
+        return None
+    fuera = max((n for k, n in candidatos.items() if k not in grupo), default=0)
+    # Con pocos indicios, conservar el contraste previo de unidades y fechas.
+    previo = ((linea, False) if i in pasajes and 0.35 <= valor < 0.65
+              and candidatos[i] >= max(3, fuera + 2) else None)
+    if fuera > 1:
+        return previo
+    compartidas = [tokens & claves[k] for k in grupo]
+    total = set().union(*compartidas)
+    if len(total) < 4 or len(total) * 2 < len(tokens):
+        return previo
+    # Atribución cruzada solo si dos oraciones aportan anclas distintas.
+    propias = Counter(w for s in compartidas for w in s)
+    dobles = sum(sum(propias[w] == 1 for w in s) >= 2 for s in compartidas) >= 2
+    return linea, dobles
+
+
+def _alerta_local(foco, oracion, frase, capa):
+    linea, dobles = foco
+    pasaje = plegar(linea)
+    # La fecha de un documento y su autor pueden ser distintos de los del hecho.
+    encabezado = _ACT_RE_ENCABEZADO.search(pasaje)
+    for alerta in _contrastar_oraciones(oracion, linea, capa):
+        tipo = alerta["tipo"]
+        if encabezado and tipo in ("posible_cambio_fecha", "posible_cambio_atribucion"):
+            continue
+        if (dobles and tipo == "posible_cambio_atribucion") or _contradiccion_explicita(pasaje, frase, tipo):
+            return alerta
+    return None
+
+
 def _contrastar_oraciones(texto, referencia, capa):
     fuentes = dividir_oraciones(referencia)
     originales = [plegar(s) for s in fuentes]
@@ -3777,17 +3848,14 @@ def _contrastar_oraciones(texto, referencia, capa):
                 actor = _v8_actor(originales, f, contexto)
                 if actor is not None:
                     i, tipo = actor, "atribucion"
+            if not tipo and not breve and candidatos[i] >= 2:
+                foco = _foco_local(i, tokens, candidatos, claves, pasajes, fuentes, "\n" in referencia, valor)
+                if foco:
+                    alerta = _alerta_local(foco, oraciones[j], f, capa)
+                    if alerta:
+                        yield alerta
+                        continue
             if not tipo and valor < (0.40 if breve else 0.65):
-                # Un pasaje breve y dominante conserva su contexto aunque la pauta
-                # incluya otros documentos. Ante fuentes competidoras, abstenerse.
-                if i in pasajes and valor >= 0.35 and candidatos[i] >= 3:
-                    _, linea = pasajes[i]
-                    fuera = max((n for k, n in candidatos.items()
-                                 if pasajes.get(k) != pasajes[i]), default=0)
-                    if candidatos[i] >= fuera + 2:
-                        for alerta in _contrastar_oraciones(oraciones[j], linea, capa):
-                            if _contradiccion_explicita(plegar(linea), f, alerta["tipo"]):
-                                yield alerta
                 continue
         tipo = tipo or _cambio_local(originales[i], f, edicion)
         if tipo == "fecha" and not edicion and len(originales) <= 4 and any(

@@ -57,6 +57,40 @@ def lectores(casos, lecturas):
     return dict(resumen, abstenciones=abstenciones)
 
 
+def fuentes_largas(casos, rv):
+    """Inserta la pauta entre cuatro pautas ajenas. Respeta el orden del archivo."""
+    filas = list(casos.values())
+    salida = {}
+    for nombre, separador in (("parrafos", "\n"), ("continuo", " ")):
+        extendidas = [dict(f, pauta=separador.join(filas[(i + j) % len(filas)]["pauta"]
+                                                  for j in range(-2, 3)))
+                      for i, f in enumerate(filas)]
+        salida[nombre] = evaluar(extendidas, rv)
+    return salida
+
+
+def reportajes(rv, carpeta):
+    """Cuenta alertas por texto y sus cuatro piezas. No hay clave de verdad."""
+    muestras = [
+        (BASE / "bench_v71_12.jsonl", BASE / "piloto-v71/evidencia.jsonl", 12, ("v7", "v7.1")),
+        (BASE / "bench_v7_reserva_24.jsonl", carpeta / "reportajes-v7.jsonl", 24, ("reserva24",)),
+    ]
+    salida = {}
+    for banco, archivo, n, versiones in muestras:
+        pautas, textos = leer(banco), leer(archivo)
+        if len(textos) != n or textos.keys() != pautas.keys():
+            raise ValueError(f"Reportajes incompletos o sin pauta en {archivo}")
+        for v in versiones:
+            conteos = {}
+            for k, fila in textos.items():
+                pieza = fila if v == "reserva24" else fila[v]["texto"]
+                capas = {c: pieza[c] for c in ("titulo", "bajada", "resumen", "grafico")}
+                r = rv.revisar(pieza["output"], genero="reportaje_datos", pauta=pautas[k]["user"], capas=capas)
+                conteos[k] = len(r["alertas_fidelidad"])
+            salida[v] = {"textos": n, "alertas": sum(conteos.values()), "por_texto": conteos}
+    return salida
+
+
 def ejecutar(rv, carpeta):
     banco = leer(carpeta / "pares.jsonl")
     familias = ("unidad", "universo", "negacion", "fecha", "atribucion", "estado")
@@ -76,6 +110,8 @@ def ejecutar(rv, carpeta):
         raise ValueError("La verificación debe usar 36 fuentes nuevas")
     return {"desarrollo": evaluar(transferencia, rv),
             "verificacion": evaluar(externo.values(), rv),
+            "fuentes_largas": fuentes_largas(externo, rv),
+            "reportajes": reportajes(rv, carpeta),
             "reserva": evaluar(banco.values(), rv),
             "lectura_verificacion": lectores(externo, leer(carpeta / "lectura36.jsonl")),
             "lectura": lectores(banco, leer(carpeta / "dictamenes.jsonl"))}

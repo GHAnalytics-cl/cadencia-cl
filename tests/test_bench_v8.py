@@ -48,3 +48,9 @@ def test_abstencion_no_cuenta_como_deteccion(bench):
     assert r["detectados"] == r["discriminados"] == 0
     assert r["falsas_alarmas"] == 48
     assert r["abstenciones"] == {"correcto": 48, "incorrecto": 48}
+
+
+def test_reportajes_requieren_las_mismas_pautas(bench, tmp_path):
+    (tmp_path / "reportajes-v7.jsonl").write_text('{"id":"desconocido"}\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="incompletos"):
+        bench.reportajes(bench._cargar_revisor(), tmp_path)

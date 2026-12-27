@@ -253,3 +253,20 @@ def test_v5_calibracion_reporte_cumple_umbrales():
     assert len(ia_sin_skill) == 4
     assert all(f["aprobados_pct"] == 0.0 for f in ia_sin_skill)
     assert all(f["auc_vs_humano_test"] >= 0.94 for f in ia_sin_skill)
+
+
+def test_mcp_rechaza_claves_anidadas_repetidas_y_sigue_atendiendo():
+    texto = "La comisión sesionó el lunes."
+    args = dict(texto=texto, pauta=texto)
+    d = mcp_server.ejecutar_herramienta("preparar_cotejo", args)["modelo_dictamen"]
+    d["lecturas"][0].update(veredicto="respaldada", razon="Coincide.", citas=[texto])
+    msg = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                      "params": {"name": "validar_cotejo", "arguments": dict(args, dictamen=d)}})
+    ambiguo = msg.replace('"veredicto":', '"veredicto":"sin_respaldo","veredicto":')
+    proceso = subprocess.run(
+        [sys.executable, "-c", f"import sys; sys.path.insert(0, {str(RAIZ / 'src')!r}); "
+         "from cadencia_cl.mcp_server import main; main()"],
+        input=ambiguo + "\n" + msg + "\n", capture_output=True, text=True, check=True)
+    rechazo, ok = map(json.loads, proceso.stdout.splitlines())
+    assert rechazo["id"] is None and rechazo["error"]["code"] == -32700
+    assert json.loads(ok["result"]["content"][0]["text"])["estado"] == "sin_objeciones"

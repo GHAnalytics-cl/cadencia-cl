@@ -110,3 +110,57 @@ def test_por_ciento_es_unidad_y_no_cien_adicionales():
 def test_contrastes_con_contexto(fuente, fiel, error):
     assert not list(rv._contrastar_oraciones(fiel, fuente, "resumen"))
     assert list(rv._contrastar_oraciones(error, fuente, "resumen"))
+
+
+@pytest.mark.parametrize("fuente,abreviada,otra", [
+    ("1 unidad de fomento", "1 UF", "1 UTM"),
+    ("1 unidad tributaria mensual", "1 UTM", "1 UF"),
+    ("80 kilómetros por hora", "80 km por hora", "80 km por segundo"),
+    ("500 metros cuadrados", "500 m cuadrados", "500 m lineales"),
+])
+def test_unidades_compuestas(fuente, abreviada, otra):
+    assert not rv._cambio_unidad(rv.plegar(fuente), rv.plegar(abreviada))
+    assert rv._cambio_unidad(rv.plegar(fuente), rv.plegar(otra))
+
+
+def test_verbo_despues_de_cifra():
+    assert not rv._cambio_unidad("23 dieron prioridad al permiso", "23 priorizaron el permiso")
+
+
+@pytest.mark.parametrize("verbo", ["registró", "contabilizó", "anotó", "contó", "notificó"])
+def test_predicado_trasladado_a_otro_actor(verbo):
+    original = f"El hospital {verbo} 25 ingresos durante marzo."
+    fuente = original + " El municipio preparó el operativo de invierno."
+    frase = original.replace("hospital", "municipio")
+    alerta, = rv._contrastar_oraciones(frase, fuente, "titulo")
+    assert alerta["tipo"] == "posible_cambio_atribucion" and alerta["fuente"] == original
+    assert not list(rv._contrastar_oraciones(frase, fuente + " " + frase, "titulo"))
+
+
+def test_atribucion_con_fuente_larga_y_sinonimo():
+    pauta = ("El acta quedó registrada. La sesión terminó temprano. Los asistentes salieron. "
+             "El informe fue publicado. La mesa recibió cartas. El municipio pagó la obra. "
+             "La universidad donó los planos. La municipalidad recibió la cuenta.")
+    alerta, = rv._contrastar_oraciones("La universidad pagó la obra.", pauta, "titulo")
+    assert alerta["tipo"] == "posible_cambio_atribucion"
+    assert not list(rv._contrastar_oraciones("La municipalidad pagó la obra.", pauta, "titulo"))
+
+
+def test_perifrasis_negada():
+    pauta = "La comisión no ha podido descartar una falla del motor de la lancha."
+    fiel = "La comisión aún no ha descartado una falla del motor de la lancha."
+    assert not list(rv._contrastar_oraciones(fiel, pauta, "bajada"))
+    assert list(rv._contrastar_oraciones(fiel.replace("aún no", "ya"), pauta, "bajada"))
+
+
+@pytest.mark.parametrize("separador", [" ", "\n"])
+def test_pasaje_entre_fuentes_ajenas(separador):
+    pauta = separador.join([
+        "La pesca terminó el martes. Se cerró el muelle.",
+        "El viaje de estudios a la cordillera comenzó el lunes. El jueves tomaron muestras de nieve.",
+        "La imprenta cambió de dueño. El barrio celebró su aniversario.",
+    ])
+    fiel = "Las muestras de nieve del viaje de estudios a la cordillera se recogieron el jueves."
+    assert not list(rv._contrastar_oraciones(fiel, pauta, "bajada"))
+    alerta, = rv._contrastar_oraciones(fiel.replace("jueves", "lunes"), pauta, "bajada")
+    assert alerta["tipo"] == "posible_cambio_fecha"

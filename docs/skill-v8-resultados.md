@@ -4,9 +4,9 @@
 
 ## Qué demostró la verificación
 
-**Usar la segunda lectura también cuando el revisor apruebe.** En 36 pares nuevos, las reglas de v8 distinguieron 13 pares frente a 8 de v7.1. Marcaron 15 de las 36 alteraciones y dejaron pasar 21. Entre las paráfrasis fieles, tres necesitaron revisión frente a cuatro con v7.1.
+**Usar la segunda lectura también cuando el revisor apruebe.** En la primera evaluación de 36 pares nuevos y breves, las reglas de v8 distinguieron 13 pares frente a 8 de v7.1. Marcaron 15 de las 36 alteraciones y dejaron pasar 21. Entre las paráfrasis fieles, tres necesitaron revisión frente a cuatro con v7.1.
 
-| Pares bien distinguidos | v7.1 | v8 |
+| Pares bien distinguidos | v7.1 | v8 congelada |
 |---|---:|---:|
 | Unidad | 4/6 | 4/6 |
 | Universo | 1/6 | 1/6 |
@@ -15,7 +15,31 @@
 | Negación | 1/6 | 0/6 |
 | Atribución | 1/6 | 4/6 |
 
-La ventaja se concentra en atribuciones y fechas. El universo sigue siendo débil y las negaciones retrocedieron en esta muestra pequeña. En 48 reportajes completos de pruebas anteriores, las alertas totales pasaron de ocho a cuatro. Ese conteo mide carga de revisión. No se estableció una clave exhaustiva de errores en los reportajes largos.
+En estas fuentes breves, la ventaja se concentra en atribuciones y fechas. El universo sigue siendo débil y las negaciones retrocedieron en esta muestra pequeña. La primera evaluación usó el revisor de `5b3617e`, con SHA-256 `21a3b996b2a107d58fb594aa6a2aa05f8989406805775fb824364a7200d2f4f5`. La huella permite identificar el código. Por sí sola no prueba la fecha del congelamiento.
+
+### Qué pasó al agregar documentos
+
+Tras abrir el banco, repetimos cada par con dos pautas anteriores y dos posteriores en orden circular. Las tres filas reutilizan los mismos 36 pares. Los resultados de la última columna miden el ajuste posterior a la revisión, sin constituir una validación independiente.
+
+| Pares bien distinguidos | v7.1 | v8 congelada | v8 tras ajustes |
+|---|---:|---:|---:|
+| Fuente breve | 8 | 13 | 15 |
+| Cinco fuentes en párrafos separados | 4 | 7 | 14 |
+| Las mismas cinco en texto continuo | 4 | 4 | 13 |
+
+Ahora el revisor busca el pasaje que concentra las palabras y las cifras de la afirmación. Para reasignar una acción entre dos actores exige indicios propios de ambas oraciones o un predicado idéntico ligado a otro sujeto. Se corrigieron también las perífrasis negadas y las abreviaturas de unidades. En la repetición breve, v8 detectó 16 alteraciones, dejó pasar 20 y alertó sobre una paráfrasis fiel. En ambas pruebas largas detectó cuatro de las seis atribuciones cambiadas y dejó pasar las seis atribuciones fieles. Las pruebas largas mantienen breve el texto revisado y solo amplían la fuente.
+
+### Carga de revisión de reportajes completos
+
+En 48 textos ficticios de pruebas anteriores, las alertas totales pasaron de ocho en v7.1 a cuatro en ambas variantes de v8. Se revisó cada cuerpo con su título, bajada, resumen y gráfico. Hay 36 pautas distintas. Sin una clave exhaustiva de errores, este conteo solo mide carga de revisión.
+
+| Textos revisados | Pautas | Alertas v7.1 | Alertas v8 |
+|---|---|---:|---:|
+| 12 de [v7](../datos/eval/skill/piloto-v71/evidencia.jsonl) | [Piloto de 12](../datos/eval/skill/bench_v71_12.jsonl) | 5 | 1 |
+| 12 de [v7.1](../datos/eval/skill/piloto-v71/evidencia.jsonl) | Las mismas 12 | 1 | 1 |
+| 24 de [v7, versión final](../datos/eval/skill/piloto-v8/reportajes-v7.jsonl) | [Reserva de 24](../datos/eval/skill/bench_v7_reserva_24.jsonl) | 2 | 2 |
+
+El tercer lote conserva los textos finales de la comparación ciega de v7 con v6.1, SHA-256 `9e0da34e8b101c382b334bbb8042777184e8f82493da0c620dedc4c331cf8715`. El programa cruza cada texto por ID con el campo `user` de su pauta.
 
 ### Cómo se separaron los ensayos
 
@@ -54,13 +78,15 @@ Los 36 pares usados para evaluar v7.1 pasaron a ser material de desarrollo. Se c
 
 En la primera reserva, cuatro sesiones de GPT-6.3 Astra recibieron 24 textos cada una, una sola variante por fuente, con identificadores aleatorios y sin la clave. Se alternaron los dos lados tras barajar las fuentes. Cada lector obtuvo doce paráfrasis fieles y doce alteraciones. Se pidieron veredicto, razón, citas literales y corrección. El programa incorporó sus respuestas a la plantilla de cada oración con la huella de los insumos correspondientes y validó los 96 dictámenes. El resultado de esa lectura se reporta aparte. Abstenerse no cuenta como detectar el error. En un control fiel, una abstención también exige revisión. Los propios casos y sus evaluaciones proceden de IA. Las frases son breves y no representan la complejidad de un artículo completo.
 
-Para repetir el escrutinio desde el repositorio, usa Python 3.11 o 3.12. El segundo comando ejecuta el revisor del commit local de v7.1. La validación de dictámenes usa siempre la herramienta de v8.
+Para repetir el escrutinio desde el repositorio, usa Python 3.11 o 3.12. Cada ejecución incluye los bancos breves, la extensión de fuentes y los reportajes. Las dos últimas ejecuciones recuperan los revisores de v7.1 y de la v8 congelada. La validación de dictámenes usa siempre la herramienta de v8.
 
 ```sh
 python3 scripts/bench_v8.py
 T=$(mktemp -d)
 git show 2b97dc8:skills/escritura-chilena-humana/scripts/revisar.py > "$T/revisor71.py"
 python3 scripts/bench_v8.py --revisor "$T/revisor71.py"
+git show 5b3617e:skills/escritura-chilena-humana/scripts/revisar.py > "$T/congelado.py"
+python3 scripts/bench_v8.py --revisor "$T/congelado.py"
 ```
 
 [Fuentes y variantes](../datos/eval/skill/piloto-v8/pares.jsonl) · [Dictámenes](../datos/eval/skill/piloto-v8/dictamenes.jsonl)
