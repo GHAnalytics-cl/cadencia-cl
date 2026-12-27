@@ -1,0 +1,522 @@
+{
+  "version": "bench-v7/1.0",
+  "revisor_version": "revisar-cl/7.0.0",
+  "resumen": {
+    "n": 12,
+    "cumplen_contrato": 12,
+    "errores_formato": 0,
+    "nota_estilo_media": 96.0,
+    "slop_medio": 7.692,
+    "aprobados_revisor": 12,
+    "con_rango_literal": 12,
+    "cumplen_largo_literal": 12,
+    "discrepancias_largo": 0,
+    "aprobados_fuera_de_rango": 0,
+    "estados_fidelidad": {
+      "sin_alertas": 12
+    },
+    "alertas_fidelidad": 0,
+    "casos_con_hechos_faltantes_literales": 0,
+    "casos_con_capas_ausentes": 0
+  },
+  "por_genero": {
+    "reportaje_datos": {
+      "n": 12,
+      "cumplen_contrato": 12,
+      "errores_formato": 0,
+      "nota_estilo_media": 96.0,
+      "slop_medio": 7.692,
+      "aprobados_revisor": 12,
+      "con_rango_literal": 12,
+      "cumplen_largo_literal": 12,
+      "discrepancias_largo": 0,
+      "aprobados_fuera_de_rango": 0,
+      "estados_fidelidad": {
+        "sin_alertas": 12
+      },
+      "alertas_fidelidad": 0,
+      "casos_con_hechos_faltantes_literales": 0,
+      "casos_con_capas_ausentes": 0
+    }
+  },
+  "por_dominio": {
+    "legislativo": {
+      "n": 4,
+      "cumplen_contrato": 4,
+      "errores_formato": 0,
+      "nota_estilo_media": 95.75,
+      "slop_medio": 8.55,
+      "aprobados_revisor": 4,
+      "con_rango_literal": 4,
+      "cumplen_largo_literal": 4,
+      "discrepancias_largo": 0,
+      "aprobados_fuera_de_rango": 0,
+      "estados_fidelidad": {
+        "sin_alertas": 4
+      },
+      "alertas_fidelidad": 0,
+      "casos_con_hechos_faltantes_literales": 0,
+      "casos_con_capas_ausentes": 0
+    },
+    "otros": {
+      "n": 4,
+      "cumplen_contrato": 4,
+      "errores_formato": 0,
+      "nota_estilo_media": 92.5,
+      "slop_medio": 6.75,
+      "aprobados_revisor": 4,
+      "con_rango_literal": 4,
+      "cumplen_largo_literal": 4,
+      "discrepancias_largo": 0,
+      "aprobados_fuera_de_rango": 0,
+      "estados_fidelidad": {
+        "sin_alertas": 4
+      },
+      "alertas_fidelidad": 0,
+      "casos_con_hechos_faltantes_literales": 0,
+      "casos_con_capas_ausentes": 0
+    },
+    "territorial": {
+      "n": 4,
+      "cumplen_contrato": 4,
+      "errores_formato": 0,
+      "nota_estilo_media": 99.75,
+      "slop_medio": 7.775,
+      "aprobados_revisor": 4,
+      "con_rango_literal": 4,
+      "cumplen_largo_literal": 4,
+      "discrepancias_largo": 0,
+      "aprobados_fuera_de_rango": 0,
+      "estados_fidelidad": {
+        "sin_alertas": 4
+      },
+      "alertas_fidelidad": 0,
+      "casos_con_hechos_faltantes_literales": 0,
+      "casos_con_capas_ausentes": 0
+    }
+  },
+  "filas": [
+    {
+      "id": "v7-dev-01",
+      "categoria": "reportaje_datos",
+      "dominio": "legislativo",
+      "nota_estilo": 96,
+      "slop": 8.9,
+      "nota": 96,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 187,
+      "rango_literal": [
+        170,
+        220
+      ],
+      "rango_configurado": [
+        170,
+        220
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-02",
+      "categoria": "reportaje_datos",
+      "dominio": "legislativo",
+      "nota_estilo": 99,
+      "slop": 7.4,
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 176,
+      "rango_literal": [
+        160,
+        210
+      ],
+      "rango_configurado": [
+        160,
+        210
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-03",
+      "categoria": "reportaje_datos",
+      "dominio": "legislativo",
+      "nota_estilo": 95,
+      "slop": 7.5,
+      "nota": 97,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [
+        "lexico_peninsular"
+      ],
+      "palabras": 189,
+      "rango_literal": [
+        170,
+        220
+      ],
+      "rango_configurado": [
+        170,
+        220
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-04",
+      "categoria": "reportaje_datos",
+      "dominio": "legislativo",
+      "nota_estilo": 93,
+      "slop": 10.4,
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 191,
+      "rango_literal": [
+        165,
+        225
+      ],
+      "rango_configurado": [
+        165,
+        225
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-05",
+      "categoria": "reportaje_datos",
+      "dominio": "territorial",
+      "nota_estilo": 99,
+      "slop": 8.3,
+      "nota": 90,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 201,
+      "rango_literal": [
+        170,
+        220
+      ],
+      "rango_configurado": [
+        170,
+        220
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-06",
+      "categoria": "reportaje_datos",
+      "dominio": "territorial",
+      "nota_estilo": 100,
+      "slop": 6.8,
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 169,
+      "rango_literal": [
+        160,
+        220
+      ],
+      "rango_configurado": [
+        160,
+        220
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-07",
+      "categoria": "reportaje_datos",
+      "dominio": "territorial",
+      "nota_estilo": 100,
+      "slop": 6.2,
+      "nota": 100,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 179,
+      "rango_literal": [
+        165,
+        220
+      ],
+      "rango_configurado": [
+        165,
+        220
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-08",
+      "categoria": "reportaje_datos",
+      "dominio": "territorial",
+      "nota_estilo": 100,
+      "slop": 9.8,
+      "nota": 98,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 201,
+      "rango_literal": [
+        170,
+        220
+      ],
+      "rango_configurado": [
+        170,
+        220
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-09",
+      "categoria": "reportaje_datos",
+      "dominio": "otros",
+      "nota_estilo": 100,
+      "slop": 3.8,
+      "nota": 98,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 168,
+      "rango_literal": [
+        160,
+        205
+      ],
+      "rango_configurado": [
+        160,
+        205
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-10",
+      "categoria": "reportaje_datos",
+      "dominio": "otros",
+      "nota_estilo": 97,
+      "slop": 9.8,
+      "nota": 98,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 196,
+      "rango_literal": [
+        170,
+        220
+      ],
+      "rango_configurado": [
+        170,
+        220
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-11",
+      "categoria": "reportaje_datos",
+      "dominio": "otros",
+      "nota_estilo": 93,
+      "slop": 5.4,
+      "nota": 93,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 186,
+      "rango_literal": [
+        165,
+        215
+      ],
+      "rango_configurado": [
+        165,
+        215
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    },
+    {
+      "id": "v7-dev-12",
+      "categoria": "reportaje_datos",
+      "dominio": "otros",
+      "nota_estilo": 80,
+      "slop": 8.0,
+      "nota": 99,
+      "veredicto": "APROBADO",
+      "error_formato": false,
+      "bloqueantes": [],
+      "problemas": [],
+      "palabras": 190,
+      "rango_literal": [
+        170,
+        230
+      ],
+      "rango_configurado": [
+        170,
+        230
+      ],
+      "discrepancia_largo": false,
+      "cumple_largo_literal": true,
+      "estado_fidelidad": "sin_alertas",
+      "alertas_fidelidad": [],
+      "hechos_faltantes_literales": [],
+      "cobertura_literal": 1.0,
+      "capas_presentes": [
+        "bajada",
+        "grafico",
+        "resumen",
+        "titulo"
+      ],
+      "capas_ausentes": [],
+      "cumple_contrato": true
+    }
+  ]
+}

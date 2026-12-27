@@ -1,0 +1,7 @@
+{
+  "id": "v7-dev-12",
+  "fuente": "Bitácora del refugio Totora",
+  "error": "El resumen atribuye al archivo entero una condición que solo corresponde al resto. El pie da por hecho que todos los audios pendientes tienen ruido.",
+  "grafico": "Prueba de audio Trino Austral, agosto. El programa y dos ornitólogos coincidieron en 126 grabaciones de las 150 seleccionadas por sus cantos claros de madrugada. El archivo del mes reúne 980 audios. El resto sigue pendiente de revisión.",
+  "resumen": "En agosto el programa coincidió con dos ornitólogos en 126 de las 150 grabaciones de madrugada seleccionadas por sus cantos claros. Esas 150 forman parte de los 980 audios del mes. Falta revisar el resto, así que la prueba aún no permite saber cómo responde el programa cuando hay ruido."
+}

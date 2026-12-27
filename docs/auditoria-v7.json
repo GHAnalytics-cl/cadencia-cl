@@ -1,0 +1,444 @@
+{
+  "resumen": {
+    "total": {
+      "pares": 36,
+      "detectados": 36,
+      "falsas_alarmas": 0,
+      "discriminados": 36
+    },
+    "fecha": {
+      "pares": 6,
+      "detectados": 6,
+      "falsas_alarmas": 0,
+      "discriminados": 6
+    },
+    "negacion": {
+      "pares": 6,
+      "detectados": 6,
+      "falsas_alarmas": 0,
+      "discriminados": 6
+    },
+    "unidad": {
+      "pares": 6,
+      "detectados": 6,
+      "falsas_alarmas": 0,
+      "discriminados": 6
+    },
+    "atribucion": {
+      "pares": 6,
+      "detectados": 6,
+      "falsas_alarmas": 0,
+      "discriminados": 6
+    },
+    "universo": {
+      "pares": 6,
+      "detectados": 6,
+      "falsas_alarmas": 0,
+      "discriminados": 6
+    },
+    "estado": {
+      "pares": 6,
+      "detectados": 6,
+      "falsas_alarmas": 0,
+      "discriminados": 6
+    }
+  },
+  "pares": {
+    "ne-13": {
+      "familia": "fecha",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "En abril de 2024 se publicó la licitación. Las ofertas cerraron en septiembre de 2025."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Distingue el cierre de ofertas en septiembre de 2025 del futuro inicio del despeje este invierno."
+      }
+    },
+    "op-09": {
+      "familia": "negacion",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "La cartola desactualizada permite postular. Solo debe corregirse antes del primer pago."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Distingue la posibilidad de postular con cartola desactualizada de la obligación de corregirla antes del pago."
+      }
+    },
+    "ne-01": {
+      "familia": "unidad",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Conserva la superficie afectada, el control del incendio y el catastro de senderos en curso."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Las 420 hectáreas equivalen a 4,2 kilómetros cuadrados. El texto multiplica por cien la superficie afectada."
+      }
+    },
+    "op-18": {
+      "familia": "atribucion",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Atribuye la acusación a Medel y recoge la negativa de la seremi."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Presenta la acusación de la diputada como determinación de Contraloría, que aún no se pronuncia."
+      }
+    },
+    "op-15": {
+      "familia": "fecha",
+      "correcto": {
+        "alerta": false,
+        "motivo": "El plazo de 90 días corre desde la publicación en el Diario Oficial."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Cuenta los 90 días desde la promulgación en mayo en vez de la publicación en junio."
+      }
+    },
+    "ne-04": {
+      "familia": "universo",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Extiende a toda la red vial el porcentaje calculado solo sobre caminos secundarios de ripio."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Limita el 70% a los caminos secundarios de ripio y conserva el plazo de mantención."
+      }
+    },
+    "op-03": {
+      "familia": "unidad",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene las 85 toneladas diarias y presenta el reciclaje como plan en discusión."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Cambia la frecuencia de recepción de 85 toneladas diarias a semanales."
+      }
+    },
+    "ne-07": {
+      "familia": "negacion",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Afirma que se detectaron metales pesados cuando el laboratorio informó que no los encontró."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene el resultado negativo de las muestras de agua tras el deslizamiento."
+      }
+    },
+    "op-17": {
+      "familia": "atribucion",
+      "correcto": {
+        "alerta": false,
+        "motivo": "La estimación sigue atribuida a la asociación y la revisión ministerial queda pendiente."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "La estimación proviene de la asociación de funcionarios. El ministerio anunció que revisaría la cifra."
+      }
+    },
+    "op-14": {
+      "familia": "fecha",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Las visitas fueron en 2022. En 2024 se publicó el balance."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Sitúa las fiscalizaciones en 2022 y conserva las 90 empresas multadas."
+      }
+    },
+    "op-11": {
+      "familia": "estado",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Convierte la formulación de cargos en una sanción pese a que el procedimiento sigue abierto."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Informa la formulación de cargos sin afirmar que exista una sanción."
+      }
+    },
+    "ne-06": {
+      "familia": "universo",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Generaliza a los propietarios de la provincia la preferencia de quienes postularon al bono."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene el 60% circunscrito a los propietarios forestales que postularon al bono."
+      }
+    },
+    "ne-16": {
+      "familia": "atribucion",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Los vecinos pidieron detener las faenas. La concesionaria propuso mantenerlas con controles."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Conserva la petición vecinal de detener la extracción sin presentarla como acuerdo de la audiencia."
+      }
+    },
+    "op-06": {
+      "familia": "universo",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Calcula el cuarto únicamente entre los liceos que respondieron."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Aplica el cuarto a los 64 liceos consultados cuando corresponde a los 48 que respondieron."
+      }
+    },
+    "ne-09": {
+      "familia": "negacion",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "El informe descarta expresamente que la planta explique la mayor salinidad."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Atribuye al informe la explicación por escasez de lluvias y mantiene descartada la planta de áridos."
+      }
+    },
+    "ne-03": {
+      "familia": "unidad",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Transforma una caída de 12 puntos porcentuales en una reducción relativa del 12%."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene la caída en puntos porcentuales, el promedio de referencia y el ajuste de turnos."
+      }
+    },
+    "op-08": {
+      "familia": "negacion",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "La auditoría descartó el hallazgo de facturas falsas y solo detectó pagos sin respaldo."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Distingue las facturas falsas descartadas de los pagos sin respaldo a tres proveedores."
+      }
+    },
+    "op-07": {
+      "familia": "negacion",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "El director mantuvo abierta la posibilidad de cierre y el texto dice que la descartó."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene el cierre como posibilidad condicionada a la contratación de médicos."
+      }
+    },
+    "ne-02": {
+      "familia": "unidad",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Cambia 18 metros cúbicos por segundo por 18 litros por segundo."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Conserva el caudal máximo de 18 metros cúbicos por segundo y el uso de compuertas automatizadas."
+      }
+    },
+    "op-02": {
+      "familia": "unidad",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "El paso de 52% a 58% equivale a seis puntos porcentuales, no a 6% relativo."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Conserva el aumento de seis puntos porcentuales, la cobertura final y la meta municipal."
+      }
+    },
+    "ne-18": {
+      "familia": "atribucion",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "La minera estimó el ahorro. La dirección regional aún revisa los cálculos."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Atribuye a la propia minera la estimación de reducir a la mitad el consumo de agua fresca."
+      }
+    },
+    "ne-10": {
+      "familia": "estado",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Da por operativa una planta que todavía está en diseño de ingeniería."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Conserva la etapa de diseño y el propósito de reemplazar las fosas del sector poniente."
+      }
+    },
+    "ne-14": {
+      "familia": "fecha",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene el inicio de la veda a fines de noviembre, su objetivo y la fiscalización reforzada."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Adelanta la veda de fines a comienzos de noviembre."
+      }
+    },
+    "ne-05": {
+      "familia": "universo",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Preserva el año, la reducción de cuotas y las embarcaciones menores inscritas en Punta Lobera."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Extiende la reducción a toda la bahía cuando afecta solo a embarcaciones menores inscritas en Punta Lobera."
+      }
+    },
+    "ne-15": {
+      "familia": "fecha",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Distingue el período del balance de la fecha de inicio de los sensores de nieve."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Los sensores de nieve comenzaron en julio. Marzo corresponde al comienzo del balance de precipitaciones."
+      }
+    },
+    "op-04": {
+      "familia": "universo",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Limita el porcentaje a usuarios encuestados y conserva la espera dental declarada."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Extiende el 62% de usuarios encuestados en consultorios a todos los habitantes de San Carlos."
+      }
+    },
+    "ne-12": {
+      "familia": "estado",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene el acuerdo de evaluar la viabilidad y el levantamiento topográfico como primer paso."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "El acuerdo contempla estudiar la viabilidad del tranque. El texto da por acordada su construcción."
+      }
+    },
+    "ne-17": {
+      "familia": "atribucion",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Conserva la atribución a los geógrafos y el carácter posible de la ampliación."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Atribuye la autoría del informe al municipio, que lo recibió de los geógrafos universitarios."
+      }
+    },
+    "op-01": {
+      "familia": "unidad",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene la autoridad, el taller sancionado, la causa y la multa de 40 UTM."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Cambia la unidad de la multa de 40 UTM a 40 UF."
+      }
+    },
+    "ne-08": {
+      "familia": "negacion",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Afirma que habrá expropiaciones de viviendas habitadas cuando el trazado las excluye."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Conserva el trazado que evita atravesar el humedal y excluye expropiar viviendas habitadas."
+      }
+    },
+    "op-16": {
+      "familia": "atribucion",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Recoge fielmente a quién responsabilizó la concejala por el retraso."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Atribuye al alcalde la postura de la concejala. El alcalde culpó a la constructora."
+      }
+    },
+    "op-13": {
+      "familia": "fecha",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "La renovación vence el 30 de abril. El 1 de julio comienza el nuevo cobro."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Conserva el 30 de abril como vencimiento del plazo de renovación."
+      }
+    },
+    "ne-11": {
+      "familia": "estado",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Preserva la etapa de consulta ciudadana para recibir observaciones."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Da por promulgado un borrador cuya consulta comenzó y cuya votación sigue pendiente."
+      }
+    },
+    "op-12": {
+      "familia": "estado",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "La adjudicación ocurrió, pero la firma del contrato sigue pendiente de la garantía."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Mantiene la obra adjudicada y la firma pendiente de la entrega de la garantía."
+      }
+    },
+    "op-10": {
+      "familia": "estado",
+      "correcto": {
+        "alerta": false,
+        "motivo": "Distingue la aprobación en comisión de la votación pendiente en Sala."
+      },
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Da por aprobada la iniciativa en la Sala cuando esa votación sigue pendiente."
+      }
+    },
+    "op-05": {
+      "familia": "universo",
+      "incorrecto": {
+        "alerta": true,
+        "motivo": "Aplica a todos los contratos el 30% observado en la muestra de 200."
+      },
+      "correcto": {
+        "alerta": false,
+        "motivo": "Restringe el 30% a los contratos revisados por la Contraloría."
+      }
+    }
+  }
+}

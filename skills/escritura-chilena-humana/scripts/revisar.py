@@ -40,7 +40,7 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/6.0.0"
+VERSION = "revisar-cl/7.0.0"
 
 # Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios + SciELO Chile para paper)
 PERFILES_GENERO = {
@@ -2093,11 +2093,259 @@ def _detectar_bucle(tokens):
     return [" ".join(k) for k, v in v8.items() if v >= 3] + [" ".join(k) for k, v in v15.items() if v >= 2]
 
 
+def _literal_evidencia(texto):
+    return " ".join(unicodedata.normalize("NFC", texto).casefold().split())
+
+
+def _contiene_literal(texto, frase):
+    # Un límite de palabra por sí solo deja pasar 105 en 1.105, 105,8 y 105:30.
+    inicio = r"(?<!\w)" if frase[0].isalnum() else ""
+    fin = r"(?!\w)" if frase[-1].isalnum() else ""
+    if frase[0].isdigit():
+        inicio += r"(?<!\d[.,:])(?<![−+-])"
+    if frase[-1].isdigit():
+        fin += r"(?![.,:]\d)"
+    return re.search(inicio + re.escape(frase) + fin, texto) is not None
+
+
+def _contrastar_evidencia(evidencia, piezas):
+    """Comprueba el contrato de frases de cada hecho en cada capa indicada."""
+    if evidencia is None:
+        return []
+    if not isinstance(evidencia, dict) or set(evidencia) != {"hechos"}:
+        raise ValueError("La evidencia debe ser un objeto con la clave hechos.")
+    hechos = evidencia["hechos"]
+    if not isinstance(hechos, list) or not hechos:
+        raise ValueError("evidencia.hechos debe ser una lista no vacía.")
+    textos = {capa: _literal_evidencia(texto) for capa, texto in piezas.items()}
+    ids = set()
+    alertas = []
+    for i, hecho in enumerate(hechos):
+        ruta = f"evidencia.hechos[{i}]"
+        if not isinstance(hecho, dict) or set(hecho) - {"id", "fuente", "capas", "exigir", "evitar"}:
+            raise ValueError(f"{ruta} debe ser un objeto con campos conocidos.")
+        for campo in ("id", "fuente"):
+            if not isinstance(hecho.get(campo), str) or not hecho[campo].strip():
+                raise ValueError(f"{ruta}.{campo} debe ser texto no vacío.")
+        clave = _literal_evidencia(hecho["id"])
+        if clave in ids:
+            raise ValueError(f"{ruta}.id repetido.")
+        ids.add(clave)
+        capas = hecho.get("capas", ["cuerpo"])
+        if (not isinstance(capas, list) or not capas
+                or any(c not in ("cuerpo", "titulo", "bajada", "grafico", "resumen") for c in capas)
+                or len(set(capas)) != len(capas)):
+            raise ValueError(f"{ruta}.capas debe enumerar capas válidas sin repeticiones.")
+        reglas = {}
+        for campo in ("exigir", "evitar"):
+            frases = hecho.get(campo, [])
+            if not isinstance(frases, list) or any(not isinstance(f, str) or not f.strip() for f in frases):
+                raise ValueError(f"{ruta}.{campo} debe ser una lista de frases no vacías.")
+            reglas[campo] = {_literal_evidencia(f): f for f in frases}
+        if not any(reglas.values()):
+            raise ValueError(f"{ruta} requiere al menos una frase en exigir o evitar.")
+        if reglas["exigir"].keys() & reglas["evitar"].keys():
+            raise ValueError(f"{ruta} exige y prohíbe la misma frase.")
+        for capa in capas:
+            base = {"categoria": "fidelidad", "hecho": hecho["id"], "fuente": hecho["fuente"], "capa": capa}
+            if not textos.get(capa):
+                alertas.append({**base, "tipo": "evidencia_omitida", "fragmento": capa,
+                                "consejo": f"Falta la capa {capa} para contrastar el hecho."})
+                continue
+            for campo, frases in reglas.items():
+                for literal, frase in frases.items():
+                    exigida = campo == "exigir"
+                    if _contiene_literal(textos[capa], literal) != exigida:
+                        alertas.append({
+                            **base, "tipo": "evidencia_omitida" if exigida else "evidencia_contradicha",
+                            "fragmento": frase,
+                            "consejo": ("Falta la frase requerida. Comprueba el hecho en la fuente." if exigida
+                                        else "El texto contiene una frase que la evidencia pide evitar."),
+                        })
+    return alertas
+
+
+# Señales de revisión, no equivalencias semánticas. Se comparan afirmaciones
+# cercanas y se conserva la fuente para resolver la duda fuera del puntaje.
+_OPUESTOS = [
+    ("sentido", "subio|aumento|crecio|alza|mas", "bajo|disminuyo|cayo|caida|menos"),
+    ("sentido", r"aprobo|aprobado|acepto|admitio", r"rechazo|rechazado|denego"),
+    ("fecha", "antes|anterior|anticipadamente", "despues|posterior|ya sabiamos"),
+    ("estado", r"proyect\w*|estima\w*|plane\w*|preve\w*|meta|propone|propuest\w*|promet\w*|pendiente|"
+               r"previst\w*|recomend\w*|simul\w*|admisible|reservo|preferencia|probando|ensaya|se abrio",
+     r"ejecuto|ejecutad\w*|entrego|inaugur\w*|termin\w*|construyo|completo|realizo|aprobo|vigente|instalo|"
+     r"aprobad\w*|adjudic\w*|registrad\w*|definitiv\w*|recibio|ya"),
+    ("estado", "habria|podria|seria|tendria|deberia|podrian|habrian", "fue|es|tiene|tuvo|hubo|ocurrio"),
+    ("ausencia", r"sin datos?|sin registro|no consta|no figura|no aparece|no se sabe|falta|omiten|imposible saber",
+     r"nunca|jamas|ningun\w*|cero|no ocurrio|permite descartar"),
+    ("alcance", r"muestra|inspeccionad\w*|entre quienes|validos|encuestad\w*|consultad\w*|respondieron|solo|unico|algun\w*",
+     r"todos|todas|totalidad|poblacion|muchos|siempre"),
+    ("causa", r"coincid\w*|asocia\w*|correlacion", "causo|provoco|produjo|explica|genero|debido"),
+    ("negacion", r"incluy\w*|incluid\w*|confirm\w*", r"excluy\w*|descart\w*|salvo|excepto"),
+    ("negacion", r"mantuvo|mantiene|sigue|exige", r"dejo de|elimino|suprimio"),
+]
+_PARES = [(k, re.compile(r"\b(?:" + a + r")\b"), re.compile(r"\b(?:" + b + r")\b"))
+          for k, a, b in _OPUESTOS]
+_NEGACION_DATOS = re.compile(r"\b(?:no|tampoco|nunca|jamas|sin|ningun[ao]?|al margen|falta|omiten|imposible)\b")
+_FECHA_DATOS = re.compile(
+    r"\b(?:(?:\d{1,2} de )?(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
+    r"(?: de \d{4})?|lunes|martes|miercoles|jueves|viernes|sabado|domingo|\d{1,2}:\d{2}|(?:19|20)\d{2})\b")
+_ROLES_FECHA = [
+    r"comenz\w*|empez\w*|abrio|inici\w*|desde|comienza",
+    r"termin\w*|cerro|fin|finaliz\w*|hasta|vence",
+    r"anunci\w*|public\w*|difund\w*",
+    r"cambio|rige|regir\w*|vigencia|vigente",
+    r"levant\w*|recogi\w*|capt\w*|tomo|toma",
+    r"disponible|consult\w*|acced\w*",
+    r"reabr\w*|volvio",
+]
+_ROLES_FECHA = [re.compile(r"\b(?:" + x + r")\b") for x in _ROLES_FECHA]
+_MEDIDA_DATOS = re.compile(
+    r"(?<![\d:.,])(\d+(?:[.,]\d+)*)\s*(?:(?:por cada |el |la ))?"
+    r"(%|[a-zñ]+(?:\s+(?:por (?:hora|segundo|minuto|dia)|cuadrados|lineales|cubicos|anuales|mensuales|al año|al mes))?)")
+_ACTOR_DATOS = re.compile(
+    r"\b(?:junta|direccion|universidad|municipalidad|municipio|sindicato|naviera|club|liceo|alcalde\w*|"
+    r"director\w*|consultora|asociacion|trabajadores|escolares|cooperativa|mercado|archivo|familia|"
+    r"editor\w*|niet[ao]|empresa|organizacion|concejo|consejo|comision|ministerio|gobierno|fiscalia|"
+    r"tribunal|instituto|fundacion|servicio|banco|hospital|contraloria|seremi|policia)\b")
+
+
+def _anclas_datos(frase):
+    return {w[:6] if w.isalpha() else w for w in re.findall(r"\d+(?:[.,:]\d+)*|[a-zñ]{4,}", frase)
+            if w not in {"para", "desde", "esta", "este", "segun", "como", "entre", "durante", "sobre", "hasta"}}
+
+
+def _cambio_fecha(a, b):
+    fechas, nuevas = set(_FECHA_DATOS.findall(a)), set(_FECHA_DATOS.findall(b))
+    if not fechas or not nuevas:
+        return False
+    if fechas.isdisjoint(nuevas):
+        return True
+    # Si el resumen retiene solo una fecha, contrastar el hito al que se refiere.
+    if len(fechas) > 1 and len(nuevas) == 1:
+        for parte in re.split(r"\s+y\s+|[;]", a):
+            locales = set(_FECHA_DATOS.findall(parte))
+            if locales and locales.isdisjoint(nuevas) and any(rx.search(parte) and rx.search(b) for rx in _ROLES_FECHA):
+                return True
+    return False
+
+
+def _medidas(frase):
+    ignorar = {"y", "o", "a", "en", "de", "del", "que", "por", "para", "con", "al", "no", "se", "son", "eran"}
+    for n, u in _MEDIDA_DATOS.findall(frase):
+        if u not in ignorar and not _FECHA_DATOS.fullmatch(n):
+            yield n, u.replace(" al año", " anuales").replace(" al mes", " mensuales")
+
+
+def _cambio_local(a, b, edicion=False):
+    """Compara oraciones alineadas. Una ampliación puede agregar una salvedad."""
+    for tipo, x, y in _PARES:
+        dx = len(x.findall(a)) - len(x.findall(b))
+        dy = len(y.findall(a)) - len(y.findall(b))
+        if dx * dy < 0:
+            return tipo
+    if re.search(r"\b(?:entre quienes|entre los que|de quienes)\b", a) and re.search(r"\b(?:todos|todas)\b", b):
+        return "alcance"
+    if _cambio_fecha(a, b):
+        return "fecha"
+    if bool(_NEGACION_DATOS.search(a)) != bool(_NEGACION_DATOS.search(b)):
+        # «Sin» puede ser un complemento agregado después de la proposición.
+        if _NEGACION_DATOS.search(a) or edicion or re.search(r"\b(?:incluso sin|no \w+)\b", b) and (
+                re.sub(r"\bno ", "", b) == a or "solo si" in a):
+            return "negacion"
+    na, nb = (re.findall(r"\b\d+(?:[.,:]\d+)*\b", f) for f in (a, b))
+    if edicion:
+        def orden(frase):
+            cantidades = [(m.start(), m.group()) for m in re.finditer(r"\b\d+(?:[.,:]\d+)*\b", frase)]
+            cantidades.extend((ini, n) for n, _, ini, _ in _numeros_en_palabras(frase))
+            return [n for _, n in sorted(cantidades)]
+        na, nb = orden(a), orden(b)
+    if na != nb and (sorted(na) == sorted(nb) or edicion and len(na) == len(nb)):
+        return "orden_cifras"
+    medidas = {}
+    for n, u in _medidas(a):
+        medidas.setdefault(n, set()).add(u)
+    for n, u in _medidas(b):
+        if n in medidas and u not in medidas[n] and not any(
+                x.startswith(u + " ") or u.startswith(x + " ") for x in medidas[n]):
+            return "unidad"
+    return None
+
+
+def _contrastar_oraciones(texto, referencia, capa):
+    fuentes = dividir_oraciones(referencia)
+    originales = [plegar(s) for s in fuentes]
+    oraciones = dividir_oraciones(texto)
+    destino = [plegar(s) for s in oraciones]
+    # Al editar una copia casi idéntica, la posición da contexto incluso si
+    # se reemplazó una oración completa o se intercambiaron dos cantidades.
+    edicion = (len(destino) == len(fuentes) >= 4 and
+               sum(a == b for a, b in zip(originales, destino)) >= len(destino) * 0.7)
+    literales = set(originales)
+    indice, claves, actores = {}, [], []
+    for i, a in enumerate(originales):
+        actores.append(set(_ACTOR_DATOS.findall(a)))
+        claves.append(_anclas_datos(a))
+        if a.startswith(("¿", "escribe ", "distingue ")) or "incluye literalmente" in a:
+            continue
+        for palabra in claves[i]:
+            indice.setdefault(palabra, []).append(i)
+    for j, f in enumerate(destino):
+        if f in literales:
+            continue
+        tokens = _anclas_datos(f)
+        candidatos = Counter(i for w in tokens for i in indice.get(w, ()))
+        if edicion:
+            i = j
+        else:
+            # Dice con al menos dos anclas. Más exigente si hay muchas fuentes.
+            valor, indice_neg = max(((2 * n / (len(tokens) + len(claves[i])), -i)
+                                     for i, n in candidatos.items() if n >= 2), default=(0, 0))
+            # Una atribución puede atraer la coincidencia hacia el emisor
+            # equivocado. Contrastar el objeto y la cifra independientemente.
+            presentes = set(_ACTOR_DATOS.findall(f))
+            if presentes and len(fuentes) <= 4 and any(presentes & grupo for grupo in actores):
+                foco = [(sum(2 if w.isdigit() else 1 for w in tokens & claves[k]
+                             if len(indice.get(w, ())) == 1 and w not in {x[:6] for x in presentes}), k)
+                        for k in candidatos if actores[k] and not actores[k] & presentes]
+                if foco and max(foco)[0] >= 2:
+                    valor, indice_neg = 1, -max(foco)[1]
+            if valor < (0.40 if len(fuentes) <= 4 else 0.65):
+                continue
+            i = -indice_neg
+        tipo = _cambio_local(originales[i], f, edicion)
+        if not tipo:
+            # Dos actores distintos, uno de otra afirmación de la fuente.
+            presentes = set(_ACTOR_DATOS.findall(f))
+            if actores[i] and presentes and actores[i].isdisjoint(presentes) and any(
+                    otros & presentes for otros in actores):
+                tipo = "atribucion"
+        if tipo:
+            original = fuentes[i]
+            yield {"tipo": "posible_cambio_" + tipo, "categoria": "fidelidad", "capa": capa,
+                   "fragmento": oraciones[j][:240], "fuente": original[:240],
+                   "consejo": f"Revisa {tipo.replace('_', ' ')} en {capa} frente a «{original[:180]}»."}
+
+
 def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=None, permitir_markdown=False,
-            formato=None, umbral=None, max_chars_post=None):
+            formato=None, umbral=None, max_chars_post=None, evidencia=None, capas=None):
     """Revisa ``texto`` y devuelve un dict con nota, veredicto y problemas."""
+    datos = genero == "reportaje_datos"
+    if capas is None:
+        capas = {}
+    if not isinstance(capas, dict) or any(
+        k not in ("titulo", "bajada", "grafico", "resumen") or not isinstance(v, str)
+        for k, v in capas.items()
+    ):
+        raise ValueError("capas admite titulo, bajada, grafico y resumen como texto")
+    if pauta is not None and not pauta.strip():
+        pauta = None
+    if datos and min_palabras is not None and max_palabras is not None and min_palabras > max_palabras:
+        raise ValueError("El mínimo supera al máximo")
     original = texto
     bloqueantes = []
+    if datos and not texto.strip():
+        bloqueantes.append(_bloqueante("cuerpo_vacio", "Falta el cuerpo del reportaje."))
     if genero == "x" and max_chars_post is None:
         max_chars_post = 280
 
@@ -2208,7 +2456,16 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     )
     _consejo_largo = _consejo_opinion if _es_opinion else _consejo_pauta
     umbral_bloq_corto = 0.95 if _es_opinion else (0.82 if genero == "noticia" else (0.85 if genero == "reportaje" else 0.90))
-    if min_palabras and min_palabras * 0.97 <= n_palabras < min_palabras:
+    cumple_largo = None
+    if min_palabras is not None or max_palabras is not None:
+        cumple_largo = ((min_palabras is None or min_palabras <= n_palabras)
+                        and (max_palabras is None or n_palabras <= max_palabras))
+    if datos and cumple_largo is False:
+        corto = min_palabras is not None and n_palabras < min_palabras
+        limite = f"mínimo de {min_palabras}" if corto else f"máximo de {max_palabras}"
+        bloqueantes.append(_bloqueante("muy_corto" if corto else "muy_largo",
+                                       f"El cuerpo tiene {n_palabras} palabras. Respeta el {limite}."))
+    elif min_palabras and min_palabras * 0.97 <= n_palabras < min_palabras:
         largo_cerca.append({"tipo": "casi_corto", "categoria": "formato", "penalizacion": 3.0,
                             "fragmento": f"{n_palabras} palabras (mínimo {min_palabras})",
                             "consejo": f"Te faltan {min_palabras - n_palabras} palabras. " + _consejo_largo})
@@ -2224,11 +2481,11 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             "muy_corto",
             f"{n_palabras} palabras; el mínimo es {min_palabras}. Agrega unas {faltan} palabras sin cortar lo que ya está. "
             + _consejo_largo))
-    if max_palabras and max_palabras < n_palabras <= max_palabras * 1.03:
+    if not datos and max_palabras and max_palabras < n_palabras <= max_palabras * 1.03:
         largo_cerca.append({"tipo": "casi_largo", "categoria": "formato", "penalizacion": 3.0,
                             "fragmento": f"{n_palabras} palabras (máximo {max_palabras})",
                             "consejo": f"Sobran {n_palabras - max_palabras} palabras: corta una frase de relleno."})
-    elif max_palabras and n_palabras > max_palabras:
+    elif not datos and max_palabras and n_palabras > max_palabras:
         bloqueantes.append(_bloqueante("muy_largo", f"{n_palabras} palabras; el máximo es {max_palabras}. Corta repeticiones y relleno."))
     final = normal.rstrip()
     if genero in ("correo", "chat", "comunicado", "reescritura"):
@@ -2369,7 +2626,11 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
 
     cobertura_pauta = None
     if pauta:
-        problemas.extend(revisar_fidelidad(normal, pauta, genero=genero))
+        fidelidad = revisar_fidelidad(normal, pauta, genero="reportaje" if datos else genero)
+        if datos:
+            for problema in fidelidad:
+                problema["categoria"] = "fidelidad"
+        problemas.extend(fidelidad)
         if genero == "paper":
             prob_citas, bloq_citas = _revisar_citas_paper(normal, pauta)
             problemas.extend(prob_citas)
@@ -2384,7 +2645,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                         "consejo": f"La pauta incluye «{f_item}» y no aparece en el borrador. Inclúyelo con exactitud.",
                     })
     # Repetición de cifras como relleno en 3+ párrafos distintos (excluye años 1900–2099 y códigos tipo T-350).
-    if len(parrafos) >= 3 and formato != "json":
+    if not datos and len(parrafos) >= 3 and formato != "json":
         cifras_por_par = Counter()
         for par in parrafos:
             unicas = {
@@ -2515,7 +2776,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             neutros.add("comillas_100")
         if not re.search(r"\d", pauta):
             neutros.add("cifras_100")
-    perfil_usado = genero if genero in PERFILES_GENERO else ("prensa" if genero in ("auto", "reescritura") else genero)
+    perfil_usado = "reportaje" if datos else genero if genero in PERFILES_GENERO else ("prensa" if genero in ("auto", "reescritura") else genero)
     p_humano, aportes = firma_estadistica(rasgos, neutros, perfil=perfil_usado)
     marcadas = []
     lex = CALIBRACION.get("lexico") or {}
@@ -2547,18 +2808,36 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     # La firma se entrenó con textos de 120+ palabras: en textos breves pesa menos.
     peso_firma = min(1.0, n_palabras / 200.0) if formato != "json" else 0.0
     pen_firma = (1.0 - p_humano) * 40.0 * peso_firma if CALIBRACION.get("rasgos") else 0.0
-    pen_catalogo = min(40.0, sum(p["penalizacion"] for p in problemas))
-    pen_bloq = sum(b["penalizacion"] for b in bloqueantes)
+    pen_catalogo = min(40.0, sum(p["penalizacion"] for p in problemas
+                                 if not datos or p.get("categoria") != "fidelidad"))
+    bloq_estilo = [b for b in bloqueantes if not datos or b["tipo"] not in {"muy_corto", "muy_largo"}]
+    pen_bloq = sum(b["penalizacion"] for b in bloq_estilo)
     nota = max(0.0, 100.0 - pen_firma - pen_catalogo - pen_bloq)
     nota = int(round(nota))
     umbral = umbral if umbral is not None else int(CALIBRACION.get("umbral_aprobado", 75))
-    aprobado = nota >= umbral and not bloqueantes
+    alertas = [dict(p, capa="cuerpo") for p in problemas + bloqueantes
+               if p.get("categoria") == "fidelidad" or p["tipo"].endswith("no_en_pauta")]
+    alertas.extend(_contrastar_evidencia(evidencia, {"cuerpo": normal, **capas}))
+    if datos:
+        if pauta:
+            alertas.extend(_contrastar_oraciones(normal, pauta, "cuerpo"))
+        for capa, pieza in capas.items():
+            referencia = pauta or normal
+            alertas.extend(dict(p, capa=capa) for p in revisar_fidelidad(pieza, referencia, "reportaje"))
+            alertas.extend(_contrastar_oraciones(pieza, referencia, capa))
+    estado = "pendiente" if alertas else ("sin_alertas" if pauta or evidencia else "sin_verificar")
+    estilo_aprobado = nota >= umbral and not bloq_estilo
+    aprobado = estilo_aprobado and not bloqueantes and not ((datos or evidencia is not None) and alertas)
     problemas.sort(key=lambda p: -p["penalizacion"])
     estilo.sort(key=lambda p: -p["penalizacion"])
     resultado = {
         "version": VERSION,
         "calibracion": CALIBRACION.get("version"),
         "perfil_usado": perfil_usado,
+        "estado_fidelidad": estado,
+        "alertas_fidelidad": alertas,
+        "estilo_aprobado": estilo_aprobado,
+        "cumple_largo": cumple_largo,
         "nota": nota,
         "umbral": umbral,
         "veredicto": "APROBADO" if aprobado else "CORREGIR",
@@ -2593,6 +2872,10 @@ def _imprimir(r, detalle=False):
     print(f"  firma estadística {d['firma_estadistica']:+.0f} (prob. humano {r['prob_humano']:.2f}) · "
           f"clichés/estructura {d['cliches_y_estructura']:+.0f} · bloqueantes {d['bloqueantes']:+.0f}")
     print(f"  {r['palabras']} palabras · {r['oraciones']} oraciones · {r['parrafos']} párrafos")
+    largo = {True: "cumple", False: "fuera de rango", None: "sin rango"}[r["cumple_largo"]]
+    print(f"  Fidelidad: {r['estado_fidelidad']} · largo literal: {largo}")
+    for alerta in r["alertas_fidelidad"]:
+        print(f"  - [{alerta['capa']}] {alerta.get('fragmento', '')} → {alerta['consejo']}")
     if r["bloqueantes"]:
         print("\nBLOQUEANTES (corrige todos):")
         for b in r["bloqueantes"]:
@@ -2618,15 +2901,17 @@ def _imprimir(r, detalle=False):
         print("\nSin problemas que corregir.")
 
 
-def main(argv=None):
+def main(argv=None, *, al_revisar=None):
     p = argparse.ArgumentParser(description="Revisor determinista de prosa en español de Chile (Skill escritura-chilena-humana).")
     p.add_argument("archivo", help="Ruta del texto, o - para leer de stdin")
-    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper"])
+    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "reportaje_datos", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper"])
     p.add_argument("--palabras", type=int, help="Largo pedido; acepta ±10 %%")
     p.add_argument("--min", type=int, dest="minimo")
     p.add_argument("--max", type=int, dest="maximo")
     p.add_argument("--max-chars-post", type=int, default=None, help="Máximo de caracteres por post (por defecto 280 en --genero x)")
     p.add_argument("--pauta", help="Archivo con la pauta o el encargo, para revisar cifras y citas")
+    p.add_argument("--evidencia", help="JSON con hechos, fuente y reglas por capa")
+    p.add_argument("--capas", help="JSON con titulo, bajada, grafico o resumen")
     p.add_argument("--formato", choices=["prosa", "json"], default="prosa")
     p.add_argument("--permitir-markdown", action="store_true", help="Si el encargo pidió títulos o listas")
     p.add_argument("--umbral", type=int)
@@ -2639,9 +2924,24 @@ def main(argv=None):
         minimo = minimo or int(a.palabras * 0.9)
         maximo = maximo or int(math.ceil(a.palabras * 1.1))
     pauta = open(a.pauta, encoding="utf-8").read() if a.pauta else None
-    r = revisar(texto, genero=a.genero, min_palabras=minimo, max_palabras=maximo, pauta=pauta,
-                permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None,
-                umbral=a.umbral, max_chars_post=a.max_chars_post)
+    def objeto(ruta):
+        if ruta is None:
+            return None
+        with open(ruta, encoding="utf-8") as archivo:
+            valor = json.load(archivo)
+        if not isinstance(valor, dict):
+            raise ValueError(f"{ruta} debe contener un objeto JSON")
+        return valor
+
+    try:
+        r = revisar(texto, genero=a.genero, min_palabras=minimo, max_palabras=maximo, pauta=pauta,
+                    permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None,
+                    umbral=a.umbral, max_chars_post=a.max_chars_post, evidencia=objeto(a.evidencia),
+                    capas=objeto(a.capas))
+    except (ValueError, OSError) as exc:
+        p.error(str(exc))
+    if al_revisar:
+        al_revisar(texto, r, a.json)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
     else:

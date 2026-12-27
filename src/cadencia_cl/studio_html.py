@@ -1,7 +1,7 @@
 """Generador de informe visual interactivo (HTML autónomo, cero dependencias externas).
 
 Produce un tablero editorial interactivo que muestra:
-- Medidor de nota (0–100), veredicto, probabilidad humana y perfil estilométrico usado.
+- Medidor de nota (0–100), veredicto, estado de fidelidad y perfil estilométrico usado.
 - Mapa de calor oración por oración con anotaciones de clichés, registro, fidelidad y ritmo.
 - Curva SVG de largo de oraciones (burstiness) contra la banda real de prensa chilena pre-2022.
 - Comparativa de rasgos contra percentiles p10–p90 humanos chilenos.
@@ -79,10 +79,10 @@ def _marcar_texto_heatmap(texto: str, resultado: dict[str, Any]) -> str:
     lineas = texto.splitlines()
     por_linea: dict[int, list[dict[str, Any]]] = {}
     for item in resultado.get("bloqueantes", []):
-        if "linea" in item:
+        if "linea" in item and item.get("capa", "cuerpo") == "cuerpo":
             por_linea.setdefault(item["linea"], []).append({**item, "_nivel": "bloq"})
     for item in resultado.get("problemas", []):
-        if "linea" in item:
+        if "linea" in item and item.get("capa", "cuerpo") == "cuerpo":
             por_linea.setdefault(item["linea"], []).append({**item, "_nivel": "prob"})
 
     bloques = []
@@ -165,6 +165,7 @@ def generar_html_informe(
     estilo = resultado.get("estilo") or []
     color = _color_nota(nota, len(bloq))
     veredicto = html.escape(resultado["veredicto"])
+    color_veredicto = color if veredicto == "APROBADO" else "#f87171"
     perfil = html.escape(str(resultado.get("perfil_usado") or "prensa"))
     oraciones = rv.dividir_oraciones(texto)
     curva_svg = _svg_curva_ritmo(oraciones, rv.tokenizar)
@@ -176,32 +177,53 @@ def generar_html_informe(
             return "<p class='muted'>Ninguno.</p>"
         out = []
         for it in items:
-            ln = f"L{it['linea']} · " if "linea" in it else ""
+            capa = f"{html.escape(str(it['capa']))} · " if it.get("capa") else ""
+            ln = f"L{html.escape(str(it['linea']))} · " if "linea" in it else ""
             pen = f"−{it['penalizacion']:g}" if "penalizacion" in it else ""
             frag = f"<div class='frag'>{html.escape(str(it.get('fragmento', '')))}</div>" if it.get("fragmento") else ""
+            fuente = f"<div class='muted'>Fuente · {html.escape(str(it['fuente']))}</div>" if it.get("fuente") else ""
             out.append(
                 f"<div class='issue {cls}'><div class='issue-head'>"
-                f"<span class='mono'>{ln}{html.escape(it['tipo'])}</span>"
+                f"<span class='mono'>{capa}{ln}{html.escape(it['tipo'])}</span>"
                 f"<span class='mono pen'>{pen}</span></div>"
-                f"{frag}<div class='advice'>{html.escape(it.get('consejo', ''))}</div></div>"
+                f"{frag}{fuente}<div class='advice'>{html.escape(it.get('consejo', ''))}</div></div>"
             )
         return "\n".join(out)
 
+    estado = resultado.get("estado_fidelidad", "sin_verificar")
+    alertas = resultado.get("alertas_fidelidad") or []
+    probs = [p for p in probs if p not in alertas]
+    mensajes = {
+        "sin_verificar": ("muted", "Sin verificar", "El puntaje de estilo no acredita los hechos."),
+        "pendiente": ("warn", "Pendiente de revisión", "Contrasta las alertas con las fuentes antes de publicar."),
+        "sin_alertas": ("ok", "Sin alertas", "El control automático solo cubre las comprobaciones disponibles."),
+    }
+    clase, etiqueta, ayuda = mensajes.get(estado, mensajes["sin_verificar"])
+    largo = {True: "En rango", False: "Fuera de rango", None: "Sin rango solicitado"}[resultado.get("cumple_largo")]
+    estado_estilo = "Aprobado" if resultado.get("estilo_aprobado", veredicto == "APROBADO") else "Por revisar"
+    fidelidad_html = (
+        "<section class='card'>"
+        f"<h2>Fidelidad · <span class='{clase}'>{etiqueta}</span></h2>"
+        f"<p>{ayuda}</p>"
+        f"<p class='muted'>Estilo · {estado_estilo} &nbsp; Largo · {largo}</p>"
+        + (_lista_items(alertas, "prob") if alertas else "")
+        + "</section>"
+    )
     diff_html = ""
     if resultado_anterior is not None and texto_anterior is not None:
         delta = nota - int(resultado_anterior["nota"])
         signo = "+" if delta >= 0 else ""
-        dcls = "ok" if delta >= 0 else "bad"
         diff_html = (
             "<section class='card'>"
             "<h2>Comparativa de iteración (borrador anterior → actual)</h2>"
             f"<div class='kpi-row'>"
             f"<div class='kpi'><span class='kpi-label'>Nota anterior</span><span class='kpi-val mono'>{resultado_anterior['nota']}/100</span></div>"
             f"<div class='kpi'><span class='kpi-label'>Nota actual</span><span class='kpi-val mono'>{nota}/100</span></div>"
-            f"<div class='kpi'><span class='kpi-label'>Delta</span><span class='kpi-val mono {dcls}'>{signo}{delta}</span></div>"
+            f"<div class='kpi'><span class='kpi-label'>Cambio de nota</span><span class='kpi-val mono'>{signo}{delta}</span></div>"
             f"<div class='kpi'><span class='kpi-label'>Bloqueantes</span><span class='kpi-val mono'>{len(resultado_anterior.get('bloqueantes', []))} → {len(bloq)}</span></div>"
-            f"<div class='kpi'><span class='kpi-label'>Problemas</span><span class='kpi-val mono'>{len(resultado_anterior.get('problemas', []))} → {len(probs)}</span></div>"
-            "</div></section>"
+            f"<div class='kpi'><span class='kpi-label'>Problemas</span><span class='kpi-val mono'>{len(resultado_anterior.get('problemas', []))} → {len(resultado.get('problemas', []))}</span></div>"
+            f"<div class='kpi'><span class='kpi-label'>Alertas de fidelidad</span><span class='kpi-val mono'>{len(resultado_anterior.get('alertas_fidelidad', []))} → {len(alertas)}</span></div>"
+            "</div><p>Conserva las correcciones comprobadas aunque baje la nota.</p></section>"
         )
 
     cobertura = resultado.get("cobertura_pauta")
@@ -237,10 +259,10 @@ def generar_html_informe(
   .score-ring {{ width:78px; height:78px; border-radius:50%; border:5px solid {color}; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#0d1321; }}
   .score-num {{ font:700 24px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:{color}; }}
   .score-sub {{ font-size:10px; color:var(--muted); }}
-  .badge {{ display:inline-block; padding:4px 10px; border-radius:999px; font-weight:700; font-size:12px; background:{color}22; color:{color}; border:1px solid {color}55; }}
+  .badge {{ display:inline-block; padding:4px 10px; border-radius:999px; font-weight:700; font-size:12px; background:{color_veredicto}22; color:{color_veredicto}; border:1px solid {color_veredicto}55; }}
   .grid-2 {{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:18px; }}
   @media (max-width:900px) {{ .grid-2 {{ grid-template-columns:1fr; }} }}
-  .card {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; }}
+  .card {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; min-width:0; overflow-wrap:anywhere; }}
   h1 {{ margin:0 0 4px; font-size:20px; }}
   h2 {{ margin:0 0 12px; font-size:15px; color:#e2e8f0; letter-spacing:0.2px; }}
   .muted {{ color:var(--muted); }}
@@ -291,6 +313,7 @@ def generar_html_informe(
     </div>
   </header>
 
+  {fidelidad_html}
   {diff_html}
   {cob_html}
 
@@ -305,7 +328,7 @@ def generar_html_informe(
         {_lista_items(bloq, 'bloq')}
       </section>
       <section class="card">
-        <h2>Clichés, estructura y fidelidad ({len(probs)})</h2>
+        <h2>Clichés y estructura ({len(probs)})</h2>
         {_lista_items(probs[:18], 'prob')}
       </section>
       <section class="card">
