@@ -7,9 +7,9 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20oMLX-10b981?style=flat-square" alt="Apple Silicon MLX + oMLX" />
   <img src="https://img.shields.io/badge/Modelo%20Base-Qwen3.5--9B%20BF16-6366f1?style=flat-square" alt="Qwen3.5-9B BF16" />
   <img src="https://img.shields.io/badge/Corpus-30.262%20prensa%20%2B%20353%20papers%20CL-f59e0b?style=flat-square" alt="30.262 prensa + 353 papers CL" />
-  <img src="https://img.shields.io/badge/Pytest-274%20passed-22c55e?style=flat-square" alt="274 tests passed" />
+  <img src="https://img.shields.io/badge/Pytest-509%20passed-22c55e?style=flat-square" alt="509 tests passed" />
   <img src="https://img.shields.io/badge/Red--Team-34%2F34%20%28100%25%29-10b981?style=flat-square" alt="Red-Team 34/34" />
-  <img src="https://img.shields.io/badge/MCP-cadencia--mcp%20v7.1%20(stdlib)-38bdf8?style=flat-square" alt="MCP server stdlib" />
+  <img src="https://img.shields.io/badge/MCP-cadencia--mcp%20v8%20(stdlib)-38bdf8?style=flat-square" alt="MCP server stdlib" />
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@
 2. **Frente 2 — Skill vs Fine-Tune**: ¿puede una Skill editorial dedicada ([`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md)) sobre modelos más grandes —locales en oMLX (`26B–35B`) o Frontier— igualar o superar al 9B fine-tuneado?
 
 > [!NOTE]
-> **Skill v7.1 en evaluación.** El módulo [reportaje de datos](skills/escritura-chilena-humana/references/reportaje_datos.md) trabaja la apertura, el cierre y la lectura del resumen por separado. El [piloto con doce investigaciones](docs/skill-v71-resultados.md) compara la candidata con v7 a igual extensión. Mantén el cotejo de cada pieza con su fuente aunque el revisor apruebe.
+> **Skill v8 · Fidelidad semántica.** El [módulo de reportajes de datos](skills/escritura-chilena-humana/references/reportaje_datos.md) incorpora controles por pieza y un cotejo documentado con las fuentes. El [informe de v8](docs/skill-v8-resultados.md) separa las alertas automáticas del juicio de un segundo lector. También está disponible el [piloto editorial de v7.1](docs/skill-v71-resultados.md).
 
 > [!IMPORTANT]
 > **Veredicto principal tras 3 iteraciones de entrenamiento, doble auditoría técnica/editorial y juicios ciegos cruzados:**
@@ -245,7 +245,7 @@ La Skill [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-h
 python3 scripts/instalar_skill.py --todos --imprimir-mcp
 ```
 
-La v7.1 incluye [revisor local](skills/escritura-chilena-humana/scripts/revisar.py), servidor MCP y Studio. Para investigar con documentos, usa `reportaje_datos`. En ese género, `--min` y `--max` se aplican al cuerpo. Usa `--capas piezas.json` con `--min-resumen` o `--max-resumen` para exigir un largo independiente al resumen. Las alertas de fidelidad exigen revisión aunque la prosa supere el umbral. [Ejemplo de evidencia y piezas](skills/escritura-chilena-humana/references/reportaje_datos.md#uso-del-revisor).
+La v8 incluye [revisor local](skills/escritura-chilena-humana/scripts/revisar.py), servidor MCP y Studio. Para investigar con documentos, usa `reportaje_datos`. En ese género, `--min` y `--max` se aplican al cuerpo. Usa `--capas piezas.json` con `--min-resumen` o `--max-resumen` para exigir un largo independiente al resumen. Las alertas de fidelidad exigen revisión aunque la prosa supere el umbral. [Ejemplo de evidencia y piezas](skills/escritura-chilena-humana/references/reportaje_datos.md#uso-del-revisor).
 
 ```sh
 python3 skills/escritura-chilena-humana/scripts/revisar.py borrador.md \

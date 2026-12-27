@@ -1,6 +1,6 @@
-"""Instalador multi-agente de la Skill `escritura-chilena-humana` (v7.1) y configuración MCP.
+"""Instalador multi-agente de la Skill `escritura-chilena-humana` (v8) y configuración MCP.
 
-Copia la carpeta completa (`SKILL.md` núcleo + `references/<escenario>.md` + `scripts/revisar.py`)
+Copia la carpeta completa (`SKILL.md` núcleo + `references/<escenario>.md` + `scripts/revisar.py` + `scripts/cotejo.py`)
 a los directorios de skills locales detectados o solicitados (Agentes/Antigravity, Claude Code,
 Codex, Cursor), verifica que la copia quedó íntegra e imprime la configuración lista para
 registrar el servidor MCP ``cadencia-mcp``.
@@ -22,10 +22,10 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 ORIGEN_SKILL = RAIZ / "skills" / "escritura-chilena-humana"
-VERSION_SKILL = "v7.1"
+VERSION_SKILL = "v8"
 
-# Módulos por escenario que el núcleo SKILL.md v7.1 enruta (ver tabla "Router de escenarios").
-REFERENCIAS_V7 = (
+# Módulos por escenario que el núcleo SKILL.md v8 enruta (ver tabla "Router de escenarios").
+REFERENCIAS_V8 = (
     "noticia.md", "reportaje.md", "reportaje_datos.md", "opinion.md", "linkedin.md",
     "x.md", "paper.md", "ejecutivo.md", "conversacion.md",
 )
@@ -39,10 +39,10 @@ DESTINOS_CONOCIDOS = {
 
 
 def archivos_requeridos() -> list[Path]:
-    """Rutas relativas que toda instalación v7.1 debe contener."""
+    """Rutas relativas que toda instalación v8 debe contener."""
     return (
-        [Path("SKILL.md"), Path("scripts") / "revisar.py"]
-        + [Path("references") / r for r in REFERENCIAS_V7]
+        [Path("SKILL.md"), Path("scripts") / "revisar.py", Path("scripts") / "cotejo.py"]
+        + [Path("references") / r for r in REFERENCIAS_V8]
     )
 
 
@@ -86,7 +86,7 @@ def config_mcp() -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Instala escritura-chilena-humana v7.1 en tus agentes locales.")
+    ap = argparse.ArgumentParser(description="Instala escritura-chilena-humana v8 en tus agentes locales.")
     ap.add_argument("--todos", action="store_true", help="Instala en todos los agentes cuyo directorio padre exista.")
     ap.add_argument("--agente", action="append", choices=sorted(DESTINOS_CONOCIDOS), help="Agente específico.")
     ap.add_argument("--destino", type=Path, help="Directorio de skills personalizado.")
@@ -106,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
     for dest in dict.fromkeys(objetivos):
         res = instalar_en(dest)
         n_refs = len(list((res / "references").glob("*.md")))
-        print(f"Instalada Skill {VERSION_SKILL} en: {res} (SKILL.md + {n_refs} módulos en references/ + scripts/revisar.py)")
+        print(f"Instalada Skill {VERSION_SKILL} en: {res} (SKILL.md + {n_refs} módulos en references/ + scripts/revisar.py + scripts/cotejo.py)")
 
     if args.imprimir_mcp:
         print(json.dumps(config_mcp(), ensure_ascii=False, indent=2))

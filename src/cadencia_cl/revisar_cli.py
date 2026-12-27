@@ -8,19 +8,27 @@ import sys
 from pathlib import Path
 
 
-def _cargar_revisor():
+def _cargar_script(nombre):
     candidatos = [
-        Path(__file__).resolve().parents[2] / "skills/escritura-chilena-humana/scripts/revisar.py",
-        Path(__file__).resolve().parent / "_revisar.py",
+        Path(__file__).resolve().parents[2] / f"skills/escritura-chilena-humana/scripts/{nombre}.py",
+        Path(__file__).resolve().parent / f"_{nombre}.py",
     ]
     for ruta in candidatos:
         if ruta.is_file():
-            spec = importlib.util.spec_from_file_location("cadencia_revisar", ruta)
+            spec = importlib.util.spec_from_file_location(f"cadencia_{nombre}", ruta)
             assert spec and spec.loader
             mod = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(mod)
             return mod
-    raise FileNotFoundError("No se encontró skills/escritura-chilena-humana/scripts/revisar.py")
+    raise FileNotFoundError(f"No se encontró el script editorial {nombre}.py")
+
+
+def _cargar_revisor():
+    return _cargar_script("revisar")
+
+
+def cotejo_main(argv=None):
+    return _cargar_script("cotejo").main(argv)
 
 
 def main(argv: list[str] | None = None) -> int:
