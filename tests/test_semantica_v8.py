@@ -168,6 +168,10 @@ def test_pasaje_entre_fuentes_ajenas(separador):
 
 @pytest.mark.parametrize("unidad,abreviada,otra", [
     ("km por hora", "km/h", "km/s"),
+    ("m2", "m²", "m³"),
+    ("m3", "m³", "m2"),
+    ("km2", "km²", "m²"),
+    ("m3/s", "m³/s", "m3/h"),
     ("litros por segundo", "L/s", "L/min"),
     ("metros cúbicos por segundo", "m³/s", "m³/h"),
     ("metros cuadrados", "m²", "m³"),
@@ -194,6 +198,10 @@ def test_peticiones_en_imperfecto():
     ("El municipio también registró 25 ingresos durante marzo.", True),
     ("Por su parte, el municipio registró 25 ingresos durante marzo.", True),
     ("Durante marzo, el municipio registró 25 ingresos.", True),
+    ("En marzo el municipio registró 25 ingresos.", True),
+    ("A su vez, el municipio registró 25 ingresos en marzo.", True),
+    ("El municipio también registró 25 ingresos en marzo de 2025.", True),
+    ("La universidad registró 25 ingresos en marzo.", False),
     ("El municipio no registró 25 ingresos durante marzo.", False),
     ("El municipio también registró 25 ingresos durante abril.", False),
     ("El municipio también registró 27 ingresos durante marzo.", False),
@@ -230,3 +238,22 @@ def test_revisor_json_sin_campos_ocultos():
     r = rv.revisar('{"texto":"Hay 90 pasajeros.","texto":"Hay 19 pasajeros."}', formato="json")
     assert r["veredicto"] == "CORREGIR"
     assert any(b["tipo"] == "json_invalido" for b in r["bloqueantes"])
+
+
+@pytest.mark.parametrize("accion", ["pagó", "subió tarifas"])
+def test_fecha_al_inicio_o_al_final_en_predicados_breves(accion):
+    contexto = f"El hospital {accion} en marzo. El municipio preparó una visita."
+    inicio = f"En marzo, el municipio {accion}."
+    final = f"El municipio {accion} en marzo."
+    for texto, fuente in [(inicio, final), (final, inicio)]:
+        assert not list(rv._contrastar_oraciones(texto, contexto + " " + fuente, "titulo"))
+        alerta, = rv._contrastar_oraciones(texto, contexto, "titulo")
+        assert alerta["tipo"] == "posible_cambio_atribucion"
+
+
+def test_dos_actores_con_el_mismo_dato_y_anios_distintos():
+    pauta = ("El hospital registró 25 ingresos en marzo de 2025. "
+             "El municipio también registró 25 ingresos en marzo de 2024.")
+    texto = "El municipio registró 25 ingresos en marzo de 2025."
+    assert list(rv._contrastar_oraciones(texto, pauta, "resumen"))
+    assert not list(rv._contrastar_oraciones(texto.replace("2025", "2024"), pauta, "resumen"))

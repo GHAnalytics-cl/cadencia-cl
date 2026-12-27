@@ -2306,7 +2306,7 @@ def _periodo(texto):
 _DENOMINADORES = {"s": "segundo", "seg": "segundo", "min": "minuto", "h": "hora",
                   "hr": "hora", "dia": "dia", "mes": "mes", "semana": "semana", "año": "año"}
 _TASA_ABREVIADA = re.compile(
-    r"(?<=\d)(\s*(?:km|m|kg|g|l|lt|lts|ml|m²|m³|km²|km³))\s*/\s*("
+    r"(?<=\d)(\s*(?:k?m[23²³]?|kg|g|l|lt|lts|ml))\s*/\s*("
     + "|".join(_DENOMINADORES) + r")\b")
 
 
@@ -2317,8 +2317,8 @@ def _medidas(frase):
     frase = re.sub(r"\bunidad(?:es)? tributarias? mensual(?:es)?\b", "utm", frase)
     # Expandir primero la tasa para conservar el denominador de «m³/s».
     frase = _TASA_ABREVIADA.sub(lambda m: m[1] + " por " + _DENOMINADORES[m[2]], frase)
-    frase = re.sub(r"(?<=\d)(\s*k?m)([²³])\b",
-                   lambda m: m[1] + (" cuadrados" if m[2] == "²" else " cubicos"), frase)
+    frase = re.sub(r"(?<=\d)(\s*k?m)([23²³])\b",
+                   lambda m: m[1] + (" cuadrados" if m[2] in "2²" else " cubicos"), frase)
     for m in _MEDIDA_DATOS.finditer(frase):
         n, u = m.groups()
         if u in ignorar or u.endswith(("aron", "ieron", "aban", "ian")) or _FECHA_DATOS.fullmatch(n):
@@ -3411,22 +3411,26 @@ def _act_sujeto_foco(texto):
     return ""
 
 
-_ACT_FECHA_INICIAL = re.compile(r"^(?:durante|en) (" + _FECHA_DATOS.pattern + r"), +")
+_ACT_FECHA_INICIAL = re.compile(r"^(?:durante|en) (" + _FECHA_DATOS.pattern + r"),? +")
 _ACT_FECHA_FINAL = re.compile(r" (?:durante|en) (" + _FECHA_DATOS.pattern + r")$")
 
 
 def _act_predicado_literal(frase):
     """Separa la fecha de un predicado simple sin perder negaciones ni cifras."""
-    frase = re.sub(r"^(?:por su parte|ademas|asimismo), +", "", frase.rstrip(" .!?"))
+    frase = re.sub(r"^(?:por su parte|a su vez|ademas|asimismo),? +", "", frase.rstrip(" .!?"))
     inicio = _ACT_FECHA_INICIAL.match(frase)
     if inicio:
         frase = frase[inicio.end():]
     m = re.match(r"^(?:(?:el|la|los|las) )?([a-zñ]+) (?:tambien )?(.+)$", frase)
-    if not m or not _ACTOR_DATOS.fullmatch(m[1]) or len(m[2].split()) < 3:
+    if not m or not _ACTOR_DATOS.fullmatch(m[1]):
         return None
     final = _ACT_FECHA_FINAL.search(m[2]) if not inicio else None
     fecha = inicio or final
-    return m[1], m[2][:final.start()] if final else m[2], fecha[1] if fecha else None
+    predicado = m[2][:final.start()] if final else m[2]
+    # «En marzo subió tarifas» y «subió tarifas en marzo» aportan las mismas pistas.
+    if not fecha and len(predicado.split()) < 3:
+        return None
+    return m[1], predicado, fecha[1] if fecha else None
 
 
 def _act_preparar_fuentes(originales):
@@ -3506,12 +3510,14 @@ def _v8_actor(originales, f, contexto=None):
         # La misma acción puede constar para varios sujetos. Buscar primero
         # respaldo propio, incluso si la síntesis omite una fecha de la fuente.
         origen = {actor: i for actor, cuando, i in predicados.get(predicado, ())
-                  if not fecha or fecha == cuando}
+                  if not fecha or (cuando and len(fecha) <= len(cuando) and _misma_fecha(fecha, cuando))}
         if any(otro == sujeto or otro in _ACT_HIPERONIMOS.get(sujeto, ())
                or sujeto in _ACT_HIPERONIMOS.get(otro, ()) for otro in origen):
             return None
-        if len(origen) == 1:
-            return next(iter(origen.values()))
+        if origen:
+            # Puede haber varios responsables y ninguno ser el del texto.
+            # Devolver un pasaje comprobable sin afirmar exclusividad.
+            return min(origen.values())
     if not marcos:
         return None
     alias_f = _act_mapa_siglas([f])

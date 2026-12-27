@@ -47,6 +47,22 @@ El tercer lote conserva los textos finales de la comparación ciega de v7 con v6
 - En una primera reserva de 48 pares, la candidata inicial distinguió 14 frente a 8 de v7.1, con once falsas alarmas frente a diez. Se corrigieron la alineación temporal, las unidades compuestas, los cambios de estado y otras señales. Al reutilizar esos 48 pares la v8 distinguió 31 y dejó pasar todos los controles. Este último resultado mide ajuste.
 - La tabla principal utiliza [36 pares adicionales](../datos/eval/skill/piloto-v8/verificacion.jsonl) de otra sesión sin acceso al código. Se congeló el revisor antes de abrirlos. Cuatro lectores nuevos de IA trabajaron con 18 frases cada uno y distinguieron los 36 pares, sin abstenciones ni falsas alarmas. En la primera reserva de 48, otros cuatro lectores distinguieron los 48 pares. Ambos resultados corresponden a juicios de IA separados de las reglas. El programa solo validó la trazabilidad de los [dictámenes de la verificación](../datos/eval/skill/piloto-v8/lectura36.jsonl).
 
+## Revisión de cierre
+
+El council revisó tres commits contra v7.1 (`2b97dc8`). Las notas sobre diez corresponden al código de cada ronda.
+
+| Commit | Opus 5.6 | Neon 4 | Astra 6.3 | Dictamen |
+|---|---:|---:|---:|---|
+| `5b3617e` | 8,6 | 8,5 | 8 | Los tres conformes con observaciones |
+| `c4f06ab` | 8,7 | 9,5 | 8,7 | Los tres conformes con observaciones |
+| `7d68091` | 8 | 9,5 | 9 | Opus bloqueó el cierre. Neon y Astra dieron conformidad |
+
+La primera ronda motivó la prueba de fuentes largas, el recuento reproducible de reportajes y la corrección de atribuciones, unidades y claves duplicadas en MCP. Tras la segunda se revisaron las tasas abreviadas, los casos con dos sujetos que hicieron lo mismo y la entrada JSON del revisor.
+
+Tras la tercera ronda se reprodujeron las objeciones de Opus y se corrigieron localmente. El revisor admite «m2» y «m²» como equivalentes y distingue «m3/s» de «m3/h». Si el hospital y la universidad registraron la misma cifra, el texto que la atribuye al municipio requiere cotejo. Para identificar el respaldo del propio municipio se admiten conectores y fechas al principio de la oración, con o sin coma. También se corrigieron la omisión del año en una fecha resumida que señaló Astra y los predicados breves con fecha inicial que señaló Neon.
+
+El parche posterior a `7d68091` pasó 555 pruebas, entre ellas 11 nuevas de regresión. Los resultados por caso del experimento se mantuvieron. Se llegó al límite de tres rondas. La verificación del parche es local y las notas anteriores corresponden exclusivamente a los commits de la tabla.
+
 ## Qué cambia
 
 Una fecha puede figurar en la fuente y estar mal usada. Por ejemplo, si la comisión aprobó el proyecto en abril y publicó su informe en marzo del año siguiente, buscar «marzo» entre las fuentes no permite concluir que el proyecto se aprobó ese mes. La v8 compara también el hito al que se refiere la fecha.
