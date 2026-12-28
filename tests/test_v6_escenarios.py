@@ -1,5 +1,5 @@
 """Tests de Cadencia-CL v6.0: escenarios `x`, `paper`, `linkedin`, métricas de 2a generación,
-SKILL.md + 8 módulos `references/*.md`, y validez/0 fugas de `scenarios_v6_32.jsonl` y `bench_v6_72.jsonl`.
+SKILL.md + 9 módulos `references/*.md`, y validez/0 fugas de `scenarios_v6_32.jsonl` y `bench_v6_72.jsonl`.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ RUTA_REVISOR = RAIZ / "skills/escritura-chilena-humana/scripts/revisar.py"
 SKILL_DIR = RAIZ / "skills/escritura-chilena-humana"
 REFERENCIAS_ESPERADAS = (
     "noticia.md",
-    "reportaje.md",
+    "reportaje.md", "reportaje_datos.md",
     "opinion.md",
     "linkedin.md",
     "x.md",
@@ -356,15 +356,15 @@ def test_v6_metricas_segunda_generacion(rv):
 
 
 # ---------------------------------------------------------------------------
-# 4. Validez de SKILL.md v6 + 8 archivos references/*.md + instalador
+# 4. Validez de SKILL.md v7 + 9 archivos references/*.md + instalador
 # ---------------------------------------------------------------------------
 
 
-def test_v6_skill_nucleo_y_ocho_referencias():
+def test_v6_skill_nucleo_y_nueve_referencias():
     skill_md = SKILL_DIR / "SKILL.md"
     assert skill_md.is_file()
     lineas = skill_md.read_text(encoding="utf-8").splitlines()
-    assert 40 <= len(lineas) <= 120, f"SKILL.md v6 debería ser un núcleo delgado, tiene {len(lineas)} líneas"
+    assert 40 <= len(lineas) <= 120, f"SKILL.md v7 debería ser un núcleo delgado, tiene {len(lineas)} líneas"
 
     ref_dir = SKILL_DIR / "references"
     assert ref_dir.is_dir()
@@ -420,7 +420,7 @@ def test_v6_benchmarks_validos_y_cero_fugas_5gramas(rv):
         for h in r.get("restricciones", {}).get("hechos_obligatorios", []):
             assert rv.plegar(h) in u_pleg, f"Hecho obligatorio {h!r} ausente en {r['id']}"
 
-    # 0 fugas de 5-gramas entre SKILL.md + los 8 references/*.md y scenarios_v6_32 / bench_v6_72
+    # 0 fugas de 5-gramas entre SKILL.md + los 9 references/*.md y scenarios_v6_32 / bench_v6_72
     archivos_skill = [SKILL_DIR / "SKILL.md"] + [SKILL_DIR / "references" / n for n in REFERENCIAS_ESPERADAS]
     ng_skill: dict[tuple[str, ...], str] = {}
     for arch in archivos_skill:

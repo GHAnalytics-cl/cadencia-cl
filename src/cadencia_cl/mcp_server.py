@@ -5,9 +5,11 @@ para Claude Code, Codex, Antigravity, Cursor y T3 Code:
 
 - ``revisar_texto``: nota 0–100, bloqueantes, clichés, fidelidad contra pauta y firma estilométrica.
 - ``verificar_pauta``: auditoría focalizada de cifras, citas, entidades, omisiones e invenciones.
+- ``preparar_cotejo``: separa las piezas y su fuente para una segunda lectura independiente.
+- ``validar_cotejo``: comprueba cobertura, huella y pasajes citados por el editor.
 - ``comparar_borradores``: delta entre borrador anterior y actual + alerta de Goodhart.
 - ``guia_por_genero``: núcleo de SKILL.md + el módulo ``references/<escenario>.md`` del género pedido.
-- ``listar_escenarios``: router de escenarios v6 (género → módulo de referencia).
+- ``listar_escenarios``: router de escenarios v8 (género → módulo de referencia).
 - ``exportar_informe_html``: genera un informe visual interactivo autónomo (Studio HTML).
 
 Uso::
@@ -26,23 +28,25 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from cadencia_cl.revisar_cli import _cargar_revisor
+from cadencia_cl.revisar_cli import _cargar_revisor, _cargar_script
 from cadencia_cl.studio_html import generar_html_informe
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "cadencia-cl", "version": "6.0.0"}
+SERVER_INFO = {"name": "cadencia-cl", "version": "8.0.0"}
 
 GENEROS = [
-    "auto", "noticia", "columna", "editorial", "reportaje", "correo",
+    "auto", "noticia", "columna", "editorial", "reportaje", "reportaje_datos", "correo",
     "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper",
 ]
 
-# Router v6: cada escenario vive en `references/<archivo>.md` junto a SKILL.md.
+# Router v8: cada escenario vive en `references/<archivo>.md` junto a SKILL.md.
 ESCENARIOS: list[dict[str, Any]] = [
     {"escenario": "noticia", "archivo": "noticia.md", "generos": ["noticia"],
      "descripcion": "Nota informativa, cable, breve regional y nota en JSON."},
     {"escenario": "reportaje", "archivo": "reportaje.md", "generos": ["reportaje"],
      "descripcion": "Reportaje, crónica y perfil narrativo (400–1.200 palabras)."},
+    {"escenario": "reportaje_datos", "archivo": "reportaje_datos.md", "generos": ["reportaje_datos"],
+     "descripcion": "Investigación y periodismo de datos web con título, bajada, gráfico y resumen."},
     {"escenario": "opinion", "archivo": "opinion.md", "generos": ["columna", "editorial"],
      "descripcion": "Columna firmada y editorial institucional en tercera persona."},
     {"escenario": "linkedin", "archivo": "linkedin.md", "generos": ["linkedin"],
@@ -59,15 +63,60 @@ ESCENARIOS: list[dict[str, Any]] = [
 GENERO_A_REFERENCIA: dict[str, str] = {g: e["archivo"] for e in ESCENARIOS for g in e["generos"]}
 URI_REFERENCIAS = "cadencia://skill/escritura-chilena-humana/references/"
 
-TIPOS_FIDELIDAD = (
-    "cifra_no_en_pauta", "cita_no_en_pauta", "entidad_no_en_pauta", "sigla_no_en_pauta",
-    "distorsion_hecho", "invencion_sin_cifras", "hecho_omitido", "repeticion_datos", "cita_inventada",
-)
+CAPAS = ("titulo", "bajada", "grafico", "resumen")
+_ESQUEMA_CAPAS = {
+    "type": "object",
+    "properties": {k: {"type": "string"} for k in CAPAS},
+    "additionalProperties": False,
+}
+_FRASES = {"type": "array", "items": {"type": "string", "minLength": 1}}
+_EVIDENCIA = {
+    "type": "object",
+    "description": "Hechos a contrastar con la fuente indicada. Cada hecho exige o descarta frases por capa.",
+    "properties": {
+        "hechos": {
+            "type": "array", "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string", "minLength": 1},
+                    "fuente": {"type": "string", "minLength": 1},
+                    "capas": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["cuerpo", *CAPAS]},
+                              "uniqueItems": True, "default": ["cuerpo"]},
+                    "exigir": _FRASES,
+                    "evitar": _FRASES,
+                },
+                "required": ["id", "fuente"],
+                "additionalProperties": False,
+                "anyOf": [{"required": [k], "properties": {k: {"minItems": 1}}} for k in ("exigir", "evitar")],
+            },
+        },
+    },
+    "required": ["hechos"],
+    "additionalProperties": False,
+}
+_ENTRADAS_EDITORIALES = {
+    "evidencia": _EVIDENCIA,
+    "capas": {**_ESQUEMA_CAPAS, "description": "Textos complementarios al cuerpo del borrador."},
+}
+_CAPAS_ANTERIORES = {
+    **_ESQUEMA_CAPAS,
+    "description": "Capas de la versión anterior. Si se omiten se usan las mismas en ambos borradores.",
+}
 
 
 def _kw_extra(args: dict[str, Any]) -> dict[str, Any]:
-    """Parámetros opcionales v6 que solo se pasan al revisor si vienen en la llamada."""
-    return {"max_chars_post": args["max_chars_post"]} if args.get("max_chars_post") else {}
+    """La validación de los hechos y sus capas es común al revisor, CLI y MCP."""
+    return {k: args[k] for k in ("max_chars_post", "evidencia", "capas", "min_resumen", "max_resumen") if k in args}
+
+
+def _recomendacion(anterior: dict[str, Any], nuevo: dict[str, Any]) -> str:
+    # Una baja de nota no justifica deshacer una corrección de hechos.
+    if nuevo["estado_fidelidad"] == "pendiente" or nuevo["bloqueantes"] or nuevo["cumple_largo"] is False:
+        return "REVISAR"
+    if anterior["estado_fidelidad"] == "pendiente" and nuevo["estado_fidelidad"] == "sin_alertas":
+        return "USAR_NUEVO" if nuevo["estilo_aprobado"] else "REVISAR"
+    return "USAR_NUEVO" if nuevo["nota"] >= anterior["nota"] and nuevo["estilo_aprobado"] else "REVISAR"
 
 
 def _ruta_skill() -> Path:
@@ -108,7 +157,7 @@ def _ruta_referencia(genero: str) -> Path | None:
 
 
 def guia_genero(genero: str) -> dict[str, Any]:
-    """Núcleo de SKILL.md + módulo `references/<escenario>.md` del género (v6)."""
+    """Núcleo de SKILL.md + módulo `references/<escenario>.md` del género (v8)."""
     g = genero.lower().strip()
     nucleo = _ruta_skill().read_text(encoding="utf-8")
     ref = _ruta_referencia(g)
@@ -148,6 +197,9 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "palabras": {"type": "integer", "description": "Largo objetivo (±10%)."},
                 "min_palabras": {"type": "integer"},
                 "max_palabras": {"type": "integer"},
+                "min_resumen": {"type": "integer", "minimum": 1, "description": "Mínimo del resumen en reportaje_datos."},
+                "max_resumen": {"type": "integer", "minimum": 1, "description": "Máximo del resumen en reportaje_datos."},
+                **_ENTRADAS_EDITORIALES,
                 "pauta": {"type": "string", "description": "Encargo o pauta original para verificar fidelidad y omisiones."},
                 "formato": {"type": "string", "enum": ["prosa", "json"], "default": "prosa"},
                 "permitir_markdown": {"type": "boolean", "default": False},
@@ -163,33 +215,71 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "verificar_pauta",
         "description": (
-            "Audita estrictamente fidelidad y cobertura contra la pauta: cifras (dígitos y palabras), "
+            "Requiere pauta o evidencia. Examina cifras (dígitos y palabras), "
             "citas textuales, entidades inventadas, hechos obligatorios omitidos e invenciones sin cifras."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "texto": {"type": "string"},
+                **_ENTRADAS_EDITORIALES,
                 "pauta": {"type": "string"},
                 "genero": {"type": "string", "enum": GENEROS, "default": "noticia"},
+            },
+            "required": ["texto"],
+        },
+    },
+    {
+        "name": "preparar_cotejo",
+        "description": (
+            "Prepara una segunda lectura de cada pieza frente a las fuentes sin nota, clave ni datos del autor. "
+            "Devuelve material para el editor. No lo envía ni lo evalúa."
+        ),
+        "inputSchema": {
+            "type": "object", "additionalProperties": False,
+            "properties": {
+                "texto": {"type": "string", "minLength": 1},
+                "pauta": {"type": "string", "minLength": 1, "description": "Solo los pasajes de las fuentes."},
+                "capas": _ESQUEMA_CAPAS,
             },
             "required": ["texto", "pauta"],
         },
     },
     {
+        "name": "validar_cotejo",
+        "description": (
+            "Valida huella, cobertura por oración y citas literales del dictamen de preparar_cotejo. "
+            "Conserva objeciones y abstenciones. No juzga la veracidad ni modifica el texto."
+        ),
+        "inputSchema": {
+            "type": "object", "additionalProperties": False,
+            "properties": {
+                "texto": {"type": "string", "minLength": 1},
+                "pauta": {"type": "string", "minLength": 1},
+                "capas": _ESQUEMA_CAPAS,
+                "dictamen": {"type": "object", "description": "modelo_dictamen completo del editor."},
+            },
+            "required": ["texto", "pauta", "dictamen"],
+        },
+    },
+    {
         "name": "comparar_borradores",
         "description": (
-            "Compara un borrador anterior y uno nuevo para verificar si la corrección mejoró la nota, "
-            "cerró bloqueantes y evitó regresiones (regla anti-empeoramiento de la Skill)."
+            "Compara borradores y prioriza las correcciones de hechos sobre la nota. "
+            "Devuelve USAR_NUEVO o REVISAR."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "anterior": {"type": "string"},
+                "capas_anteriores": _CAPAS_ANTERIORES,
                 "nuevo": {"type": "string"},
                 "genero": {"type": "string", "enum": GENEROS, "default": "auto"},
                 "min_palabras": {"type": "integer"},
                 "max_palabras": {"type": "integer"},
+                "min_resumen": {"type": "integer", "minimum": 1, "description": "Mínimo del resumen en reportaje_datos."},
+                "max_resumen": {"type": "integer", "minimum": 1, "description": "Máximo del resumen en reportaje_datos."},
+                **_ENTRADAS_EDITORIALES,
                 "pauta": {"type": "string"},
                 "permitir_markdown": {"type": "boolean", "default": False},
                 "max_chars_post": {"type": "integer"},
@@ -200,7 +290,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "guia_por_genero",
         "description": (
-            "Devuelve el núcleo de escritura-chilena-humana (SKILL.md v6) más el módulo "
+            "Devuelve el núcleo de escritura-chilena-humana (SKILL.md v8) más el módulo "
             "references/<escenario>.md que corresponde al género pedido."
         ),
         "inputSchema": {
@@ -214,7 +304,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
     {
         "name": "listar_escenarios",
         "description": (
-            "Lista el router de escenarios v6: qué géneros (`--genero`) cubre cada módulo "
+            "Lista el router de escenarios v8: qué géneros (`--genero`) cubre cada módulo "
             "references/<escenario>.md y si el archivo está disponible."
         ),
         "inputSchema": {"type": "object", "properties": {}},
@@ -231,10 +321,14 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "texto": {"type": "string"},
                 "salida_html": {"type": "string", "description": "Ruta absoluta donde escribir el archivo .html."},
                 "genero": {"type": "string", "enum": GENEROS, "default": "auto"},
+                **_ENTRADAS_EDITORIALES,
                 "pauta": {"type": "string"},
                 "min_palabras": {"type": "integer"},
                 "max_palabras": {"type": "integer"},
+                "min_resumen": {"type": "integer", "minimum": 1, "description": "Mínimo del resumen en reportaje_datos."},
+                "max_resumen": {"type": "integer", "minimum": 1, "description": "Máximo del resumen en reportaje_datos."},
                 "permitir_markdown": {"type": "boolean", "default": False},
+                "capas_anteriores": _CAPAS_ANTERIORES,
                 "texto_anterior": {"type": "string", "description": "Borrador previo opcional para mostrar diff."},
                 "max_chars_post": {"type": "integer"},
             },
@@ -264,35 +358,57 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             umbral=args.get("umbral"),
             **_kw_extra(args),
         )
+    if nombre in ("preparar_cotejo", "validar_cotejo"):
+        cotejo = _cargar_script("cotejo")
+        datos = (args.get("texto"), args.get("pauta"), args.get("capas"))
+        if nombre == "preparar_cotejo":
+            return cotejo.preparar(*datos)
+        return cotejo.validar(*datos, args.get("dictamen"))
     if nombre == "verificar_pauta":
-        r = rv.revisar(args["texto"], genero=args.get("genero", "noticia"), pauta=args["pauta"])
-        fid = [p for p in r["problemas"] if p["tipo"] in TIPOS_FIDELIDAD]
-        fid += [b for b in r["bloqueantes"] if b["tipo"] in TIPOS_FIDELIDAD]
+        if not (args.get("pauta") or args.get("evidencia")):
+            raise ValueError("Se requiere pauta o evidencia.")
+        r = rv.revisar(args["texto"], genero=args.get("genero", "noticia"), pauta=args.get("pauta"), **_kw_extra(args))
         return {
-            "veredicto_fidelidad": "OK" if not fid else "REVISAR",
-            "alertas": fid,
+            "veredicto_fidelidad": "OK" if r["estado_fidelidad"] == "sin_alertas" else "REVISAR",
+            "estado_fidelidad": r["estado_fidelidad"],
+            "alertas": r["alertas_fidelidad"],
             "cobertura_pauta": r.get("cobertura_pauta"),
             "nota_global": r["nota"],
         }
-    if nombre == "comparar_borradores":
-        kw = dict(
+
+    def revisar_version(clave: str, *, anterior: bool = False):
+        extra = _kw_extra(args)
+        if anterior and "capas_anteriores" in args:
+            extra["capas"] = args["capas_anteriores"]
+        return rv.revisar(
+            args[clave],
             genero=args.get("genero", "auto"),
             min_palabras=args.get("min_palabras"),
             max_palabras=args.get("max_palabras"),
             pauta=args.get("pauta"),
             permitir_markdown=bool(args.get("permitir_markdown", False)),
-            **_kw_extra(args),
+            **extra,
         )
-        r0 = rv.revisar(args["anterior"], **kw)
-        r1 = rv.revisar(args["nuevo"], **kw)
+
+    if nombre == "comparar_borradores":
+        r0 = revisar_version("anterior", anterior=True)
+        r1 = revisar_version("nuevo")
         t0 = {p["tipo"] for p in r0["problemas"]} | {b["tipo"] for b in r0["bloqueantes"]}
         t1 = {p["tipo"] for p in r1["problemas"]} | {b["tipo"] for b in r1["bloqueantes"]}
+        t0.update(a["tipo"] for a in r0["alertas_fidelidad"])
+        t1.update(a["tipo"] for a in r1["alertas_fidelidad"])
         delta = r1["nota"] - r0["nota"]
         return {
             "nota_anterior": r0["nota"],
             "nota_nueva": r1["nota"],
             "delta": delta,
-            "recomendacion": "USAR_NUEVO" if (delta >= 0 and len(r1["bloqueantes"]) <= len(r0["bloqueantes"])) else "VOLVER_AL_ANTERIOR",
+            "recomendacion": _recomendacion(r0, r1),
+            "palabras_capas_anteriores": r0["palabras_capas"],
+            "palabras_capas_nuevas": r1["palabras_capas"],
+            "fidelidad_anterior": r0["estado_fidelidad"],
+            "fidelidad_nueva": r1["estado_fidelidad"],
+            "alertas_anteriores": r0["alertas_fidelidad"],
+            "alertas_nuevas": r1["alertas_fidelidad"],
             "resueltos": sorted(t0 - t1),
             "nuevos_problemas": sorted(t1 - t0),
             "bloqueantes_anterior": [b["tipo"] for b in r0["bloqueantes"]],
@@ -308,16 +424,8 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             ],
         }
     if nombre == "exportar_informe_html":
-        kw = dict(
-            genero=args.get("genero", "auto"),
-            min_palabras=args.get("min_palabras"),
-            max_palabras=args.get("max_palabras"),
-            pauta=args.get("pauta"),
-            permitir_markdown=bool(args.get("permitir_markdown", False)),
-            **_kw_extra(args),
-        )
-        r = rv.revisar(args["texto"], **kw)
-        r_prev = rv.revisar(args["texto_anterior"], **kw) if args.get("texto_anterior") else None
+        r = revisar_version("texto")
+        r_prev = revisar_version("texto_anterior", anterior=True) if args.get("texto_anterior") else None
         doc = generar_html_informe(
             args["texto"], r, rv,
             texto_anterior=args.get("texto_anterior"),
@@ -326,7 +434,11 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
         destino = Path(args["salida_html"]).expanduser()
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(doc, encoding="utf-8")
-        return {"ruta": str(destino), "nota": r["nota"], "veredicto": r["veredicto"]}
+        return {
+            "ruta": str(destino), "nota": r["nota"], "veredicto": r["veredicto"],
+            "estado_fidelidad": r["estado_fidelidad"], "cumple_largo": r["cumple_largo"],
+            "palabras_capas": r["palabras_capas"], "cumple_largo_resumen": r["cumple_largo_resumen"],
+        }
     raise ValueError(f"Herramienta desconocida: {nombre}")
 
 
@@ -415,6 +527,7 @@ def manejar_mensaje(msg: dict[str, Any], rv=None) -> dict[str, Any] | None:
 
 def main() -> int:
     rv = _cargar_revisor()
+    sin_duplicados = _cargar_script("cotejo")._sin_duplicados
     stdin = sys.stdin.buffer
     stdout = sys.stdout.buffer
     while True:
@@ -425,19 +538,25 @@ def main() -> int:
             n = int(linea.split(b":", 1)[1].strip())
             while stdin.readline() not in (b"\r\n", b"\n", b""):
                 pass
-            cuerpo = stdin.read(n).decode("utf-8")
+            cuerpo = stdin.read(n)
             framed = True
         else:
-            texto = linea.decode("utf-8").strip()
+            texto = linea.strip()
             if not texto:
                 continue
             cuerpo = texto
             framed = False
         try:
-            msg = json.loads(cuerpo)
-        except json.JSONDecodeError:
-            continue
-        resp = manejar_mensaje(msg, rv=rv)
+            msg = json.loads(cuerpo.decode("utf-8"), object_pairs_hook=sin_duplicados)
+        except ValueError:
+            resp = {"jsonrpc": "2.0", "id": None,
+                    "error": {"code": -32700, "message": "JSON inválido o con claves repetidas."}}
+        else:
+            if not isinstance(msg, dict):
+                resp = {"jsonrpc": "2.0", "id": None,
+                        "error": {"code": -32600, "message": "Se esperaba un objeto JSON."}}
+            else:
+                resp = manejar_mensaje(msg, rv=rv)
         if resp is None:
             continue
         payload = json.dumps(resp, ensure_ascii=False).encode("utf-8")

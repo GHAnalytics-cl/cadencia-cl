@@ -7,9 +7,9 @@
   <img src="https://img.shields.io/badge/Apple%20Silicon-MLX%20%2B%20oMLX-10b981?style=flat-square" alt="Apple Silicon MLX + oMLX" />
   <img src="https://img.shields.io/badge/Modelo%20Base-Qwen3.5--9B%20BF16-6366f1?style=flat-square" alt="Qwen3.5-9B BF16" />
   <img src="https://img.shields.io/badge/Corpus-30.262%20prensa%20%2B%20353%20papers%20CL-f59e0b?style=flat-square" alt="30.262 prensa + 353 papers CL" />
-  <img src="https://img.shields.io/badge/Pytest-167%20passed-22c55e?style=flat-square" alt="167 tests passed" />
+  <img src="https://img.shields.io/badge/Pytest-555%20passed-22c55e?style=flat-square" alt="555 tests passed" />
   <img src="https://img.shields.io/badge/Red--Team-34%2F34%20%28100%25%29-10b981?style=flat-square" alt="Red-Team 34/34" />
-  <img src="https://img.shields.io/badge/MCP-cadencia--mcp%20v6%20(stdlib)-38bdf8?style=flat-square" alt="MCP server stdlib" />
+  <img src="https://img.shields.io/badge/MCP-cadencia--mcp%20v8%20(stdlib)-38bdf8?style=flat-square" alt="MCP server stdlib" />
 </p>
 
 <p align="center">
@@ -27,6 +27,9 @@
 
 1. **Frente 1 — Fine-tuning local 9B (`v1 → v2 → v3`)**: ¿se puede entrenar `Qwen/Qwen3.5-9B` BF16 con prosa periodística chilena pre-IA (síntesis solo del lado del *input*, SFT LoRA + DPO contrastivo on-policy) para escribir como un humano chileno sin colapsar en bucles ni inventar datos?
 2. **Frente 2 — Skill vs Fine-Tune**: ¿puede una Skill editorial dedicada ([`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md)) sobre modelos más grandes —locales en oMLX (`26B–35B`) o Frontier— igualar o superar al 9B fine-tuneado?
+
+> [!NOTE]
+> **Skill v8 · Fidelidad semántica.** El [módulo de reportajes de datos](skills/escritura-chilena-humana/references/reportaje_datos.md) incorpora controles por pieza y un cotejo documentado con las fuentes. El [informe de v8](docs/skill-v8-resultados.md) separa las alertas automáticas del juicio de un segundo lector. También está disponible el [piloto editorial de v7.1](docs/skill-v71-resultados.md).
 
 > [!IMPORTANT]
 > **Veredicto principal tras 3 iteraciones de entrenamiento, doble auditoría técnica/editorial y juicios ciegos cruzados:**
@@ -242,7 +245,7 @@ La Skill [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-h
 python3 scripts/instalar_skill.py --todos --imprimir-mcp
 ```
 
-Desde la v5 la Skill trae **revisor determinista multi-perfil** ([`scripts/revisar.py`](skills/escritura-chilena-humana/scripts/revisar.py), `revisar-cl/5.0.0`), **servidor MCP cero dependencias (`cadencia-mcp` v5)** y **Studio visual interactivo (`--html`)**. Python 3 puro (~50 ms por texto):
+La v8 incluye [revisor local](skills/escritura-chilena-humana/scripts/revisar.py), servidor MCP y Studio. Para investigar con documentos, usa `reportaje_datos`. En ese género, `--min` y `--max` se aplican al cuerpo. Usa `--capas piezas.json` con `--min-resumen` o `--max-resumen` para exigir un largo independiente al resumen. Las alertas de fidelidad exigen revisión aunque la prosa supere el umbral. [Ejemplo de evidencia y piezas](skills/escritura-chilena-humana/references/reportaje_datos.md#uso-del-revisor).
 
 ```sh
 python3 skills/escritura-chilena-humana/scripts/revisar.py borrador.md \
@@ -256,7 +259,7 @@ python3 -m cadencia_cl.mcp_server
 # NOTA 91/100  ✔ APROBADO (umbral 80, sin bloqueantes)   → código de salida 0 (1 si hay que corregir)
 ```
 
-La nota combina cuatro capas: **bloqueantes** (markdown no pedido, voz de asistente, largo fuera de rango según género, conteo `n_palabras` exacto en JSON, bucles campo por campo, inglés ampliado), un **catálogo de 133 patrones de LLM + 12 de registro chileno** (incluyendo las 6 macro-plantillas inducidas detectadas en v5 —`este_diario_anunciado`, `objecion_molde`, `cierre_mientras_seguira`, `eco_consigna`, `debe_dejar_de_ser`, `en_la_misma_linea`—, `tautologia_parrafo`, `mezcla_trato`, `aguacate`/`revisaciones` y *broetry* en LinkedIn), **auditoría de fidelidad y omisiones** (`--pauta`: cifras en dígitos/palabras, intervalos horarios, citas, entidades, `sigla_no_en_pauta`, `distorsion_hecho` PDF→papel, hechos omitidos e invenciones sin cifras) y una **firma estadística anti-Goodhart** (`cl-2026-12-v5`, calibrada sobre **26.980 artículos chilenos pre-2022 de 25 medios** y 4 familias IA locales, con bandas `p10–p90` empíricas por subgénero). Soporta `--genero` para `noticia`, `columna`, `editorial`, `reportaje`, `correo`, `reescritura`, `chat`, `linkedin`, `minuta` y `comunicado`. Detalles en [`docs/skill-v5-resultados.md`](docs/skill-v5-resultados.md) y [`docs/anatomia-prosa-chilena.md`](docs/anatomia-prosa-chilena.md).
+En los géneros anteriores, la nota combina **bloqueantes** (markdown no pedido, voz de asistente, largo fuera de rango según género, conteo `n_palabras` exacto en JSON, bucles campo por campo, inglés ampliado), un **catálogo de 133 patrones de LLM + 12 de registro chileno** (incluyendo las 6 macro-plantillas inducidas detectadas en v5 —`este_diario_anunciado`, `objecion_molde`, `cierre_mientras_seguira`, `eco_consigna`, `debe_dejar_de_ser`, `en_la_misma_linea`—, `tautologia_parrafo`, `mezcla_trato`, `aguacate`/`revisaciones` y *broetry* en LinkedIn), **auditoría de fidelidad y omisiones** (`--pauta`: cifras en dígitos/palabras, intervalos horarios, citas, entidades, `sigla_no_en_pauta`, `distorsion_hecho` PDF→papel, hechos omitidos e invenciones sin cifras) y una **firma estadística anti-Goodhart** (`cl-2026-12-v5`, calibrada sobre **26.980 artículos chilenos pre-2022 de 25 medios** y 4 familias IA locales, con bandas `p10–p90` empíricas por subgénero). Los géneros y módulos figuran en el [índice de la skill](skills/escritura-chilena-humana/SKILL.md#3-router-de-escenarios). Detalles en [`docs/skill-v5-resultados.md`](docs/skill-v5-resultados.md) y [`docs/anatomia-prosa-chilena.md`](docs/anatomia-prosa-chilena.md).
 
 O inyectarla directo al evaluar un modelo servido en oMLX:
 

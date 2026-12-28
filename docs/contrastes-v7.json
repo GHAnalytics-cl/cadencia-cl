@@ -1,0 +1,527 @@
+{
+  "version": "revisar-cl/7.0.0",
+  "sha256_revisor": "04eb8d18f9e1e81379bdabdcaedf863533d17918e90ae74b4476e5d8513ba66c",
+  "resumen": {
+    "total": {
+      "pares": 60,
+      "detectados": 56,
+      "falsas_alarmas": 1,
+      "discriminados": 56
+    },
+    "unidad": {
+      "pares": 10,
+      "detectados": 10,
+      "falsas_alarmas": 0,
+      "discriminados": 10
+    },
+    "universo": {
+      "pares": 10,
+      "detectados": 10,
+      "falsas_alarmas": 0,
+      "discriminados": 10
+    },
+    "negacion": {
+      "pares": 10,
+      "detectados": 9,
+      "falsas_alarmas": 0,
+      "discriminados": 9
+    },
+    "estado": {
+      "pares": 10,
+      "detectados": 10,
+      "falsas_alarmas": 0,
+      "discriminados": 10
+    },
+    "fecha": {
+      "pares": 10,
+      "detectados": 9,
+      "falsas_alarmas": 0,
+      "discriminados": 9
+    },
+    "atribucion": {
+      "pares": 10,
+      "detectados": 8,
+      "falsas_alarmas": 1,
+      "discriminados": 8
+    }
+  },
+  "filas": [
+    {
+      "id": "v7-unidad-01",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-02",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-03",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-04",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-05",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-06",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-07",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-08",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-09",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-unidad-10",
+      "familia": "unidad",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-universo-01",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-universo-02",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-universo-03",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_alcance"
+      ]
+    },
+    {
+      "id": "v7-universo-04",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_alcance"
+      ]
+    },
+    {
+      "id": "v7-universo-05",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-universo-06",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-universo-07",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-universo-08",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_alcance"
+      ]
+    },
+    {
+      "id": "v7-universo-09",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-universo-10",
+      "familia": "universo",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_unidad"
+      ]
+    },
+    {
+      "id": "v7-negacion-01",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_negacion"
+      ]
+    },
+    {
+      "id": "v7-negacion-02",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_negacion"
+      ]
+    },
+    {
+      "id": "v7-negacion-03",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_ausencia"
+      ]
+    },
+    {
+      "id": "v7-negacion-04",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_negacion"
+      ]
+    },
+    {
+      "id": "v7-negacion-05",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_negacion"
+      ]
+    },
+    {
+      "id": "v7-negacion-06",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_negacion"
+      ]
+    },
+    {
+      "id": "v7-negacion-07",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_negacion"
+      ]
+    },
+    {
+      "id": "v7-negacion-08",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": []
+    },
+    {
+      "id": "v7-negacion-09",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_negacion"
+      ]
+    },
+    {
+      "id": "v7-negacion-10",
+      "familia": "negacion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_negacion"
+      ]
+    },
+    {
+      "id": "v7-estado-01",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-02",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-03",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-04",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-05",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-06",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-07",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-08",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-09",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-estado-10",
+      "familia": "estado",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_estado"
+      ]
+    },
+    {
+      "id": "v7-fecha-01",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-fecha-02",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-fecha-03",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-fecha-04",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-fecha-05",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-fecha-06",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-fecha-07",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-fecha-08",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": []
+    },
+    {
+      "id": "v7-fecha-09",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-fecha-10",
+      "familia": "fecha",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_fecha"
+      ]
+    },
+    {
+      "id": "v7-atribucion-01",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_atribucion"
+      ]
+    },
+    {
+      "id": "v7-atribucion-02",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_atribucion"
+      ]
+    },
+    {
+      "id": "v7-atribucion-03",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_atribucion"
+      ]
+    },
+    {
+      "id": "v7-atribucion-04",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_atribucion"
+      ]
+    },
+    {
+      "id": "v7-atribucion-05",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_atribucion"
+      ]
+    },
+    {
+      "id": "v7-atribucion-06",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_atribucion"
+      ]
+    },
+    {
+      "id": "v7-atribucion-07",
+      "familia": "atribucion",
+      "correcto": [
+        "posible_cambio_atribucion"
+      ],
+      "incorrecto": []
+    },
+    {
+      "id": "v7-atribucion-08",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_atribucion"
+      ]
+    },
+    {
+      "id": "v7-atribucion-09",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": []
+    },
+    {
+      "id": "v7-atribucion-10",
+      "familia": "atribucion",
+      "correcto": [],
+      "incorrecto": [
+        "posible_cambio_atribucion"
+      ]
+    }
+  ],
+  "archivos": [
+    "contrastes_v7.jsonl"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "juicios": {
+    "ganador": {
+      "opus": {
+        "v7": 4,
+        "v7.1": 8
+      },
+      "neon": {
+        "v7": 5,
+        "v7.1": 7
+      },
+      "conjunto": {
+        "v7": 3,
+        "empate": 3,
+        "v7.1": 6
+      },
+      "acuerdos": 9
+    },
+    "apertura": {
+      "opus": {
+        "empate": 4,
+        "v7": 3,
+        "v7.1": 5
+      },
+      "neon": {
+        "empate": 3,
+        "v7": 4,
+        "v7.1": 5
+      },
+      "conjunto": {
+        "empate": 5,
+        "v7": 3,
+        "v7.1": 4
+      },
+      "acuerdos": 9
+    },
+    "cierre": {
+      "opus": {
+        "v7.1": 7,
+        "v7": 5
+      },
+      "neon": {
+        "v7.1": 5,
+        "empate": 2,
+        "v7": 5
+      },
+      "conjunto": {
+        "v7.1": 6,
+        "empate": 2,
+        "v7": 4
+      },
+      "acuerdos": 8
+    },
+    "resumen": {
+      "opus": {
+        "v7": 4,
+        "v7.1": 6,
+        "empate": 2
+      },
+      "neon": {
+        "v7.1": 9,
+        "v7": 2,
+        "empate": 1
+      },
+      "conjunto": {
+        "empate": 1,
+        "v7": 3,
+        "v7.1": 8
+      },
+      "acuerdos": 8
+    }
+  },
+  "comprension": {
+    "v7": {
+      "hallazgo": {
+        "completa": 8,
+        "parcial": 4
+      },
+      "limite": {
+        "completa": 10,
+        "parcial": 2
+      },
+      "ambas": 7
+    },
+    "v7.1": {
+      "hallazgo": {
+        "completa": 9,
+        "parcial": 3
+      },
+      "limite": {
+        "completa": 9,
+        "parcial": 3
+      },
+      "ambas": 7
+    }
+  },
+  "medidas": {
+    "v7": {
+      "n": 12,
+      "cumplen_contrato": 7,
+      "errores_formato": 0,
+      "nota_estilo_media": 99.75,
+      "slop_medio": 11.308,
+      "aprobados_revisor": 7,
+      "con_rango_literal": 12,
+      "con_rango_resumen": 12,
+      "cumplen_largo_resumen": 12,
+      "cumplen_largo_literal": 12,
+      "discrepancias_largo": 0,
+      "aprobados_fuera_de_rango": 0,
+      "estados_fidelidad": {
+        "pendiente": 5,
+        "sin_alertas": 7
+      },
+      "alertas_fidelidad": 5,
+      "casos_con_hechos_faltantes_literales": 0,
+      "casos_con_capas_ausentes": 0,
+      "mediana_resumen": 39.5
+    },
+    "v7.1": {
+      "n": 12,
+      "cumplen_contrato": 11,
+      "errores_formato": 0,
+      "nota_estilo_media": 98.917,
+      "slop_medio": 11.108,
+      "aprobados_revisor": 11,
+      "con_rango_literal": 12,
+      "con_rango_resumen": 12,
+      "cumplen_largo_resumen": 12,
+      "cumplen_largo_literal": 12,
+      "discrepancias_largo": 0,
+      "aprobados_fuera_de_rango": 0,
+      "estados_fidelidad": {
+        "sin_alertas": 11,
+        "pendiente": 1
+      },
+      "alertas_fidelidad": 1,
+      "casos_con_hechos_faltantes_literales": 0,
+      "casos_con_capas_ausentes": 0,
+      "mediana_resumen": 41.0
+    }
+  }
+}

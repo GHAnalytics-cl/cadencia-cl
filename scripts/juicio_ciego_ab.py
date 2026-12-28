@@ -1,4 +1,4 @@
-"""Juicio ciego A/B (v3 / Cadencia-CL v6) con rigor estadístico, rúbricas por escenario, Turing y doble juez.
+"""Juicio ciego A/B de Cadencia-CL con rúbricas por escenario, Turing y doble juez.
 
 Comandos:
 - ``preparar``: baraja el orden A/B por caso con semilla fija, escribe el paquete sin etiquetas
@@ -9,6 +9,11 @@ Comandos:
   evasión Turing (para comparaciones contra periodistas humanos reales pre-2024).
 - ``consolidar``: combina dos veredictos ciegos independientes de distintas familias de jueces
   sobre el mismo paquete y calcula acuerdo bruto + kappa de Cohen.
+
+Para reportaje_datos el juez recibe las cinco capas y la clave de comprensión
+de cada pauta. Puede devolver ``comprension_A`` y ``comprension_B``, listas de
+booleanos que indican si cada respuesta de referencia se desprende del texto.
+Es una evaluación del juez, no una medición de lectores independientes.
 
 Uso::
 
@@ -37,6 +42,8 @@ PROMPTS_DEFECTO = (
     "datos/eval/skill/bench_v5_40.jsonl",
     "datos/eval/skill/scenarios_v6_32.jsonl",
     "datos/eval/skill/bench_v6_72.jsonl",
+    "datos/eval/skill/bench_v7_desarrollo_12.jsonl",
+    "datos/eval/skill/bench_v7_reserva_24.jsonl",
 )
 
 RUBRICAS_ESCENARIO: dict[str, dict[str, Any]] = {
@@ -83,6 +90,22 @@ RUBRICAS_ESCENARIO: dict[str, dict[str, Any]] = {
             "Inventar siquiera una cita autor-año, un DOI, una muestra o un estadístico ausente de la pauta.",
             "Paper-slop ('en la era actual de...', 'abre nuevas avenidas', 'hallazgos revolucionarios').",
             "Sobreinterpretar resultados nulos o escribir con tono periodístico/ensayístico fuera de registro académico.",
+        ],
+    },
+    "reportaje_datos": {
+        "escenario": "reportaje_datos",
+        "lector_real": "Persona que llega por el título y quiere comprobar el hallazgo en los datos.",
+        "criterios_clave": [
+            "Una pregunta central, una prueba que cambia la lectura inicial y un cierre que la resuelve.",
+            "Distingue universo y muestra, fecha de observación y disponibilidad, unidad y denominador.",
+            "Título, bajada, pie de gráfico y resumen conservan los límites que condicionan el hallazgo.",
+            "Para cada pregunta, indica si el texto permite deducir la respuesta sin consultar la pauta. "
+            "Devuelve comprension_A y comprension_B como listas de booleanos en el orden de las preguntas.",
+        ],
+        "penalizaciones_criticas": [
+            "Presentar una meta, hipótesis o reconstrucción como hecho observado.",
+            "Tratar la ausencia de datos como resultado negativo o atribuir una causa sin respaldo.",
+            "Contradecir la evidencia en cualquier capa o dejar fuera una capa pedida.",
         ],
     },
     "reportaje": {
@@ -193,6 +216,7 @@ _MAPA_RUBRICA_CAT = {
     "linkedin": "linkedin",
     "paper": "paper",
     "reportaje": "reportaje",
+    "reportaje_datos": "reportaje_datos",
     "editorial": "editorial",
     "columna": "columna",
     "noticia": "noticia",
@@ -241,7 +265,16 @@ def rubrica_para_prompt(prompt: dict[str, Any]) -> dict[str, Any]:
 
 
 def leer(ruta: str | Path) -> dict[str, dict[str, Any]]:
-    return {d["id"]: d for d in (json.loads(x) for x in open(ruta, encoding="utf-8") if x.strip())}
+    filas = {}
+    with open(ruta, encoding="utf-8") as archivo:
+        for linea in archivo:
+            if not linea.strip():
+                continue
+            d = json.loads(linea)
+            if d["id"] in filas:
+                raise ValueError(f"{ruta}: id duplicado {d['id']}")
+            filas[d["id"]] = d
+    return filas
 
 
 def _p_binomial_dos_colas(k: int, n: int) -> float | None:
@@ -265,6 +298,17 @@ def _ic_wilson_95(k: int, n: int) -> list[float] | None:
     return [round(100.0 * max(0.0, centro - margen), 1), round(100.0 * min(1.0, centro + margen), 1)]
 
 
+def _texto_ciego(fila, categoria):
+    """No exponer metadatos de generación al juez, ni siquiera los de las rondas."""
+    texto = fila.get("output") or fila.get("texto") or ""
+    if categoria != "reportaje_datos":
+        return texto
+    return {
+        "titulo": fila.get("titulo", ""), "bajada": fila.get("bajada", ""),
+        "cuerpo": texto, "grafico": fila.get("grafico", ""), "resumen": fila.get("resumen", ""),
+    }
+
+
 def preparar(args):
     DIR.mkdir(parents=True, exist_ok=True)
     prompts: dict[str, dict[str, Any]] = {}
@@ -276,15 +320,33 @@ def preparar(args):
         if p.is_file():
             prompts.update(leer(p))
     x, y = leer(args.x), leer(args.y)
+    if args.prompts and any(p.get("categoria") == "reportaje_datos" for p in prompts.values()):
+        if prompts.keys() != x.keys() or prompts.keys() != y.keys():
+            raise ValueError("falta una salida o hay IDs extra respecto de las pautas explícitas")
     rng = random.Random(args.semilla)
-    paquete, clave, categorias = [], {}, {}
+    # Las versiones previas conservan exactamente su secuencia de sorteos.
+    # En datos equilibramos A/B por dominio, sin perder un caso ausente en un lado.
+    dominios = defaultdict(list)
+    for pid in sorted(x.keys() | y.keys()):
+        pr = prompts.get(pid, {})
+        if pr.get("categoria") == "reportaje_datos":
+            if pid not in x or pid not in y:
+                raise ValueError(f"{pid}: falta una salida para el juicio de reportaje_datos")
+            dominios[pr.get("dominio")].append(pid)
+    balance = {}
+    for ids in dominios.values():
+        orden = [i % 2 == 0 for i in range(len(ids))]
+        if len(ids) % 2:
+            orden[-1] = rng.random() < 0.5
+        rng.shuffle(orden)
+        balance.update(zip(ids, orden))
+    paquete, clave, categorias, preguntas = [], {}, {}, {}
     for pid in sorted(set(x) & set(y) & set(prompts)):
-        a_es_x = rng.random() < 0.5
-        tx = x[pid].get("output") or x[pid].get("texto") or ""
-        ty = y[pid].get("output") or y[pid].get("texto") or ""
-        ta, tb = (tx, ty) if a_es_x else (ty, tx)
+        a_es_x = balance[pid] if pid in balance else rng.random() < 0.5
         pr = prompts[pid]
         cat = pr.get("categoria") or pr.get("genero") or "otro"
+        tx, ty = _texto_ciego(x[pid], cat), _texto_ciego(y[pid], cat)
+        ta, tb = (tx, ty) if a_es_x else (ty, tx)
         item: dict[str, Any] = {
             "id": pid,
             "categoria": cat,
@@ -296,6 +358,9 @@ def preparar(args):
         }
         if pr.get("subtipo"):
             item["subtipo"] = pr["subtipo"]
+        if cat == "reportaje_datos" and pr.get("comprension"):
+            item["comprension"] = pr["comprension"]
+            preguntas[pid] = len(pr["comprension"])
         paquete.append(item)
         clave[pid] = {"A": "x" if a_es_x else "y", "B": "y" if a_es_x else "x"}
         categorias[pid] = cat
@@ -304,7 +369,8 @@ def preparar(args):
             f.write(json.dumps(p, ensure_ascii=False) + "\n")
     (DIR / f"{args.nombre}_clave.json").write_text(
         json.dumps(
-            {"x": str(args.x), "y": str(args.y), "clave": clave, "categorias": categorias},
+            {"x": str(args.x), "y": str(args.y), "clave": clave, "categorias": categorias,
+             "preguntas": preguntas},
             ensure_ascii=False,
             indent=1,
         ),
@@ -316,6 +382,8 @@ def preparar(args):
 def resolver(args):
     clave = json.loads((DIR / f"{args.nombre}_clave.json").read_text(encoding="utf-8"))
     veredictos = leer(DIR / f"{args.nombre}_veredictos.jsonl")
+    if clave.get("preguntas") and veredictos.keys() != clave["clave"].keys():
+        raise ValueError("Se requiere un veredicto por caso del paquete")
     cats_map = clave.get("categorias") or {}
     gana = Counter()
     pos_gana = Counter()
@@ -324,6 +392,8 @@ def resolver(args):
     turing = Counter()
     n = 0
     detalle = []
+    aciertos = Counter()
+    n_evaluadas = 0
 
     for pid, v in veredictos.items():
         k = clave["clave"].get(pid)
@@ -337,6 +407,15 @@ def resolver(args):
             pos_gana[g] += 1
         cat = cats_map.get(pid, "otro")
         por_cat[cat][ganador_xy] += 1
+        n_preguntas = clave.get("preguntas", {}).get(pid, 0)
+        if n_preguntas and ("comprension_A" in v or "comprension_B" in v):
+            for lado in ("A", "B"):
+                respuestas = v.get(f"comprension_{lado}")
+                if (not isinstance(respuestas, list) or len(respuestas) != n_preguntas
+                        or not all(isinstance(a, bool) for a in respuestas)):
+                    raise ValueError(f"{pid}: comprension_{lado} requiere {n_preguntas} booleanos")
+                aciertos[k[lado]] += sum(respuestas)
+            n_evaluadas += n_preguntas
         for lado in ("A", "B"):
             for crit, val in (v.get(f"puntajes_{lado}") or {}).items():
                 puntos[k[lado]][crit] += float(val)
@@ -374,6 +453,12 @@ def resolver(args):
         "por_categoria": {c: dict(cnt) for c, cnt in sorted(por_cat.items())},
         "detalle": detalle,
     }
+    if clave.get("preguntas"):
+        res["comprension_juez"] = {
+            "preguntas_por_lado": sum(clave["preguntas"].values()),
+            "evaluadas_por_lado": n_evaluadas,
+            "aciertos": {k: aciertos[k] for k in ("x", "y")},
+        }
     if turing:
         # Convención para pista humano vs IA: x = humano, y = IA -> evasión Turing = juez NO señala a y como IA
         no_detecta_y = turing["señala_x_como_ia"] + turing["indistinguible"]

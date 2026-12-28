@@ -1,6 +1,6 @@
 # Reportaje, crónica y perfil narrativo (`--genero reportaje`)
 
-Textos de 400 a 1.200 palabras que cuentan un caso con actores, lugares y tiempo. Régimen de pauta cerrada: la escena se arma con lo entregado, no con color inventado.
+Textos de 400 a 1.200 palabras que cuentan un caso con actores, lugares y tiempo. Régimen de pauta cerrada: la escena se arma con lo entregado, no con color inventado. Si la pieza responde una pregunta con bases, registros o documentos, usa `reportaje_datos.md`.
 
 ## Arco
 

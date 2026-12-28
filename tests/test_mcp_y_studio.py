@@ -137,9 +137,9 @@ def test_mcp_server_solo_biblioteca_estandar():
     assert modulos <= permitidos, modulos - permitidos
 
 
-def test_mcp_v5_version_reportaje_y_alertas_nuevas():
+def test_mcp_v7_version_reportaje_y_alertas_nuevas():
     init = mcp_server.manejar_mensaje({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert init["result"]["serverInfo"]["version"] == "6.0.0"
+    assert init["result"]["serverInfo"]["version"] == "8.0.0"
 
     vp = mcp_server.ejecutar_herramienta("verificar_pauta", {
         "texto": "Enviar papeles físicos antes del 18 de octubre al fondo (MIM).",
@@ -154,7 +154,7 @@ def test_mcp_v5_version_reportaje_y_alertas_nuevas():
         "genero": "reportaje",
     })
     assert rep["perfil_usado"] == "reportaje"
-    assert rep["version"] == "revisar-cl/6.0.0"
+    assert rep["version"] == "revisar-cl/8.0.0"
 
 
 def test_mcp_revisar_mezcla_trato_y_studio_html():
@@ -167,19 +167,20 @@ def test_mcp_revisar_mezcla_trato_y_studio_html():
     txt = "La Municipalidad de Ovalle abrió el lunes un centro en población Limarí."
     res = rv.revisar(txt, genero="noticia")
     html = studio_html.generar_html_informe(txt, res, rv)
-    assert "revisar-cl/6.0.0" in html
+    assert "revisar-cl/8.0.0" in html
 
 
-def test_mcp_v6_escenarios_x_paper_y_resources():
+def test_mcp_v7_escenarios_x_paper_y_resources():
     # listar_escenarios
     esc = mcp_server.ejecutar_herramienta("listar_escenarios", {})
-    assert esc["version_skill"] == "6.0.0"
-    assert len(esc["escenarios"]) == 8
+    assert esc["version_skill"] == "8.0.0"
+    assert len(esc["escenarios"]) == 9
     assert all(e["disponible"] for e in esc["escenarios"])
 
     # guia_por_genero lee SKILL.md + references/<escenario>.md
     for genero, archivo_esp in (
         ("x", "references/x.md"),
+        ("reportaje_datos", "references/reportaje_datos.md"),
         ("paper", "references/paper.md"),
         ("columna", "references/opinion.md"),
         ("editorial", "references/opinion.md"),
@@ -190,7 +191,7 @@ def test_mcp_v6_escenarios_x_paper_y_resources():
         assert g["archivo"] == archivo_esp
         assert f"<!-- {archivo_esp} -->" in g["guia"]
 
-    # resources/list + resources/read para referencias v6
+    # resources/list + resources/read para referencias v7
     rlist = mcp_server.manejar_mensaje({"jsonrpc": "2.0", "id": 10, "method": "resources/list"})
     uris = {r["uri"] for r in rlist["result"]["resources"]}
     assert "cadencia://skill/escritura-chilena-humana" in uris
@@ -252,3 +253,20 @@ def test_v5_calibracion_reporte_cumple_umbrales():
     assert len(ia_sin_skill) == 4
     assert all(f["aprobados_pct"] == 0.0 for f in ia_sin_skill)
     assert all(f["auc_vs_humano_test"] >= 0.94 for f in ia_sin_skill)
+
+
+def test_mcp_rechaza_claves_anidadas_repetidas_y_sigue_atendiendo():
+    texto = "La comisión sesionó el lunes."
+    args = dict(texto=texto, pauta=texto)
+    d = mcp_server.ejecutar_herramienta("preparar_cotejo", args)["modelo_dictamen"]
+    d["lecturas"][0].update(veredicto="respaldada", razon="Coincide.", citas=[texto])
+    msg = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                      "params": {"name": "validar_cotejo", "arguments": dict(args, dictamen=d)}})
+    ambiguo = msg.replace('"veredicto":', '"veredicto":"sin_respaldo","veredicto":')
+    proceso = subprocess.run(
+        [sys.executable, "-c", f"import sys; sys.path.insert(0, {str(RAIZ / 'src')!r}); "
+         "from cadencia_cl.mcp_server import main; main()"],
+        input=ambiguo + "\n" + msg + "\n", capture_output=True, text=True, check=True)
+    rechazo, ok = map(json.loads, proceso.stdout.splitlines())
+    assert rechazo["id"] is None and rechazo["error"]["code"] == -32700
+    assert json.loads(ok["result"]["content"][0]["text"])["estado"] == "sin_objeciones"

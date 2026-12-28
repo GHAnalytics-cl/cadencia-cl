@@ -6,6 +6,11 @@ Soporta modo ``monolitico`` (un único archivo ``--skill``) y modo ``segmentado`
 (``SKILL.md`` + ``references/<escenario>.md``), registrando ``prompt_skill_chars`` por
 caso para medir el ahorro real de contexto.
 
+En ``reportaje_datos`` las rondas conservan el JSON original del modelo. La fila
+final guarda el cuerpo en ``output`` y las otras cuatro capas al mismo nivel.
+El rango de palabras y SlopBench se aplican al cuerpo. Las respuestas de
+comprensión del juez quedan fuera del encargo del escritor.
+
 Uso::
 
     python scripts/eval_skill.py --modo-skill segmentado --skill-dir skills/escritura-chilena-humana \
@@ -39,6 +44,8 @@ import httpx
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
+sys.path.insert(0, str(RAIZ / "scripts"))
+from bench_v7 import CAPAS, hechos_faltantes, rango_literal, rango_resumen  # noqa: E402
 from cadencia_cl.slopbench import analizar_texto, plegar  # noqa: E402
 
 PROMPTS_DEFECTO = ["datos/eval/ood_prompts.jsonl", "datos/eval/chat_prompts.jsonl"]
@@ -50,6 +57,7 @@ GENEROS_VALIDOS = (
     "columna",
     "editorial",
     "reportaje",
+    "reportaje_datos",
     "correo",
     "chat",
     "reescritura",
@@ -65,6 +73,7 @@ MAPA_REFERENCIA = {
     "paper": "paper.md",
     "linkedin": "linkedin.md",
     "reportaje": "reportaje.md",
+    "reportaje_datos": "reportaje_datos.md",
     "columna": "opinion.md",
     "editorial": "opinion.md",
     "noticia": "noticia.md",
@@ -82,6 +91,43 @@ _TIPOS_FIDELIDAD = {
     "cita_inventada",
     "doi_inventado",
 }
+
+
+CONTRATO_DATOS = (
+    "Entrega solo un objeto JSON válido, sin cercos ni comentarios, con exactamente cinco claves "
+    "de texto no vacío: titulo, bajada, cuerpo, grafico y resumen. El largo en palabras se aplica "
+    "solo al cuerpo. Usa grafico para el pie textual. En resumen usa una sola cadena con saltos "
+    "de línea escapados para separar los puntos."
+)
+
+
+def _sin_duplicados(pares):
+    objeto = dict(pares)
+    if len(objeto) != len(pares):
+        raise ValueError("Clave JSON repetida")
+    return objeto
+
+
+def separar_salida(p: dict[str, Any], texto: str) -> dict[str, str]:
+    """Desdobla las capas sin convertir JSON defectuoso en prosa válida."""
+    if genero_de(p) != "reportaje_datos":
+        return {"output": texto}
+    try:
+        obj = json.loads(texto, object_pairs_hook=_sin_duplicados)
+    except (TypeError, ValueError):
+        obj = None
+    if (not isinstance(obj, dict) or set(obj) != {"cuerpo", *CAPAS}
+            or any(not isinstance(v, str) or not v.strip() for v in obj.values())):
+        return {"output": "", **dict.fromkeys(CAPAS, ""), "error_formato": "json_capas_invalido"}
+    return {"output": obj["cuerpo"], **{k: obj[k] for k in CAPAS}}
+
+
+def _texto_fila(p, fila):
+    """Reconstruye la entrada para --puntuar y para la ronda final."""
+    texto = fila.get("output") or fila.get("texto") or ""
+    if genero_de(p) == "reportaje_datos" and any(k in fila for k in CAPAS):
+        return json.dumps({"cuerpo": texto, **{k: fila.get(k) for k in CAPAS}}, ensure_ascii=False)
+    return texto
 
 
 def cargar_revisor(ruta: Path):
@@ -204,7 +250,7 @@ def _llamar_revisar(
     max_palabras: int | None,
 ) -> dict[str, Any]:
     res = p.get("restricciones", {})
-    es_json = bool(res.get("formato_json"))
+    es_json = bool(res.get("formato_json")) and genero_de(p) != "reportaje_datos"
     perm_md = bool(res.get("permitir_markdown", p.get("permitir_markdown", False)))
     gen = genero_de(p)
     kwargs: dict[str, Any] = {
@@ -217,6 +263,21 @@ def _llamar_revisar(
     }
     max_chars = res.get("max_chars_por_post", p.get("max_chars_por_post"))
     params = inspect.signature(rv.revisar).parameters
+    if gen == "reportaje_datos":
+        salida = separar_salida(p, texto)
+        if "error_formato" in salida:
+            return {
+                "nota": 0, "veredicto": "CORREGIR", "prob_humano": 0, "palabras": 0,
+                "bloqueantes": [{"tipo": salida["error_formato"]}], "problemas": [],
+                "error_formato": salida["error_formato"], "estado_fidelidad": "sin_verificar",
+            }
+        texto = salida["output"]
+        kwargs["capas"] = {k: salida[k] for k in CAPAS}
+        kwargs["evidencia"] = p.get("evidencia")
+        limites = rango_resumen(p)
+        if limites and "min_resumen" in params:
+            kwargs["min_resumen"], kwargs["max_resumen"] = limites
+        kwargs["min_palabras"], kwargs["max_palabras"] = rango_literal(p) or (min_palabras, max_palabras)
     if max_chars is not None:
         if "max_chars_post" in params:
             kwargs["max_chars_post"] = int(max_chars)
@@ -226,6 +287,8 @@ def _llamar_revisar(
 
 
 def _contar_alertas_fidelidad(r: dict[str, Any]) -> int:
+    if "alertas_fidelidad" in r:
+        return len(r["alertas_fidelidad"])
     todos = list(r.get("problemas") or []) + list(r.get("bloqueantes") or [])
     return sum(
         1
@@ -236,7 +299,7 @@ def _contar_alertas_fidelidad(r: dict[str, Any]) -> int:
 
 def revisar_salida(rv, p: dict[str, Any], texto: str) -> dict[str, Any]:
     res = p.get("restricciones", {})
-    es_json = bool(res.get("formato_json"))
+    es_json = bool(res.get("formato_json")) and genero_de(p) != "reportaje_datos"
     perm_md = bool(res.get("permitir_markdown", p.get("permitir_markdown", False)))
     r = _llamar_revisar(
         rv,
@@ -245,10 +308,17 @@ def revisar_salida(rv, p: dict[str, Any], texto: str) -> dict[str, Any]:
         min_palabras=res.get("min_palabras"),
         max_palabras=res.get("max_palabras"),
     )
+    salida = separar_salida(p, texto)
+    texto = salida["output"]
     hechos = res.get("hechos_obligatorios") or []
-    t = plegar(texto)
-    cobertura = sum(1 for h in hechos if plegar(str(h)) in t) / len(hechos) if hechos else None
-    slop = analizar_texto(texto, permitir_markdown=perm_md)["slop_index"] if not es_json else None
+    cobertura = None
+    if hechos and genero_de(p) == "reportaje_datos":
+        faltan = hechos_faltantes(hechos, texto, {k: salida[k] for k in CAPAS})
+        cobertura = 1 - len(faltan) / len(hechos)
+    elif hechos:
+        t = plegar(texto)
+        cobertura = sum(1 for h in hechos if plegar(str(h)) in t) / len(hechos)
+    slop = analizar_texto(texto, permitir_markdown=perm_md)["slop_index"] if texto and not es_json else None
     return {
         "nota": r["nota"],
         "veredicto": r["veredicto"],
@@ -259,6 +329,10 @@ def revisar_salida(rv, p: dict[str, Any], texto: str) -> dict[str, Any]:
         "hechos": cobertura,
         "slop": slop,
         "fidelidad": _contar_alertas_fidelidad(r),
+        "estado_fidelidad": r.get("estado_fidelidad"),
+        "cumple_largo": r.get("cumple_largo"),
+        "cumple_largo_resumen": r.get("cumple_largo_resumen"),
+        "palabras_capas": r.get("palabras_capas"),
     }
 
 
@@ -270,10 +344,23 @@ def informe_texto(rv, p: dict[str, Any], texto: str) -> tuple[str, dict[str, Any
     res = p.get("restricciones", {})
     lo, hi = rango_skill(p) if LARGO_SKILL else (res.get("min_palabras"), res.get("max_palabras"))
     r = _llamar_revisar(rv, texto, p, min_palabras=lo, max_palabras=hi)
+    if r.get("error_formato"):
+        return "Formato inválido. " + CONTRATO_DATOS, r
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         rv._imprimir(r)
     return buf.getvalue(), r
+
+
+def _prioridad(r):
+    """Una mejora de estilo no compensa un aumento de alertas de fidelidad."""
+    return (
+        not r.get("error_formato") and r.get("palabras", 1) > 0,
+        -_contar_alertas_fidelidad(r),
+        -len(r["bloqueantes"]),
+        r.get("cumple_largo") is not False,
+        r["nota"],
+    )
 
 
 async def llamar(client, api_base, key, modelo, msgs, max_tokens, temperature):
@@ -316,23 +403,19 @@ async def generar(args, prompts, rv, api_key: str):
             sistema = p.get("system", "")
             if skill_txt:
                 sistema = f"{skill_txt}\n\n---\n\n{sistema}"
+            if genero_de(p) == "reportaje_datos":
+                sistema += "\n\n" + CONTRATO_DATOS
             msgs = [{"role": "system", "content": sistema}, {"role": "user", "content": p["user"]}]
             async with sem:
                 texto = await llamar(
                     client, args.api_base, api_key, args.modelo, msgs, args.max_tokens, args.temperature
                 )
                 rondas = [texto]
-                mejor, mejor_nota = texto, None
-                for _ in range(args.rondas):
+                if args.rondas:
                     inf, r = informe_texto(rv, p, texto)
-                    # Regla de la Skill: si una ronda baja la nota, se vuelve a la mejor versión.
-                    if mejor_nota is not None and r["nota"] < mejor_nota:
-                        texto = mejor
-                        inf, r = informe_texto(rv, p, texto)
-                    mejor, mejor_nota = texto, r["nota"]
-                    if r["veredicto"] == "APROBADO" and not r["problemas"]:
-                        break
-                    if r["veredicto"] == "APROBADO" and args.solo_reprobados:
+                for _ in range(args.rondas):
+                    if (r["veredicto"] == "APROBADO" and not _contar_alertas_fidelidad(r)
+                            and (not r["problemas"] or args.solo_reprobados)):
                         break
                     msgs2 = msgs + [
                         {"role": "assistant", "content": texto},
@@ -353,13 +436,13 @@ async def generar(args, prompts, rv, api_key: str):
                     )
                     if not nuevo:
                         break
-                    texto = nuevo
-                    rondas.append(texto)
-                if args.rondas and mejor_nota is not None and informe_texto(rv, p, texto)[1]["nota"] < mejor_nota:
-                    texto = mejor
+                    rondas.append(nuevo)
+                    inf_nuevo, r_nuevo = informe_texto(rv, p, nuevo)
+                    if _prioridad(r_nuevo) >= _prioridad(r):
+                        texto, inf, r = nuevo, inf_nuevo, r_nuevo
             salidas[p["id"]] = {
                 "id": p["id"],
-                "output": texto,
+                **separar_salida(p, texto),
                 "rondas": rondas,
                 "prompt_skill_chars": prompt_skill_chars,
                 "skill_referencia": ref_usada,
@@ -446,6 +529,9 @@ def main():
     rv = cargar_revisor(_resolver_ruta(args.revisor))
     prompts = leer_prompts(args.prompts)
     por_id = {p["id"]: p for p in prompts}
+    datos = any(genero_de(p) == "reportaje_datos" for p in prompts)
+    if datos and len(por_id) != len(prompts):
+        ap.error("ID duplicado en las pautas")
     dir_salida = RAIZ / "datos/eval/skill" / args.etiqueta
     dir_salida.mkdir(parents=True, exist_ok=True)
 
@@ -454,9 +540,11 @@ def main():
         for x in open(_resolver_ruta(args.puntuar), encoding="utf-8"):
             if x.strip():
                 d = json.loads(x)
+                if datos and d["id"] in salidas:
+                    ap.error(f"ID duplicado en salidas: {d['id']}")
                 salidas[d["id"]] = {
                     "id": d["id"],
-                    "output": d.get("output") or d.get("texto") or "",
+                    **{k: d[k] for k in ("output", "texto", *CAPAS) if k in d},
                     "rondas": d.get("rondas") if isinstance(d.get("rondas"), list) else [],
                     "prompt_skill_chars": d.get("prompt_skill_chars"),
                     "skill_referencia": d.get("skill_referencia"),
@@ -470,6 +558,8 @@ def main():
             for pid in sorted(salidas):
                 f.write(json.dumps(salidas[pid], ensure_ascii=False) + "\n")
 
+    if datos and salidas.keys() != por_id.keys():
+        ap.error("Se requiere exactamente una salida por pauta")
     filas, filas_r0 = [], []
     for pid, s in sorted(salidas.items()):
         if pid not in por_id:
@@ -479,7 +569,7 @@ def main():
             "id": pid,
             "categoria": p.get("categoria"),
             "subtipo": p.get("subtipo"),
-            **revisar_salida(rv, p, s["output"]),
+            **revisar_salida(rv, p, _texto_fila(p, s)),
         }
         if s.get("prompt_skill_chars") is not None:
             fila["prompt_skill_chars"] = s["prompt_skill_chars"]

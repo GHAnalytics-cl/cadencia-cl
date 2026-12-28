@@ -40,7 +40,7 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/6.0.0"
+VERSION = "revisar-cl/8.0.0"
 
 # Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios + SciELO Chile para paper)
 PERFILES_GENERO = {
@@ -1406,6 +1406,13 @@ def _numeros_en_palabras(texto):
             else:
                 break
         palabras = [toks[k][0] for k in range(i, j)]
+        # En «12 por ciento», ciento es parte de la unidad. «Por ciento
+        # veinte pesos» sí contiene una cantidad independiente.
+        if palabras == ["ciento"] and i and toks[i-1][0] == "por" and (
+                re.search(r"\d\s+por\s+$", pleg[max(0, ini-24):ini])
+                or (i >= 2 and toks[i-2][0] in _PALABRAS_NUM)):
+            i += 1
+            continue
         # Si parte con "un"/"una" sin multiplicador ("un dos" o "una sola"), avanzar.
         if palabras and palabras[0] in ("un", "una") and not any(x in ("mil", "millon", "millones") for x in palabras):
             i += 1
@@ -2093,11 +2100,1857 @@ def _detectar_bucle(tokens):
     return [" ".join(k) for k, v in v8.items() if v >= 3] + [" ".join(k) for k, v in v15.items() if v >= 2]
 
 
+def _literal_evidencia(texto):
+    return " ".join(unicodedata.normalize("NFC", texto).casefold().split())
+
+
+def _contiene_literal(texto, frase):
+    # Un límite de palabra por sí solo deja pasar 105 en 1.105, 105,8 y 105:30.
+    inicio = r"(?<!\w)" if frase[0].isalnum() else ""
+    fin = r"(?!\w)" if frase[-1].isalnum() else ""
+    if frase[0].isdigit():
+        inicio += r"(?<!\d[.,:])(?<![−+-])"
+    if frase[-1].isdigit():
+        fin += r"(?![.,:]\d)"
+    return re.search(inicio + re.escape(frase) + fin, texto) is not None
+
+
+def _contrastar_evidencia(evidencia, piezas):
+    """Comprueba el contrato de frases de cada hecho en cada capa indicada."""
+    if evidencia is None:
+        return []
+    if not isinstance(evidencia, dict) or set(evidencia) != {"hechos"}:
+        raise ValueError("La evidencia debe ser un objeto con la clave hechos.")
+    hechos = evidencia["hechos"]
+    if not isinstance(hechos, list) or not hechos:
+        raise ValueError("evidencia.hechos debe ser una lista no vacía.")
+    textos = {capa: _literal_evidencia(texto) for capa, texto in piezas.items()}
+    ids = set()
+    alertas = []
+    for i, hecho in enumerate(hechos):
+        ruta = f"evidencia.hechos[{i}]"
+        if not isinstance(hecho, dict) or set(hecho) - {"id", "fuente", "capas", "exigir", "evitar"}:
+            raise ValueError(f"{ruta} debe ser un objeto con campos conocidos.")
+        for campo in ("id", "fuente"):
+            if not isinstance(hecho.get(campo), str) or not hecho[campo].strip():
+                raise ValueError(f"{ruta}.{campo} debe ser texto no vacío.")
+        clave = _literal_evidencia(hecho["id"])
+        if clave in ids:
+            raise ValueError(f"{ruta}.id repetido.")
+        ids.add(clave)
+        capas = hecho.get("capas", ["cuerpo"])
+        if (not isinstance(capas, list) or not capas
+                or any(c not in ("cuerpo", "titulo", "bajada", "grafico", "resumen") for c in capas)
+                or len(set(capas)) != len(capas)):
+            raise ValueError(f"{ruta}.capas debe enumerar capas válidas sin repeticiones.")
+        reglas = {}
+        for campo in ("exigir", "evitar"):
+            frases = hecho.get(campo, [])
+            if not isinstance(frases, list) or any(not isinstance(f, str) or not f.strip() for f in frases):
+                raise ValueError(f"{ruta}.{campo} debe ser una lista de frases no vacías.")
+            reglas[campo] = {_literal_evidencia(f): f for f in frases}
+        if not any(reglas.values()):
+            raise ValueError(f"{ruta} requiere al menos una frase en exigir o evitar.")
+        if reglas["exigir"].keys() & reglas["evitar"].keys():
+            raise ValueError(f"{ruta} exige y prohíbe la misma frase.")
+        for capa in capas:
+            base = {"categoria": "fidelidad", "hecho": hecho["id"], "fuente": hecho["fuente"], "capa": capa}
+            if not textos.get(capa):
+                alertas.append({**base, "tipo": "evidencia_omitida", "fragmento": capa,
+                                "consejo": f"Falta la capa {capa} para contrastar el hecho."})
+                continue
+            for campo, frases in reglas.items():
+                for literal, frase in frases.items():
+                    exigida = campo == "exigir"
+                    if _contiene_literal(textos[capa], literal) != exigida:
+                        alertas.append({
+                            **base, "tipo": "evidencia_omitida" if exigida else "evidencia_contradicha",
+                            "fragmento": frase,
+                            "consejo": ("Falta la frase requerida. Comprueba el hecho en la fuente." if exigida
+                                        else "El texto contiene una frase que la evidencia pide evitar."),
+                        })
+    return alertas
+
+
+# Señales de revisión, no equivalencias semánticas. Se comparan afirmaciones
+# cercanas y se conserva la fuente para resolver la duda fuera del puntaje.
+_OPUESTOS = [
+    ("sentido", "subio|aumento|crecio|alza|mas", "bajo|disminuyo|cayo|caida|menos"),
+    ("sentido", r"aprobo|aprobado|acepto|admitio", r"rechazo|rechazado|denego"),
+    ("fecha", "antes|anterior|anticipadamente", "despues|posterior|ya sabiamos"),
+    ("estado", r"proyect\w*|estima\w*|plane\w*|preve\w*|meta|propone|propuest\w*|promet\w*|pendiente|"
+               r"previst\w*|recomend\w*|simul\w*|admisible|reservo|preferencia|probando|ensaya|se abrio",
+     r"ejecuto|ejecutad\w*|entrego|inaugur\w*|termin\w*|construyo|completo|realizo|aprobo|vigente|instalo|"
+     r"aprobad\w*|adjudic\w*|registrad\w*|definitiv\w*|recibio|ya"),
+    ("estado", "habria|podria|seria|tendria|deberia|podrian|habrian", "fue|es|tiene|tuvo|hubo|ocurrio"),
+    ("ausencia", r"sin datos?|sin registro|no consta|no figura|no aparece|no se sabe|falta|omiten|imposible saber",
+     r"nunca|jamas|ningun\w*|cero|no ocurrio|permite descartar"),
+    ("alcance", r"muestra|inspeccionad\w*|entre quienes|validos|encuestad\w*|consultad\w*|respondieron|solo|unico|algun\w*",
+     r"todos|todas|totalidad|poblacion|muchos|siempre"),
+    ("causa", r"coincid\w*|asocia\w*|correlacion", "causo|provoco|produjo|explica|genero|debido"),
+    ("negacion", r"incluy\w*|incluid\w*|confirm\w*", r"excluy\w*|descart\w*|salvo|excepto"),
+    ("negacion", r"mantuvo|mantiene|sigue|exige", r"dejo de|elimino|suprimio"),
+]
+_PARES = [(k, re.compile(r"\b(?:" + a + r")\b"), re.compile(r"\b(?:" + b + r")\b"))
+          for k, a, b in _OPUESTOS]
+_NEGACION_DATOS = re.compile(r"\b(?:no|tampoco|nunca|jamas|sin|ningun[ao]?|al margen|falta|omiten|imposible)\b")
+_FECHA_DATOS = re.compile(
+    r"\b(?:(?:\d{1,2} de )?(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
+    r"(?: de \d{4})?|lunes|martes|miercoles|jueves|viernes|sabado|domingo|\d{1,2}:\d{2}|(?:19|20)\d{2})\b")
+_MEDIDA_DATOS = re.compile(
+    r"(?<![\d:.,])(\d+(?:[.,]\d+)*)\s*(?:(?:por cada |el |la ))?"
+    r"(%|por ciento|[a-zñ]+(?:\s+(?:por (?:hora|segundo|minuto|dia)|cuadrados|lineales|cubicos))?)")
+_ACTOR_DATOS = re.compile(
+    r"\b(?:junta|direccion|universidad|municipalidad|municipio|sindicato|naviera|club|liceo|alcalde\w*|"
+    r"director\w*|consultora|asociacion|trabajadores|escolares|cooperativa|mercado|archivo|familia|"
+    r"editor\w*|niet[ao]|empresa|organizacion|concejo|consejo|comision|ministerio|gobierno|fiscalia|"
+    r"tribunal|instituto|fundacion|servicio|banco|hospital|contraloria|seremi|policia)\b")
+
+
+def _anclas_datos(frase):
+    return {w[:6] if w.isalpha() else w for w in re.findall(r"\d+(?:[.,:]\d+)*|[a-zñ]{4,}", frase)
+            if w not in {"para", "desde", "esta", "este", "segun", "como", "entre", "durante", "sobre", "hasta"}}
+
+
+# Una fecha válida para un hito puede ser falsa para otro.
+_HITOS = [
+    r"public(?:o|aron|ad[ao]s?|ara|acion|an|ar)|difund\w*|anunci\w*",
+    r"promulg\w*",
+    r"vigor|vigencia|cambio|regir\w*|rige\w*",
+    r"levant\w*|recog\w*|capt\w*|tomo|toma|tomaron|midio|medicion",
+    r"comenz\w*|empez\w*|abrio|abrieron|inici\w*|desde|comienza|apertura",
+    r"cobr(?:ar|o|aron)|pagar(?:on)?|pago|pagos",
+    r"estren\w*|debut\w*",
+    r"jug(?:o|aron)|disput(?:o|aron)|celebr(?:o|aron)",
+    r"termin(?:o|aron|ara|aran|a|an|ado|ada)|cerro|cierre|finaliz\w*|hasta|vence\w*|vencio|vencimiento",
+    r"disponible|consult\w*|acced\w*",
+    r"reabr\w*|volvio|volver|reapertura",
+    r"present\w*", r"ingres(?:o|aron|ad[ao]s?)",
+    r"aprob\w*|vot\w*",
+    r"realiz\w*|efectu\w*|hicieron|hizo",
+]
+_HITOS = [re.compile(r"\b(?:" + x + r")\b") for x in _HITOS]
+_TRAMO_MES = re.compile(r"\b(inicios|principios|comienzos|fines|finales|mediados) de ([a-z]+)\b")
+
+
+def _misma_fecha(x, y):
+    # Una fecha resumida puede omitir día o año.
+    if x == y:
+        return True
+    # Distinguir también «5 de mayo de 2024» de «15 de mayo de 2024».
+    return (f" de {x} de " in f" de {y} de " or f" de {y} de " in f" de {x} de ")
+
+
+def _origen_plazo(frase):
+    m = re.search(r"\b(\d+ (?:dias?|meses|años?)) (?:despues de|desde|tras|a partir de) "
+                  r"(?:(?:la|su|haberse|ser) )?(public|promulg|firm|notific|aprob)\w*", frase)
+    return m.groups() if m else None
+
+
+def _hitos_fechados(frase):
+    for parte in re.split(r"[,;]|\s+(?:y|pero|mientras que|aunque)\s+", frase):
+        # Un comienzo genérico no debe competir con el inicio del cobro.
+        if re.search(r"\b(?:pagar|cobrar|cobro)\b", parte):
+            parte = re.sub(r"\b(?:comenz|empez|inici)\w*\b", "", parte)
+        fechas = set(_FECHA_DATOS.findall(parte))
+        if len(fechas) != 1:
+            continue
+        for i, rx in enumerate(_HITOS):
+            if rx.search(parte):
+                yield i, next(iter(fechas))
+
+
+def _cruce_fecha(originales, frase):
+    """Busca fechas intercambiadas aun cuando todas las cifras estén en la fuente."""
+    if not _FECHA_DATOS.search(frase):
+        return None
+    por_hito = {}
+    for i, fuente in enumerate(originales):
+        for hito, fecha in _hitos_fechados(fuente):
+            por_hito.setdefault(hito, []).append((i, fecha))
+    for hito, fecha in _hitos_fechados(frase):
+        candidatos = por_hito.get(hito)
+        if candidatos and not any(_misma_fecha(fecha, f) for _, f in candidatos):
+            return candidatos[0][0]
+    return None
+
+
+def _cambio_fecha(a, b):
+    def tramos(frase):
+        for tramo, mes in _TRAMO_MES.findall(frase):
+            if _FECHA_DATOS.fullmatch(mes):
+                yield mes, (0 if tramo in {"inicios", "principios", "comienzos"}
+                            else 1 if tramo == "mediados" else 2)
+    inicial = dict(tramos(a))
+    if any(mes in inicial and inicial[mes] != tramo for mes, tramo in tramos(b)):
+        return True
+    fechas, nuevas = set(_FECHA_DATOS.findall(a)), set(_FECHA_DATOS.findall(b))
+    if fechas and nuevas and not any(_misma_fecha(x, y) for x in fechas for y in nuevas):
+        return True
+    return len(fechas) > 1 and _cruce_fecha([a], b) is not None
+
+
+_FRECUENCIA = re.compile(
+    r"\b(?:(?:por|al|a la|cada) (dia|semana|mes|año|hora|segundo|minuto)|"
+    r"(diari[oa]s?|semanal(?:es)?|mensual(?:es)?|anual(?:es)?))\b")
+_PERIODO = {"dia": "dia", "sem": "semana", "men": "mes", "anu": "año"}
+
+
+def _periodo(texto):
+    m = _FRECUENCIA.search(texto)
+    if m:
+        return m[1] or _PERIODO[m[2][:3]]
+    return None
+
+
+_DENOMINADORES = {"s": "segundo", "seg": "segundo", "min": "minuto", "h": "hora",
+                  "hr": "hora", "dia": "dia", "mes": "mes", "semana": "semana", "año": "año"}
+_TASA_ABREVIADA = re.compile(
+    r"(?<=\d)(\s*(?:k?m[23²³]?|kg|g|l|lt|lts|ml))\s*/\s*("
+    + "|".join(_DENOMINADORES) + r")\b")
+
+
+def _medidas(frase):
+    ignorar = {"y", "o", "a", "en", "de", "del", "que", "por", "para", "con", "al", "no", "se", "son",
+               "eran", "sin", "llevan", "tienen", "estan", "fueron", "quedan", "segun", "entre", "como"}
+    frase = re.sub(r"\bunidad(?:es)? de fomento\b", "uf", frase)
+    frase = re.sub(r"\bunidad(?:es)? tributarias? mensual(?:es)?\b", "utm", frase)
+    # Expandir primero la tasa para conservar el denominador de «m³/s».
+    frase = _TASA_ABREVIADA.sub(lambda m: m[1] + " por " + _DENOMINADORES[m[2]], frase)
+    frase = re.sub(r"(?<=\d)(\s*k?m)([23²³])\b",
+                   lambda m: m[1] + (" cuadrados" if m[2] in "2²" else " cubicos"), frase)
+    for m in _MEDIDA_DATOS.finditer(frase):
+        n, u = m.groups()
+        if u in ignorar or u.endswith(("aron", "ieron", "aban", "ian")) or _FECHA_DATOS.fullmatch(n):
+            continue
+        u = _FRECUENCIA.sub("", u).strip().replace("por ciento", "%")
+        base, espacio, dimension = u.partition(" ")
+        base = {"kilogramos": "kilos", "kg": "kilos", "km": "kilometros",
+                "mts": "metros", "m": "metros", "ha": "hectareas", "g": "gramos", "ml": "mililitros",
+                "l": "litros", "lt": "litros", "lts": "litros"}.get(base, base)
+        # La frecuencia puede seguir al complemento, p. ej. toneladas de residuos al día.
+        ventana = re.split(r"[,.;:\d]|\b(?:y|pero)\b", frase[m.start(2):m.end(2)+42])[0]
+        yield n, base + espacio + dimension, _periodo(ventana)
+
+
+_PLAZOS = re.compile(
+    r"\b(\d+|un[ao]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce) "
+    r"(dias?|horas?) (habiles?|habil|corrid[ao]s?|naturales?|natural|calendario|pedagogicas?|cronologicas?)\b")
+
+
+def _plazos(frase):
+    for n, unidad, tipo in _PLAZOS.findall(frase):
+        if not n.isdigit():
+            n = str(_parsear_bloque_num([n]))
+        clase = "corrido" if tipo.startswith(("corrid", "natural", "calendario")) else tipo[:4]
+        yield (n, unidad.rstrip("s")), clase
+
+
+def _cambio_unidad(a, b):
+    plazos = dict(_plazos(a))
+    if any(k in plazos and plazos[k] != v for k, v in _plazos(b)):
+        return True
+    medidas = {}
+    for n, u, periodo in _medidas(a):
+        if u:
+            medidas.setdefault(n, set()).add((u, periodo))
+    for n, u, periodo in _medidas(b):
+        if u and n in medidas and not any(
+            v == u
+            and (not p or not periodo or p == periodo) for v, p in medidas[n]
+        ):
+            return True
+    return False
+
+
+# ---------------------------------------------------------------------------
+# Alcance, polaridad, causa, ausencia y estado entre dos oraciones alineadas
+# ---------------------------------------------------------------------------
+# Complementa _cambio_local, que cuenta marcas en la oración completa. Aquí cada
+# marca se lee en su construcción (qué verbo se niega, sobre qué base se calcula
+# una proporción, qué operador gobierna un infinitivo). Entrada ya plegada.
+# Ante la duda se calla: exige un vínculo léxico y descarta complementos («7 de
+# 30» frente a «las otras 23»).
+
+
+def _alc_rx(patron):
+    return re.compile(r"\b(?:" + patron + r")\b")
+
+
+_ALC_VACIAS = frozenset(
+    "para desde hasta segun como entre durante sobre este esta estos estas esos esas ellos ellas cada todo toda todos "
+    "todas tambien ademas donde cuando mas menos muy bien tras ante contra pero aunque porque sino quien quienes cual "
+    "presencia existencia parte caso casos haber sido fueron habia habian tiene tienen era eran esta estan ayer".split())
+_ALC_CORTE = re.compile(r"[,;:.()«»\"“”?¿]|\b(?:pero|aunque|mientras|sino|porque|y|e|ademas)\b")
+_ALC_DET = re.compile(r"\b(?:el|un|una|la|los|las|del|al|su|sus|este|esta|ese|esa|cada|de|segun|con|en|por|como)\s+$")
+_ALC_AUX = (r"(?:(?:se|lo|la|le|los|las|les|me|nos|ha|han|habia|habian|haya|hayan|fue|fueron|es|son|era|eran|esta|estan|"
+            r"sido|haber|haberse|podido|pudo|pudieron|logro|lograron|aun|todavia)\s+){0,4}")
+_ALC_NEGADO = re.compile(
+    r"\b(?:(?:no|nunca|jamas|tampoco|ni|sin)\s+" + _ALC_AUX + r"|(?<!no )(?:dejo|dejaron|ceso|cesaron|carec\w+) de\s+|evit\w+\s+)$")
+_ALC_NADIE = _alc_rx(r"ningun\w*|nadie|nunca|jamas|tampoco")
+_ALC_RESTO = _alc_rx(r"rest[oa]\w*|demas|otr[oa]s?|en cambio")
+_ALC_CONTRASTE = _alc_rx(r"pero|aunque|mientras|salvo|excepto|sino")
+_ALC_SI_AFIRMA = re.compile(r"\b(?:pero|aunque|y|mientras que)(?: \w+)? si\b|\bsino\b|\d si\b")
+_ALC_CONDICION = _alc_rx(r"solo|unicamente|si|sin|salvo|excepto|a menos|hasta|mientras|siempre que")
+_ALC_DUDA = _alc_rx(
+    r"podri\w+|habri(?:a|an)|seri(?:a|an)|deberi(?:a|an)|tendri(?:a|an)|pued[ae]n?|posib\w+|probabl\w+|eventual\w*|quizas?|"
+    r"tal vez|hipotesis|sug(?:er|ier|ir)\w+|presunt\w+|supuest\w+|aparent\w+|(?:investig|estudi|evalu|analiz)(?:a|an|ar|ara|aran|ando)|"
+    r"descart\w+|nieg\w+|nego")
+
+
+def _alc_raiz(palabra):
+    return palabra.rstrip("s")[:6]
+
+
+def _alc_raices(texto):
+    return [_alc_raiz(w) for w in re.findall(r"[a-zñ]{4,}", texto) if w not in _ALC_VACIAS]
+
+
+def _alc_mismo(v, w):
+    """Dos formas de un verbo comparten al menos el 70 % de la más corta."""
+    v, w = (re.sub(r"ducir", "dujir", x) for x in (v, w))
+    n = 0
+    while n < min(len(v), len(w)) and v[n] == w[n]:
+        n += 1
+    return n >= max(4, -(-7 * min(len(v), len(w)) // 10))
+
+
+def _alc_cifras(texto):
+    return set(re.findall(r"\d+(?:[.,:]\d+)*", texto)) | {n for n, *_ in _numeros_en_palabras(texto)} | set(
+        _FECHA_DATOS.findall(texto)) | set(re.findall(r"\b(?:sabado|domingo|feriado)s\b", texto))
+
+
+# --- Polaridad: predicado negado en una oración y afirmado en la otra --------
+
+_ALC_PRET = r"(?:o|a|an|aron|ar|ad[oa]s?)"
+# (afirma, niega, exige objeto). Un sinónimo no cambia el signo, la negación sí.
+_ALC_PREDICADOS = [
+    (rf"encontr\w+|encuentran?|hall{_ALC_PRET}|detect{_ALC_PRET}|identific{_ALC_PRET}|registr{_ALC_PRET}|"
+     rf"observ{_ALC_PRET}|advirti\w+|constat{_ALC_PRET}", r"descart\w+", True),
+    (r"inclu[iy]\w*|contempl\w+|consider\w+|abarc\w+|comprend\w+|cubr\w+", r"exclu[iy]\w*|omit\w+|descart\w+", True),
+    (r"pued[ae]n?|permit\w+|autoriz\w+|habilit\w+|admit\w+", r"impid\w+|impedir\w*|prohib\w+|imposibilit\w+", True),
+    (r"aprob\w+|acog\w+|acept\w+|ratific\w+|respald(?:o|a|an|aron)|aval(?:o|a|an|aron)",
+     r"rechaz\w+|den(?:eg|ieg)\w+|desestim\w+|vet(?:o|aron)", True),
+    (r"obligatori\w+|exigibles?", r"voluntari\w+|optativ\w+|opcional\w*|facultativ\w+", False),
+] + [(raiz + r"\w*", rf"(?:in|im|i|des|dis){raiz}\w*", False) for raiz in (
+    "cumpl complet correct valid suficien legal proceden compatib constitucional viabl admisib justific necesari "
+    "autoriz conform favorabl actualiz abastec proteg adecuad oportun eficien habitab accesib disponib").split()]
+_ALC_PREDICADOS = [(_alc_rx(p), _alc_rx(n), o) for p, n, o in _ALC_PREDICADOS]
+
+
+def _alc_lecturas(frase, rx, signo):
+    """Cada mención del predicado con su signo neto, su cláusula y su complemento."""
+    for m in rx.finditer(frase):
+        antes, despues = frase[:m.start()], frase[m.end():]
+        negado = bool(_ALC_NEGADO.search(antes))
+        if _ALC_DET.search(antes) and not negado and re.search(r"[oa]s?$", m.group()):
+            continue  # «el registro», «la prohibida»: nombre o adjetivo, no predicado
+        corte = _ALC_CORTE.search(despues)
+        derecha = despues[:corte.start()] if corte else despues
+        izquierda = antes[max([c.end() for c in _ALC_CORTE.finditer(antes)] or [0]):]
+        yield signo != (negado or bool(_ALC_NADIE.search(izquierda))), izquierda + m.group() + derecha, _alc_raices(derecha)[:3]
+
+
+def _alc_comparables(a, b, tramo):
+    """Descarta el complemento: «las otras 68», «pero sí en el sur» o una cifra que la fuente no trae."""
+    return not _ALC_SI_AFIRMA.search(a + " | " + b) and (
+        bool(_ALC_RESTO.search(a)) == bool(_ALC_RESTO.search(b))) and not _alc_cifras(tramo) - _alc_cifras(a)
+
+
+def _alc_opuestas(a, b, la, lb, objeto, condicion=False):
+    if not la or not lb or len({s for s, *_ in la}) > 1 or len({s for s, *_ in lb}) > 1 or la[0][0] == lb[0][0]:
+        return False
+    ra, rb = set(_alc_raices(a)), set(_alc_raices(b))
+    for _, ca, oa in la:
+        for _, cb, ob in lb:
+            na, nb = _alc_cifras(ca), _alc_cifras(cb)
+            if na != nb and (na and nb or _ALC_CONTRASTE.search(a + " " + b)) or not _alc_comparables(a, b, cb):
+                continue
+            if condicion and (_ALC_CONDICION.search(ca) or _ALC_CONDICION.search(cb)):
+                continue
+            if not objeto:
+                if len(set(_alc_raices(ca)) & set(_alc_raices(cb))) >= 1:
+                    return True
+            elif set(oa) & rb and set(ob) & ra and not (set(oa) - rb and set(ob) - ra):
+                return True
+    return False
+
+
+def _alc_polaridad(a, b):
+    # En una prohibición de exigir algo, el verbo subordinado no afirma
+    # que el trámite sea obligatorio. El permiso debe conservar su signo.
+    pares = (
+        (r"prohib\w+ que", r"(?<!no )podra(?:n)? (?:exigir|pedir|requerir)"),
+        (r"exig\w+|oblig\w+", r"no (?:debera[n]?|tendra[n]? que|sera necesario)"),
+        (r"descarto (?:la )?(?:presencia|existencia)", r"(?<!no )(?:detecto|encontro|hallo)"),
+        (r"mantuvo|manten\w*|intact[oa]s?", r"(?<!no )(?:modific|alter|cambi)(?:o|ara|aron)"),
+    )
+    if len(_anclas_datos(a) & _anclas_datos(b)) >= 3 and not re.search(r"\b(?:no|pero|salvo|excepto)\b", a):
+        if any(_alc_rx(x).search(a) and _alc_rx(y).search(b) for x, y in pares):
+            return True
+    for i, (pos, neg, objeto) in enumerate(_ALC_PREDICADOS):
+        la, lb = (list(_alc_lecturas(f, pos, True)) + list(_alc_lecturas(f, neg, False)) for f in (a, b))
+        if _alc_opuestas(a, b, la, lb, objeto, condicion=i == 2):
+            return True
+    # El mismo verbo, fuera de las clases anteriores: «no entregó» y «entregó».
+    for x, y in ((a, b), (b, a)):
+        for m in re.finditer(r"\b(?:no|nunca|jamas|tampoco|nadie|(sin))\s+" + _ALC_AUX + r"([a-zñ]{4,})", x):
+            if m.group(2) in _ALC_VACIAS or m.group(2).endswith("mente"):
+                continue
+            if not m.group(1) and len(m.group(2)) < 5:
+                continue
+            rx = re.compile(r"\b" + _alc_raiz(m.group(2))[:5] + r"(?!\w*(?:cion|miento)\b)\w*")
+            if m.group(1):  # «sin respaldo» solo se opone a «con respaldo», no a cualquier mención
+                con, sin = (re.compile(rf"\b{p} (?:l[ao]s? |sus? )?{rx.pattern[2:]}") for p in ("con", "sin"))
+                if con.search(y) and not sin.search(y) and not con.search(x) and _alc_comparables(a, b, b):
+                    return True
+                continue
+            if _alc_opuestas(a, b, list(_alc_lecturas(a, rx, True)), list(_alc_lecturas(b, rx, True)), True,
+                             condicion=True):
+                return True
+    return False
+
+
+# --- Causa: asociación, secuencia o causa negada convertidas en causa --------
+
+_ALC_HACIA = re.compile(  # causa → efecto
+    r"(?<!se )\b(?:(?:provoc|caus|gener|origin|desat|ocasion)(?:o|aron|a|an)|produj(?:o|eron)|"
+    r"(?:llev|oblig)(?:o|aron) a|(?:hizo|hicieron|permitio) (?:que|subir|bajar|crecer|caer|aumentar|reducir|disminuir|mejorar))\b")
+_ALC_DESDE = _alc_rx(  # efecto ← causa
+    r"(?:provocad|causad|generad|producid|originad|motivad|ocasionad)[oa]s? por|se (?:deb(?:e|en|io|ieron|ia)|atribuy\w+) al?|"
+    r"se explic(?:a|an|o|aron) por|debido al?|gracias al?|a raiz del?|a causa del?|por culpa del?|por efecto del?|producto del?|"
+    r"(?:como )?(?:consecuencia|resultado) del?|(?:respond|obedec)(?:e|en|io|ieron|ia) al?")
+_ALC_ASOCIA = _alc_rx(
+    r"coincid\w+|asociad[oa]s?|asocian?|asociacion (?:entre|con)|correlacion\w*|vincul\w+|relacion\w* (?:con|entre)|"
+    r"al mismo tiempo|en l[oa]s? mism[oa]s? \w+ que|en paralelo|simultane\w+|a la par|tras|(?:despues|luego) del?|desde que")
+_ALC_EXPLICA = _alc_rx(
+    r"por|porque|ya que|dado que|debid\w+|culp\w+|responsab\w+|explic\w+|motiv\w+|razon\w*|efecto\w*|consecuencia\w*|impact\w+")
+_ALC_NO_PRUEBA = re.compile(
+    r"\b(?:no|sin|tampoco|ni)\s+(?:\w+\s+){0,3}?(?:atribui\w*|prueban?|demuestran?|demostr\w+|signific\w+|implican?|"
+    r"acreditan?|establec\w+|concluir|afirmar|evidencia)\b")
+_ALC_CONCAUSA = _alc_rx(
+    r"un[oa] de l[oa]s (?:factores|motivos|causas|razones)|entre (?:las causas|los factores|otr[oa]s)|contribuy\w+|influy\w+|"
+    r"incidi\w+|en parte|parcialmente")
+_ALC_CAUSA_UNICA = _alc_rx(r"unic[oa] (?:causa|factor|motivo|razon|responsable)|exclusivamente|unicamente|por completo|enteramente")
+
+
+def _alc_causas(frase):
+    """Relaciones causales afirmadas: (raíces de la causa, raíces del efecto)."""
+    if "¿" in frase or _ALC_DUDA.search(frase):
+        return
+    for rx in (_ALC_HACIA, _ALC_DESDE):
+        for m in rx.finditer(frase):
+            antes, despues = frase[:m.start()], frase[m.end():]
+            if _ALC_NEGADO.search(antes) or rx is _ALC_HACIA and _ALC_DET.search(antes):
+                continue
+            inicio = rx is _ALC_DESDE and len(antes.split()) <= 1
+            if inicio:
+                antes, despues = despues.split(",", 1)[::-1] if "," in despues else (antes, despues)
+            else:
+                despues = re.split(r"[,;]", despues)[0]
+            izquierda, derecha = set(_alc_raices(antes)), set(_alc_raices(despues))
+            yield (izquierda, derecha) if rx is _ALC_HACIA else (derecha, izquierda)
+
+
+def _alc_causa(a, b):
+    if _ALC_CONCAUSA.search(a) and _ALC_CAUSA_UNICA.search(b) and not _ALC_CONCAUSA.search(b):
+        return True
+    nuevas = list(_alc_causas(b))
+    if not nuevas:
+        return False
+    # «No se explica por X» frente a «se debe a Y y también a X».
+    for m in _ALC_DESDE.finditer(a):
+        if _ALC_NEGADO.search(a[:m.start()]) or re.search(r"\bno $", a[:m.start()]):
+            negada = set(_alc_raices(re.split(r"[,;]|\bsino\b", a[m.end():])[0]))
+            enlace = _ALC_DESDE.search(b)
+            afirmada = set()
+            for tramo in re.split(r"[,;]|\b(?:y|e|sino)\b", b[enlace.end():] if enlace else ""):
+                if not re.search(r"\b(?:no|ni|sin)\b", tramo):
+                    afirmada.update(_alc_raices(tramo))
+            if negada and 2 * len(negada & afirmada) > len(negada):
+                return True
+    previas, raices = list(_alc_causas(a)), set(_alc_raices(a))
+    ancladas = [(c, e) for c, e in nuevas if c & raices and e & raices]
+    if _ALC_NO_PRUEBA.search(a) and "sino" not in a and not previas and ancladas and not _ALC_NO_PRUEBA.search(b):
+        return True
+    if _ALC_ASOCIA.search(a) and not previas and ancladas and not _ALC_ASOCIA.search(b) and not _ALC_EXPLICA.search(a):
+        return True
+    # Causa y efecto intercambiados.
+    return any(c & e2 and e & c2 and not c & c2 and not e & e2 for c, e in previas for c2, e2 in nuevas)
+
+
+# --- Ausencia: falta de datos convertida en ausencia del hecho ---------------
+
+_ALC_DATO = r"(?:datos?|registros?|informacion|antecedentes|evidencias?|pruebas?|indicios|certeza|cifras|constancia|respuesta)"
+_ALC_SABER = r"(?:saber|determinar|confirmar|establecer|verificar|conocer|comprobar|concluir|precisar|acreditar)"
+_ALC_IGNORA = _alc_rx(
+    rf"(?:no|tampoco) (?:se )?(?:consta\w*|sabe|conoce|informa\w*|informo|especific\w+|detall\w+|precis\w+|respondi\w+|midi\w+|"
+    rf"figura\w*|aparec\w+|report\w+|(?:ha )?(?:pudo|podido|pudieron|puede|es posible|fue posible|permit\w+) {_ALC_SABER}|"
+    rf"(?:hay|habia|exist\w+|encontr\w+|hall\w+|tiene\w*|tenia\w*|cuentan? con|dispone\w* de|conserv\w+|guard\w+|entrego|entregaron) {_ALC_DATO})|"
+    rf"se (?:desconoc\w+|ignora)|desconoc\w+|sin (?:que conste|{_ALC_DATO})|falta\w* {_ALC_DATO}|imposible {_ALC_SABER}|"
+    r"por (?:determinar|confirmar|verificar)|omit\w+|omision\w*")
+_ALC_INEXISTE = (r"no (?:hubo|hay|exist\w+|ocurri\w+|recibi\w+|tuvo|tuvieron|present\w+|realiz\w+|(?:se )?(?:produj\w+|registr\w+))|"
+                 r"inexisten\w*|nunca|jamas|cero|descart\w+")
+_ALC_NIEGA_HECHO = _alc_rx(_ALC_INEXISTE + r"|nadie|ningun\w*")
+_ALC_INEXISTE = _alc_rx(_ALC_INEXISTE)
+_ALC_INCOGNITA = re.compile(  # verbo principal de «si/que (el sujeto) llegó»
+    r"^(?:\s+\w+){0,3}?\s+(?:si|que)\s+(?:(?:el|la|los|las|su|sus|un|una|ese|esa)\s+\w+(?:\s+del?\s+(?:l[ao]s?\s+)?\w+)*\s+)?"
+    + _ALC_AUX + r"([a-zñ]{4,}(?:o|on|ia|ian|ra|ran|ad[oa]s?|id[oa]s?))\b")
+
+
+def _alc_ausencia(a, b):
+    if _ALC_IGNORA.search(b) or "¿" in b:
+        return False
+    marcas = list(_ALC_IGNORA.finditer(a))
+    if marcas and _ALC_NIEGA_HECHO.search(b) and not _ALC_INEXISTE.search(_ALC_IGNORA.sub(" ", a)):
+        return True
+    if _ALC_DUDA.search(b) or re.search(r"\bsi\b", b):
+        return False
+    for marca in marcas:
+        m = _ALC_INCOGNITA.search(a[marca.end():])
+        if m and not any(_alc_mismo(m.group(1), w) for w in re.findall(r"[a-zñ]{4,}", a[:marca.start()])) and any(
+                _alc_mismo(m.group(1), n.group()) and not _ALC_DET.search(b[:n.start()])
+                for n in re.finditer(r"[a-zñ]{4,}", b)):
+            return True
+    return False
+
+
+# --- Estado: etapa posterior a la documentada u operador modal perdido -------
+
+_ALC_HECHO = r"(?:o|aron|ad[oa]s?)"
+_ALC_OBRA = r"(?:obras?|faenas?|trabajos?|construccion)"
+_ALC_ETAPAS = [[_alc_rx(x) for x in escala] for escala in [
+    [r"preseleccion\w*|preliminar|en evaluacion|provisori[oa]s?",
+     r"confirmad[oa]s?|ratificad[oa]s?|definitiv[oa]s?"],
+    [r"autoriz(?:o|aron|ad[ao]s?)|aprob(?:o|aron|ad[ao]s?)",
+     r"efectu(?:o|aron|ad[ao]s?)|concret(?:o|aron|ad[ao]s?)|desembols(?:o|aron|ad[ao]s?)"],
+    [r"invit(?:o|aron|acion)|ofrecio|oferta en estudio", r"acept(?:o|aron|ad[ao]s?)"],
+    [r"(?:empezo|comenzo|empezaron|comenzaron) a \w+r", r"(?:termino|terminaron|acabo|acabaron) de \w+r"],
+    [r"formul\w+ (?:de )?cargos|investig\w+|indag\w+|denunci\w+|acus(?:o|a|an|aron|acion\w*)|imput\w+|formaliz\w+|querell\w+|"
+     r"sumarios?|demand(?:o|aron)",
+     rf"(?:sancion|mult|conden|sentenci|inhabilit){_ALC_HECHO}|destituy(?:o|eron)|destituid[oa]s?|culpables?"],
+    [r"borrador|anteproyecto|consulta (?:ciudadana|publica)|en (?:tramite|tramitacion|discusion)|proyecto de ley|mocion|indicacion\w*",
+     rf"promulg{_ALC_HECHO}|entr(?:o|aron) en (?:vigor|vigencia)|(?:ya|esta|estan) (?:rigen?|vigentes?)|rigen? desde|es ley|"
+     r"(?:convirtio|convertid[oa]) en ley"],
+    [r"comision\b[^.;]*?\b(?:aprob|despach)\w+|(?:aprob|despach)\w+[^.;]*?\bcomision",
+     r"(?:aprob|despach|ratific)\w+(?:(?!pendient|falt|vot|deb|aun|todavia|rest|qued|pas[oae]|\bno\b)[^.;])*?\b(?:sala|pleno)|"
+     r"(?:camara|senado|congreso|sala|pleno) (?:ya )?(?:aprobo|despacho|ratifico)|aprobad[oa]s? (?:por|en) (?:la camara|el senado|el congreso)"],
+    [r"licitacion|licit(?:o|a|ara)|llam\w+ a concurso|(?:recib|recep)\w+ (?:de )?ofertas", rf"adjudic{_ALC_HECHO}",
+     r"(?:firm|suscrib)(?:o|io|aron|ieron) (?:el|un|los) (?:contrato|convenio|acuerdo)|contrato (?:ya )?(?:fue |quedo )?(?:firmado|suscrito)"],
+    [r"(?:etapa|fase) de (?:diseño|ingenieria|estudio|evaluacion)|diseño|(?:pre)?factibilidad",
+     rf"en (?:construccion|ejecucion|obras)|(?:comenz|empez|inici|part|avanz)\w+[^,.;]{{0,30}}\b{_ALC_OBRA}|"
+     rf"{_ALC_OBRA}[^,.;]{{0,30}}\b(?:comenz|empez|inici|part|avanz)\w+|avance",
+     rf"inaugur{_ALC_HECHO}|entr(?:o|aron) en (?:operacion|servicio|funcionamiento)|(?:ya|esta|estan) (?:operan?|funcionan?|operativ[oa]s?)|"
+     rf"(?:termin|finaliz|complet){_ALC_HECHO}[^,.;]{{0,25}}\b{_ALC_OBRA}|concluy(?:o|eron)[^,.;]{{0,25}}\b{_ALC_OBRA}|"
+     rf"{_ALC_OBRA}[^,.;]{{0,25}}\b(?:(?:termin|finaliz|complet){_ALC_HECHO}|concluy(?:o|eron)|concluid[oa]s?)"],
+]]
+_ALC_IRREAL = re.compile(
+    r"\b(?:no|sin|falta\w*|pendientes?|cuando|si|hasta|sera|seran|sea|sean|ser|podri\w+|habri\w+|deb\w+|espera\w*|preve\w*|"
+    r"proyect\w*|plan\w*|antes de)\s+(?:\w+\s+){0,3}$")
+_ALC_ORGANO = re.compile(r"(\bcomision(?:(?! aprob)[^,.;]){0,60}?) (?:de la|del|en la|en el) (?:camara|senado|congreso)(?: de diputad\w+)?")
+
+_ALC_INF = r"([a-zñ]{3,}(?:ar|er|ir))(?:se|l[oa]s?|les?)?\b"
+_ALC_ESTUDIA = r"(?:viabilidad|factibilidad|posibilidad|conveniencia|alternativa|opcion|idea)"
+_ALC_PROPONE = re.compile(
+    r"\b(?:(?:estudi|evalu|analiz|explor|propon|propus|recomend|sug(?:er|ir|ier)|pidi|pide|solicit|plante|discut|debat|baraj|podri)\w*|"
+    rf"{_ALC_ESTUDIA})(?: al? (?:l[ao]s? )?\w+)?(?: (?:la|el|una|un|si|de|{_ALC_ESTUDIA}|tecnic[oa]|economic[oa]|\w+mente))"
+    r"{0,6} " + _ALC_INF)
+_ALC_PLANEA = re.compile(
+    r"\b(?:busca|pretend|planea|planific|preve|proyecta|anunci|compromet|promet|espera|quier|aspira)\w*(?: a)? " + _ALC_INF)
+_ALC_ABIERTO = _alc_rx(
+    r"propuest\w*|propon\w*|propus\w*|recomend\w*|pid\w+|peticion\w*|solicit\w*|plante\w*|discut\w*|debat\w*|baraj\w*|explor\w*|"
+    r"viabilidad|factibilidad|busca\w*|pretend\w*|plane\w*|planes?|preve\w*|previst\w*|proyect\w*|anunci\w*|compromi\w*|"
+    r"compromet\w*|promet\w*|promes\w*|espera\w*|quier\w*|aspira\w*|metas?|objetivos?|si")
+# Encargar o pedir algo ya es cumplir buena parte del compromiso.
+_ALC_TRAMITE = frozenset("encargar solicitar pedir estudiar evaluar analizar revisar convocar informar poder hacer tener lugar".split())
+
+
+def _alc_etapa(frase, escala):
+    """Etapa más alta afirmada y etapas negadas o pendientes."""
+    afirmada, negadas = 0, set()
+    for n, rx in enumerate(escala, 1):
+        for m in rx.finditer(frase):
+            if n > 1 and _ALC_IRREAL.search(frase[:m.start()]):
+                negadas.add(n)
+            else:
+                afirmada = max(afirmada, n)
+    return afirmada, negadas
+
+
+def _alc_realiza(inf, frase, plan):
+    """¿La frase da por hecha (o, si solo se proponía, por decidida) la acción?"""
+    for m in re.finditer(r"[a-zñ]{4,}", frase):
+        w, antes = m.group(), frase[:m.start()]
+        if not (_alc_mismo(inf, w) or re.fullmatch(inf[:-2] + r"(?:i?o|aron|ieron|[ai]d[oa]s?)", w)) or w.endswith(("miento", "cion")) or _ALC_NEGADO.search(antes):
+            continue
+        if re.search(r"(?:o|on)$", w) and (w == inf[:-2] + "o" or not re.search(r"[ai]do$", w)) and not _ALC_DET.search(antes):
+            return True
+        if re.search(r"[ai]d[oa]s?$", w) and re.search(r"\b(?:fue|fueron|ha|han|quedo|quedaron|ya (?:esta|estan)) $", antes):
+            return True
+        if not plan and (w in (inf + "a", inf + "an") or w.startswith(inf) and re.search(
+                r"\b(?:acord|decidi|resolvi|aprob|comenz|empez)\w+(?: a)? $", antes)):
+            return True
+    return False
+
+
+def _alc_estado(a, b, otras=()):
+    x, y = (_ALC_ORGANO.sub(r"\1", f) for f in (a, b))
+    for escala in _ALC_ETAPAS:
+        (previa, negadas), (nueva, _) = _alc_etapa(x, escala), _alc_etapa(y, escala)
+        if nueva > previa and (previa or nueva in negadas) and not any(
+                _alc_etapa(_ALC_ORGANO.sub(r"\1", c), escala)[0] >= nueva for c in otras):
+            return True
+    if _ALC_ABIERTO.search(b) or _ALC_DUDA.search(b):
+        return False
+    return any(m.group(1) not in _ALC_TRAMITE and not _alc_realiza(m.group(1), a[:m.start()], plan)
+               and _alc_realiza(m.group(1), b, plan) and not any(_alc_realiza(m.group(1), c, plan) for c in otras)
+               for rx, plan in ((_ALC_PROPONE, False), (_ALC_PLANEA, True)) for m in rx.finditer(a))
+
+
+# --- Alcance: base de una proporción, excepciones, cuantificadores y cotas ----
+
+_ALC_TASA = r"(?:\d+(?:[.,]\d+)*(?:\s?%| por ciento)?|mitad|tercio|cuarto|quinto|mayoria)"
+_ALC_DICE = r"(?:dic|dij|afirm|declar|señal|asegur|sost|cre|opin|reconoc|indic|consider|piens|estim|prefier|quier)"
+_ALC_BASE = re.compile(  # «el 30 % de los contratos …» o «entre los contratos …, el 30 %»
+    rf"\b({_ALC_TASA}) (?:de|entre) (tod[oa]s? )?(?:los|las|la|el) ([a-zñ]+)([^,;.]*)|"
+    rf"^(?:de|entre) (tod[oa]s? )?(?:los|las) ([a-zñ]+)([^,;.]*), (?:el |la |un |una )?({_ALC_TASA})")
+_ALC_RESTRINGE = re.compile(
+    rf"^(?:(?! {_ALC_DICE})[^,;.])*?(?: que | cuy[oa]s? | con | sin |(?<! de) [a-zñ]{{3,}}[ai]d[oa]s\b| inscrit| valid| de (?:la|una) (?:muestra|encuesta))")
+_ALC_MUESTRA = _alc_rx(
+    r"muestras?|muestreo|encuestas?|sondeos?|encuestad[oa]s?|consultad[oa]s?|inspeccionad[oa]s?|revisad[oa]s?|visitad[oa]s?|"
+    r"fiscalizad[oa]s?|analizad[oa]s?|entrevistad[oa]s?|participantes?|respuestas?|valid[oa]s?")
+_ALC_GRUPO = re.compile(
+    r"\b(?:los|las) ([a-zñ]+)(?: (?!que\b)[a-zñ]+){0,4}? (?:que (?!no\b)(?:se )?([a-zñ]+)([^,;.]*)|"
+    r"((?:encuest|consult|inspeccion|revis|visit|fiscaliz|analiz|entrevist)ad[oa]s|inscrit[oa]s)\b)")
+_ALC_RESPONDE = _alc_rx(r"respond\w+|contest\w+|complet\w+|respuestas?")
+_ALC_CONVOCADO = _alc_rx(r"(?:incluid|consultad|convocad|invitad|contactad|encuestad)[oa]s?")
+_ALC_TODOS = re.compile(
+    r"(?<!casi )(?<!no )(?<!de )\b(?:tod[oa]s (?:l[oa]s|sus)|la totalidad de l[oa]s|cada un[oa] de l[oa]s|ningun[oa]?)(?: \d+)? ([a-zñ]+)")
+_ALC_PARCIAL = re.compile(
+    rf"\b(?:la mayoria de|casi tod[oa]s|parte de|(?:la )?{_ALC_TASA} de|algun[oa]s(?: de)?|vari[oa]s(?: de)?|much[oa]s(?: de)?|"
+    r"poc[oa]s(?: de)?)(?: l[oa]s| sus)?(?: \d+)? ([a-zñ]+)")
+_ALC_EXCEPTO = _alc_rx(r"salvo|excepto|(?:a|con) (?:la )?(?:unica )?excepcion|exceptu\w+|menos (?:el|la|los|las|en|uno|una)")
+_ALC_MATIZA = _alc_rx(r"que|pero|aunque|no|sin|solo|unic[oa]s?|rest\w+|demas|otr[oa]s?|casi|mayoria|\d+")
+_ALC_SOLO = re.compile(r"(?<!no )(?<!tan )\b(?:solo|solamente|unicamente|exclusivamente)\b")
+_ALC_NO_SOLO = _alc_rx(r"no (?:solo|solamente|unicamente|exclusivamente|se limit\w+|esta limitad[oa])")
+_ALC_LOCAL = _alc_rx(
+    r"no (?:es|son|era|constituye) (?:una muestra )?representativ\w+|no representan?|"
+    r"no (?:se )?(?:permiten?|pueden?|es posible) (?:extrapol|generaliz|proyect)\w+")
+_ALC_GENERAL = _alc_rx(r"tod[oa] (?:el|la) (?:pais|region|comuna|ciudad|poblacion)|a nivel nacional|l[oa]s chilen[oa]s|"
+                       r"la poblacion|l[oa]s habitantes|el pais")
+_ALC_COTAS = [re.compile(x + r" (?:l[oa]s |un[oa]s )?(\d+(?:[.,]\d+)*)(?! de (?:enero|febrero|marzo|abril|mayo|junio|julio|"
+                         r"agosto|septiembre|octubre|noviembre|diciembre)|:|[.,]?\d)") for x in (
+    r"(?:\b(?:al menos|por lo menos|como minimo|un minimo de|no menos de)|(?<!no )\bmas de)",
+    r"(?:\b(?:a lo mas|a lo sumo|como maximo|un maximo de|no mas de|hasta)|(?<!no )\bmenos de)")]
+
+
+def _alc_bases(frase):
+    """(proporción, totalizador, núcleo, modificadores) de cada base explícita."""
+    for m in _ALC_BASE.finditer(frase):
+        tasa, todo, nucleo, resto = m.group(1, 2, 3, 4) if m.group(1) else m.group(8, 5, 6, 7)
+        yield re.sub(r"\s?%| por ciento", "%", tasa), bool(todo), _alc_raiz(nucleo), resto
+
+
+def _alc_grupos(frase):
+    """Grupos restringidos: núcleo y raíces de su requisito («los socios que votaron»)."""
+    return [(_alc_raiz(m.group(1)), set(_alc_raices(" ".join(filter(None, m.groups()[1:])))[:2]))
+            for m in _ALC_GRUPO.finditer(frase)]
+
+
+def _alc_base_ampliada(a, b):
+    raices, tasas = set(_alc_raices(b)), {re.sub(r"\s?%| por ciento", "%", t) for t in re.findall(rf"\b{_ALC_TASA}", a)}
+    previas = {t: (todo, n, r) for t, todo, n, r in _alc_bases(a)}
+    grupos = _alc_grupos(a)
+    for tasa, todo, nucleo, resto in _alc_bases(b):
+        # Quienes respondieron no son todos los consultados.
+        contaron = re.search(r"\b(?:respondi|contesta)\w+( (?:solo )?\d)?", a)
+        if (contaron and (contaron.group(1) or not _ALC_CONVOCADO.search(a))
+                and _ALC_CONVOCADO.search(resto) and not _ALC_RESPONDE.search(b)):
+            return True
+        if tasa not in tasas:
+            continue
+        if todo and tasa in previas and not previas[tasa][0]:
+            # «Los puentes de madera» no son «todos los puentes».
+            m = re.match(r"(?: [a-zñ]+)?? del? (?:l[ao]s? )?([a-zñ]{4,})", previas[tasa][2])
+            if m and _alc_raiz(m.group(1)) not in raices:
+                return True
+        if _ALC_RESTRINGE.search(resto) or _ALC_MUESTRA.search(b):
+            continue
+        if tasa in previas and re.search(
+                r"\b(?:muestra|(?:valid|encuestad|consultad|inspeccionad|entrevistad)[oa]s)\b", previas[tasa][2]):
+            return True
+        if any(n == nucleo and rasgos and not rasgos & raices for n, rasgos in grupos):
+            return True
+    return False
+
+
+def _alc_alcance(a, b):
+    if _alc_base_ampliada(a, b):
+        return True
+    total, parcial = ({_alc_raiz(n) for n in rx.findall(f)} for f, rx in ((b, _ALC_TODOS), (a, _ALC_PARCIAL)))
+    if total and _ALC_EXCEPTO.search(a) and not _ALC_EXCEPTO.search(b) and not _ALC_MATIZA.search(b):
+        return True
+    if (total & parcial) - {_alc_raiz(n) for n in _ALC_TODOS.findall(a) + _ALC_PARCIAL.findall(b)}:
+        return True
+    # «Todas las embarcaciones» cuando la fuente nombra solo las que cumplen un requisito.
+    raices = set(_alc_raices(b))
+    if not _ALC_TODOS.search(a) and any(n in total and r and not r & raices for n, r in _alc_grupos(a)):
+        return True
+    if _ALC_SOLO.search(a) and _ALC_NO_SOLO.search(b) and not _ALC_NO_SOLO.search(a):
+        return True
+    if _ALC_LOCAL.search(a) and _ALC_GENERAL.search(b) and not _ALC_LOCAL.search(b) and not _ALC_GENERAL.search(a):
+        return True
+    (pa, ta), (pb, tb) = ([set(rx.findall(f)) for rx in _ALC_COTAS] for f in (a, b))
+    return bool((pa - ta) & (tb - pb) or (ta - pa) & (pb - tb))
+
+
+def _v8_alcance(a, b, otras=()):
+    """Contradicción de alta precisión entre una oración de la fuente y otra del texto, o None.
+
+    ``otras`` (opcional) son las demás oraciones plegadas de la fuente. Evita objetar
+    un estado posterior o una causa que la fuente documenta en otro lugar.
+    """
+    if _alc_ausencia(a, b):
+        return "ausencia"
+    if _alc_causa(a, b) and not any(
+            c & c2 and e & e2 for f in otras for c, e in _alc_causas(f) for c2, e2 in _alc_causas(b)):
+        return "causa"
+    if _alc_polaridad(a, b):
+        return "negacion"
+    if _alc_alcance(a, b):
+        return "alcance"
+    return "estado" if _alc_estado(a, b, otras) else None
+
+
+# Atribución de acciones y declaraciones en estilo directo e indirecto.
+_ACT_STOP = frozenset(
+    "el la los las un una unos unas al del de a ante bajo cabe con contra desde durante en entre hacia hasta "
+    "mediante para por segun sin sobre tras versus via y e o u ni que quien quienes cual cuales cuyo cuya cuyos "
+    "cuyas donde cuando como cuanto porque pues pero sino aunque mientras si ya aun todavia tambien solo ademas "
+    "mas menos muy tan tanto demasiado casi apenas aqui alli alla ahi antes despues luego ahora ayer hoy mañana "
+    "entonces esto esta este estos estas eso esa ese esos esas aquello aquella aquel aquellos aquellas su sus "
+    "mi mis tu tus nuestro nuestra nuestros nuestras se me te le les lo nos os yo ella ellos ellas mismo misma "
+    "mismos mismas propio propia propios propias otro otra otros otras todo toda todos todas cada algun alguna "
+    "algunos algunas ningun ninguna varios varias dicho dicha dichos dichas tal tales ambos ambas ser es son fue "
+    "fueron era eran sera seran seria serian sea sean sido estar esta estan estuvo estuvieron estaba estaban "
+    "estara estaran estado haber ha han habia habian hubo habra habria hay poder puede pueden pudo pudieron "
+    "podra podria podrian deber debe deben debia debera deberia tener tiene tienen tuvo tuvieron tenia tendra "
+    "hacer hace hacen hizo hicieron hacia hara hecho seguir sigue siguen siguio seguira quedar queda quedan quedo "
+    "quedaron pasar pasa paso volver volvio llegar llego lograr logro buscar busca buscaron tratar trata ir va "
+    "van venir vino vinieron dar dio dieron ver vio vieron saber sabe supo decir dijo dice dicen".split()
+)
+
+_ACT_DOC = frozenset(
+    "informe reporte estudio balance catastro sondeo encuesta consulta auditoria dictamen fallo resolucion "
+    "oficio boletin acta minuta registro documento analisis evaluacion calculo estimacion proyeccion propuesta "
+    "iniciativa medicion traduccion version postura opinion dato cifra comunicado declaracion presentacion carta "
+    "plan proyecto programa borrador solicitud pedido denuncia acusacion reclamo recurso trabajo obra texto "
+    "rendicion catalogo nomina parte libro cuaderno ficha transcripcion".split()
+)
+
+_ACT_ORG = frozenset(
+    "ministerio subsecretaria secretaria seremi superintendencia direccion servicio contraloria fiscalia "
+    "tribunal corte juzgado camara senado congreso parlamento comision comite consejo concejo gobierno "
+    "presidencia estado municipio municipalidad corporacion fundacion asociacion agrupacion organizacion "
+    "sindicato gremio federacion confederacion cooperativa colegio instituto universidad facultad centro "
+    "observatorio laboratorio hospital clinica consultorio escuela liceo academia banco empresa compañia "
+    "compania concesionaria constructora consultora minera naviera aerolinea sanitaria electrica aseguradora "
+    "editorial diario revista canal radio agencia oficina unidad departamento division gerencia directorio "
+    "directiva mesa junta asamblea club equipo brigada cuadrilla policia carabineros armada ejercito bomberos "
+    "capitania archivo museo biblioteca cineteca mercado feria vivero central estacion puerto terminal cartera "
+    "reparticion entidad organismo institucion autoridad defensoria tesoreria aduana correos notaria partido "
+    "bancada bloque movimiento colectivo alianza consorcio sociedad firma holding cadena grupo comunidad "
+    "plantel establecimiento recinto".split()
+)
+
+_ACT_ROL = frozenset(
+    "alcalde alcaldesa concejal concejala gobernador gobernadora delegado delegada ministro ministra "
+    "subsecretario subsecretaria diputado diputada senador senadora presidente presidenta vicepresidente "
+    "vicepresidenta director directora subdirector subdirectora jefe jefa gerente gerenta rector rectora "
+    "decano decana fiscal juez jueza magistrado magistrada contralor contralora superintendente intendente "
+    "vocero vocera portavoz secretario secretaria tesorero tesorera coordinador coordinadora encargado encargada "
+    "responsable titular representante dirigente dirigenta lider abogado abogada medico medica doctor doctora "
+    "ingeniero ingeniera geografo geografa arquitecto arquitecta economista investigador investigadora "
+    "cientifico cientifica academico academica especialista experto experta analista auditor auditora inspector "
+    "inspectora tecnico tecnica perito arqueologo arqueologa editor editora periodista columnista autor autora "
+    "escritor escritora fotografo fotografa profesor profesora docente bibliotecario bibliotecaria operador "
+    "operadora funcionario funcionaria trabajador trabajadora empleado empleada obrero pescador agricultor "
+    "feriante comerciante empresario sostenedor dueño dueña propietario propietaria socio socia vecino vecina "
+    "residente habitante ciudadano usuario cliente paciente estudiante alumno alumna escolar apoderado padre "
+    "madre hijo hija hermano hermana nieto nieta familia cuidador cuidadora beneficiario postulante demandante "
+    "demandado querellante imputado testigo victima chofer conductor transportista asesor asesora consultor "
+    "consultora integrante miembro delegacion parlamentario edil oficial comandante general coronel capitan".split()
+)
+
+_ACT_INTERNOS = frozenset(
+    "equipo personal tecnico tecnica inspector inspectora cuadrilla brigada asesor asesora integrante miembro "
+    "secretaria secretario tesorero tesorera funcionaria funcionario taller panel tablero medidores operadora "
+    "operador encargado encargada vocero vocera representante titular responsable oficina unidad departamento "
+    "area directiva".split()
+)
+
+_ACT_GENERICOS = frozenset(
+    "compañia compania empresa firma sociedad cartera reparticion entidad organismo institucion autoridad ente "
+    "instancia plantel establecimiento recinto organizacion agrupacion medio".split()
+)
+
+_ACT_ADJ_GEN = frozenset(
+    "local regional nacional municipal publico publica chileno chilena propio propia mismo misma central general "
+    "mayor menor nuevo nueva comunal estatal primer primera primero segundo segunda tercer tercera cuarto cuarta "
+    "ultimo ultima anterior posterior siguiente actual pasado pasada reciente unico unica restante".split()
+)
+
+_ACT_HIPERONIMOS = {
+    "compañia": frozenset({"empresa", "minera", "naviera", "constructora", "consultora", "concesionaria",
+                           "sanitaria", "electrica", "aerolinea", "aseguradora", "firma", "sociedad", "holding"}),
+    "compania": frozenset({"empresa", "minera", "naviera", "constructora", "consultora", "concesionaria",
+                           "sanitaria", "electrica", "aerolinea", "aseguradora", "firma", "sociedad", "holding"}),
+    "empresa": frozenset({"compañia", "compania", "minera", "naviera", "constructora", "consultora",
+                          "concesionaria", "sanitaria", "electrica", "aerolinea", "aseguradora", "firma", "sociedad"}),
+    "firma": frozenset({"empresa", "compañia", "compania", "consultora", "constructora", "minera", "naviera"}),
+    "cartera": frozenset({"ministerio", "subsecretaria"}),
+    "reparticion": frozenset({"seremi", "direccion", "servicio", "superintendencia", "ministerio", "subsecretaria",
+                              "secretaria", "oficina", "unidad", "departamento", "contraloria"}),
+    "entidad": _ACT_ORG, "organismo": _ACT_ORG, "institucion": _ACT_ORG,
+    "organizacion": frozenset({"asociacion", "agrupacion", "sindicato", "gremio", "federacion", "confederacion",
+                               "cooperativa", "fundacion", "corporacion", "junta", "colectivo", "alianza"}),
+    "autoridad": frozenset({"alcalde", "alcaldesa", "ministro", "ministra", "subsecretario", "subsecretaria",
+                            "seremi", "director", "directora", "superintendente", "gobernador", "gobernadora",
+                            "delegado", "delegada", "municipio", "municipalidad", "gobierno", "ministerio",
+                            "contraloria", "fiscalia", "superintendencia"}),
+    "edil": frozenset({"alcalde", "alcaldesa", "concejal", "concejala"}),
+    "plantel": frozenset({"universidad", "escuela", "liceo", "colegio", "instituto", "academia"}),
+    "municipio": frozenset({"municipalidad"}), "municipalidad": frozenset({"municipio"}),
+    "medio": frozenset({"diario", "revista", "canal", "radio", "editorial"}),
+}
+
+_ACT_INANIMADO = frozenset(
+    "lluvia incendio fuego temporal marejada socavon humedal bosque estero cuenca ribera canal embalse pozo "
+    "plazo fecha precio costo tarifa cuota tasa nivel caudal tramo obra camino puente calle pasaje ciclovia "
+    "lancha barco bus tren vehiculo agua fruta basura ruido miel jurel erizo loco tinta ceramica vasija muestra "
+    "frasco imagen estuario señal antena regla baranda pasarela luminaria juego cortometraje pelicula instrumento "
+    "asistencia puesto bicicleta equipaje medicamento porcentaje total promedio media alza baja caida aumento "
+    "reduccion cambio retraso atraso falla problema medida ley norma ordenanza articulo fondo recurso presupuesto "
+    "licitacion contrato convenio acuerdo votacion sesion audiencia visita viaje recorrido sistema trazado veda "
+    "periodo temporada invierno verano semana mes año dia red vivienda casa local predio ficha orden cupon "
+    "boleto entrada pasaje boleta factura pago multa bono subsidio beca cupo turno jornada permiso certificado "
+    "enlace cinta audio foto fotografia negativo prologo plano bote chaleco arbol planta semaforo cruce espacio "
+    "lugar sector zona cota pendiente borde reverso manuscrito calendario libreta tabla grafico planilla columna "
+    "portal formulario cartola sede muelle paradero estadio graderia piscina gimnasio internado residencia "
+    "circunvalacion faja fosa tranque sendero sensor panel flujo faena control proceso resultado hallazgo "
+    "observacion indicacion enmienda oferta cargo procedimiento sentencia decision preferencia prioridad peticion "
+    "queja atencion prestamo inscripcion recalada desembarque espera ocupacion cobertura produccion extraccion "
+    "reparacion mantencion pavimentacion evacuacion reforestacion salinidad operacion continuidad disponibilidad "
+    "exigencia recepcion parada ensayo concierto funcion regata festival concurso discusion debate tramite "
+    "cierre inicio apertura entrega toma uso consumo ahorro perdida ganancia diferencia crecimiento retroceso "
+    "avance impacto efecto causa motivo razon origen destino limite alcance resumen titulo bajada cuerpo texto "
+    "hecho situacion fenomeno solucion respuesta pregunta copia sobre folio despacho envio retiro listado lista "
+    "serie indice margen marca grado tipo clase forma modo parte mitad tercio cuarto doble triple resto mayoria "
+    "minoria conjunto ciclo etapa fase paso punto vez arranque suministro pista".split()
+)
+
+_ACT_VERBO_GRUPOS = [
+    frozenset({"propus", "propon", "propuest", "plante", "sugir", "suger"}),
+    frozenset({"pid", "ped", "solicit", "exig", "requir", "requer", "demand"}),
+    frozenset({"prepar", "elabor", "confeccion", "diseñ", "redact", "hic", "hiz", "realiz"}),
+    frozenset({"estim", "calcul", "cifr", "proyect", "prev", "evalu", "med", "mid"}),
+    frozenset({"advirt", "advert", "alert", "avis"}),
+    frozenset({"acus", "denunci", "imput", "culp", "responsabiliz", "responsabl"}),
+    frozenset({"prest", "facilit", "cedi", "aport", "entreg"}),
+    frozenset({"conserv", "guard", "custodi", "mantuv", "mantien", "manten", "manos"}),
+    frozenset({"traduj", "traduc", "traduccion"}),
+    frozenset({"escrib", "redact", "escrit"}),
+    frozenset({"deten", "detuv", "fren", "paraliz", "suspend"}),
+    frozenset({"ampli", "extend", "alarg", "agrand"}),
+    frozenset({"afirm", "señal", "sostuv", "sostien", "dij", "dic", "asegur", "declar", "indic", "inform", "report", "explic", "conclu", "determin"}),
+    frozenset({"neg", "nieg", "descart", "rechaz", "objet", "impugn"}),
+    frozenset({"confirm", "ratific", "valid", "aprob", "acog"}),
+    frozenset({"mult", "sancion", "castig"}),
+    frozenset({"revis", "audit", "fiscaliz", "inspeccion", "analiz", "estudi"}),
+    frozenset({"financi", "coste", "pag", "subvencion"}),
+    frozenset({"don", "regal", "obsequi"}),
+    frozenset({"plant", "sembr"}),
+    frozenset({"imprim", "impres"}),
+]
+_ACT_VERBO_A_GRUPO = {r: idx for idx, g in enumerate(_ACT_VERBO_GRUPOS) for r in g}
+
+_ACT_V_ATRIB_RX = (
+    r"(?:dij(?:o|eron)|dic(?:e|en)|sostuv(?:o|ieron)|sostien(?:e|en)|propus(?:o|ieron)|propon(?:e|en)|"
+    r"pid(?:io|e|en|ieron)|neg(?:o|aron)|nieg(?:a|an)|concluy(?:o|eron)|concluy(?:e|en)|concluye|"
+    r"prev(?:e|en|eia|io)|atribuy(?:o|e|en|eron)|mid(?:io|e|en|ieron)|resolv(?:io|ieron)|resuelv(?:e|en)|"
+    r"acog(?:io|e|ieron)|difund(?:io|e|ieron)|remit(?:io|ieron)|hic(?:ieron)|hiz(?:o)|hac(?:e|en)|"
+    r"traduj(?:o|eron)|traduc(?:e|en)|escrib(?:io|e|en|ieron)|ofrec(?:io|e|ieron)|respond(?:io|e|ieron)|"
+    r"defend(?:io|e|ieron)|opus(?:o|ieron)|construy(?:o|eron)|detuv(?:o|ieron)|mantuv(?:o|ieron)|mantien(?:e|en)|"
+    r"reduj(?:o|eron)|extend(?:io|ieron)|abr(?:io|e|ieron)|disp(?:uso|one|usieron)|imp(?:uso|one|usieron)|"
+    r"conced(?:io|e|ieron)|prohib(?:io|e|ieron)|permit(?:io|e|ieron)|desmint(?:io|ieron)|desmient(?:e|en)|"
+    r"rebat(?:io|ieron)|pronunci(?:a|o|aron)|reconoc(?:io|e|en|ieron)|admit(?:io|e|en|ieron)|añad(?:io|e|en|ieron)|"
+    r"advirt(?:io|ieron)|adviert(?:e|en)|suspend(?:io|ieron)|revisar(?:a|an)|fall(?:o|aron)|"
+    r"(?:afirm|señal|estim|calcul|acus|denunci|asegur|explic|indic|plante|solicit|exig|descart|confirm|"
+    r"determin|inform|report|cifr|culp|responsabiliz|agreg|precis|recalc|declar|manifest|record|observ|"
+    r"cuestion|critic|alert|proyect|evalu|revis|audit|fiscaliz|sancion|mult|demand|querell|ofici|orden|"
+    r"dict|rechaz|aprob|objet|impugn|apel|revoc|anunci|public|entreg|present|envi|elabor|prepar|realiz|"
+    r"redact|firm|financi|aport|prest|facilit|don|plant|conserv|guard|custodi|encarg|evit|contest|replic|"
+    r"respald|apoy|contrat|adjudic|licit|ejecut|instal|repar|fren|aument|ampli|recort|cerr|inici|comenz|"
+    r"promulg|vot|acord|formul|recomend|detect|revel|comprob|constat|establec|desestim|archiv|aplic|cobr|"
+    r"pag|otorg|autoriz|exhort|inst|llam|convoc|expres|coment|subray|destac|remarc|puntualiz|reiter|ratific|"
+    r"valid|refut)(?:o|a|an|aron)|"
+    r"(?:exig|establec|eleg|dirig|cumpl|decid)(?:io|ieron))"
+)
+
+_ACT_V_CLITICO_RX = (
+    r"(?:dij(?:o|eron)|sostuv(?:o|ieron)|propus(?:o|ieron)|pid(?:io|ieron)|neg(?:o|aron)|concluy(?:o|eron)|"
+    r"mid(?:io|ieron)|resolv(?:io|ieron)|hic(?:ieron)|hiz(?:o)|traduj(?:o|eron)|escrib(?:io|ieron)|"
+    r"ofrec(?:io|ieron)|construy(?:o|eron)|detuv(?:o|ieron)|mantuv(?:o|ieron)|reduj(?:o|eron)|extend(?:io|ieron)|"
+    r"abr(?:io|ieron)|advirt(?:io|ieron)|suspend(?:io|ieron)|"
+    r"(?:afirm|señal|estim|calcul|acus|denunci|asegur|explic|indic|plante|solicit|exig|descart|confirm|"
+    r"determin|inform|report|cifr|culp|responsabiliz|aprob|rechaz|revoc|anunci|public|entreg|present|envi|"
+    r"elabor|prepar|realiz|redact|firm|financi|aport|prest|facilit|don|plant|conserv|guard|custodi|encarg|"
+    r"mult|sancion|demand|orden|dict|ejecut|instal|repar|fren|aument|ampli|recort|cerr|revis|audit|fiscaliz|"
+    r"evalu)(?:o|aron))"
+)
+
+_ACT_RE_V_ATRIB = re.compile(r"\b" + _ACT_V_ATRIB_RX + r"\b")
+_ACT_RE_PAREN_SIGLA = re.compile(r"\b((?:[a-zñ]+\s+){1,6}[a-zñ]+)\s*\(\s*([a-zñ]{2,10})\s*\)")
+_ACT_RE_SPLIT_FUERTE = re.compile(
+    r"\s*;\s*|,\s+(?:un dato|una cifra|una medida|una estimacion|un calculo|un informe|lo|algo)\s+que\s+|"
+    r",?\s+\b(?:mientras(?:\s+que)?|en cambio|por su parte|aunque|pero|sino que|sin embargo|no obstante|porque)\b\s*"
+)
+_ACT_RE_SPLIT_Y = re.compile(r"(?:,\s+|\s+)y\s+")
+_ACT_DOC_RX = (
+    r"(?:informe|reporte|estudio|balance|calculo|estimacion|proyeccion|catastro|sondeo|encuesta|auditoria|"
+    r"dictamen|fallo|resolucion|registro|documento|analisis|evaluacion|datos|cifras|version|postura|oficio|"
+    r"boletin|acta|minuta|comunicado|declaracion|presentacion|medicion|consulta|propuesta|iniciativa|"
+    r"traduccion|opinion|rendicion|catalogo|nomina)"
+)
+_ACT_PART_AGENT_RX = (
+    r"(?:elaborad|realizad|preparad|emitid|publicad|calculad|estimad|propuest|aprobad|rechazad|multad|"
+    r"sancionad|acusad|denunciad|demandad|entregad|financiad|traducid|escrit|firmad|dictad|ordenad|"
+    r"anunciad|presentad|plantead|hech|impres|plantad|donad|ejecutad|construid|diseñad|medid|investigad|"
+    r"revisad|auditad|fiscalizad|redactad|suscrit|impulsad|promovid|cread|dirigid|encabezad)[oa]s?"
+)
+_ACT_RE_CITA_DIRECTA = re.compile(r"[\"«“]([^\"»”]+)[\"»”]\s*,?\s*(" + _ACT_V_ATRIB_RX + r")\s+([^,.;?!]+)")
+_ACT_RE_SEGUN_VERBO = re.compile(r"\bsegun\s+(?:lo\s+que\s+)?(" + _ACT_V_ATRIB_RX + r")\s+([^,.;?!]+)")
+_ACT_RE_SEGUN_DOC = re.compile(
+    r"\bsegun\s+(?:el\s+|la\s+|los\s+|las\s+|un\s+|una\s+)?(" + _ACT_DOC_RX + r")\s+(?:"
+    + _ACT_PART_AGENT_RX + r"\s+por|de\s+(?:la|el|los|las)|del|de)\s+([^,.;?!]+)"
+)
+_ACT_RE_SEGUN_SIMPLE = re.compile(r"\bsegun\s+([^,.;?!]+)")
+_ACT_RE_PARA_INICIO = re.compile(
+    r"^(?:para|de acuerdo con|conforme a|a juicio de(?:l)?|en opinion de(?:l)?|en palabras de(?:l)?|a criterio de(?:l)?)\s+([^,.;?!]+),\s*(.+)$"
+)
+_ACT_RE_DE_ACUERDO = re.compile(
+    r"\b(?:de acuerdo con|conforme a|a juicio de(?:l)?|en opinion de(?:l)?|en palabras de(?:l)?|a criterio de(?:l)?)\s+([^,.;?!]+)"
+)
+_ACT_RE_PRED_ATRIB = re.compile(
+    r"\b(?:(?:es|son|fue|fueron|constituye|corresponde\s+a(?:l)?)\s+(?:una?\s+|el\s+|la\s+)?("
+    + _ACT_DOC_RX + r")\s+(?:de(?:l)?|elaborad[oa]\s+por|realizad[oa]\s+por|hech[oa]\s+por)\s+"
+    r"|(?:vino|provino|partio|surgio|nacio|salio)\s+de(?:l)?\s+|corri(?:o|eron)\s+por\s+cuenta\s+de(?:l)?\s+"
+    r"|(?:esta|estan|sigue|siguen|quedo|quedaron|permanece|permanecen)\s+(?:en\s+manos|a\s+cargo|bajo\s+custodia|bajo\s+responsabilidad)\s+de(?:l)?\s+"
+    r")([^,.;?!]+)"
+)
+_ACT_RE_ESCINDIDA = re.compile(r"\b(?:fue|fueron|es|son)\s+([^,.;?!]{3,70}?)\s+(?:quien|quienes)\s+(.+)$")
+_ACT_RE_CLITICO_VS = re.compile(r"(?:^|\s)(?:lo|la|los|las)\s+(" + _ACT_V_CLITICO_RX + r")\s+([^,.;?!]+)")
+_ACT_RE_PASIVA = re.compile(
+    r"\b(?:fue|fueron|es|son|era|eran|sera|seran|ha\s+sido|han\s+sido)?\s*(" + _ACT_PART_AGENT_RX + r")\s+por\s+([^,.;?!]+)"
+)
+_ACT_RE_LEAD = re.compile(
+    r"^(?:(?:en|tras|durante|desde|hasta|antes\s+de|despues\s+de|pese\s+a|ante|con|por|para)\s+[^,]{2,80},\s*|"
+    r"(?:ayer|hoy|anoche|luego|despues|entonces|finalmente|ademas|asimismo)\s+)+"
+)
+_ACT_RE_PREP_SIN_COMA = re.compile(
+    r"^(?:en|durante|tras|desde|hasta|entre|ante|con|por|para)\s+(?:[a-zñ0-9]+\s+){1,4}?(?=(?:el|la|los|las|un|una)\s+)"
+)
+_ACT_RE_OBJ_ACTOR = re.compile(r"^(?:(?:a|contra|ante)\s+(?:la|el|los|las|un|una)\s+|al\s+)([^,.;?!]+)")
+_ACT_RE_ENCABEZADO = re.compile(
+    r"·|^(?:fuente\s+\d|documento\s+[a-z0-9]|parte\s+de|archivo\s+de|minuta\s+de|boletin\s+de|acta\s+de|"
+    r"ficha\s+de|transcripcion\s+de|cuaderno\s+de|libro\s+de|registro\s+de)\b"
+)
+_ACT_RE_PREP_INI = re.compile(r"\b(?:el|la|los|las|un|una|al|del|por|a|de|ante|contra|segun)\s+")
+_ACT_RE_AGENTE_INTERNO = re.compile(
+    r"\b(?:(?:presentad|elaborad|realizad|entregad)[oa]s?\s+por|que\s+" + _ACT_V_CLITICO_RX + r")\s+([^,.;?!]+)"
+)
+_ACT_CORTES_NP = frozenset(
+    "que quien quienes donde cuando como porque pero sino aunque mientras en por con sin sobre entre durante "
+    "tras ante desde hasta contra hacia segun a al no ya aun todavia tambien solo recien siempre nunca antes "
+    "despues luego ahora ayer hoy fue fueron es son era eran sera seran ha han habia habian esta estan estuvo "
+    "puede pueden podria podrian debe deben se le les lo me te nos si ni".split()
+)
+
+
+
+def _act_raiz(w):
+    if len(w) <= 3:
+        return w
+    for pref, base in (
+        ("municipi", "municip"), ("municipalidad", "municip"), ("alcald", "alcald"), ("concejal", "concejal"),
+        ("diputad", "diputad"), ("senador", "senador"), ("direct", "direct"), ("trabajador", "trabajador"),
+        ("escolar", "escolar"), ("vecin", "vecin"), ("geograf", "geograf"), ("editor", "editor"),
+        ("fotograf", "fotograf"), ("arqueolog", "arqueolog"), ("responsab", "responsab"), ("retras", "retras"),
+        ("atras", "retras"), ("inviern", "inviern"), ("invern", "inviern"),
+    ):
+        if w.startswith(pref):
+            return base
+    if len(w) > 5 and w.endswith("es") and w[-3] not in "aeiou":
+        return w[:-2]
+    if len(w) > 4 and w.endswith("s"):
+        return w[:-1]
+    return w
+
+
+_ACT_ORG_RAICES = frozenset(_act_raiz(w) for w in _ACT_ORG)
+_ACT_ROL_RAICES = frozenset(_act_raiz(w) for w in _ACT_ROL)
+_ACT_DOC_RAICES = frozenset(_act_raiz(w) for w in _ACT_DOC)
+_ACT_ADJ_RAICES = frozenset(_act_raiz(w) for w in _ACT_ADJ_GEN) - (_ACT_ORG_RAICES | _ACT_ROL_RAICES)
+_ACT_INTERNOS_RAICES = frozenset(_act_raiz(w) for w in _ACT_INTERNOS)
+_ACT_GENERICOS_RAICES = frozenset(_act_raiz(w) for w in _ACT_GENERICOS)
+_ACT_INANIMADO_RAICES = frozenset(_act_raiz(w) for w in _ACT_INANIMADO) - (_ACT_ORG_RAICES | _ACT_ROL_RAICES)
+_ACT_NO_SIGLA = (
+    _ACT_STOP | _ACT_ORG | _ACT_ROL | _ACT_DOC | _ACT_ADJ_GEN | frozenset(
+        "mes dia año ano hora lunes martes miercoles jueves viernes sabado domingo enero febrero marzo abril "
+        "mayo junio julio agosto septiembre octubre noviembre diciembre ley red fin uso sur rio mar via voz vez "
+        "pan sol luz pie gas agua aire casa obra plan peso caso meta zona pais nota vida ruta bola faja fosa veda "
+        "pago bien mal gran cien mil dos tres cuatro cinco seis siete ocho nueve diez once doce ciento".split()
+    )
+)
+
+
+def _act_stem_verbo(v):
+    if not v:
+        return ""
+    for suf in ("ieron", "aron", "aban", "aran", "eran", "iran", "ando", "iendo", "ado", "ada", "ados", "adas",
+                "ido", "ida", "idos", "idas", "ara", "era", "ira", "aba", "ian", "io", "ia", "an", "en",
+                "ar", "er", "ir", "o", "a", "e"):
+        if len(v) > len(suf) + 2 and v.endswith(suf):
+            return v[:-len(suf)]
+    return v[:6]
+
+
+def _act_mismo_verbo(v1, v2):
+    if not v1 or not v2:
+        return False
+    if v1 == v2 or _act_stem_verbo(v1) == _act_stem_verbo(v2):
+        return True
+    g = [next((_ACT_VERBO_A_GRUPO[c] for c in (v, _act_stem_verbo(v), v[:6], v[:5], v[:4]) if c in _ACT_VERBO_A_GRUPO), None)
+         for v in (v1, v2)]
+    return g[0] is not None and g[0] == g[1]
+
+
+def _act_es_sigla(sig, palabras):
+    if not sig or not sig.isalpha() or not (2 <= len(sig) <= 10) or sig in _ACT_NO_SIGLA or _act_raiz(sig) in _ACT_ADJ_RAICES:
+        return False
+    ws = [w for w in palabras if len(w) >= 2 and w not in _ACT_STOP]
+    if len(ws) < 2 or sig in ws:
+        return False
+    ini = "".join(w[0] for w in ws)
+    if sig == ini or (len(sig) >= 4 and sig.endswith("ch") and sig[:-2] == ini):
+        return True
+    if len(sig) == 2:
+        return False
+    if len(ws) >= 4 and len(sig) == len(ws) - 1:
+        if any(sig == "".join(w[0] for j, w in enumerate(ws) if j != k) for k in range(1, len(ws))):
+            return True
+    if _act_raiz(ws[0]) not in _ACT_ORG_RAICES:
+        return False
+    n_s, n_w, memo = len(sig), len(ws), {}
+
+    def dp(i, j):
+        if i == n_s:
+            return j == n_w or (j == n_w - 1 and _act_raiz(ws[j]) in _ACT_ADJ_RAICES)
+        if j == n_w:
+            return i == n_s - 2 and sig[i:] == "ch"
+        k = (i, j)
+        if k not in memo:
+            w = ws[j]
+            ok = any(sig[i : i + l] == w[:l] and dp(i + l, j + 1) for l in range(1, min(len(w), n_s - i, 5) + 1))
+            if not ok and j > 0 and n_w >= 3 and _act_raiz(w) in _ACT_ADJ_RAICES:
+                ok = dp(i, j + 1)
+            memo[k] = ok
+        return memo[k]
+
+    return dp(0, 0)
+
+
+def _act_recortar_np(bruto):
+    bruto = bruto.strip(" ,.;:¿?¡!\"'«»“”()")
+    if not bruto:
+        return ""
+    palabras = re.findall(r"[a-zñ0-9]+", bruto)
+    out = []
+    for idx, w in enumerate(palabras):
+        if idx > 0 and (w in _ACT_CORTES_NP or _ACT_RE_V_ATRIB.fullmatch(w)):
+            break
+        if idx > 0 and w == "de" and idx + 1 < len(palabras):
+            nxt = palabras[idx + 1]
+            rn = _act_raiz(nxt)
+            if nxt.isdigit() or (len(nxt) >= 5 and nxt.endswith(("ar", "er", "ir"))
+                                 and rn not in _ACT_ORG_RAICES and rn not in _ACT_ROL_RAICES and rn not in _ACT_ADJ_RAICES):
+                break
+        if idx > 0 and w == "del" and idx + 1 < len(palabras) and palabras[idx + 1].isdigit():
+            break
+        if idx > 0 and w == "para" and not (idx + 1 < len(palabras) and palabras[idx + 1] in ("el", "la", "los", "las")):
+            break
+        if w.isdigit():
+            break
+        out.append(w)
+        if len(out) >= 9:
+            break
+    while out and out[-1] in ("de", "del", "la", "el", "los", "las", "y", "e", "para", "un", "una"):
+        out.pop()
+    return " ".join(out)
+
+
+def _act_norm_actor(bruto, explicito=False):
+    np = _act_recortar_np(bruto)
+    if not np:
+        return None
+    toks = np.split()
+    propio = any(t in ("propia", "propio") for t in toks[:3])
+    while toks and toks[0] in ("el", "la", "los", "las", "un", "una", "unos", "unas", "su", "sus",
+                               "este", "esta", "ese", "esa", "dicho", "dicha", "propia", "propio", "mismo", "misma"):
+        toks.pop(0)
+    if not toks:
+        return None
+    if _act_raiz(toks[0]) in _ACT_DOC_RAICES and len(toks) >= 3:
+        for sep_idx in range(1, min(4, len(toks))):
+            if toks[sep_idx] in ("de", "del", "por") and sep_idx + 1 < len(toks):
+                toks = toks[sep_idx + 1 :]
+                while toks and toks[0] in ("el", "la", "los", "las", "un", "una"):
+                    toks.pop(0)
+                break
+    if len(toks) >= 3 and toks[0] in ("equipo", "grupo", "delegacion", "directiva") and toks[1] in ("de", "del"):
+        interno = toks[2:]
+        while interno and interno[0] in ("el", "la", "los", "las", "un", "una"):
+            interno.pop(0)
+        if interno and any(_act_raiz(w) in _ACT_ORG_RAICES or _act_raiz(w) in _ACT_ROL_RAICES for w in interno):
+            toks = interno
+    signif = [w for w in toks if len(w) >= 2 and w not in _ACT_STOP]
+    if not signif:
+        return None
+    r0 = _act_raiz(signif[0])
+    if r0 in _ACT_INANIMADO_RAICES or r0 in _ACT_DOC_RAICES:
+        return None
+    if signif[0] == "corte" and len(signif) >= 2 and signif[1] in ("agua", "luz", "transito", "energia", "suministro"):
+        return None
+    cabezas = [w for w in signif if _act_raiz(w) in _ACT_ORG_RAICES or _act_raiz(w) in _ACT_ROL_RAICES]
+    es_sigla = len(signif) == 1 and 2 <= len(signif[0]) <= 10 and signif[0] not in _ACT_NO_SIGLA and r0 not in _ACT_ADJ_RAICES
+    es_persona = explicito and 2 <= len(signif) <= 3 and all(
+        len(w) >= 3 and _act_raiz(w) not in (_ACT_INANIMADO_RAICES | _ACT_DOC_RAICES | _ACT_ADJ_RAICES) for w in signif
+    )
+    es_lugar = explicito and len(signif) == 1 and len(signif[0]) >= 4 and r0 not in (_ACT_INANIMADO_RAICES | _ACT_DOC_RAICES | _ACT_ADJ_RAICES)
+    if not (cabezas or es_sigla or es_persona or es_lugar):
+        return None
+    if len(signif) == 1 and r0 in (_ACT_ADJ_RAICES | _ACT_INANIMADO_RAICES | _ACT_DOC_RAICES):
+        return None
+    stems = {_act_raiz(w) for w in signif}
+    head_stems = {_act_raiz(w) for w in cabezas}
+    mod_stems = {_act_raiz(w) for w in signif if w not in cabezas and _act_raiz(w) not in _ACT_ADJ_RAICES}
+    interno_rol = r0 in _ACT_INTERNOS_RAICES and not any(_act_raiz(w) in (_ACT_ORG_RAICES - _ACT_INTERNOS_RAICES) for w in signif[1:])
+    generico = (len(signif) == 1 and r0 in _ACT_GENERICOS_RAICES) or (
+        propio and all(_act_raiz(w) in (_ACT_GENERICOS_RAICES | _ACT_ADJ_RAICES) for w in signif)
+    )
+    return {"raw": " ".join(toks), "toks": signif, "stems": stems, "heads": head_stems, "mods": mod_stems,
+            "sigla": es_sigla, "interno": interno_rol, "generico": generico, "propio": propio}
+
+
+def _act_mapa_siglas(oraciones):
+    mapa = {}
+    for s in oraciones:
+        for m in _ACT_RE_PAREN_SIGLA.finditer(s):
+            sig, palabras = m.group(2), m.group(1).split()
+            for ini in range(len(palabras)):
+                sub = palabras[ini:]
+                if _act_es_sigla(sig, sub):
+                    ent = _act_norm_actor(" ".join(sub), explicito=True)
+                    if ent:
+                        mapa[sig] = ent["toks"]
+                    break
+    return mapa
+
+
+def _act_mismo_actor(a, b, alias_map=None):
+    if not a or not b:
+        return False
+    if a["toks"] == b["toks"] or a["stems"] == b["stems"]:
+        return True
+    alias_map = alias_map or {}
+    for x, y in ((a, b), (b, a)):
+        if len(x["toks"]) == 1:
+            sig = x["toks"][0]
+            if sig in alias_map:
+                exp = _act_norm_actor(" ".join(alias_map[sig]), explicito=True)
+                if exp and (exp["stems"] <= y["stems"] or y["stems"] <= exp["stems"] or exp["toks"] == y["toks"]):
+                    return True
+            if _act_es_sigla(sig, y["toks"]):
+                return True
+        if x["generico"] and len(x["toks"]) == 1:
+            hip = _ACT_HIPERONIMOS.get(x["toks"][0])
+            if hip and any(w in hip for w in y["toks"]):
+                return True
+    sa, sb = a["stems"], b["stems"]
+    if sa < sb or sb < sa:
+        menor = a if len(sa) < len(sb) else b
+        if any(_act_raiz(w) not in _ACT_ADJ_RAICES for w in menor["toks"]):
+            return True
+    if a["heads"] & b["heads"]:
+        return not a["mods"] or not b["mods"] or bool(a["mods"] & b["mods"])
+    if len((a["mods"] & b["mods"]) - _ACT_ADJ_RAICES) >= 2:
+        return True
+    for wa in a["toks"]:
+        hip = _ACT_HIPERONIMOS.get(wa)
+        if hip and any(wb in hip for wb in b["toks"]) and (not a["mods"] or not b["mods"] or (a["mods"] & b["mods"])):
+            return True
+    return False
+
+
+def _act_clausulas(oracion):
+    salida = []
+    for p in (p.strip(" ,;.") for p in _ACT_RE_SPLIT_FUERTE.split(oracion) if p.strip(" ,;.")):
+        m_y = list(_ACT_RE_SPLIT_Y.finditer(p))
+        cortes, fines = [0], []
+        for m in m_y:
+            if _ACT_RE_V_ATRIB.search(p[cortes[-1] : m.start()]) and _ACT_RE_V_ATRIB.search(p[m.end() :]):
+                fines.append(m.start())
+                cortes.append(m.end())
+        fines.append(len(p))
+        salida.extend(seg for ini, fin in zip(cortes, fines) if (seg := p[ini:fin].strip(" ,;.")))
+    return salida
+
+
+def _act_extraer_actores_texto(texto, explicito=False):
+    encontrados = []
+    for m in _ACT_RE_PREP_INI.finditer(texto):
+        ent = _act_norm_actor(texto[m.end() : m.end() + 90], explicito=explicito)
+        if ent and not any(ent["toks"] == e["toks"] for e in encontrados):
+            encontrados.append(ent)
+    return encontrados
+
+
+def _act_marco(actor, verbo, contenido, paciente=None, explicito=True, doc_cita=False, pred_foco=False):
+    return {"actor": actor, "verbo": verbo, "paciente": paciente, "contenido": contenido,
+            "explicito": explicito, "doc_cita": doc_cita, "pred_foco": pred_foco}
+
+
+def _act_extraer_marco(clausula):
+    c = clausula.strip(" .")
+    if not c:
+        return None
+    if m := _ACT_RE_CITA_DIRECTA.search(c):
+        if actor := _act_norm_actor(m.group(3), explicito=True):
+            return _act_marco(actor, m.group(2), m.group(1).strip(" ,."))
+    if m := _ACT_RE_SEGUN_VERBO.search(c):
+        if actor := _act_norm_actor(m.group(2), explicito=True):
+            return _act_marco(actor, m.group(1), (c[: m.start()] + " " + c[m.end() :]).strip(" ,."))
+    if m := _ACT_RE_SEGUN_DOC.search(c):
+        if actor := _act_norm_actor(m.group(2), explicito=True):
+            doc_pal = m.group(1)
+            verbo = doc_pal if doc_pal in ("estimacion", "calculo", "proyeccion", "propuesta", "acusacion", "denuncia", "medicion") else ""
+            es_doc = doc_pal in ("balance", "rendicion", "acta", "minuta", "boletin", "oficio", "catalogo", "nomina", "registro", "documento")
+            return _act_marco(actor, verbo, (c[: m.start()] + " " + c[m.end() :]).strip(" ,."), doc_cita=es_doc)
+    if m := _ACT_RE_SEGUN_SIMPLE.search(c):
+        if actor := _act_norm_actor(m.group(1), explicito=True):
+            return _act_marco(actor, "", (c[: m.start()] + " " + c[m.end() :]).strip(" ,."))
+    if m := _ACT_RE_PARA_INICIO.match(c):
+        es_para = c.startswith("para ")
+        actor = _act_norm_actor(m.group(1), explicito=not es_para)
+        if actor and (not es_para or actor["heads"] or actor["sigla"] or len(actor["toks"]) >= 2):
+            return _act_marco(actor, "", m.group(2).strip(" ,."))
+    if m := _ACT_RE_DE_ACUERDO.search(c):
+        if actor := _act_norm_actor(m.group(1), explicito=True):
+            return _act_marco(actor, "", (c[: m.start()] + " " + c[m.end() :]).strip(" ,."))
+    if m := _ACT_RE_PRED_ATRIB.search(c):
+        if actor := _act_norm_actor(m.group(2), explicito=True):
+            verbo = m.group(1) or ("manos" if "manos" in m.group(0) else "")
+            return _act_marco(actor, verbo, c[: m.start()].strip(" ,."), pred_foco=True)
+    if m := _ACT_RE_ESCINDIDA.search(c):
+        if actor := _act_norm_actor(m.group(1), explicito=True):
+            resto = m.group(2).strip()
+            mv = _ACT_RE_V_ATRIB.search(resto)
+            return _act_marco(actor, mv.group(0) if mv else "", resto)
+    if m := _ACT_RE_CLITICO_VS.search(c):
+        actor = _act_norm_actor(m.group(2), explicito=True)
+        if actor and (actor["heads"] or actor["sigla"]):
+            return _act_marco(actor, m.group(1), (c[: m.start()] + " " + m.group(1)).strip(" ,."))
+    if m := _ACT_RE_PASIVA.search(c):
+        if actor := _act_norm_actor(m.group(2), explicito=True):
+            antes = c[: m.start()].strip(" ,.")
+            paciente = _act_norm_actor(_ACT_RE_LEAD.sub("", antes), explicito=False)
+            return _act_marco(actor, m.group(1), (antes + " " + m.group(1) + " " + c[m.end() :]).strip(" ,."), paciente=paciente)
+    sin_lead = _ACT_RE_LEAD.sub("", c).strip()
+    lead = c[: len(c) - len(sin_lead)].strip(" ,.")
+    for mv in _ACT_RE_V_ATRIB.finditer(sin_lead):
+        izq_raw = sin_lead[: mv.start()].strip(" ,")
+        if not izq_raw or re.search(r"\bque\b", izq_raw):
+            continue
+        if re.search(r"\bse\s+$", sin_lead[: mv.start()]) and mv.group(0) not in ("pronuncia", "pronuncio", "encargo"):
+            continue
+        izq = _ACT_RE_PREP_SIN_COMA.sub("", re.split(r",|\b(?:porque|cuando|donde|mientras|aunque|pues|como)\b", izq_raw)[-1].strip()).strip()
+        for _ in range(2):
+            izq = re.sub(r"\s+(?:no|ya|aun|todavia|tambien|solo|recien|siempre|nunca|se|lo|la|los|las|le|les)$", "", izq)
+        actor = _act_norm_actor(izq, explicito=True)
+        if not actor:
+            continue
+        resto = sin_lead[mv.end() :].strip(" ,.")
+        mo = _ACT_RE_OBJ_ACTOR.match(resto)
+        paciente = _act_norm_actor(mo.group(1), explicito=False) if mo else None
+        return _act_marco(actor, mv.group(0), (lead + " " + resto).strip(), paciente=paciente, explicito=False)
+    return None
+
+
+def _act_anclas(texto, excluir_stems=None):
+    excluir = excluir_stems or set()
+    nums = set(re.findall(r"\b\d+(?:[.,:]\d+)*\b", texto))
+    pals = {r for w in re.findall(r"[a-zñ]{4,}", texto)
+            if w not in _ACT_STOP and (r := _act_raiz(w)) not in excluir and w not in excluir}
+    return nums, pals
+
+
+def _act_sujeto_foco(texto):
+    for w in re.findall(r"[a-zñ]{4,}", _ACT_RE_LEAD.sub("", texto.strip())):
+        if w not in _ACT_STOP and _act_raiz(w) not in _ACT_ADJ_RAICES:
+            return _act_raiz(w)
+    return ""
+
+
+_ACT_FECHA_INICIAL = re.compile(r"^(?:durante|en) (" + _FECHA_DATOS.pattern + r"),? +")
+_ACT_FECHA_FINAL = re.compile(r" (?:durante|en) (" + _FECHA_DATOS.pattern + r")$")
+
+
+def _act_predicado_literal(frase):
+    """Separa la fecha de un predicado simple sin perder negaciones ni cifras."""
+    frase = re.sub(r"^(?:por su parte|a su vez|ademas|asimismo),? +", "", frase.rstrip(" .!?"))
+    inicio = _ACT_FECHA_INICIAL.match(frase)
+    if inicio:
+        frase = frase[inicio.end():]
+    m = re.match(r"^(?:(?:el|la|los|las) )?([a-zñ]+) (?:tambien )?(.+)$", frase)
+    if not m or not _ACTOR_DATOS.fullmatch(m[1]):
+        return None
+    final = _ACT_FECHA_FINAL.search(m[2]) if not inicio else None
+    fecha = inicio or final
+    predicado = m[2][:final.start()] if final else m[2]
+    # «En marzo subió tarifas» y «subió tarifas en marzo» aportan las mismas pistas.
+    if not fecha and len(predicado.split()) < 3:
+        return None
+    return m[1], predicado, fecha[1] if fecha else None
+
+
+def _act_preparar_fuentes(originales):
+    alias_base = _act_mapa_siglas(originales)
+    marcos, actores_doc, duenos_actuales = [], [], []
+    df_nums, df_pals, df_verbos = Counter(), Counter(), Counter()
+    topicos_por_idx, duenos_por_idx = {}, {}
+    sujetos, predicados = set(), {}
+
+    for i, s in enumerate(originales):
+        if s.startswith(("¿", "escribe ", "distingue ", "prepara ", "cuenta ", "redacta ", "arma ", "desarrolla ")) or "incluye literalmente" in s:
+            continue
+        simple = _act_predicado_literal(s)
+        if simple:
+            sujeto, predicado, fecha = simple
+            sujetos.add(sujeto)
+            predicados.setdefault(predicado, []).append((sujeto, fecha, i))
+        if len(originales) >= 6 and _ACT_RE_ENCABEZADO.search(s) and len(s) < 160:
+            parte_hdr = re.sub(r"\ba\s+(?:clubes|vecinos|usuarios|escuelas|familias)\b", "", s)
+            ents_hdr = [e for e in _act_extraer_actores_texto("el " + parte_hdr, explicito=False) if not e["interno"] and e["heads"]]
+            if ents_hdr:
+                duenos_actuales = ents_hdr
+                actores_doc.extend((i, e) for e in ents_hdr)
+            continue
+        duenos_por_idx[i] = list(duenos_actuales)
+        ns_all, ps_all = _act_anclas(s)
+        topicos_por_idx[i] = (ns_all, ps_all)
+        df_nums.update(ns_all)
+        df_pals.update(ps_all)
+        verbos_en_s = set()
+        for cl in _act_clausulas(s):
+            m = _act_extraer_marco(cl)
+            if m:
+                m["idx"], m["clausula"] = i, cl
+                m["nums"], m["pals"] = _act_anclas(m["contenido"], m["actor"]["stems"])
+                m["anaforico"] = (
+                    (bool(re.match(r"^(?:lo|la|los|las)\s+" + _ACT_V_CLITICO_RX + r"\b", cl)) and len(m["pals"]) <= 1)
+                    or (not m["pals"] and not m["nums"])
+                )
+                m["foco"] = _act_sujeto_foco(m["contenido"]) if m["pred_foco"] else ""
+                m["obj_actores"] = [e for e in _act_extraer_actores_texto(m["contenido"], explicito=False)
+                                    if not _act_mismo_actor(e, m["actor"], alias_base)]
+                marcos.append(m)
+                actores_doc.append((i, m["actor"]))
+                if m["paciente"]:
+                    actores_doc.append((i, m["paciente"]))
+                if m["verbo"]:
+                    verbos_en_s.add(_act_stem_verbo(m["verbo"]))
+            actores_doc.extend((i, ext) for ext in _act_extraer_actores_texto(cl, explicito=False))
+        df_verbos.update(verbos_en_s)
+
+    estado = (alias_base, marcos, actores_doc, df_nums, df_pals, df_verbos, topicos_por_idx, duenos_por_idx,
+              sujetos, predicados)
+    return estado
+
+
+def _act_es_metonimia_interna(act_f, act_s, sf_idx, originales, duenos_por_idx, alias_map):
+    if len(originales) < 5:
+        return False
+    duenos = duenos_por_idx.get(sf_idx) or []
+    return (
+        (act_s["interno"] and (len(act_s["toks"]) == 1 or any(_act_mismo_actor(act_f, d, alias_map) for d in duenos)))
+        or (act_f["interno"] and (len(act_f["toks"]) == 1 or any(_act_mismo_actor(act_s, d, alias_map) for d in duenos)))
+    )
+
+
+def _v8_actor(originales, f, contexto=None):
+    """Retorna el índice entero de la fuente que contradice la atribución en ``f``, o ``None``."""
+    if not originales or not f or len(f) < 12 or f in originales:
+        return None
+    estado = contexto if contexto is not None else _act_preparar_fuentes(originales)
+    (alias_base, marcos, actores_doc, df_nums, df_pals, df_verbos, topicos_por_idx, duenos_por_idx,
+     sujetos, predicados) = estado
+    simple = _act_predicado_literal(f)
+    if simple and simple[0] in sujetos:
+        sujeto, predicado, fecha = simple
+        # La misma acción puede constar para varios sujetos. Buscar primero
+        # respaldo propio, incluso si la síntesis omite una fecha de la fuente.
+        origen = {actor: i for actor, cuando, i in predicados.get(predicado, ())
+                  if not fecha or (cuando and len(fecha) <= len(cuando) and _misma_fecha(fecha, cuando))}
+        if any(otro == sujeto or otro in _ACT_HIPERONIMOS.get(sujeto, ())
+               or sujeto in _ACT_HIPERONIMOS.get(otro, ()) for otro in origen):
+            return None
+        if origen:
+            # Puede haber varios responsables y ninguno ser el del texto.
+            # Devolver un pasaje comprobable sin afirmar exclusividad.
+            return min(origen.values())
+    if not marcos:
+        return None
+    alias_f = _act_mapa_siglas([f])
+    alias_map = {**alias_base, **alias_f} if alias_f else alias_base
+
+    mejor_idx, mejor_puntaje = None, 0.0
+    for cl in _act_clausulas(f):
+        tf = _act_extraer_marco(cl)
+        if not tf:
+            continue
+        act_f = tf["actor"]
+        if (act_f["propio"] and act_f["generico"]) or not any(_act_mismo_actor(act_f, a, alias_map) for _, a in actores_doc):
+            continue
+
+        nums_f, pals_f = _act_anclas(tf["contenido"], act_f["stems"])
+        pals_f_todo = _act_anclas(tf["contenido"])[1]
+        foco_f = _act_sujeto_foco(tf["contenido"]) if tf["pred_foco"] else ""
+        verbo_f, st_verbo_f = tf["verbo"], _act_stem_verbo(tf["verbo"])
+        agentes_internos = (
+            [e for ma in _ACT_RE_AGENTE_INTERNO.finditer(tf["contenido"]) if (e := _act_norm_actor(ma.group(1), explicito=False))]
+            if tf["explicito"] else []
+        )
+
+        verbo_excl_rival = bool(
+            st_verbo_f and df_verbos.get(st_verbo_f, 0) == 1
+            and any(_act_stem_verbo(sf["verbo"]) == st_verbo_f and not _act_mismo_actor(act_f, sf["actor"], alias_map) for sf in marcos)
+        )
+        foco_excl_rival = bool(
+            foco_f and df_pals.get(foco_f, 0) == 1
+            and any(foco_f in sf["pals"] and not _act_mismo_actor(act_f, sf["actor"], alias_map) for sf in marcos)
+        )
+
+        respaldado = False
+        for sf in marcos:
+            if not _act_mismo_actor(act_f, sf["actor"], alias_map):
+                continue
+            if tf["paciente"] and sf["paciente"] and not _act_mismo_actor(tf["paciente"], sf["paciente"], alias_map):
+                continue
+            if sf["paciente"] and not (sf["paciente"]["stems"] & pals_f_todo):
+                continue
+            coinc_v = _act_mismo_verbo(verbo_f, sf["verbo"])
+            coinc_n, coinc_p = nums_f & sf["nums"], pals_f & sf["pals"]
+            if (coinc_v and (sf["anaforico"] or coinc_n or coinc_p) and (not foco_excl_rival or not tf["pred_foco"])) or (
+                not verbo_excl_rival and not foco_excl_rival and (coinc_n or len(coinc_p) >= 2 or (foco_f and foco_f in sf["pals"]))
+            ):
+                respaldado = True
+                break
+        if respaldado:
+            continue
+
+        for sf in marcos:
+            act_s = sf["actor"]
+            if _act_mismo_actor(act_f, act_s, alias_map) or _act_es_metonimia_interna(act_f, act_s, sf["idx"], originales, duenos_por_idx, alias_map):
+                continue
+            if not tf["paciente"] and (
+                re.search(r"\b(?:descart|neg|rechaz)\w* que\b", sf["clausula"])
+                or (verbo_f and any(verbo_f in originales[k].split()
+                                    for k, actor in actores_doc if k != sf["idx"] and _act_mismo_actor(act_f, actor, alias_map)))
+            ):
+                continue
+            if tf["doc_cita"]:
+                if any(_act_mismo_actor(act_f, d, alias_map) for d in (duenos_por_idx.get(sf["idx"]) or [])):
+                    continue
+                if any(_act_mismo_actor(ai, act_s, alias_map) for ai in agentes_internos):
+                    continue
+
+            es_obj_en_sf = bool(
+                (sf["paciente"] and _act_mismo_actor(act_f, sf["paciente"], alias_map))
+                or any(_act_mismo_actor(act_f, oa, alias_map) for oa in sf["obj_actores"])
+            )
+            intercambio = bool(
+                es_obj_en_sf and ((tf["paciente"] and _act_mismo_actor(tf["paciente"], act_s, alias_map)) or (act_s["stems"] & pals_f_todo))
+            )
+
+            pals_s_eval = sf["pals"] if intercambio else (sf["pals"] - act_f["stems"])
+            pals_f_eval = pals_f if intercambio else (pals_f - act_s["stems"])
+            coinc_n, coinc_p = nums_f & sf["nums"], pals_f_eval & pals_s_eval
+            coinc_v = _act_mismo_verbo(verbo_f, sf["verbo"])
+
+            # En documentos extensos, compartir el tema o las cifras de una
+            # tabla no basta para imputar un cambio de autor. Exigir intercambio
+            # de roles o dos emisores anclados y una atribución explícita.
+            if len(originales) > 4 and not intercambio:
+                if not (tf["explicito"] and not tf["doc_cita"] and coinc_v and len(coinc_p) >= 2
+                        and any(_act_mismo_actor(act_f, otro["actor"], alias_map) for otro in marcos)):
+                    continue
+            puntaje = (
+                sum(2.5 if df_nums.get(n, 0) == 1 else 1.0 for n in coinc_n)
+                + sum(1.5 if df_pals.get(p, 0) == 1 else 0.6 for p in coinc_p)
+                + ((2.0 if st_verbo_f and df_verbos.get(st_verbo_f, 0) == 1 else 1.2) if coinc_v else 0.0)
+                + (1.5 if foco_f and foco_f in pals_s_eval and df_pals.get(foco_f, 0) == 1 else 0.0)
+            )
+            if sf["anaforico"] and puntaje >= 1.5 and (sf["idx"] - 1) in topicos_por_idx:
+                prev_n, prev_p = topicos_por_idx[sf["idx"] - 1]
+                puntaje += min(1.5, 0.5 * (len(nums_f & prev_n) + len(pals_f_eval & prev_p)))
+            if intercambio and (coinc_v or coinc_p or coinc_n):
+                puntaje += 3.5
+
+            umbral = 3.0 if (len(originales) <= 6 or tf["explicito"] or intercambio) else 4.0
+            if puntaje >= umbral and puntaje > mejor_puntaje:
+                mejor_puntaje, mejor_idx = puntaje, sf["idx"]
+
+    return mejor_idx
+
+
+def _cambio_local(a, b, edicion=False):
+    """Compara oraciones alineadas. Una ampliación puede agregar una salvedad."""
+    for tipo, x, y in _PARES:
+        dx = len(x.findall(a)) - len(x.findall(b))
+        dy = len(y.findall(a)) - len(y.findall(b))
+        if dx * dy < 0:
+            return tipo
+    if re.search(r"\b(?:entre quienes|entre los que|de quienes)\b", a) and re.search(r"\b(?:todos|todas)\b", b):
+        return "alcance"
+    if _cambio_fecha(a, b):
+        return "fecha"
+    negacion_equivalente = (re.search(r"\bno (?:contempla|incluye|preve)\b", a)
+                           and re.search(r"\b(?:descarta|excluye)\b", b))
+    negacion_equivalente = negacion_equivalente or (
+        ("falta de " in a and "escasez de " in b and not _NEGACION_DATOS.search(a.replace("falta de ", "")))
+        or (_ALC_IGNORA.search(a) and _ALC_IGNORA.search(b))
+        or (re.search(r"\bningun\w*\b", a) and _ALC_EXCEPTO.search(a) and _ALC_SOLO.search(b))
+        or (re.search(r"\bno (?:autoriza|permite)\b", a) and re.search(r"\b(?:impide|prohibe)\b", b))
+        or (re.search(r"\bno (?:cobr|aplic)\w+", a) and re.search(r"\b(?:libres?|exent[ao]s?) de\b", b)))
+    if not negacion_equivalente and bool(_NEGACION_DATOS.search(a)) != bool(_NEGACION_DATOS.search(b)):
+        if re.search(r"\bningun[ao]? otr[oa]\b", a) and not re.search(r"\botr[oa]s?\b", b):
+            return None
+        # «Sin» puede ser un complemento agregado después de la proposición.
+        if _NEGACION_DATOS.search(a) or edicion or re.search(r"\b(?:incluso sin|no \w+)\b", b) and (
+                re.sub(r"\bno ", "", b) == a or "solo si" in a):
+            return "negacion"
+    na, nb = (re.findall(r"\b\d+(?:[.,:]\d+)*\b", f) for f in (a, b))
+    if edicion:
+        def orden(frase):
+            cantidades = [(m.start(), m.group()) for m in re.finditer(r"\b\d+(?:[.,:]\d+)*\b", frase)]
+            cantidades.extend((ini, n) for n, _, ini, _ in _numeros_en_palabras(frase))
+            return [n for _, n in sorted(cantidades)]
+        na, nb = orden(a), orden(b)
+    # Cambiar la presentación de una serie cronológica conserva las parejas cifra-año.
+    def serie(frase):
+        return set(re.findall(r"\b(\d+(?:[.,]\d+)*) (?:[a-zñ]+ ){1,5}((?:19|20)\d{2})\b", frase))
+    cronologia = False
+    if not edicion and na != nb and len(na) >= 4:
+        pares = serie(a)
+        cronologia = len(na) == len(nb) == 2 * len(pares) and pares == serie(b)
+    if not cronologia and na != nb and (sorted(na) == sorted(nb) or edicion and len(na) == len(nb)):
+        return "orden_cifras"
+    if _cambio_unidad(a, b):
+        return "unidad"
+    return None
+
+
+_UNIDAD_EXPLICITA = re.compile(
+    r"%|puntos|kilos|gramos|toneladas|kilometros(?: cuadrados)?|metros(?: cuadrados| cubicos)?|"
+    r"hectareas|litros|pesos|uf|utm|horas|minutos|segundos|dias|meses|años|"
+    r"personas|habitantes|hogares|familias|viviendas|viajes|pasajeros|asistencias")
+
+
+def _contradiccion_explicita(pasaje, frase, tipo):
+    """Con evidencia parcial, exigir dos unidades claras o un hito fechado."""
+    if tipo == "posible_cambio_unidad":
+        def explicitas(texto):
+            return [(n, u, p) for n, u, p in _medidas(texto) if _UNIDAD_EXPLICITA.fullmatch(u)]
+        return any(x == y and (u != v or (p and q and p != q))
+                   for x, u, p in explicitas(pasaje) for y, v, q in explicitas(frase))
+    if tipo == "posible_cambio_fecha":
+        origen, cambio = _origen_plazo(pasaje), _origen_plazo(frase)
+        if origen and cambio and origen[0] == cambio[0] and origen[1] != cambio[1]:
+            return True
+        fechas = set(_FECHA_DATOS.findall(pasaje))
+        nuevas = set(_FECHA_DATOS.findall(frase))
+        return (len(fechas) > 1 and len(nuevas) == 1 and nuevas < fechas
+                and _cruce_fecha(re.split(r"[.!?] +", pasaje), frase) is not None)
+    return False
+
+
+def _pasaje_dominante(referencia, fuentes):
+    """Agrupa por línea solo si cada pasaje conserva los límites de sus oraciones."""
+    if len(fuentes) <= 4 or "\n" not in referencia:
+        return {}
+    grupos = {}
+    i = 0
+    for linea in referencia.splitlines():
+        oraciones = dividir_oraciones(linea)
+        if oraciones != fuentes[i:i + len(oraciones)]:
+            return {}
+        if 1 <= len(oraciones) <= 4:
+            for k in range(i, i + len(oraciones)):
+                grupos[k] = (i, linea)
+        i += len(oraciones)
+    return grupos
+
+
+_PREGUNTA_COTEJO = {
+    "alcance": "¿A quiénes se observó y a qué grupo extiende el texto el resultado?",
+    "negacion": "¿Qué acción se niega? Comprueba a qué parte de la frase afecta la excepción.",
+    "ausencia": "¿La fuente descarta el hecho o simplemente carece de datos?",
+    "fecha": "Comprueba qué ocurrió en cada fecha y desde qué hito corre el plazo.",
+    "unidad": "Comprueba la unidad de cada cantidad, su frecuencia y su denominador.",
+    "orden_cifras": "Vincula cada cifra con su categoría y período antes de cambiar el orden.",
+    "estado": "Distingue la propuesta, el acuerdo y la ejecución. Conserva el grado de certeza.",
+    "atribucion": "Identifica quién sostuvo cada afirmación y quién recibió o revisó el documento.",
+    "causa": "¿Qué evidencia permite atribuir una causa en vez de registrar una coincidencia?",
+    "sentido": "Verifica la dirección del cambio o la decisión registrada.",
+}
+
+
+def _tasas_explicitas(frase):
+    return set(re.findall(r"\b(\d+(?:,\d+)?)\s*(?:%|por ciento)", frase))
+
+
+def _alcance_compuesto(originales, frase, candidatos):
+    """Una síntesis puede tomar el sujeto de una oración y la proporción de la siguiente."""
+    # Un porcentaje asociado a un grupo específico se trasladó al total
+    # aunque la fuente da otra tasa para el conjunto.
+    if re.search(r"\b(?:total|en su conjunto|en total|totalidad)\b", frase):
+        tasas = _tasas_explicitas(frase)
+        if len(tasas) == 1:
+            for k, fuente in enumerate(originales):
+                if re.search(r"\b(?:total|en su conjunto|en total|totalidad)\b", fuente):
+                    globales = _tasas_explicitas(fuente)
+                    if globales and not globales & tasas and any(
+                            tasas & _tasas_explicitas(otra)
+                            for otra in originales):
+                        return k, k
+    for k in sorted(candidatos):
+        fuente = originales[k]
+        if candidatos[k] >= 3 and _ALC_TODOS.search(frase) and _alc_alcance(fuente, frase):
+            return k, k
+        if not k or candidatos[k] < 2:
+            continue
+        grupo = re.search(r"\b(?:encuesto|entrevisto|consulto|sondeo) a (?:l[oa]s )?(\w+)", originales[k-1])
+        tasa = re.search(r"\b(\d+(?:,\d+)?)\s*(?:%|por ciento) de (?:ellos|ellas)\b", fuente)
+        if grupo and tasa and re.search(
+                rf"\b{re.escape(tasa[1])}\s*(?:%|por ciento) de (?:la poblacion|l[oa]s (?:habitantes|residentes|vecinos))\b",
+                frase) and not _ALC_MUESTRA.search(frase) and grupo[1] not in frase:
+            return k-1, k
+    return None
+
+
+def _foco_local(i, tokens, candidatos, claves, pasajes, fuentes, por_lineas, valor):
+    """Recupera un pasaje con vocabulario distintivo, sin cruzar documentos."""
+    if i in pasajes:
+        inicio, linea = pasajes[i]
+        grupo = [inicio]
+        while pasajes.get(grupo[-1]+1) == pasajes[i]:
+            grupo.append(grupo[-1]+1)
+    elif not por_lineas:
+        grupo = sorted(k for k, n in candidatos.items() if n >= 2)
+        if not grupo or grupo[-1] - grupo[0] > 2 or i not in grupo:
+            return None
+        grupo = list(range(grupo[0], grupo[-1]+1))
+        linea = " ".join(fuentes[k] for k in grupo)
+    else:
+        return None
+    fuera = max((n for k, n in candidatos.items() if k not in grupo), default=0)
+    # Con pocos indicios, conservar el contraste previo de unidades y fechas.
+    previo = ((linea, False) if i in pasajes and 0.35 <= valor < 0.65
+              and candidatos[i] >= max(3, fuera + 2) else None)
+    if fuera > 1:
+        return previo
+    compartidas = [tokens & claves[k] for k in grupo]
+    total = set().union(*compartidas)
+    if len(total) < 4 or len(total) * 2 < len(tokens):
+        return previo
+    # Atribución cruzada solo si dos oraciones aportan anclas distintas.
+    propias = Counter(w for s in compartidas for w in s)
+    dobles = sum(sum(propias[w] == 1 for w in s) >= 2 for s in compartidas) >= 2
+    return linea, dobles
+
+
+def _alerta_local(foco, oracion, frase, capa):
+    linea, dobles = foco
+    pasaje = plegar(linea)
+    # La fecha de un documento y su autor pueden ser distintos de los del hecho.
+    encabezado = _ACT_RE_ENCABEZADO.search(pasaje)
+    for alerta in _contrastar_oraciones(oracion, linea, capa):
+        tipo = alerta["tipo"]
+        if encabezado and tipo in ("posible_cambio_fecha", "posible_cambio_atribucion"):
+            continue
+        if (dobles and tipo == "posible_cambio_atribucion") or _contradiccion_explicita(pasaje, frase, tipo):
+            return alerta
+    return None
+
+
+def _contrastar_oraciones(texto, referencia, capa):
+    fuentes = dividir_oraciones(referencia)
+    originales = [plegar(s) for s in fuentes]
+    oraciones = dividir_oraciones(texto)
+    destino = [plegar(s) for s in oraciones]
+    # Al editar una copia casi idéntica, la posición da contexto incluso si
+    # se reemplazó una oración completa o se intercambiaron dos cantidades.
+    edicion = (len(destino) == len(fuentes) >= 4 and
+               sum(a == b for a, b in zip(originales, destino)) >= len(destino) * 0.7)
+    literales = set(originales)
+    pasajes = _pasaje_dominante(referencia, fuentes) if not edicion else {}
+    indice, claves, actores = {}, [], []
+    for i, a in enumerate(originales):
+        actores.append(set(_ACTOR_DATOS.findall(a)))
+        claves.append(_anclas_datos(a))
+        if a.startswith(("¿", "escribe ", "distingue ")) or "incluye literalmente" in a:
+            continue
+        for palabra in claves[i]:
+            indice.setdefault(palabra, []).append(i)
+    contexto = None
+    for j, f in enumerate(destino):
+        if f in literales:
+            continue
+        tokens = _anclas_datos(f)
+        candidatos = Counter(i for w in tokens for i in indice.get(w, ()))
+        tipo = None
+        respaldo = None
+        if edicion:
+            i = j
+        else:
+            # Dice con al menos dos anclas. Más exigente si hay muchas fuentes.
+            valor, indice_neg = max(((2 * n / (len(tokens) + len(claves[i])), -i)
+                                     for i, n in candidatos.items() if n >= 2), default=(0, 0))
+            # Para una atribución, la cifra y el objeto ayudan a ubicar la fuente.
+            presentes = set(_ACTOR_DATOS.findall(f))
+            if presentes and len(fuentes) <= 4 and any(presentes & grupo for grupo in actores):
+                foco = [(sum(2 if w.isdigit() else 1 for w in tokens & claves[k]
+                             if len(indice.get(w, ())) == 1 and w not in {x[:6] for x in presentes}), k)
+                        for k in candidatos if actores[k] and not actores[k] & presentes]
+                if foco and max(foco)[0] >= 2:
+                    valor, indice_neg = 1, -max(foco)[1]
+            i = -indice_neg
+            breve = len(fuentes) <= 4
+            if breve and candidatos:
+                alcance = _alcance_compuesto(originales, f, candidatos)
+                if alcance:
+                    i, fin = alcance
+                    tipo = "alcance"
+                    respaldo = " ".join(fuentes[i:fin+1])
+            if breve and candidatos and not tipo:
+                origen = _origen_plazo(f)
+                for k in sorted(candidatos):
+                    previo = _origen_plazo(originales[k])
+                    if origen and previo and origen[0] == previo[0] and origen[1] != previo[1]:
+                        i, tipo = k, "fecha"
+                        break
+                    if (candidatos[k] >= 2 and _cambio_unidad(originales[k], f)
+                            and _cambio_unidad(" ".join(originales), f)):
+                        i, tipo = k, "unidad"
+                        break
+            if breve and not tipo and valor >= 0.25:
+                cruce = _cruce_fecha(originales, f)
+                if cruce is not None:
+                    i, tipo = cruce, "fecha"
+            if breve and not tipo:
+                # La fecha puede corresponder a un segundo hito expresado con
+                # otro verbo. Alinear por evento antes de comparar fechas.
+                hitos = set(_hitos_fechados(f))
+                concordantes = [k for k in candidatos if hitos.intersection(_hitos_fechados(originales[k]))]
+                if len(concordantes) == 1:
+                    i = concordantes[0]
+            if originales and not tipo and not (_ALC_IGNORA.search(f) and _ALC_IGNORA.search(originales[i])):
+                if contexto is None:
+                    contexto = _act_preparar_fuentes(originales)
+                actor = _v8_actor(originales, f, contexto)
+                if actor is not None:
+                    i, tipo = actor, "atribucion"
+            if not tipo and not breve and candidatos[i] >= 2:
+                foco = _foco_local(i, tokens, candidatos, claves, pasajes, fuentes, "\n" in referencia, valor)
+                if foco:
+                    alerta = _alerta_local(foco, oraciones[j], f, capa)
+                    if alerta:
+                        yield alerta
+                        continue
+            if not tipo and valor < (0.40 if breve else 0.65):
+                continue
+        tipo = tipo or _cambio_local(originales[i], f, edicion)
+        if tipo == "fecha" and not edicion and len(originales) <= 4 and any(
+            set(_hitos_fechados(f)) & set(_hitos_fechados(t)) for t in originales if t != originales[i]
+        ) and _cruce_fecha(originales, f) is None:
+            tipo = None
+        if not tipo:
+            tipo = _v8_alcance(originales[i], f, originales[:i] + originales[i+1:])
+        if tipo:
+            original = respaldo or fuentes[i]
+            yield {"tipo": "posible_cambio_" + tipo, "categoria": "fidelidad", "capa": capa,
+                   "fragmento": oraciones[j][:240], "fuente": original[:240],
+                   "consejo": _PREGUNTA_COTEJO.get(tipo, "Comprueba la afirmación contra la fuente.")}
+
+
+def _sin_duplicados(pares):
+    objeto = dict(pares)
+    if len(objeto) != len(pares):
+        raise ValueError("El JSON contiene claves duplicadas.")
+    return objeto
+
+
 def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=None, permitir_markdown=False,
-            formato=None, umbral=None, max_chars_post=None):
+            formato=None, umbral=None, max_chars_post=None, evidencia=None, capas=None,
+            min_resumen=None, max_resumen=None):
     """Revisa ``texto`` y devuelve un dict con nota, veredicto y problemas."""
+    datos = genero == "reportaje_datos"
+    if capas is None:
+        capas = {}
+    if not isinstance(capas, dict) or any(
+        k not in ("titulo", "bajada", "grafico", "resumen") or not isinstance(v, str)
+        for k, v in capas.items()
+    ):
+        raise ValueError("capas admite titulo, bajada, grafico y resumen como texto")
+    if pauta is not None and not pauta.strip():
+        pauta = None
+    if datos and min_palabras is not None and max_palabras is not None and min_palabras > max_palabras:
+        raise ValueError("El mínimo supera al máximo")
     original = texto
     bloqueantes = []
+    palabras_capas = {k: contar_palabras(unicodedata.normalize("NFC", valor)) for k, valor in capas.items()}
+    cumple_resumen = None
+    if min_resumen is not None or max_resumen is not None:
+        if not datos:
+            raise ValueError("Los límites del resumen requieren el género reportaje_datos.")
+        if any(x is not None and (type(x) is not int or x < 1) for x in (min_resumen, max_resumen)):
+            raise ValueError("Los límites del resumen deben ser enteros positivos.")
+        if min_resumen is not None and max_resumen is not None and min_resumen > max_resumen:
+            raise ValueError("El mínimo del resumen supera al máximo.")
+        n = palabras_capas.get("resumen", 0)
+        cumple_resumen = bool(n) and (min_resumen is None or n >= min_resumen) and (
+            max_resumen is None or n <= max_resumen)
+        if not cumple_resumen:
+            if not n:
+                consejo = "Falta el resumen solicitado en las capas."
+            elif min_resumen and n < min_resumen:
+                consejo = f"El resumen tiene {n} palabras. El mínimo es {min_resumen}. Aclara el alcance o la fuente."
+            else:
+                consejo = (f"El resumen tiene {n} palabras. El máximo es {max_resumen}. "
+                           "Recorta contexto secundario y conserva el límite que cambia la conclusión.")
+            bloqueantes.append(dict(_bloqueante("largo_resumen", consejo), capa="resumen", penalizacion=0.0))
+    if datos and not texto.strip():
+        bloqueantes.append(_bloqueante("cuerpo_vacio", "Falta el cuerpo del reportaje."))
     if genero == "x" and max_chars_post is None:
         max_chars_post = 280
 
@@ -2108,7 +3961,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             bloqueantes.append(_bloqueante("json_en_bloque_de_codigo", "Entrega solo el objeto JSON, sin ``` alrededor."))
             bruto = re.sub(r"^```[a-z]*\s*|\s*```$", "", bruto)
         try:
-            obj = json.loads(bruto)
+            obj = json.loads(bruto, object_pairs_hook=_sin_duplicados)
             cadenas = []
 
             def _juntar(o):
@@ -2208,7 +4061,16 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     )
     _consejo_largo = _consejo_opinion if _es_opinion else _consejo_pauta
     umbral_bloq_corto = 0.95 if _es_opinion else (0.82 if genero == "noticia" else (0.85 if genero == "reportaje" else 0.90))
-    if min_palabras and min_palabras * 0.97 <= n_palabras < min_palabras:
+    cumple_largo = None
+    if min_palabras is not None or max_palabras is not None:
+        cumple_largo = ((min_palabras is None or min_palabras <= n_palabras)
+                        and (max_palabras is None or n_palabras <= max_palabras))
+    if datos and cumple_largo is False:
+        corto = min_palabras is not None and n_palabras < min_palabras
+        limite = f"mínimo de {min_palabras}" if corto else f"máximo de {max_palabras}"
+        bloqueantes.append(_bloqueante("muy_corto" if corto else "muy_largo",
+                                       f"El cuerpo tiene {n_palabras} palabras. Respeta el {limite}."))
+    elif min_palabras and min_palabras * 0.97 <= n_palabras < min_palabras:
         largo_cerca.append({"tipo": "casi_corto", "categoria": "formato", "penalizacion": 3.0,
                             "fragmento": f"{n_palabras} palabras (mínimo {min_palabras})",
                             "consejo": f"Te faltan {min_palabras - n_palabras} palabras. " + _consejo_largo})
@@ -2224,11 +4086,11 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             "muy_corto",
             f"{n_palabras} palabras; el mínimo es {min_palabras}. Agrega unas {faltan} palabras sin cortar lo que ya está. "
             + _consejo_largo))
-    if max_palabras and max_palabras < n_palabras <= max_palabras * 1.03:
+    if not datos and max_palabras and max_palabras < n_palabras <= max_palabras * 1.03:
         largo_cerca.append({"tipo": "casi_largo", "categoria": "formato", "penalizacion": 3.0,
                             "fragmento": f"{n_palabras} palabras (máximo {max_palabras})",
                             "consejo": f"Sobran {n_palabras - max_palabras} palabras: corta una frase de relleno."})
-    elif max_palabras and n_palabras > max_palabras:
+    elif not datos and max_palabras and n_palabras > max_palabras:
         bloqueantes.append(_bloqueante("muy_largo", f"{n_palabras} palabras; el máximo es {max_palabras}. Corta repeticiones y relleno."))
     final = normal.rstrip()
     if genero in ("correo", "chat", "comunicado", "reescritura"):
@@ -2369,7 +4231,11 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
 
     cobertura_pauta = None
     if pauta:
-        problemas.extend(revisar_fidelidad(normal, pauta, genero=genero))
+        fidelidad = revisar_fidelidad(normal, pauta, genero="reportaje" if datos else genero)
+        if datos:
+            for problema in fidelidad:
+                problema["categoria"] = "fidelidad"
+        problemas.extend(fidelidad)
         if genero == "paper":
             prob_citas, bloq_citas = _revisar_citas_paper(normal, pauta)
             problemas.extend(prob_citas)
@@ -2384,7 +4250,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                         "consejo": f"La pauta incluye «{f_item}» y no aparece en el borrador. Inclúyelo con exactitud.",
                     })
     # Repetición de cifras como relleno en 3+ párrafos distintos (excluye años 1900–2099 y códigos tipo T-350).
-    if len(parrafos) >= 3 and formato != "json":
+    if not datos and len(parrafos) >= 3 and formato != "json":
         cifras_por_par = Counter()
         for par in parrafos:
             unicas = {
@@ -2515,7 +4381,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             neutros.add("comillas_100")
         if not re.search(r"\d", pauta):
             neutros.add("cifras_100")
-    perfil_usado = genero if genero in PERFILES_GENERO else ("prensa" if genero in ("auto", "reescritura") else genero)
+    perfil_usado = "reportaje" if datos else genero if genero in PERFILES_GENERO else ("prensa" if genero in ("auto", "reescritura") else genero)
     p_humano, aportes = firma_estadistica(rasgos, neutros, perfil=perfil_usado)
     marcadas = []
     lex = CALIBRACION.get("lexico") or {}
@@ -2547,18 +4413,38 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     # La firma se entrenó con textos de 120+ palabras: en textos breves pesa menos.
     peso_firma = min(1.0, n_palabras / 200.0) if formato != "json" else 0.0
     pen_firma = (1.0 - p_humano) * 40.0 * peso_firma if CALIBRACION.get("rasgos") else 0.0
-    pen_catalogo = min(40.0, sum(p["penalizacion"] for p in problemas))
-    pen_bloq = sum(b["penalizacion"] for b in bloqueantes)
+    pen_catalogo = min(40.0, sum(p["penalizacion"] for p in problemas
+                                 if not datos or p.get("categoria") != "fidelidad"))
+    bloq_estilo = [b for b in bloqueantes if not datos or b["tipo"] not in {"muy_corto", "muy_largo", "largo_resumen"}]
+    pen_bloq = sum(b["penalizacion"] for b in bloq_estilo)
     nota = max(0.0, 100.0 - pen_firma - pen_catalogo - pen_bloq)
     nota = int(round(nota))
     umbral = umbral if umbral is not None else int(CALIBRACION.get("umbral_aprobado", 75))
-    aprobado = nota >= umbral and not bloqueantes
+    alertas = [dict(p, capa="cuerpo") for p in problemas + bloqueantes
+               if p.get("categoria") == "fidelidad" or p["tipo"].endswith("no_en_pauta")]
+    alertas.extend(_contrastar_evidencia(evidencia, {"cuerpo": normal, **capas}))
+    if datos:
+        if pauta:
+            alertas.extend(_contrastar_oraciones(normal, pauta, "cuerpo"))
+        for capa, pieza in capas.items():
+            referencia = pauta or normal
+            alertas.extend(dict(p, capa=capa) for p in revisar_fidelidad(pieza, referencia, "reportaje"))
+            alertas.extend(_contrastar_oraciones(pieza, referencia, capa))
+    estado = "pendiente" if alertas else ("sin_alertas" if pauta or evidencia else "sin_verificar")
+    estilo_aprobado = nota >= umbral and not bloq_estilo
+    aprobado = estilo_aprobado and not bloqueantes and not ((datos or evidencia is not None) and alertas)
     problemas.sort(key=lambda p: -p["penalizacion"])
     estilo.sort(key=lambda p: -p["penalizacion"])
     resultado = {
         "version": VERSION,
         "calibracion": CALIBRACION.get("version"),
         "perfil_usado": perfil_usado,
+        "estado_fidelidad": estado,
+        "alertas_fidelidad": alertas,
+        "estilo_aprobado": estilo_aprobado,
+        "cumple_largo": cumple_largo,
+        "palabras_capas": palabras_capas,
+        "cumple_largo_resumen": cumple_resumen,
         "nota": nota,
         "umbral": umbral,
         "veredicto": "APROBADO" if aprobado else "CORREGIR",
@@ -2593,6 +4479,14 @@ def _imprimir(r, detalle=False):
     print(f"  firma estadística {d['firma_estadistica']:+.0f} (prob. humano {r['prob_humano']:.2f}) · "
           f"clichés/estructura {d['cliches_y_estructura']:+.0f} · bloqueantes {d['bloqueantes']:+.0f}")
     print(f"  {r['palabras']} palabras · {r['oraciones']} oraciones · {r['parrafos']} párrafos")
+    largo = {True: "cumple", False: "fuera de rango", None: "sin rango"}[r["cumple_largo"]]
+    print(f"  Fidelidad: {r['estado_fidelidad']} · largo literal: {largo}")
+    if r["palabras_capas"]:
+        print("  Palabras por pieza · " + " · ".join(f"{k} {n}" for k, n in r["palabras_capas"].items()))
+    for alerta in r["alertas_fidelidad"]:
+        print(f"  - [{alerta['capa']}] {alerta.get('fragmento', '')} → {alerta['consejo']}")
+        if alerta.get("fuente"):
+            print(f"    Fuente · {alerta['fuente']}")
     if r["bloqueantes"]:
         print("\nBLOQUEANTES (corrige todos):")
         for b in r["bloqueantes"]:
@@ -2618,15 +4512,19 @@ def _imprimir(r, detalle=False):
         print("\nSin problemas que corregir.")
 
 
-def main(argv=None):
+def main(argv=None, *, al_revisar=None):
     p = argparse.ArgumentParser(description="Revisor determinista de prosa en español de Chile (Skill escritura-chilena-humana).")
     p.add_argument("archivo", help="Ruta del texto, o - para leer de stdin")
-    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper"])
+    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "reportaje_datos", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper"])
     p.add_argument("--palabras", type=int, help="Largo pedido; acepta ±10 %%")
     p.add_argument("--min", type=int, dest="minimo")
     p.add_argument("--max", type=int, dest="maximo")
+    p.add_argument("--min-resumen", type=int, help="Mínimo explícito de palabras del resumen en reportaje_datos")
+    p.add_argument("--max-resumen", type=int, help="Máximo explícito de palabras del resumen en reportaje_datos")
     p.add_argument("--max-chars-post", type=int, default=None, help="Máximo de caracteres por post (por defecto 280 en --genero x)")
     p.add_argument("--pauta", help="Archivo con la pauta o el encargo, para revisar cifras y citas")
+    p.add_argument("--evidencia", help="JSON con hechos, fuente y reglas por capa")
+    p.add_argument("--capas", help="JSON con titulo, bajada, grafico o resumen")
     p.add_argument("--formato", choices=["prosa", "json"], default="prosa")
     p.add_argument("--permitir-markdown", action="store_true", help="Si el encargo pidió títulos o listas")
     p.add_argument("--umbral", type=int)
@@ -2639,9 +4537,24 @@ def main(argv=None):
         minimo = minimo or int(a.palabras * 0.9)
         maximo = maximo or int(math.ceil(a.palabras * 1.1))
     pauta = open(a.pauta, encoding="utf-8").read() if a.pauta else None
-    r = revisar(texto, genero=a.genero, min_palabras=minimo, max_palabras=maximo, pauta=pauta,
-                permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None,
-                umbral=a.umbral, max_chars_post=a.max_chars_post)
+    def objeto(ruta):
+        if ruta is None:
+            return None
+        with open(ruta, encoding="utf-8") as archivo:
+            valor = json.load(archivo, object_pairs_hook=_sin_duplicados)
+        if not isinstance(valor, dict):
+            raise ValueError(f"{ruta} debe contener un objeto JSON")
+        return valor
+
+    try:
+        r = revisar(texto, genero=a.genero, min_palabras=minimo, max_palabras=maximo, pauta=pauta,
+                    permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None,
+                    umbral=a.umbral, max_chars_post=a.max_chars_post, evidencia=objeto(a.evidencia),
+                    capas=objeto(a.capas), min_resumen=a.min_resumen, max_resumen=a.max_resumen)
+    except (ValueError, OSError) as exc:
+        p.error(str(exc))
+    if al_revisar:
+        al_revisar(texto, r, a.json)
     if a.json:
         print(json.dumps(r, ensure_ascii=False, indent=1))
     else:
