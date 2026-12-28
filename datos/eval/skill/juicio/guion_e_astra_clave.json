@@ -1,0 +1,69 @@
+{
+ "x": "datos/eval/skill/piloto-guion/e_v81.jsonl",
+ "y": "datos/eval/skill/piloto-guion/e_combinada.jsonl",
+ "clave": {
+  "guion-p01": {
+   "A": "x",
+   "B": "y"
+  },
+  "guion-p02": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-p03": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-p04": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-p05": {
+   "A": "x",
+   "B": "y"
+  },
+  "guion-p06": {
+   "A": "x",
+   "B": "y"
+  },
+  "guion-p07": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-p08": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-p09": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-p10": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-p11": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-p12": {
+   "A": "y",
+   "B": "x"
+  }
+ },
+ "categorias": {
+  "guion-p01": "guion",
+  "guion-p02": "guion",
+  "guion-p03": "guion",
+  "guion-p04": "guion",
+  "guion-p05": "guion",
+  "guion-p06": "guion",
+  "guion-p07": "guion",
+  "guion-p08": "guion",
+  "guion-p09": "guion",
+  "guion-p10": "guion",
+  "guion-p11": "guion",
+  "guion-p12": "guion"
+ },
+ "preguntas": {}
+}

@@ -40,7 +40,7 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/8.0.0"
+VERSION = "revisar-cl/8.1.0"
 
 # Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios + SciELO Chile para paper)
 PERFILES_GENERO = {
@@ -2045,6 +2045,306 @@ def _revisar_escenario_x(normal, pauta=None, max_chars_post=280):
 
 
 # ---------------------------------------------------------------------------
+# Guion de video (`guion`): separa voz de acotaciones y estima la duración hablada
+# ---------------------------------------------------------------------------
+
+PPM_GUION = 150  # adultos chilenos leen en voz alta a 157 palabras/min (U. de Chile); margen para respirar
+
+_G_ACOTACION = re.compile(
+    r"^(?:imagen(?:es)?|plano|toma|visual(?:es)?|video|b-?roll|camara|animacion|texto(?: en pantalla)?|rotulo|super|grafica|"
+    r"sonido|musica|audio ambiente|sfx|fx|efectos?(?: de sonido)?|titulo|subtitulo|duracion|tiempo|escena|corte|formato|"
+    r"nota|verificar|miniatura|descripcion|parte|bloque|transicion|pausa)\b[^:|]{0,40}:", re.I)
+_G_PANTALLA = re.compile(r"^(?:texto(?: en pantalla)?|rotulo|super|grafica)\b[^:]{0,20}:\s*", re.I)
+_G_VOZ = re.compile(
+    r"^(?:voz(?: en off)?|v\.?\s?o\.?|off|narrador[a]?|narracion|locutor[a]?|locucion|a camara|en camara|audio|texto hablado)"
+    r"\b\s*(?:\([^)]*\))?\s*:\s*", re.I)
+_G_PLANO = re.compile(r"(?m)^[\s*_\[>-]*(?:imagen|plano|visual|video)\b[^:\n]{0,20}:")
+_G_PERSONAJE = re.compile(r"^([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ0-9 .]{1,30}|[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)\s*(?:\([^)]*\))?\s*:\s*")
+_G_TIEMPO = re.compile(r"^\(?\d{1,2}:\d{2}(?:\s*(?:[-–—a]|->)\s*\d{1,2}:\d{2})?\)?\s*(?:[-–—:|.]\s*)?|^\d{1,3}\s*[-–—]\s*\d{1,3}\s*(?:s|seg|segundos)\b\.?:?\s*")
+_G_ESCENA_LIBRETO = re.compile(r"^\s*(?:\d+\.?\s+)?(?:INT|EXT)\.?(?:\s*/\s*(?:INT|EXT)\.?)?\s+\S", re.M)
+_G_NOMBRE_SOLO = re.compile(r"^\s*[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ0-9 .]{1,34}$")
+_G_TRAMO = re.compile(r"(\d{1,2}):(\d{2})\s*(?:[-–—a]|->)\s*(\d{1,2}):(\d{2})")
+_G_PAUSA = re.compile(r"\b(?:pausa|silencio)\D{0,20}(\d+(?:[.,]\d+)?)\s*s", re.I)
+_G_CTA = re.compile(r"\b(?:suscribete|suscribanse|dale (?:un )?like|sigueme|siguenos|activa la campan\w+|comparte este video|"
+                    r"dejalo en los comentarios|cuentame en los comentarios)\b")
+_G_PIDE_CTA = re.compile(r"\b(?:suscri\w+|like|cta|llamado a la accion|que (?:me |nos )?sigan|comentarios|invit\w+ a)\b")
+_G_MOLDES = [(re.compile(rx), consejo) for rx, consejo in (
+    (r"^\s*(?:hola\b|bienvenid\w+|en (?:este|el) (?:video|episodio|capitulo)\b|hoy (?:te|les) (?:voy a contar|cuento|contare|traigo)|"
+     r"esta es la (?:\w+ )?historia de)", "El arranque presenta el video en vez de contar. Parte con la persona ya metida en el problema."),
+    (r"\b(?:sabias que|alguna vez (?:te )?has (?:pensado|preguntado|imaginado)|te has preguntado|imagina(?:te)? por un (?:momento|segundo))\b",
+     "Pregunta de carnada. Muestra el hecho que despierta la duda."),
+    (r"\blo que (?:paso|ocurrio|sucedio|vino|descubrio|encontro)(?: \w+)? (?:despues|a continuacion|luego)\b"
+     r"|\baqui (?:es donde )?(?:viene|empieza|comienza) lo (?:interesante|bueno|mejor|increible|extrano)\b"
+     r"|\baqui es donde (?:todo|la historia) cambia\b|\bquedate hasta el final\b|\blo que nadie te (?:cuenta|conto|dijo|dice)\b"
+     r"|\bno (?:lo )?vas a creer\b|\bte (?:sorprendera|va a sorprender|dejara sin palabras|volara la cabeza)\b",
+     "Anuncias que viene algo bueno. Borra el anuncio y pon el hecho."),
+    (r"\bnadie (?:se )?(?:lo )?(?:imagin\w+|esperaba)\b|\btodo (?:cambio|cambiaria) (?:cuando|para siempre|en un segundo|es[ae] \w+)\b"
+     r"|\bcambi\w+ (?:su|la|mi|sus) vidas? para siempre\b|\b(?:nada|nunca) (?:volvio|volveria) a ser (?:igual|(?:el|la|lo) mism\w)\b"
+     r"|\b(?:el destino|la vida) (?:le |les )?tenia otros planes\b|\by entonces\W{1,4}(?:el )?silencio\b|\blo que no sabia\w* (?:era|es) que\b",
+     "Giro de plantilla. Di el hecho del giro con una frase simple."),
+)]
+_G_MORALEJA = re.compile(
+    r"\b(?:a veces,? (?:los|las|lo|la|el|un|una|basta|solo)|porque al final|al final(?: del dia)?,? lo que importa|nos (?:ensena|recuerda|demuestra)|"
+    r"(?:los )?(?:verdaderos |grandes )?heroes|moraleja|la (?:gran |verdadera )?leccion|nunca es tarde para|vale la pena recordar)\b")
+_G_SIGNO = re.compile(r"[%$&]|\bN°|\b(?:km|kg|hrs?|mts?|m2|cm|aprox|etc)\b\.?|\b\d{1,3}(?:\.\d{3})+\b")
+_G_CAUSA = re.compile(r"\b(?:formaliz|imputad|presunt|absuel|absolv|sobrese|sentencia|acusad)\w*")
+_G_CAUSA_DICHA = re.compile(r"\b(?:formaliz|imputad|presunt|absuel|absolv|sobrese|sentenci|acusa|investig|conden|culpable|tribunal|juicio|fiscal)\w*")
+
+
+def _palabras_de_numero(n):
+    """Cuántas palabras toma decir un entero: 1987 → «mil novecientos ochenta y siete» = 5."""
+    if n <= 30 or n == 100:
+        return 1
+    if n < 100:
+        return 1 if n % 10 == 0 else 3
+    if n < 1000:
+        return 1 + (_palabras_de_numero(n % 100) if n % 100 else 0)
+    if n < 10 ** 6:
+        miles, resto = divmod(n, 1000)
+        return (0 if miles == 1 else _palabras_de_numero(miles)) + 1 + (_palabras_de_numero(resto) if resto else 0)
+    millones, resto = divmod(n, 10 ** 6)
+    return _palabras_de_numero(millones) + 1 + (_palabras_de_numero(resto) if resto else 0)
+
+
+def palabras_habladas(texto):
+    """Palabras que se pronuncian: expande cifras, horas, decimales, pesos y porcentajes."""
+    total = 0
+    for tok in _RE_PALABRA.findall(texto):
+        if not tok[0].isdigit():
+            total += 1
+            continue
+        limpio = re.sub(r"[.,](?=\d{3}(?:\D|$))", "", tok) if ":" not in tok else tok
+        partes = [int(x) for x in re.split(r"[:.,]", limpio) if x]
+        total += sum(_palabras_de_numero(x) for x in partes if x or len(partes) == 1)
+        if len(partes) == 2 and ":" not in tok:
+            total += 1  # «coma»
+    return total + texto.count("$") + 2 * texto.count("%")
+
+
+def leer_guion(texto):
+    """Separa lo que se dice de lo que se ve u oye. ``voz`` conserva el número de línea del original."""
+    pantalla, pausas = [], 0.0
+    tramos = []  # (línea, segundos declarados)
+    for m in _G_TRAMO.finditer(texto):
+        a, b, c, d = map(int, m.groups())
+        if (c * 60 + d) > (a * 60 + b) and re.match(r"[\s|\[(*_#>]*$", texto[texto.rfind("\n", 0, m.start()) + 1:m.start()]):
+            tramos.append((_linea_de(texto, m.start()), (c * 60 + d) - (a * 60 + b)))
+
+    def acotar(m):
+        nonlocal pausas
+        interior = m.group()[1:-1].strip()
+        p = _G_PANTALLA.match(plegar(interior))
+        if p:
+            pantalla.append((_linea_de(texto, m.start()), interior[p.end():].strip(" \"“”«»")))
+        s = _G_PAUSA.search(plegar(interior))
+        if s:
+            pausas += float(s.group(1).replace(",", "."))
+        return "\n" * m.group().count("\n")
+
+    planos = len(_G_PLANO.findall(plegar(texto)))
+    cuerpo = re.sub(r"\[[^\]]*\]", acotar, texto)
+    cuerpo = re.sub(r"\([^()\n]*\)", "", cuerpo)  # indicaciones de actuación
+    lineas = cuerpo.split("\n")
+    if _G_ESCENA_LIBRETO.search(cuerpo):  # libreto de cine: solo se dice lo que va bajo el nombre de un personaje
+        voz, hablantes, habla = [], set(), False
+        for linea, original in zip(lineas, texto.split("\n")):
+            s = linea.strip()
+            nombre = _G_NOMBRE_SOLO.match(s) and not _G_ESCENA_LIBRETO.match(s) and s[-1] != "."
+            if nombre:
+                hablantes.add(s)
+            voz.append(s if habla and s and not nombre else "")
+            habla = bool(nombre) or (habla and bool(original.strip()))
+        return {"voz": "\n".join(voz), "pantalla": pantalla, "pausas": pausas, "tramos": [], "planos": planos,
+                "hablantes": sorted(hablantes), "formato": "libreto"}
+    posibles = Counter(m.group(1) for m in (_G_PERSONAJE.match(x.strip().strip("*_> ")) for x in lineas) if m)
+    voz, hablantes = [], set()
+    columnas, en_acotacion, tabla = None, False, False
+    for i, linea in enumerate(lineas, 1):
+        s = linea.strip()
+        if s.startswith("|") and s.count("|") >= 2:
+            tabla = True
+            celdas = [re.sub(r"<br\s*/?>", " ", c).strip().strip("*_").strip() for c in s.strip("|").split("|")]
+            if all(re.fullmatch(r":?-{2,}:?", c) for c in celdas if c):
+                voz.append("")
+                continue
+            if columnas is None:
+                nombres = [plegar(c) for c in celdas]
+                v = next((k for k, c in enumerate(nombres) if re.search(r"\bvoz\b|locuci|narraci|dialog|hablad|\baudio\b|a camara", c)), None)
+                t = next((k for k, c in enumerate(nombres) if k != v and re.search(r"pantalla|\btexto|rotulo|super", c)), None)
+                columnas = (v, t)
+                voz.append("")
+                continue
+            v, t = columnas
+            if t is not None and t < len(celdas) and re.search(r"\w", celdas[t]):
+                pantalla.append((i, celdas[t].strip("\"“”«» ")))
+            s = celdas[v] if v is not None and v < len(celdas) else ""
+        else:
+            columnas = None
+        s = re.sub(r"\*\*|__|^>\s*|^[-*•]\s+", "", s).strip().strip("*_").strip()
+        if not s:
+            en_acotacion = False
+            voz.append("")
+            continue
+        if s.startswith("#") or re.fullmatch(r"[-*_=\s]{3,}", s):
+            voz.append("")
+            continue
+        s = _G_TIEMPO.sub("", s, count=1)
+        pleg = plegar(s)
+        p = _G_PANTALLA.match(pleg)
+        if p and s[p.end():].strip():
+            pantalla.append((i, s[p.end():].strip(" \"“”«»")))
+        if _G_ACOTACION.match(pleg):
+            en_acotacion = not s.split(":", 1)[1].strip()  # «IMAGEN:» sola: lo descrito viene debajo
+            voz.append("")
+            continue
+        m = _G_VOZ.match(pleg)
+        if m:
+            s, en_acotacion = s[m.end():], False
+        else:
+            m = _G_PERSONAJE.match(s)
+            if m and (m.group(1).isupper() or posibles[m.group(1)] >= 2):
+                hablantes.add(m.group(1))
+                s, en_acotacion = s[m.end():], False
+        s = s.strip()
+        if len(s) > 2 and s[0] in "\"“«" and s[-1] in "\"”»" and not re.search(r"[\"“”«»]", s[1:-1]):
+            s = s[1:-1]  # la línea completa entre comillas es locución, no una cita
+        voz.append("" if en_acotacion else s)
+    return {"voz": "\n".join(voz), "pantalla": pantalla, "pausas": pausas, "planos": planos,
+            "tramos": tramos, "hablantes": sorted(hablantes), "formato": "tabla" if tabla else "texto"}
+
+
+def _cifra_redondeada(texto, problema, pauta):
+    """«Casi trece millones» respalda 12.870.000; «más de trece millones» no."""
+    pos = plegar(texto).find(plegar(problema["cifra"]))
+    valores = [float(x) for x in _numeros(problema["cifra"])]
+    originales = [float(x) for x in _numeros(pauta)]
+    while pos >= 0:
+        m = re.search(r"\b(casi|cerca de|unos|unas|alrededor de|mas o menos|mas de|sobre|pasad\w+)\s+(?:l[oa]s\s+)?\$?$", plegar(texto[max(0, pos - 30):pos]))
+        if not m:
+            return False
+        modo = m.group(1)
+        for v in valores:
+            for o in originales:
+                r = o / v if v else 0
+                if (0.9 <= r < 1 if modo == "casi" else 1 < r <= 1.1 if modo in ("mas de", "sobre") or modo.startswith("pasad")
+                        else 0.9 <= r <= 1.1):
+                    return True
+        pos = plegar(texto).find(plegar(problema["cifra"]), pos + 1)
+    return False
+
+
+def _y_medio(m):
+    """«Seis millones y medio» → 6.500.000."""
+    valores = _numeros(plegar(m.group(1)))
+    if not valores:
+        return m.group()
+    unidad = 1000 if m.group(2).lower() == "mil" else 1000000
+    return f"{int(max(float(x) for x in valores)) * unidad + unidad // 2:,}".replace(",", ".")
+
+
+def _fidelidad_guion(voz, pauta):
+    """Fidelidad de una historia real: admite redondeo oral y horas dichas, y cuida la etapa judicial."""
+    extra = []
+    for h, mm in re.findall(r"\b(\d{1,2}):(\d{2})\b", pauta):
+        h, mm = int(h), int(mm)
+        extra += [h % 12 or 12, (h + 1) % 12 or 12, mm, 60 - mm]
+    voz = re.sub(r"\b(\d+|[a-záéíóú]+)\s+(millones|millón|mil)\s+y\s+medio\b", _y_medio, voz, flags=re.I)
+    voz = re.sub(r"\b(\d+)\s+(?:millones|millón)\s+(\d+)\s+mil\b",  # «2 millones 100 mil» → 2.100.000
+                 lambda m: f"{int(m.group(1)) * 1000000 + int(m.group(2)) * 1000:,}".replace(",", "."), voz)
+    voz = re.sub(r"\b\d+(?:[.,]\d+)*\s+(?:mil millones|millones|millón|mil)\b",  # «640 mil» → 640.000
+                 lambda m: f"{max(float(x) for x in _numeros(plegar(m.group()))):,.0f}".replace(",", "."), voz)
+    problemas = [p for p in revisar_fidelidad(voz, pauta + "\n" + " ".join(map(str, extra)), "reportaje")
+                 if p["tipo"] != "cifra_no_en_pauta" or not _cifra_redondeada(voz, p, pauta)]
+    if _G_CAUSA.search(plegar(pauta)) and not _G_CAUSA_DICHA.search(plegar(voz)):
+        problemas.append({"tipo": "etapa_judicial_omitida", "categoria": "fidelidad", "penalizacion": 8.0,
+                          "fragmento": "el material habla de una causa y la voz no dice en qué etapa está",
+                          "consejo": "Di si hay investigación, formalización, acusación o sentencia. Sin eso la historia insinúa un culpable."})
+    return problemas
+
+
+def _revisar_escenario_guion(voz, guion, pauta, segundos, ppm):
+    problemas, bloqueantes = [], []
+    oraciones = [o for linea in voz.split("\n") if linea.strip() for o in dividir_oraciones(linea)]
+    habladas = palabras_habladas(voz)
+    duracion = habladas * 60.0 / ppm + guion["pausas"]
+    meta = {"segundos": round(duracion, 1), "segundos_objetivo": segundos, "ppm": ppm, "palabras_habladas": habladas,
+            "pausas": guion["pausas"], "formato": guion["formato"], "hablantes": guion["hablantes"],
+            "textos_en_pantalla": len(guion["pantalla"]), "planos": guion["planos"], "cumple_duracion": None,
+            "voz": re.sub(r"\n{3,}", "\n\n", voz).strip()}
+
+    def anotar(tipo, peso, consejo, fragmento, ini=None, linea=None):
+        problemas.append({"tipo": tipo, "categoria": "guion", "penalizacion": peso, "consejo": consejo, "fragmento": fragmento,
+                          "linea": linea if linea is not None else (_linea_de(voz, ini) if ini is not None else None)})
+
+    if not habladas:
+        bloqueantes.append(_bloqueante("guion_sin_voz", "No encontré texto hablado. Escribe la voz fuera de corchetes o en una columna «Voz»."))
+        return problemas, bloqueantes, meta
+    marcado = sum(d for _, d in guion["tramos"])
+    if segundos and (guion["formato"] == "libreto" or len(guion["hablantes"]) >= 2):
+        # Escena actuada: la acción muda también dura. Si hay tiempos marcados, mandan; si no, solo se sabe si el diálogo se pasa.
+        meta["cumple_duracion"] = 0.85 * segundos <= marcado <= 1.05 * segundos if marcado else None
+        if duracion > 1.05 * segundos:
+            meta["cumple_duracion"] = False
+            bloqueantes.append(_bloqueante("guion_excede_duracion", f"Solo el diálogo dura unos {duracion:.0f} s y pidieron {segundos} s."))
+    elif segundos:
+        meta["cumple_duracion"] = 0.65 * segundos <= duracion <= 1.05 * segundos
+        sobran = int(round((duracion - segundos) * ppm / 60.0))
+        if duracion > 1.10 * segundos:
+            bloqueantes.append(_bloqueante("guion_excede_duracion",
+                f"Dura unos {duracion:.0f} s y pidieron {segundos} s. Corta unas {sobran} palabras: saca una escena o un dato, no aceleres la lectura."))
+        elif duracion > 1.05 * segundos:
+            anotar("guion_casi_largo", 3.0, f"Sobran unas {sobran} palabras.", f"{duracion:.0f} s de {segundos} s")
+        elif duracion < 0.65 * segundos:
+            anotar("guion_corto", 3.0, "Suma una acción con consecuencias o ajusta el tiempo ofrecido. No rellenes ni estires frases.",
+                   f"{duracion:.0f} s de {segundos} s")
+    if guion["planos"] > 10 * (segundos or max(duracion, marcado)) / 60.0 and guion["planos"] > 5:
+        anotar("guion_muchos_planos", 3.0, "Demasiadas tomas para el tiempo. Deja de 5 a 7 por minuto, cada una con una acción.", f"{guion['planos']} imágenes")
+    primera = oraciones[0]
+    if palabras_habladas(primera) > 22:
+        anotar("guion_arranque_largo", 3.0, "La primera frase debe entenderse de un golpe. Deja una acción y pasa el contexto a la siguiente.",
+               primera[:80], voz.find(primera[:20]))
+    lineas = voz.split("\n")
+    apretados = []
+    for k, (ln, declarado) in enumerate(guion["tramos"]):
+        hasta = guion["tramos"][k + 1][0] - 1 if k + 1 < len(guion["tramos"]) else len(lineas)
+        real = palabras_habladas("\n".join(lineas[ln - 1:hasta])) * 60.0 / ppm
+        if real > declarado * 1.2 + 1:
+            apretados.append((ln, declarado, real))
+    if apretados:
+        anotar("guion_tiempo_no_calza", 2.0, "La voz no cabe en el tiempo marcado. Recalcula a 2,5 palabras por segundo.",
+               ", ".join(f"L{ln}: {real:.0f} s en {dec} s" for ln, dec, real in apretados[:4]), linea=apretados[0][0])
+    largas = [o for o in oraciones if palabras_habladas(o) > 28]
+    for o in largas[:4]:
+        anotar("guion_frase_sin_aire", 2.0, f"{palabras_habladas(o)} palabras de corrido. Pártela donde respirarías al leerla.", o[:80], voz.find(o[:20]))
+    racha = peor = rafagas = 0
+    for o in oraciones if len(guion["hablantes"]) < 2 else []:
+        racha = racha + 1 if palabras_habladas(o) <= 4 else 0
+        rafagas += racha == 3
+        peor = max(peor, racha)
+    if peor >= 4 or rafagas >= 2:
+        anotar("guion_rafaga", 4.0, "Fragmentos en ráfaga. Une dos o tres en una frase con verbo.", f"{peor} frases seguidas de 4 palabras o menos")
+    revisado = [(None, plegar(voz))] + [(ln, plegar(t)) for ln, t in guion["pantalla"]]
+    for ln, pleg in revisado:
+        for rx, consejo in _G_MOLDES:
+            for m in rx.finditer(pleg.lstrip() if rx is _G_MOLDES[0][0] else pleg):
+                anotar("guion_molde", 4.0, consejo, m.group().strip(), None if ln else m.start(), ln)
+        m = _G_CTA.search(pleg)
+        if m and not (pauta and _G_PIDE_CTA.search(plegar(pauta))):
+            anotar("guion_cta_no_pedido", 3.0, "Nadie pidió llamado a la acción. Termina en la historia.", m.group(), None if ln else m.start(), ln)
+    m = _G_MORALEJA.search(plegar(enmascarar_citas(" ".join(oraciones[-2:]))))
+    if m:
+        anotar("guion_moraleja", 5.0, "El final explica la lección. Corta en la última acción, imagen o cita.", m.group(), voz.rfind(oraciones[-1][:20]))
+    signos = list(_G_SIGNO.finditer(voz))
+    if signos:
+        anotar("guion_cifra_escrita", min(4.5, 1.5 * len(signos)), "Escribe la voz como se dice: «por ciento», «pesos», «kilómetros», «casi trece millones».",
+               ", ".join(sorted({x.group() for x in signos}))[:80], signos[0].start())
+    for ln, t in guion["pantalla"]:
+        if contar_palabras(t) > 10:
+            anotar("guion_texto_en_pantalla_largo", 1.5, "Nadie alcanza a leerlo mientras escucha. Déjalo en 8 palabras o menos.", t[:80], linea=ln)
+    return problemas, bloqueantes, meta
+
+
+# ---------------------------------------------------------------------------
 # Revisión completa
 # ---------------------------------------------------------------------------
 
@@ -3912,9 +4212,13 @@ def _sin_duplicados(pares):
 
 def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=None, permitir_markdown=False,
             formato=None, umbral=None, max_chars_post=None, evidencia=None, capas=None,
-            min_resumen=None, max_resumen=None):
+            min_resumen=None, max_resumen=None, segundos=None, ppm=None):
     """Revisa ``texto`` y devuelve un dict con nota, veredicto y problemas."""
     datos = genero == "reportaje_datos"
+    if genero != "guion" and (segundos is not None or ppm is not None):
+        raise ValueError("La duración en segundos requiere el género guion.")
+    if any(x is not None and (isinstance(x, bool) or not isinstance(x, int) or x < 1) for x in (segundos, ppm)):
+        raise ValueError("segundos y ppm deben ser enteros positivos.")
     if capas is None:
         capas = {}
     if not isinstance(capas, dict) or any(
@@ -3988,6 +4292,10 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             bloqueantes.append(_bloqueante("json_invalido", f"El JSON no parsea ({e}). Entrega un objeto válido y nada más."))
 
     normal = unicodedata.normalize("NFC", texto)
+    guion = None
+    if genero == "guion":  # desde aquí se revisa solo la voz; las acotaciones conservan su número de línea
+        guion = leer_guion(normal)
+        normal = texto = guion["voz"]
     pleg = plegar(normal)
     n_palabras = contar_palabras(normal)
     tokens = tokenizar(normal)
@@ -4095,6 +4403,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     final = normal.rstrip()
     if genero in ("correo", "chat", "comunicado", "reescritura"):
         final = parrafos_firma(final) or final
+    if guion:
+        final = final.rstrip("*_ ")
     if final and formato != "json" and final[-1] not in ".!?…»\"”)":
         bloqueantes.append(_bloqueante("termina_cortado", "El texto no termina en una oración completa.", normal,
                                        max(0, len(final) - 40), len(final)))
@@ -4108,7 +4418,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     oraciones = dividir_oraciones(texto_oraciones)
     vistas = Counter(plegar(o).strip() for o in oraciones if len(o.split()) >= 6)
     duplicadas = [o for o, c in vistas.items() if c > 1]
-    if duplicadas:
+    if duplicadas and not guion:  # en un guion el estribillo es un recurso
         bloqueantes.append(_bloqueante("oracion_repetida", f"Oración repetida: «{duplicadas[0][:80]}». Ninguna oración va dos veces."))
 
     # --- Catálogo de clichés ----------------------------------------------
@@ -4160,7 +4470,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         corta = len(tokenizar(o)) <= 6 and o.rstrip()[-1:] in ".!?…"
         racha = racha + 1 if corta else 0
         peor = max(peor, racha)
-    if peor >= 3 and genero not in ("chat", "correo", "minuta", "x"):
+    if peor >= 3 and genero not in ("chat", "correo", "minuta", "x", "guion"):
         problemas.append({"tipo": "staccato", "categoria": "estructura", "penalizacion": 4.0,
                           "fragmento": f"{peor} oraciones cortas seguidas",
                           "consejo": "Tres frases cortas seguidas («Nadie habló. Nadie se movió.») es teatro de LinkedIn. Une dos."})
@@ -4172,7 +4482,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
                               "fragmento": f"{cortos_1} de {len(parrafos)} párrafos son de una línea",
                               "consejo": "Demasiados párrafos de una línea («broetry» de LinkedIn). Agrupa en párrafos de 2 o 3 oraciones."})
     # Título suelto en la primera línea (sin markdown), salvo correo/minuta/comunicado/x/paper o cuando se permite markdown.
-    if parrafos and not permitir_markdown and genero not in ("correo", "minuta", "comunicado", "x", "paper") and formato != "json":
+    if parrafos and not permitir_markdown and genero not in ("correo", "minuta", "comunicado", "x", "paper", "guion") and formato != "json":
         p0 = parrafos[0]
         if "\n" not in p0 and not p0.lstrip().startswith("#") and len(p0.split()) <= 14 and p0[-1:] not in ".!?…»\"”:" and len(parrafos) > 1:
             problemas.append({"tipo": "titulo_no_pedido", "categoria": "formato", "linea": 1, "fragmento": p0[:80],
@@ -4184,6 +4494,12 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         prob_x, bloq_x, x_posts_meta = _revisar_escenario_x(normal, pauta=pauta, max_chars_post=max_chars_post or 280)
         problemas.extend(prob_x)
         bloqueantes.extend(bloq_x)
+
+    guion_meta = None
+    if guion:
+        prob_g, bloq_g, guion_meta = _revisar_escenario_guion(normal, guion, pauta, segundos, ppm or PPM_GUION)
+        problemas.extend(prob_g)
+        bloqueantes.extend(bloq_g)
 
     # Métricas de segunda generación (anti-saturación Frontier / Track B-v2)
     # 1) Glosa didáctica: abuso de sobre-explicaciones pedagógicas fuera de paper
@@ -4231,7 +4547,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
 
     cobertura_pauta = None
     if pauta:
-        fidelidad = revisar_fidelidad(normal, pauta, genero="reportaje" if datos else genero)
+        fidelidad = _fidelidad_guion(normal, pauta) if guion else revisar_fidelidad(
+            normal, pauta, genero="reportaje" if datos else genero)
         if datos:
             for problema in fidelidad:
                 problema["categoria"] = "fidelidad"
@@ -4383,6 +4700,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
             neutros.add("cifras_100")
     perfil_usado = "reportaje" if datos else genero if genero in PERFILES_GENERO else ("prensa" if genero in ("auto", "reescritura") else genero)
     p_humano, aportes = firma_estadistica(rasgos, neutros, perfil=perfil_usado)
+    if guion:  # la firma y su léxico se calibraron con prensa escrita; no sirven para voz
+        aportes = []
     marcadas = []
     lex = CALIBRACION.get("lexico") or {}
     if lex:
@@ -4411,7 +4730,7 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
 
     # --- Nota ----------------------------------------------------------------
     # La firma se entrenó con textos de 120+ palabras: en textos breves pesa menos.
-    peso_firma = min(1.0, n_palabras / 200.0) if formato != "json" else 0.0
+    peso_firma = min(1.0, n_palabras / 200.0) if formato != "json" and not guion else 0.0
     pen_firma = (1.0 - p_humano) * 40.0 * peso_firma if CALIBRACION.get("rasgos") else 0.0
     pen_catalogo = min(40.0, sum(p["penalizacion"] for p in problemas
                                  if not datos or p.get("categoria") != "fidelidad"))
@@ -4462,6 +4781,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
     }
     if x_posts_meta is not None:
         resultado["x_posts"] = x_posts_meta
+    if guion_meta is not None:
+        resultado["guion"] = guion_meta
     return resultado
 
 
@@ -4476,6 +4797,11 @@ def _imprimir(r, detalle=False):
     cond = "sin bloqueantes" if not nb else f"{nb} bloqueante{'s' if nb > 1 else ''}: corrígelos primero"
     print(f"NOTA {r['nota']}/100  {marca} {r['veredicto']} (umbral {r['umbral']}, {cond})")
     d = r["desglose"]
+    g = r.get("guion")
+    if g:
+        objetivo = f" de {g['segundos_objetivo']} s pedidos" if g["segundos_objetivo"] else ""
+        print(f"  Duración estimada: {g['segundos']:.0f} s{objetivo} · {g['palabras_habladas']} palabras habladas a {g['ppm']} por minuto"
+              f" + {g['pausas']:g} s de pausas · la firma estadística no se aplica a guiones")
     print(f"  firma estadística {d['firma_estadistica']:+.0f} (prob. humano {r['prob_humano']:.2f}) · "
           f"clichés/estructura {d['cliches_y_estructura']:+.0f} · bloqueantes {d['bloqueantes']:+.0f}")
     print(f"  {r['palabras']} palabras · {r['oraciones']} oraciones · {r['parrafos']} párrafos")
@@ -4515,13 +4841,16 @@ def _imprimir(r, detalle=False):
 def main(argv=None, *, al_revisar=None):
     p = argparse.ArgumentParser(description="Revisor determinista de prosa en español de Chile (Skill escritura-chilena-humana).")
     p.add_argument("archivo", help="Ruta del texto, o - para leer de stdin")
-    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "reportaje_datos", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper"])
+    p.add_argument("--genero", default="auto", choices=["auto", "noticia", "columna", "editorial", "reportaje", "reportaje_datos", "correo", "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper", "guion"])
     p.add_argument("--palabras", type=int, help="Largo pedido; acepta ±10 %%")
     p.add_argument("--min", type=int, dest="minimo")
     p.add_argument("--max", type=int, dest="maximo")
     p.add_argument("--min-resumen", type=int, help="Mínimo explícito de palabras del resumen en reportaje_datos")
     p.add_argument("--max-resumen", type=int, help="Máximo explícito de palabras del resumen en reportaje_datos")
     p.add_argument("--max-chars-post", type=int, default=None, help="Máximo de caracteres por post (por defecto 280 en --genero x)")
+    p.add_argument("--segundos", type=int, help="Duración pedida del video (solo --genero guion)")
+    p.add_argument("--ppm", type=int, help=f"Palabras habladas por minuto en guion (por defecto {PPM_GUION})")
+    p.add_argument("--solo-voz", action="store_true", help="Imprime solo el texto hablado del guion, sin revisar")
     p.add_argument("--pauta", help="Archivo con la pauta o el encargo, para revisar cifras y citas")
     p.add_argument("--evidencia", help="JSON con hechos, fuente y reglas por capa")
     p.add_argument("--capas", help="JSON con titulo, bajada, grafico o resumen")
@@ -4532,6 +4861,10 @@ def main(argv=None, *, al_revisar=None):
     p.add_argument("--detalle", action="store_true", help="Muestra todos los rasgos medidos")
     a = p.parse_args(argv)
     texto = sys.stdin.read() if a.archivo == "-" else open(a.archivo, encoding="utf-8").read()
+    if a.solo_voz:
+        voz = leer_guion(unicodedata.normalize("NFC", texto))["voz"]
+        print(re.sub(r"\n{3,}", "\n\n", voz).strip())
+        return 0
     minimo, maximo = a.minimo, a.maximo
     if a.palabras:
         minimo = minimo or int(a.palabras * 0.9)
@@ -4550,7 +4883,8 @@ def main(argv=None, *, al_revisar=None):
         r = revisar(texto, genero=a.genero, min_palabras=minimo, max_palabras=maximo, pauta=pauta,
                     permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None,
                     umbral=a.umbral, max_chars_post=a.max_chars_post, evidencia=objeto(a.evidencia),
-                    capas=objeto(a.capas), min_resumen=a.min_resumen, max_resumen=a.max_resumen)
+                    capas=objeto(a.capas), min_resumen=a.min_resumen, max_resumen=a.max_resumen,
+                    segundos=a.segundos, ppm=a.ppm)
     except (ValueError, OSError) as exc:
         p.error(str(exc))
     if al_revisar:

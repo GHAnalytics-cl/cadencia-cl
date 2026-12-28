@@ -1,0 +1,119 @@
+{
+ "nombre": "guion_b_astra",
+ "x": "datos/eval/skill/piloto-guion/b_v8.jsonl",
+ "y": "datos/eval/skill/piloto-guion/b_v81.jsonl",
+ "n": 12,
+ "victorias": {
+  "y": 8,
+  "x": 4
+ },
+ "estadistica": {
+  "decididos": 12,
+  "tasa_y_decididos_pct": 66.7,
+  "ic95_y_pct": [
+   39.1,
+   86.2
+  ],
+  "p_binomial_dos_colas": 0.3877,
+  "sesgo_posicion": {
+   "gana_A": 5,
+   "gana_B": 7
+  }
+ },
+ "medias": {
+  "x": {
+   "historia": 4.58,
+   "oralidad": 4.83,
+   "produccion": 3.83,
+   "fidelidad": 4.83,
+   "humano": 4.83
+  },
+  "y": {
+   "historia": 4.67,
+   "oralidad": 4.75,
+   "produccion": 4.42,
+   "fidelidad": 4.92,
+   "humano": 4.83
+  }
+ },
+ "por_categoria": {
+  "guion": {
+   "y": 8,
+   "x": 4
+  }
+ },
+ "detalle": [
+  {
+   "id": "guion-n01",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "El círculo mojado del primer plano se convierte en timbre y justifica el alza de precio. A tiene buenas réplicas, pero para rematar necesita otra actriz y una camioneta."
+  },
+  {
+   "id": "guion-n02",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "Cuando Carola le frena la mano al vendedor entendemos qué está en juego. La última raya la hace ella misma, mientras que en B el descuento depende de que el vendedor se ablande de golpe."
+  },
+  {
+   "id": "guion-n03",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "La respuesta de anatomía hace creíble que Nicolás agradezca la primera intromisión. La copia de la llave vuelve justo a tiempo, mientras que B exige mostrar la quebrada y hacer que el clóset se abra solo."
+  },
+  {
+   "id": "guion-n04",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "En B, que Emilia elija al papá frente a la mamá es el golpe más emotivo, pero en diez segundos apenas caben la prueba de la trenza y el intercambio por celular. A logra ternura y humor con la mopa y dos actores en casa."
+  },
+  {
+   "id": "guion-n05",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "La palta que se detiene en la raya muestra que ya comparten la once y siguen peleados. A se graba con una sola luz de día, aunque la disputa por la administración le quita segundos al remate."
+  },
+  {
+   "id": "guion-n06",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "La frase sobre marzo deja clara la convivencia pasada y la segunda cuchara demuestra cuánto la conoce. A deja la relación más ambigua y exige coordinar otra mesa y una propuesta al otro lado de la ventana."
+  },
+  {
+   "id": "guion-n07",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "La piedra desmiente el rumor y el bus que pasa obliga a Ramiro a elegir entre irse y dar la cara. B explica mejor por qué vuelve justo ahora, pero la devolución le cuesta menos y exige filmar también la infancia."
+  },
+  {
+   "id": "guion-n08",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "El reproche a la foto resuelve el misterio y deja oír cómo se hablaban esos dos. B se puede narrar de corrido sin conseguir una chapa antigua, aunque el desvío a Traiguén aprieta el minuto y la última frase suena forzada."
+  },
+  {
+   "id": "guion-n09",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "Boldo pasa de los zapatos a la manga y así reconocemos al padre antes de que la hija lo nombre. B además fija rasgos para repetir al perro en cada imagen, mientras que A deja sin explicar por qué Julio tardó seis años en volver."
+  },
+  {
+   "id": "guion-n10",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B abre con la rareza de pagar siempre lo mismo y deja que don Nelson tenga nombre desde el principio. La cajera puede contarlo en una toma y cerrar con el papel, sin anticipar la devolución como hace A."
+  },
+  {
+   "id": "guion-n11",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "La banca vacía, después ocupada por Yasna y al final llena de mochilas, cuenta la historia incluso sin audio. A simplifica el rodaje al pedir solo cuatro sombras, aunque repite la falta de reservas en los dos primeros planos."
+  },
+  {
+   "id": "guion-n12",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B da una función al silencio cuando se detiene el reloj y marca cómo recrear el taller con pocas personas. A dedica dieciséis segundos a «La quinta rueda calzó» y sitúa ese intento después del plazo sin que conste la fecha del encaje."
+  }
+ ]
+}

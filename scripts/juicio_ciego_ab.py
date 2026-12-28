@@ -44,6 +44,11 @@ PROMPTS_DEFECTO = (
     "datos/eval/skill/bench_v6_72.jsonl",
     "datos/eval/skill/bench_v7_desarrollo_12.jsonl",
     "datos/eval/skill/bench_v7_reserva_24.jsonl",
+    "datos/eval/skill/bench_guion_26.jsonl",
+    "datos/eval/skill/bench_guion_b_12.jsonl",
+    "datos/eval/skill/bench_guion_c_8.jsonl",
+    "datos/eval/skill/bench_guion_d_14.jsonl",
+    "datos/eval/skill/bench_guion_e_12.jsonl",
 )
 
 RUBRICAS_ESCENARIO: dict[str, dict[str, Any]] = {
@@ -167,6 +172,22 @@ RUBRICAS_ESCENARIO: dict[str, dict[str, Any]] = {
             "Léxico foráneo (peninsular/doblaje) o tono de comunicado institucional.",
         ],
     },
+    "guion": {
+        "escenario": "guion",
+        "lector_real": "Persona chilena que cuenta historias en video y debe grabar este guion mañana, y su espectador, que puede deslizar en cualquier segundo.",
+        "criterios_clave": [
+            "Los primeros segundos muestran a alguien en un problema o un hecho que no calza, y abren una duda precisa.",
+            "Las escenas se encadenan por oposición o consecuencia, el giro llega a tiempo y el final cae en una acción, imagen o cita.",
+            "Suena bien en voz alta: frases con aire, cifras dichas como se hablan y español de Chile sin caricatura.",
+            "La voz agrega lo que la imagen no muestra, las indicaciones se pueden grabar y la duración hablada calza con la pedida.",
+            "En historias reales no inventa hechos. En ficción construye un mundo concreto y un desenlace ganado.",
+        ],
+        "penalizaciones_criticas": [
+            "Presentar como real algo inventado, o insinuar la culpabilidad de una persona sin sentencia.",
+            "Carnada o molde ('lo que pasó después', 'nadie imaginaba', 'todo cambió') y moraleja final.",
+            "Exceder claramente la duración o entregar un artículo que no se puede grabar.",
+        ],
+    },
     "ejecutivo": {
         "escenario": "ejecutivo",
         "lector_real": "Destinatario ocupado en Chile (cliente, residente, paciente o gerente) que necesita la acción, plazo y contacto al instante.",
@@ -215,6 +236,7 @@ _MAPA_RUBRICA_CAT = {
     "x": "x",
     "linkedin": "linkedin",
     "paper": "paper",
+    "guion": "guion",
     "reportaje": "reportaje",
     "reportaje_datos": "reportaje_datos",
     "editorial": "editorial",

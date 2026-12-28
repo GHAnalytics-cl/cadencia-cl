@@ -1,0 +1,49 @@
+{
+ "x": "datos/eval/skill/piloto-guion/c_v8.jsonl",
+ "y": "datos/eval/skill/piloto-guion/c_v81.jsonl",
+ "clave": {
+  "guion-h01": {
+   "A": "x",
+   "B": "y"
+  },
+  "guion-h02": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-h03": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-h04": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-h05": {
+   "A": "x",
+   "B": "y"
+  },
+  "guion-h06": {
+   "A": "x",
+   "B": "y"
+  },
+  "guion-h07": {
+   "A": "y",
+   "B": "x"
+  },
+  "guion-h08": {
+   "A": "y",
+   "B": "x"
+  }
+ },
+ "categorias": {
+  "guion-h01": "guion",
+  "guion-h02": "guion",
+  "guion-h03": "guion",
+  "guion-h04": "guion",
+  "guion-h05": "guion",
+  "guion-h06": "guion",
+  "guion-h07": "guion",
+  "guion-h08": "guion"
+ },
+ "preguntas": {}
+}

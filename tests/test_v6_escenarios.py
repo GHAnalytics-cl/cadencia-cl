@@ -1,5 +1,5 @@
 """Tests de Cadencia-CL v6.0: escenarios `x`, `paper`, `linkedin`, métricas de 2a generación,
-SKILL.md + 9 módulos `references/*.md`, y validez/0 fugas de `scenarios_v6_32.jsonl` y `bench_v6_72.jsonl`.
+SKILL.md + 11 módulos `references/*.md`, y validez/0 fugas de `scenarios_v6_32.jsonl` y `bench_v6_72.jsonl`.
 """
 
 from __future__ import annotations
@@ -25,6 +25,8 @@ REFERENCIAS_ESPERADAS = (
     "paper.md",
     "ejecutivo.md",
     "conversacion.md",
+    "guion.md",
+    "guion_real.md",
 )
 
 
@@ -356,11 +358,11 @@ def test_v6_metricas_segunda_generacion(rv):
 
 
 # ---------------------------------------------------------------------------
-# 4. Validez de SKILL.md v7 + 9 archivos references/*.md + instalador
+# 4. Validez de SKILL.md v7 + 11 archivos references/*.md + instalador
 # ---------------------------------------------------------------------------
 
 
-def test_v6_skill_nucleo_y_nueve_referencias():
+def test_v6_skill_nucleo_y_referencias():
     skill_md = SKILL_DIR / "SKILL.md"
     assert skill_md.is_file()
     lineas = skill_md.read_text(encoding="utf-8").splitlines()

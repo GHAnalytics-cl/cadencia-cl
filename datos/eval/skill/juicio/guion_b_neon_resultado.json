@@ -1,0 +1,119 @@
+{
+ "nombre": "guion_b_neon",
+ "x": "datos/eval/skill/piloto-guion/b_v81.jsonl",
+ "y": "datos/eval/skill/piloto-guion/b_v8.jsonl",
+ "n": 12,
+ "victorias": {
+  "x": 9,
+  "y": 3
+ },
+ "estadistica": {
+  "decididos": 12,
+  "tasa_y_decididos_pct": 25.0,
+  "ic95_y_pct": [
+   8.9,
+   53.2
+  ],
+  "p_binomial_dos_colas": 0.146,
+  "sesgo_posicion": {
+   "gana_A": 6,
+   "gana_B": 6
+  }
+ },
+ "medias": {
+  "x": {
+   "historia": 4.67,
+   "oralidad": 4.67,
+   "produccion": 4.67,
+   "fidelidad": 5.0,
+   "humano": 4.83
+  },
+  "y": {
+   "historia": 4.42,
+   "oralidad": 4.92,
+   "produccion": 4.17,
+   "fidelidad": 5.0,
+   "humano": 4.92
+  }
+ },
+ "por_categoria": {
+  "guion": {
+   "x": 9,
+   "y": 3
+  }
+ },
+ "detalle": [
+  {
+   "id": "guion-n01",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "A aprovecha un mismo detalle visual (el círculo mojado del vaso) como timbre y luego para borrar la multa, con un humor más orgánico para una niña de ocho años y solo dos actores en una vereda. B también es ingenioso, pero la niña suena algo adulta hablando de credencial y coima, y requiere una tercera actriz y camioneta municipal."
+  },
+  {
+   "id": "guion-n02",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A evita el sentimentalismo fácil: usa la prueba concreta del boleto de micro, un regateo ligado a su historia y un remate cómico-tierno memorable cuando toca pésimo y se ríe. B es emotivo y viene mejor troceado para grabar, pero el giro del recibo con nombre suena algo forzado en un persa."
+  },
+  {
+   "id": "guion-n03",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "Ambos logran terror efectivo, pero B amarra cada pista desde el inicio (pared recién pintada, no clavar nada, la copia de llave y el otro estudiante) en un giro final más inquietante y redondo. Además, B se graba más fácil al no exigir truco de clóset abriéndose solo ni plano abierto de una quebrada."
+  },
+  {
+   "id": "guion-n04",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "Aunque A construye un mundo estupendo con las notas, el taller y el turno en Calama, mete demasiados beats para 60 segundos (su bloque de 10 segundos con prueba y WhatsApp no calza) y pide cinco personas y dos locaciones. B emociona sin cursilería, remata muy bien con la mopa y sí se puede grabar mañana en un minuto real."
+  },
+  {
+   "id": "guion-n05",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "A escala el absurdo visual durante todo el día con la línea de tiza y la once con palta, y guarda la revelación de que ninguno tiene auto para el clímax con la conductora. B tiene diálogo muy ágil y es más simple de rodar en continuidad, pero gasta el giro central antes de que llegue el auto."
+  },
+  {
+   "id": "guion-n06",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "A se sostiene en una observación humana finísima (ella nunca pide postre pero saca del otro plato) con ejecución visual impecable y sin cabos sueltos. B también emociona, pero exige más puesta en escena y deja saltos elípticos sobre cómo vuelve el anillo y por qué ella sospecha del postre."
+  },
+  {
+   "id": "guion-n07",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B tiene un gancho muy superior y mucho mayor peso dramático: el robo dañó la fama de la señora Irma, quien sigue viva, lo que obliga al protagonista a dejar pasar el bus y confesar en público antes de un remate brillante. Además evita los flashbacks con actor niño que exige A."
+  },
+  {
+   "id": "guion-n08",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B abre con una intriga irresistible sobre la otra casa del abuelo, combina humor familiar con un giro impecable de la chapa cambiada y entrega planos concretos listos para grabar. A tiene prosa muy delicada y natural, pero carece de indicaciones visuales y de un giro que retenga en video corto."
+  },
+  {
+   "id": "guion-n09",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B escapa al molde predecible de Hachiko con la historia paralela de la señora Marta y una inversión final brillante donde el dueño termina esperando al perro en el andén. A es muy emotivo y resuelve mejor la producción con IA gracias a su guía de consistencia y menos cuadros, pero su trama es más esperable."
+  },
+  {
+   "id": "guion-n10",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "Sin inventar ningún dato, B crea suspenso desde el inicio con la mano cerrada, deja que el papel hable en silencio sin redundar en voz alta y guarda el nombre de don Nelson para un cierre emotivo que calza mejor en 60 segundos. A suena más espontáneo en un solo plano fijo, pero queda algo breve y repite lo que ya muestra el papel."
+  },
+  {
+   "id": "guion-n11",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A respeta todos los hechos y construye un arco visual muy eficaz con la banca vacía que termina llena de mochilas, suma tensión real con el rebote en negro y cuida el criterio documental de no mostrar caras. B es correcto y fiel, pero anticipa demasiado la lesión y exige un camarín lleno de camisetas más difícil de producir."
+  },
+  {
+   "id": "guion-n12",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "Ambos son rigurosos con los hechos, pero A aprovecha mejor el diseño sonoro del tictac y los silencios medidos en la secuencia de las ruedas, y plantea recreaciones viables con manos y siluetas sin caras. B tiene buenos aciertos verbales como los punteros, pero deja bloques largos con muy pocas palabras y escenas más exigentes de rodar."
+  }
+ ]
+}

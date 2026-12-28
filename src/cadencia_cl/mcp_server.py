@@ -32,11 +32,11 @@ from cadencia_cl.revisar_cli import _cargar_revisor, _cargar_script
 from cadencia_cl.studio_html import generar_html_informe
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "cadencia-cl", "version": "8.0.0"}
+SERVER_INFO = {"name": "cadencia-cl", "version": "8.1.0"}
 
 GENEROS = [
     "auto", "noticia", "columna", "editorial", "reportaje", "reportaje_datos", "correo",
-    "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper",
+    "reescritura", "chat", "linkedin", "minuta", "comunicado", "x", "paper", "guion",
 ]
 
 # Router v8: cada escenario vive en `references/<archivo>.md` junto a SKILL.md.
@@ -55,6 +55,10 @@ ESCENARIOS: list[dict[str, Any]] = [
      "descripcion": "Post único, hilo o respuesta en X (≤280 caracteres por post)."},
     {"escenario": "paper", "archivo": "paper.md", "generos": ["paper"],
      "descripcion": "Paper académico, working paper, policy brief e informe técnico."},
+    {"escenario": "guion", "archivo": "guion.md", "generos": ["guion"],
+     "descripcion": "Guion de video desde una idea, para Shorts, Reels, TikTok y YouTube."},
+    {"escenario": "guion_real", "archivo": "guion_real.md", "generos": [],
+     "descripcion": "Guion de video con hechos reales: genero='guion' y hechos_reales=true."},
     {"escenario": "ejecutivo", "archivo": "ejecutivo.md", "generos": ["correo", "minuta", "comunicado"],
      "descripcion": "Correo, minuta (viñetas o prosa corrida) y comunicado a clientes."},
     {"escenario": "conversacion", "archivo": "conversacion.md", "generos": ["chat", "reescritura"],
@@ -99,6 +103,10 @@ _ENTRADAS_EDITORIALES = {
     "evidencia": _EVIDENCIA,
     "capas": {**_ESQUEMA_CAPAS, "description": "Textos complementarios al cuerpo del borrador."},
 }
+_ENTRADAS_GUION = {
+    "segundos": {"type": "integer", "minimum": 1, "description": "Duración pedida del video (solo genero='guion')."},
+    "ppm": {"type": "integer", "minimum": 1, "description": "Palabras habladas por minuto en guion (por defecto 150)."},
+}
 _CAPAS_ANTERIORES = {
     **_ESQUEMA_CAPAS,
     "description": "Capas de la versión anterior. Si se omiten se usan las mismas en ambos borradores.",
@@ -107,7 +115,7 @@ _CAPAS_ANTERIORES = {
 
 def _kw_extra(args: dict[str, Any]) -> dict[str, Any]:
     """La validación de los hechos y sus capas es común al revisor, CLI y MCP."""
-    return {k: args[k] for k in ("max_chars_post", "evidencia", "capas", "min_resumen", "max_resumen") if k in args}
+    return {k: args[k] for k in ("max_chars_post", "evidencia", "capas", "min_resumen", "max_resumen", "segundos", "ppm") if k in args}
 
 
 def _recomendacion(anterior: dict[str, Any], nuevo: dict[str, Any]) -> str:
@@ -156,11 +164,13 @@ def _ruta_referencia(genero: str) -> Path | None:
     return ruta if ruta.is_file() else None
 
 
-def guia_genero(genero: str) -> dict[str, Any]:
+def guia_genero(genero: str, hechos_reales: bool = False) -> dict[str, Any]:
     """Núcleo de SKILL.md + módulo `references/<escenario>.md` del género (v8)."""
     g = genero.lower().strip()
     nucleo = _ruta_skill().read_text(encoding="utf-8")
     ref = _ruta_referencia(g)
+    if ref is not None and g == "guion" and hechos_reales:
+        ref = ref.with_name("guion_real.md")
     if ref is None:
         return {"genero": g, "escenario": None, "archivo": None, "guia": _extraer_guia_genero(nucleo, g)}
     modulo = ref.read_text(encoding="utf-8")
@@ -200,6 +210,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "min_resumen": {"type": "integer", "minimum": 1, "description": "Mínimo del resumen en reportaje_datos."},
                 "max_resumen": {"type": "integer", "minimum": 1, "description": "Máximo del resumen en reportaje_datos."},
                 **_ENTRADAS_EDITORIALES,
+                **_ENTRADAS_GUION,
                 "pauta": {"type": "string", "description": "Encargo o pauta original para verificar fidelidad y omisiones."},
                 "formato": {"type": "string", "enum": ["prosa", "json"], "default": "prosa"},
                 "permitir_markdown": {"type": "boolean", "default": False},
@@ -280,6 +291,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "min_resumen": {"type": "integer", "minimum": 1, "description": "Mínimo del resumen en reportaje_datos."},
                 "max_resumen": {"type": "integer", "minimum": 1, "description": "Máximo del resumen en reportaje_datos."},
                 **_ENTRADAS_EDITORIALES,
+                **_ENTRADAS_GUION,
                 "pauta": {"type": "string"},
                 "permitir_markdown": {"type": "boolean", "default": False},
                 "max_chars_post": {"type": "integer"},
@@ -297,6 +309,8 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "genero": {"type": "string", "enum": [g for g in GENEROS if g != "auto"]},
+                "hechos_reales": {"type": "boolean", "default": False,
+                                  "description": "Solo en guion: true si el encargo trae hechos reales, false si es una idea."},
             },
             "required": ["genero"],
         },
@@ -322,6 +336,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "salida_html": {"type": "string", "description": "Ruta absoluta donde escribir el archivo .html."},
                 "genero": {"type": "string", "enum": GENEROS, "default": "auto"},
                 **_ENTRADAS_EDITORIALES,
+                **_ENTRADAS_GUION,
                 "pauta": {"type": "string"},
                 "min_palabras": {"type": "integer"},
                 "max_palabras": {"type": "integer"},
@@ -415,7 +430,7 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             "bloqueantes_nuevo": [b["tipo"] for b in r1["bloqueantes"]],
         }
     if nombre == "guia_por_genero":
-        return guia_genero(args["genero"])
+        return guia_genero(args["genero"], bool(args.get("hechos_reales")))
     if nombre == "listar_escenarios":
         return {
             "version_skill": SERVER_INFO["version"],

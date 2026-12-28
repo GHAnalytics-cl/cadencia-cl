@@ -1,0 +1,133 @@
+{
+ "nombre": "guion_d_sonnet",
+ "x": "datos/eval/skill/piloto-guion/d_neon.jsonl",
+ "y": "datos/eval/skill/piloto-guion/d_v81.jsonl",
+ "n": 14,
+ "victorias": {
+  "x": 4,
+  "y": 9,
+  "empate": 1
+ },
+ "estadistica": {
+  "decididos": 13,
+  "tasa_y_decididos_pct": 69.2,
+  "ic95_y_pct": [
+   42.4,
+   87.3
+  ],
+  "p_binomial_dos_colas": 0.2668,
+  "sesgo_posicion": {
+   "gana_A": 10,
+   "gana_B": 3
+  }
+ },
+ "medias": {
+  "x": {
+   "historia": 4.14,
+   "oralidad": 4.07,
+   "produccion": 4.14,
+   "fidelidad": 4.57,
+   "humano": 4.07
+  },
+  "y": {
+   "historia": 4.36,
+   "oralidad": 4.79,
+   "produccion": 4.5,
+   "fidelidad": 4.79,
+   "humano": 4.71
+  }
+ },
+ "por_categoria": {
+  "guion": {
+   "x": 4,
+   "y": 9,
+   "empate": 1
+  }
+ },
+ "detalle": [
+  {
+   "id": "guion-m01",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "A remata mejor: la esposa toma la voz del GPS y él le da las gracias como a la máquina, todo dentro de un auto detenido. B tiene grandes líneas ('Yo también, mijita'), pero exige retroceder hasta un cruce y el GPS 'apagado' que habla confunde."
+  },
+  {
+   "id": "guion-m02",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A abre con un problema y una rareza (café que paga y no toma) y los resuelve con la servilleta y el primer sorbo. B es tierno pero con menos tensión y pide más gente y cambios de luz."
+  },
+  {
+   "id": "guion-m03",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A escala más limpio y 'Falta poquito' se cobra en 'Ya no falta nada'. B tiene mejor gancho (la mamá se fue hace una hora), pero el canto suena literario y el tramo del pestillo y la cuna 'vacía' enreda."
+  },
+  {
+   "id": "guion-m04",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B encadena mejores chistes (contador, causa por estafa) y el maestro que termina de tesorero remata con 'usted debe marzo'. El final de A, con las monedas a la cartera, no se entiende bien."
+  },
+  {
+   "id": "guion-m05",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "En A la que sí reconoce tiene un motivo para callar (la cicatriz) y el 'Perdón' y 'Te guardo el asiento' cierran con emoción ganada. B es ingenioso, pero el final queda en el aire."
+  },
+  {
+   "id": "guion-m06",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "B cuenta con acciones y planta la azucarera para revelar que ella había escondido el tornillo, un giro que se entiende sin explicación. A es cálido y bien cerrado, pero la voz en off cuenta lo que podría verse."
+  },
+  {
+   "id": "guion-m07",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B tiene premisa que abre duda al tiro (la banca al revés), causalidad entre voces y remate con el informe falso. A emociona con 'Llegaste tarde', pero la tabla vuelve a crujir después de haber sido fijada."
+  },
+  {
+   "id": "guion-m08",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A deja que el silencio haga el trabajo y remata en 'Nunca me discutió un auto'. B explica el giro ('O sea que...') y le quita el golpe."
+  },
+  {
+   "id": "guion-m09",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A es más sobrio y deja respirar la frase de Rosa. B suma un buen sonido de mochila, pero rellena con 'No un día: todos los días' y explicaciones."
+  },
+  {
+   "id": "guion-m10",
+   "categoria": "guion",
+   "ganador": "empate",
+   "motivo": "Son casi el mismo guion, fieles y grabables: A es un poco más apretado y B tiene mejor diseño sonoro."
+  },
+  {
+   "id": "guion-m11",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A se dice de corrido y sin adornos, con los hechos justos. B llena mejor el minuto, pero agrega cálculo, comparación del lavaplatos y un juego de frases sobre las cañerías que suena armado."
+  },
+  {
+   "id": "guion-m12",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A confía en el hecho y hace caer el nombre grabado en silencio, aunque la voz es escasa para tres minutos. B comenta todo ('le salió barato', los seis pisos, el cajón) y aplana el giro."
+  },
+  {
+   "id": "guion-m13",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A revela el autogol en dos frases y cierra seco con 'Ya no se juntaban once'. B sobreexplica con comentarios del narrador ('Una así la aguanta cualquiera') que frenan el video."
+  },
+  {
+   "id": "guion-m14",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A cuenta los hechos sin glosa y guarda el nombre para la puerta de la sala. B es correcto, pero el párrafo de las 'dos acusaciones en una' suena a análisis y frena."
+  }
+ ]
+}
