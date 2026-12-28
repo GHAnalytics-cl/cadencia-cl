@@ -139,7 +139,7 @@ def test_mcp_server_solo_biblioteca_estandar():
 
 def test_mcp_v7_version_reportaje_y_alertas_nuevas():
     init = mcp_server.manejar_mensaje({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert init["result"]["serverInfo"]["version"] == "8.0.0"
+    assert init["result"]["serverInfo"]["version"] == "8.1.0"
 
     vp = mcp_server.ejecutar_herramienta("verificar_pauta", {
         "texto": "Enviar papeles físicos antes del 18 de octubre al fondo (MIM).",
@@ -154,7 +154,7 @@ def test_mcp_v7_version_reportaje_y_alertas_nuevas():
         "genero": "reportaje",
     })
     assert rep["perfil_usado"] == "reportaje"
-    assert rep["version"] == "revisar-cl/8.0.0"
+    assert rep["version"] == "revisar-cl/8.1.0"
 
 
 def test_mcp_revisar_mezcla_trato_y_studio_html():
@@ -167,14 +167,14 @@ def test_mcp_revisar_mezcla_trato_y_studio_html():
     txt = "La Municipalidad de Ovalle abrió el lunes un centro en población Limarí."
     res = rv.revisar(txt, genero="noticia")
     html = studio_html.generar_html_informe(txt, res, rv)
-    assert "revisar-cl/8.0.0" in html
+    assert "revisar-cl/8.1.0" in html
 
 
 def test_mcp_v7_escenarios_x_paper_y_resources():
     # listar_escenarios
     esc = mcp_server.ejecutar_herramienta("listar_escenarios", {})
-    assert esc["version_skill"] == "8.0.0"
-    assert len(esc["escenarios"]) == 9
+    assert esc["version_skill"] == "8.1.0"
+    assert len(esc["escenarios"]) == 11
     assert all(e["disponible"] for e in esc["escenarios"])
 
     # guia_por_genero lee SKILL.md + references/<escenario>.md

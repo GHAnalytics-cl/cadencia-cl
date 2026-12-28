@@ -1,0 +1,119 @@
+{
+ "nombre": "guion_e_astra",
+ "x": "datos/eval/skill/piloto-guion/e_v81.jsonl",
+ "y": "datos/eval/skill/piloto-guion/e_combinada.jsonl",
+ "n": 12,
+ "victorias": {
+  "y": 4,
+  "x": 8
+ },
+ "estadistica": {
+  "decididos": 12,
+  "tasa_y_decididos_pct": 33.3,
+  "ic95_y_pct": [
+   13.8,
+   60.9
+  ],
+  "p_binomial_dos_colas": 0.3877,
+  "sesgo_posicion": {
+   "gana_A": 1,
+   "gana_B": 11
+  }
+ },
+ "medias": {
+  "x": {
+   "historia": 4.67,
+   "oralidad": 4.75,
+   "produccion": 4.5,
+   "fidelidad": 4.83,
+   "humano": 4.83
+  },
+  "y": {
+   "historia": 4.42,
+   "oralidad": 4.5,
+   "produccion": 4.17,
+   "fidelidad": 4.92,
+   "humano": 4.83
+  }
+ },
+ "por_categoria": {
+  "guion": {
+   "y": 4,
+   "x": 8
+  }
+ },
+ "detalle": [
+  {
+   "id": "guion-p01",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "La vibración tras la pared delata al papá antes de verlo. El segundo plato resuelve el duelo compartido y B respeta que el hijo escriba, mientras A usa audios y se graba con un solo actor en cuadro."
+  },
+  {
+   "id": "guion-p02",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "Cada excusa obliga a Tomás a hacer algo hasta que él mismo se sube el cierre. El segundo reno remata un chiste sembrado desde la fila, mientras A necesita que Marcela tenga justo ahí el regalo de vuelta."
+  },
+  {
+   "id": "guion-p03",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "La mirada recorre una ruta y la obligación de marcar explica por qué Nora se arriesga. El crujido basta para ubicar la amenaza, mientras en B cuesta entender que Teresa vuelva a darle la espalda a la puerta."
+  },
+  {
+   "id": "guion-p04",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "El grito sobre el freno deja al espectador esperando frente a la esquina y la bolsa de pan paga la espera. A comprime la curación y tres parlamentos en ocho segundos."
+  },
+  {
+   "id": "guion-p05",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "Los doce platos explican en silencio por qué Marcelo les sigue el juego y el regalo robado vuelve a sus manos. A es más holgado de montar, pero junto a la torta se puede entender que Hugo pide su porción."
+  },
+  {
+   "id": "guion-p06",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "La venta de cinta demuestra cómo pensaba Paola de niña y le da sentido a que termine enseñándole a Elvira. En A conmueven los zapatos, aunque cuesta creer que la profesora necesite contar con los dedos para comprobar siete por ocho."
+  },
+  {
+   "id": "guion-p07",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "«Saca la cuenta» deja que uno haga el cálculo y «sin pega» prepara el giro con voz de conversación. A exige estirar varias pausas y salir con dos helados después del remate."
+  },
+  {
+   "id": "guion-p08",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B abre la pregunta de por qué alguien taparía un bote recién terminado y vuelve al plástico para nombrarlo. A tarda en llegar a esa rareza, aunque evita conseguir imágenes del casco a medio construir."
+  },
+  {
+   "id": "guion-p09",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "La luz prendida un lunes abre la duda y Lorena levantando los pies muestra la confianza con Gloria. A requiere menos puesta en escena, pero anticipa la revelación al decir que tampoco trabaja sola."
+  },
+  {
+   "id": "guion-p10",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "Las catorce repeticiones abren una pregunta que sostiene el relato de B hasta conocer el parentesco. A identifica las recreaciones y es más sencillo de montar, pero termina a los dos minutos y medio."
+  },
+  {
+   "id": "guion-p11",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B instala las diecinueve cartas de entrada y cierra la carpeta tras la cita, aunque la caminata alarga la espera. A logra un buen corte de sonido al mostrar las piedras, pero le faltan veinte segundos."
+  },
+  {
+   "id": "guion-p12",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B empieza con la acción de Silvia y cierra con la excepción a los seiscientos carteles sin afirmar qué ocurre hoy. A se graba con menos exteriores, pero la primera frase carga la locución de fechas y datos."
+  }
+ ]
+}

@@ -66,11 +66,13 @@ GENEROS_VALIDOS = (
     "comunicado",
     "x",
     "paper",
+    "guion",
 )
 
 MAPA_REFERENCIA = {
     "x": "x.md",
     "paper": "paper.md",
+    "guion": "guion.md",
     "linkedin": "linkedin.md",
     "reportaje": "reportaje.md",
     "reportaje_datos": "reportaje_datos.md",
@@ -162,6 +164,8 @@ def genero_de(p: dict[str, Any]) -> str:
 
 
 def referencia_de(p: dict[str, Any]) -> str | None:
+    if genero_de(p) == "guion" and not p.get("ficcion") and p.get("subtipo") != "sin_caso":
+        return "guion_real.md"
     return MAPA_REFERENCIA.get(genero_de(p))
 
 
@@ -261,6 +265,10 @@ def _llamar_revisar(
         "permitir_markdown": perm_md,
         "formato": "json" if es_json else None,
     }
+    if gen == "guion":
+        kwargs["segundos"] = res.get("segundos")
+        if p.get("ficcion"):  # no hay hechos que contrastar
+            kwargs["pauta"] = None
     max_chars = res.get("max_chars_por_post", p.get("max_chars_por_post"))
     params = inspect.signature(rv.revisar).parameters
     if gen == "reportaje_datos":
@@ -333,6 +341,7 @@ def revisar_salida(rv, p: dict[str, Any], texto: str) -> dict[str, Any]:
         "cumple_largo": r.get("cumple_largo"),
         "cumple_largo_resumen": r.get("cumple_largo_resumen"),
         "palabras_capas": r.get("palabras_capas"),
+        **({"guion": {k: v for k, v in r["guion"].items() if k != "voz"}} if r.get("guion") else {}),
     }
 
 

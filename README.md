@@ -29,6 +29,8 @@
 2. **Frente 2 — Skill vs Fine-Tune**: ¿puede una Skill editorial dedicada ([`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md)) sobre modelos más grandes —locales en oMLX (`26B–35B`) o Frontier— igualar o superar al 9B fine-tuneado?
 
 > [!NOTE]
+> **Skill v8.1 · Guiones de video.** Convierte una [idea](skills/escritura-chilena-humana/references/guion.md) o unos [hechos reales](skills/escritura-chilena-humana/references/guion_real.md) en un guion listo para grabar. Cada caso tiene su guía, elegida en cinco rondas de comparación a ciegas ([resultados y límites](docs/skill-guion-resultados.md)).
+>
 > **Skill v8 · Fidelidad semántica.** El [módulo de reportajes de datos](skills/escritura-chilena-humana/references/reportaje_datos.md) incorpora controles por pieza y un cotejo documentado con las fuentes. El [informe de v8](docs/skill-v8-resultados.md) separa las alertas automáticas del juicio de un segundo lector. También está disponible el [piloto editorial de v7.1](docs/skill-v71-resultados.md).
 
 > [!IMPORTANT]

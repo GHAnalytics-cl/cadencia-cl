@@ -1,0 +1,167 @@
+{
+ "nombre": "guion_astra",
+ "x": "datos/eval/skill/piloto-guion/borrador1.jsonl",
+ "y": "datos/eval/skill/piloto-guion/v8.jsonl",
+ "n": 20,
+ "victorias": {
+  "y": 16,
+  "x": 4
+ },
+ "estadistica": {
+  "decididos": 20,
+  "tasa_y_decididos_pct": 80.0,
+  "ic95_y_pct": [
+   58.4,
+   91.9
+  ],
+  "p_binomial_dos_colas": 0.0118,
+  "sesgo_posicion": {
+   "gana_A": 12,
+   "gana_B": 8
+  }
+ },
+ "medias": {
+  "x": {
+   "historia": 4.7,
+   "oralidad": 4.7,
+   "produccion": 3.35,
+   "fidelidad": 4.45,
+   "humano": 4.75
+  },
+  "y": {
+   "historia": 4.8,
+   "oralidad": 4.65,
+   "produccion": 4.45,
+   "fidelidad": 4.8,
+   "humano": 4.75
+  }
+ },
+ "por_categoria": {
+  "guion": {
+   "y": 16,
+   "x": 4
+  }
+ },
+ "detalle": [
+  {
+   "id": "guion-i01",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "La mochila que Ibarra retira de la silla hace que A emocione más, pero cuesta darle aire en un minuto. En B caben la firma, la pista del lomo y el gesto de reponer el chocolate."
+  },
+  {
+   "id": "guion-i02",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "Oír la voz de Camila y ver que Canela mueve la cola cambia de golpe el sentido del peligro. B explica el silbido y todavía exige filmar la huida en camioneta con poco tiempo para el silencio."
+  },
+  {
+   "id": "guion-i03",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "Los dos funcionan. B gana por poco porque el teléfono desmiente a Hernán en el acto y Rosa le sigue el juego con la misma frase que usaría en la fila."
+  },
+  {
+   "id": "guion-i04",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "El bingo y el avestruz de B pagan dos chistes a la vez, pero el gentío y la micro complican mucho el rodaje. A resuelve el secreto de dos generaciones con un grito por el calefón."
+  },
+  {
+   "id": "guion-i05",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "B convierte a la corredora en mensajera y al final se entiende por qué ese juego les permite hablarse. En A las tablas exactas y la inscripción del padre fuerzan un poco la confesión y queda mucha narración para tres minutos."
+  },
+  {
+   "id": "guion-i06",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "B salda la deuda con tres cifras y la visita del técnico vuelve a enfrentar a los dos en segundos. A tiene un buen remate con las bolsas, pero apura demasiados intercambios para llegar al sábado."
+  },
+  {
+   "id": "guion-i07",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "El mismo «¿Y tú?» cambia de boca y partir los tallarines basta para contestarlo. B tiene un buen motivo para revisar el teléfono, aunque la voz explica las dos alarmas y deja poco aire en 45 segundos."
+  },
+  {
+   "id": "guion-i08",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "En B la demora del Doctor provoca la captura y el bigote del inspector explica la falta de pruebas. A exige hasta un descenso del techo y la respuesta «Completo» suena forzada cuando todavía falta el Chucrut."
+  },
+  {
+   "id": "guion-r01",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "B deja escuchar el recorrido y hace rendir la espera, pero supone una obligación para el chofer. A conserva la fecha, el monto y lo que efectivamente hizo Hernán, con tiempo para ver el paradero pintado."
+  },
+  {
+   "id": "guion-r02",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "En A las diecinueve cajas calzan con las edades y la pregunta por el cumpleaños de Arnoldo devuelve el gesto. B aprovecha muy bien la libreta del fiado, aunque la solución depende de encontrar algo dentro de la caja vacía."
+  },
+  {
+   "id": "guion-r03",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A abre una pregunta concreta con la ausencia de Arrieta y distingue mejor quién encargó el informe. B cierra muy bien en la escalera, pero atribuye al ingeniero la autoría del documento."
+  },
+  {
+   "id": "guion-r04",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "B reparte las fechas y las cifras entre frases que Daniela puede decir con naturalidad. A es más simple de montar, pero concentra demasiados datos entre los segundos ocho y veinte y recalca dos veces quién volvió."
+  },
+  {
+   "id": "guion-r05",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A abre con la mentira y reserva el bolsillo del mismo terno para el último golpe. B también emociona, aunque «como si tuviera adónde ir» confunde porque sí iba a la biblioteca."
+  },
+  {
+   "id": "guion-r06",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A deja espacio para que se oiga la canción después de la revelación. En B la pausa de dos segundos obliga a correr justo cuando importa entender por qué los niños quieren seguir."
+  },
+  {
+   "id": "guion-r07",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "B instala de inmediato los cuatro cupos que faltan y hace que el espectador cuente los puestos al final. A tiene buenas imágenes de la pizarra, pero repite el cálculo y el rechazo varias veces."
+  },
+  {
+   "id": "guion-r08",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "Ambos rotulan la ficción. A explica el límite y convierte el cartón de la primera visita en una forma de reconocerse en la feria, mientras B exige recrear una UCI y apura el recuento de huevos."
+  },
+  {
+   "id": "guion-r09",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A vuelve con fuerza a las llaves, pero «hubo un formalizado» deja unos segundos de ambigüedad. B precisa el delito en la misma frase y refuerza en pantalla que Lara no está acusado por la desaparición."
+  },
+  {
+   "id": "guion-r10",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A enlaza el nombre, la piocha y la hora de la ronda antes de abrir la duda del 902. B reúne a la pareja en una gran imagen, pero cuesta meter la confesión de Hugo, la llamada y el encuentro en cuarenta segundos."
+  },
+  {
+   "id": "guion-r11",
+   "categoria": "guion",
+   "ganador": "x",
+   "motivo": "A distingue desde el arranque el acopio y reserva la identidad de la monitora para el cierre. B conserva el presupuesto, pero al abrir dice que la sanción fue por compostar y después precisa otro motivo."
+  },
+  {
+   "id": "guion-r12",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "El candado provoca el desastre y la receta le devuelve la crítica a Eliana sin sumar otra voz. B tiene un gran remate con la mantequilla, pero necesita que se oiga a Gladys y acumula demasiados gags para un minuto."
+  }
+ ]
+}

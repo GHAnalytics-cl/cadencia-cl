@@ -1,0 +1,93 @@
+{
+ "nombre": "guion_c_astra",
+ "x": "datos/eval/skill/piloto-guion/c_v8.jsonl",
+ "y": "datos/eval/skill/piloto-guion/c_v81.jsonl",
+ "n": 8,
+ "victorias": {
+  "y": 8
+ },
+ "estadistica": {
+  "decididos": 8,
+  "tasa_y_decididos_pct": 100.0,
+  "ic95_y_pct": [
+   67.6,
+   100.0
+  ],
+  "p_binomial_dos_colas": 0.0078,
+  "sesgo_posicion": {
+   "gana_A": 5,
+   "gana_B": 3
+  }
+ },
+ "medias": {
+  "x": {
+   "historia": 4.0,
+   "oralidad": 4.0,
+   "produccion": 4.5,
+   "fidelidad": 4.38,
+   "humano": 4.12
+  },
+  "y": {
+   "historia": 5.0,
+   "oralidad": 4.5,
+   "produccion": 4.12,
+   "fidelidad": 4.88,
+   "humano": 4.88
+  }
+ },
+ "por_categoria": {
+  "guion": {
+   "y": 8
+  }
+ },
+ "detalle": [
+  {
+   "id": "guion-h01",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "El «bueno, lo subimos» suena a recuerdo contado en persona y pone a los tres en escena de inmediato. En A, «ni una moneda» suena a reclamo justo antes de decir que nadie reclamó."
+  },
+  {
+   "id": "guion-h02",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A deja el bolso colgado mientras la búsqueda sigue y vuelve a la mesa vacía cuando los hermanos retoman el contacto. B repite la jubilación y aprieta el cambio de nombre y las dos fechas en once segundos."
+  },
+  {
+   "id": "guion-h03",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A instala la deuda en la primera frase y separa los dos golpes finales, cuántos pagaron y de cuántos se acordaba Nora. B ofrece alternativas útiles de archivo, pero dedica siete segundos a explicar que ya no existe el papel."
+  },
+  {
+   "id": "guion-h04",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A abre con una mujer atendiendo a todo un pueblo durante veintisiete años y hace sentir la falta del timbre con el reloj. B acierta al destacar que esta vez llama ella, pero se desvía hacia la historia de la moneda."
+  },
+  {
+   "id": "guion-h05",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "El marco boca abajo abre una pregunta que B resuelve al darlo vuelta, sin tener que explicar por qué lo conserva. A permite grabar todo en el taller y tiene un buen remate, pero le atribuye a Marcelo un balance económico que no entregó."
+  },
+  {
+   "id": "guion-h06",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "B deja pendiente el motivo de los treinta y ocho atrasos y hace coincidir la cifra con los pacientes después de contar lo que le costó a Aldo. A entrega la respuesta de entrada y anuncia el final antes de la llamada, aunque evita rodar el mismo trayecto con lluvia y sol."
+  },
+  {
+   "id": "guion-h07",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "A identifica las recreaciones, mantiene abierta la causa y deja que la brocha del final recuerde al padre. B también recoge la declaración del vendedor y requiere menos cajas en la feria, pero confunde quién era la dueña en el remate."
+  },
+  {
+   "id": "guion-h08",
+   "categoria": "guion",
+   "ganador": "y",
+   "motivo": "En A el árbol caído explica por qué recién ahora se ve la vela y la mesa compartida explica el silencio final. B logra inquietar con el destello extra y necesita menos escenarios, pero recién al cerrar convierte la rutina del faro en una pregunta de cuarenta años."
+  }
+ ]
+}
