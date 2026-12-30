@@ -33,6 +33,10 @@ problemas ordenada por lo que más resta. Código de salida 0 si aprueba, 1 si n
 from __future__ import annotations
 
 import argparse
+import hashlib
+import os
+import subprocess
+from pathlib import Path
 import json
 import math
 import re
@@ -40,7 +44,7 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/8.2.0"
+VERSION = "revisar-cl/8.3.0"
 
 # Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios + SciELO Chile para paper)
 PERFILES_GENERO = {
@@ -4256,9 +4260,65 @@ def _sin_duplicados(pares):
     return objeto
 
 
+# H se ejecuta fuera del proceso editorial. No usarlo en la nota ni en la selección.
+_UMBRAL_H = 2.9342750911906195
+_AVISO_H = "Indicio experimental. No determina autoría ni calidad. La ausencia de señal no acredita origen humano."
+_MOTOR_H = "e5e7fdf03d041789723fc2b69285e760cd269b6c03a482ada6d14a1cdf6beeb0"
+
+
+def _medir_h(texto):
+    base = {"version": "H/1", "aviso": _AVISO_H, "umbral": _UMBRAL_H}
+
+    def abstener(motivo):
+        return {**base, "estado": "abstencion", "motivo": motivo}
+
+    # Las tres eliminaciones son las únicas que pueden cambiar el conteo
+    # antes de la normalización completa del motor. No se envía el resto.
+    palabras = texto.translate({0x200B: None, 0xFEFF: None, 0xAD: None}).split(None, 160)
+    if len(palabras) < 160:
+        return abstener("menos_de_160_palabras")
+    try:
+        entrada = " ".join(palabras[:160]).encode("utf-8")
+        if len(entrada) > 65536:
+            return abstener("fuera_de_soporte")
+        ruta = (Path.home() / ".local/share/cadencia-cl/h-1").resolve()
+        python = ruta / "venv/bin/python"
+        motor = ruta / "motor.py"
+        if not python.is_file() or not motor.is_file():
+            return abstener("sin_instalar")
+        if hashlib.sha256(motor.read_bytes()).hexdigest() != _MOTOR_H:
+            return abstener("motor_incompatible")
+        p = subprocess.run(
+            [str(python), "-I", "-B", str(motor)], input=entrada, cwd=ruta,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=30, check=False,
+            env={**os.environ, "HF_HUB_OFFLINE": "1", "TOKENIZERS_PARALLELISM": "false",
+                 "OMP_NUM_THREADS": "2", "VECLIB_MAXIMUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2"},
+        )
+        if p.returncode:
+            return abstener("ocupado" if p.returncode == 75 else "fallo_motor")
+        valor = json.loads(p.stdout)
+        if valor is None:
+            return abstener("fuera_de_soporte")
+        if type(valor) is not float or not math.isfinite(valor) or abs(valor) > 6:
+            return abstener("resultado_invalido")
+    except subprocess.TimeoutExpired:
+        return abstener("tiempo_agotado")
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+        return abstener("fallo_motor")
+    return {**base, "estado": "senal" if valor > _UMBRAL_H else "sin_senal",
+            "examinadas": 160, "margen": valor}
+
+
+def mensaje_h(h):
+    if h["estado"] == "abstencion":
+        return f"H se abstuvo ({h['motivo']}). Se conserva la firma anterior."
+    estado = "Señal de texto generado por IA" if h["estado"] == "senal" else "Sin señal de IA"
+    return f"H · {estado} en las primeras 160 palabras. {h['aviso']}"
+
+
 def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=None, permitir_markdown=False,
             formato=None, umbral=None, max_chars_post=None, evidencia=None, capas=None,
-            min_resumen=None, max_resumen=None, segundos=None, ppm=None):
+            min_resumen=None, max_resumen=None, segundos=None, ppm=None, detector_h=False):
     """Revisa ``texto`` y devuelve un dict con nota, veredicto y problemas."""
     datos = genero == "reportaje_datos"
     if genero != "guion" and (segundos is not None or ppm is not None):
@@ -4829,6 +4889,8 @@ def revisar(texto, genero="auto", min_palabras=None, max_palabras=None, pauta=No
         resultado["x_posts"] = x_posts_meta
     if guion_meta is not None:
         resultado["guion"] = guion_meta
+    if detector_h:
+        resultado["detector_h"] = _medir_h(normal)
     return resultado
 
 
@@ -4851,6 +4913,8 @@ def _imprimir(r, detalle=False):
     print(f"  firma estadística {d['firma_estadistica']:+.0f} (prob. humano {r['prob_humano']:.2f}) · "
           f"clichés/estructura {d['cliches_y_estructura']:+.0f} · bloqueantes {d['bloqueantes']:+.0f}")
     print(f"  {r['palabras']} palabras · {r['oraciones']} oraciones · {r['parrafos']} párrafos")
+    if "detector_h" in r:
+        print("  " + mensaje_h(r["detector_h"]))
     largo = {True: "cumple", False: "fuera de rango", None: "sin rango"}[r["cumple_largo"]]
     print(f"  Fidelidad: {r['estado_fidelidad']} · largo literal: {largo}")
     if r["palabras_capas"]:
@@ -4904,6 +4968,7 @@ def main(argv=None, *, al_revisar=None):
     p.add_argument("--permitir-markdown", action="store_true", help="Si el encargo pidió títulos o listas")
     p.add_argument("--umbral", type=int)
     p.add_argument("--json", action="store_true", help="Salida JSON para agentes")
+    p.add_argument("--sin-h", action="store_true", help="Omitir la señal local experimental H")
     p.add_argument("--detalle", action="store_true", help="Muestra todos los rasgos medidos")
     a = p.parse_args(argv)
     texto = sys.stdin.read() if a.archivo == "-" else open(a.archivo, encoding="utf-8").read()
@@ -4930,7 +4995,7 @@ def main(argv=None, *, al_revisar=None):
                     permitir_markdown=a.permitir_markdown, formato=a.formato if a.formato == "json" else None,
                     umbral=a.umbral, max_chars_post=a.max_chars_post, evidencia=objeto(a.evidencia),
                     capas=objeto(a.capas), min_resumen=a.min_resumen, max_resumen=a.max_resumen,
-                    segundos=a.segundos, ppm=a.ppm)
+                    segundos=a.segundos, ppm=a.ppm, detector_h=not a.sin_h)
     except (ValueError, OSError) as exc:
         p.error(str(exc))
     if al_revisar:

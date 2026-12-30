@@ -29,6 +29,8 @@
 2. **Frente 2 — Skill vs Fine-Tune**: ¿puede una Skill editorial dedicada ([`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-humana/SKILL.md)) sobre modelos más grandes —locales en oMLX (`26B–35B`) o Frontier— igualar o superar al 9B fine-tuneado?
 
 > [!NOTE]
+> **Skill v8.3 · Detector H experimental.** La CLI, MCP y Studio muestran una señal local sobre las primeras 160 palabras cuando el motor está instalado. La nota, la aprobación y la firma anterior se conservan. [Instalación, resultados y límites](docs/detector-h.md).
+>
 > **Skill v8.2 · Papers.** El [revisor académico](skills/escritura-chilena-humana/references/paper.md) coteja autores, año y sufijo en una misma referencia de la pauta. Dos herramientas locales verifican límites numéricos y diferencias de proporciones. Consulta los [ejemplos, pruebas y límites](docs/skill-papers-v82.md).
 >
 > **Skill v8.1 · Guiones de video.** Convierte una [idea](skills/escritura-chilena-humana/references/guion.md) o unos [hechos reales](skills/escritura-chilena-humana/references/guion_real.md) en un guion listo para grabar. Cada caso tiene su guía, elegida en cinco rondas de comparación a ciegas ([resultados y límites](docs/skill-guion-resultados.md)).
@@ -249,7 +251,9 @@ La Skill [`skills/escritura-chilena-humana/SKILL.md`](skills/escritura-chilena-h
 python3 scripts/instalar_skill.py --todos --imprimir-mcp
 ```
 
-La v8.2 incluye [revisor local](skills/escritura-chilena-humana/scripts/revisar.py), servidor MCP y Studio. Para investigar con documentos, usa `reportaje_datos`. En ese género, `--min` y `--max` se aplican al cuerpo. Usa `--capas piezas.json` con `--min-resumen` o `--max-resumen` para exigir un largo independiente al resumen. Las alertas de fidelidad exigen revisión aunque la prosa supere el umbral. [Ejemplo de evidencia y piezas](skills/escritura-chilena-humana/references/reportaje_datos.md#uso-del-revisor).
+En Mac con Apple Silicon, puedes añadir el [motor H](docs/detector-h.md) con `python3 scripts/detector_h/instalar.py --descargar` desde el repositorio. La instalación descarga cerca de 1 GB de modelos, además del entorno de Python. Las revisiones se ejecutan sin conexión. Usa `--sin-h` para omitir el análisis.
+
+La v8.3 incluye [revisor local](skills/escritura-chilena-humana/scripts/revisar.py), servidor MCP y Studio. Para investigar con documentos, usa `reportaje_datos`. En ese género, `--min` y `--max` se aplican al cuerpo. Usa `--capas piezas.json` con `--min-resumen` o `--max-resumen` para exigir un largo independiente al resumen. Las alertas de fidelidad exigen revisión aunque la prosa supere el umbral. [Ejemplo de evidencia y piezas](skills/escritura-chilena-humana/references/reportaje_datos.md#uso-del-revisor).
 
 ```sh
 python3 skills/escritura-chilena-humana/scripts/revisar.py borrador.md \

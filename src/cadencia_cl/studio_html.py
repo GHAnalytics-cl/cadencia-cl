@@ -164,6 +164,10 @@ def generar_html_informe(
     probs = resultado.get("problemas") or []
     estilo = resultado.get("estilo") or []
     color = _color_nota(nota, len(bloq))
+    h_html = ""
+    if "detector_h" in resultado:
+        aviso = html.escape(rv.mensaje_h(resultado["detector_h"]))
+        h_html = f'<section class="card"><h2>Procedencia experimental</h2><p>{aviso}</p></section>'
     veredicto = html.escape(resultado["veredicto"])
     color_veredicto = color if veredicto == "APROBADO" else "#f87171"
     perfil = html.escape(str(resultado.get("perfil_usado") or "prensa"))
@@ -319,6 +323,7 @@ def generar_html_informe(
     </div>
   </header>
 
+  {h_html}
   {fidelidad_html}
   {diff_html}
   {cob_html}

@@ -23,7 +23,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 ORIGEN_SKILL = RAIZ / "skills" / "escritura-chilena-humana"
-VERSION_SKILL = "v8.2"
+VERSION_SKILL = "v8.3"
 
 # Módulos por escenario que el núcleo SKILL.md v8 enruta (ver tabla "Router de escenarios").
 REFERENCIAS_V8 = (

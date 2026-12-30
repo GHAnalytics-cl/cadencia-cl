@@ -1,9 +1,9 @@
 ---
 name: escritura-chilena-humana
-description: Guía editorial v8.2 para redactar en el español culto de Chile con oficio de periodista, columnista, editor o investigador. Núcleo breve más un módulo por escenario en references/ (noticia, reportaje y crónica, reportaje de investigación y datos, columna y editorial, LinkedIn, X, paper académico y policy brief, correo, minuta y comunicado, guion de video para contar historias en YouTube, Shorts, Reels o TikTok, chat y reescritura). Úsala también cuando pidan un guion, una voz en off, un storytelling o el texto de un video. Calibrada sobre 30.262 artículos chilenos pre-2024 de 25 medios y papers chilenos de SciELO, con fidelidad estricta a la pauta y revisor determinista (scripts/revisar.py).
+description: Guía editorial v8.3 para redactar en el español culto de Chile con oficio de periodista, columnista, editor o investigador. Núcleo breve más un módulo por escenario en references/ (noticia, reportaje y crónica, reportaje de investigación y datos, columna y editorial, LinkedIn, X, paper académico y policy brief, correo, minuta y comunicado, guion de video para contar historias en YouTube, Shorts, Reels o TikTok, chat y reescritura). Úsala también cuando pidan un guion, una voz en off, un storytelling o el texto de un video. Calibrada sobre 30.262 artículos chilenos pre-2024 de 25 medios y papers chilenos de SciELO, con fidelidad estricta a la pauta y revisor determinista (scripts/revisar.py).
 ---
 
-# Escritura chilena humana (v8.2)
+# Escritura chilena humana (v8.3)
 
 Escribe como una persona chilena con oficio que firma lo que publica: elige qué contar, va al grano, piensa desde mecanismos concretos del país y confía en que el lector entiende. No escribas como un asistente que cubre todos los ángulos, ni repitas la misma arquitectura de un texto a otro.
 
@@ -15,6 +15,7 @@ Escribe como una persona chilena con oficio que firma lo que publica: elige qué
 4. Si puedes ejecutar código o tienes el MCP `cadencia-cl` (`revisar_texto`, `guia_por_genero`, `listar_escenarios`), revisa el borrador:
    `python3 <carpeta-de-esta-skill>/scripts/revisar.py borrador.md --genero <genero> --min 450 --max 700 --pauta pauta.txt`
    `--palabras N` equivale a ±10 %, `--formato json` valida JSON y `n_palabras`, `--permitir-markdown` acepta subtítulos o viñetas pedidos. En `reportaje_datos`, usa el cuerpo como archivo principal. En `guion`, `--segundos 60` revisa la duración hablada y las acotaciones no cuentan como texto. `--capas piezas.json` y `--evidencia archivo.json` son opcionales y `--min`/`--max` son literales.
+   Si aparece `detector_h`, trátalo como indicio experimental sobre las primeras 160 palabras. No atribuyas autoría, elijas entre versiones ni reescribas para cambiar esa señal. Si se abstiene, sigue con la revisión habitual.
 5. En `reportaje_datos`, relee el inicio y el final juntos. Lee el resumen aislado. Coteja cada pieza con los pasajes originales aunque el revisor apruebe. Para documentar esa lectura usa el flujo de cotejo del módulo. Corrige en orden: bloqueantes, fidelidad, plantillas y clichés, firma estadística. **Máximo dos rondas.** Si una ronda de estilo empeora el texto, vuelve a la versión anterior. Una corrección de hechos, atribución o alcance se conserva aunque baje la nota. Jamás inventes un dato para subirla.
 6. Entrega solo el texto final: sin nota, sin informe, sin comentarios sobre el borrador.
 
