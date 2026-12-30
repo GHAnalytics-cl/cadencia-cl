@@ -32,7 +32,7 @@ from cadencia_cl.revisar_cli import _cargar_revisor, _cargar_script
 from cadencia_cl.studio_html import generar_html_informe
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "cadencia-cl", "version": "8.2.0"}
+SERVER_INFO = {"name": "cadencia-cl", "version": "8.3.0"}
 
 GENEROS = [
     "auto", "noticia", "columna", "editorial", "reportaje", "reportaje_datos", "correo",
@@ -197,7 +197,8 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
         "name": "revisar_texto",
         "description": (
             "Revisa deterministamente un borrador en español de Chile (0–100): detecta bloqueantes, "
-            "clichés de LLM, registro no chileno, fidelidad y omisiones contra la pauta y firma estadística."
+            "clichés de LLM, registro no chileno, fidelidad y omisiones contra la pauta y firma estadística. "
+            "H aporta una señal local experimental, sin efecto en la nota o el veredicto."
         ),
         "inputSchema": {
             "type": "object",
@@ -214,6 +215,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
                 "pauta": {"type": "string", "description": "Encargo o pauta original para verificar fidelidad y omisiones."},
                 "formato": {"type": "string", "enum": ["prosa", "json"], "default": "prosa"},
                 "permitir_markdown": {"type": "boolean", "default": False},
+                "detector_h": {"type": "boolean", "default": True},
                 "umbral": {"type": "integer"},
                 "max_chars_post": {
                     "type": "integer",
@@ -333,6 +335,7 @@ TOOLS_SCHEMA: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "texto": {"type": "string"},
+                "detector_h": {"type": "boolean", "default": True},
                 "salida_html": {"type": "string", "description": "Ruta absoluta donde escribir el archivo .html."},
                 "genero": {"type": "string", "enum": GENEROS, "default": "auto"},
                 **_ENTRADAS_EDITORIALES,
@@ -371,6 +374,7 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             permitir_markdown=bool(args.get("permitir_markdown", False)),
             formato=fmt,
             umbral=args.get("umbral"),
+            detector_h=args.get("detector_h", True),
             **_kw_extra(args),
         )
     if nombre in ("preparar_cotejo", "validar_cotejo"):
@@ -397,6 +401,7 @@ def ejecutar_herramienta(nombre: str, args: dict[str, Any], rv=None) -> dict[str
             extra["capas"] = args["capas_anteriores"]
         return rv.revisar(
             args[clave],
+            detector_h=nombre == "exportar_informe_html" and not anterior and args.get("detector_h", True),
             genero=args.get("genero", "auto"),
             min_palabras=args.get("min_palabras"),
             max_palabras=args.get("max_palabras"),

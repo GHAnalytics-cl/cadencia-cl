@@ -50,7 +50,8 @@ def test_solo_biblioteca_estandar():
             modulos.update(a.name.split(".")[0] for a in nodo.names)
         elif isinstance(nodo, ast.ImportFrom) and nodo.module:
             modulos.add(nodo.module.split(".")[0])
-    permitidos = {"__future__", "argparse", "json", "math", "re", "sys", "unicodedata", "collections"}
+    permitidos = {"__future__", "argparse", "json", "math", "re", "sys", "unicodedata", "collections",
+                  "hashlib", "os", "subprocess", "pathlib"}
     assert modulos <= permitidos, modulos - permitidos
 
 
@@ -440,7 +441,7 @@ def test_v31_regimen_b_duracion_horaria_y_anti_goodhart(rv):
 
 
 def test_v5_version_y_lexico_sin_muletillas_vagas(rv):
-    assert rv.VERSION == "revisar-cl/8.2.0"
+    assert rv.VERSION == "revisar-cl/8.3.0"
     assert rv.CALIBRACION["version"] == "cl-2026-12-v5"
     lex = rv.CALIBRACION["lexico"]
     for vaga in ("importante", "tema", "completamente", "cierto", "situacion", "efectos", "hacer", "tenemos", "also", "that"):
