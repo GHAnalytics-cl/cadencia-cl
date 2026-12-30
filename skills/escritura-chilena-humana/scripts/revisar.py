@@ -40,7 +40,7 @@ import sys
 import unicodedata
 from collections import Counter
 
-VERSION = "revisar-cl/8.1.0"
+VERSION = "revisar-cl/8.2.0"
 
 # Bandas p10–p90 empíricas por subgénero (26.980 artículos chilenos pre-2022-11 en 25 medios + SciELO Chile para paper)
 PERFILES_GENERO = {
@@ -1032,6 +1032,7 @@ _NO_AUTOR_CITA = frozenset(
     "region pais mundo america europa latinoamerica ano año anos años periodo período censo "
     "ley decreto reforma crisis pandemia encuesta estudio informe tabla figura grafico cuadro "
     "capitulo seccion anexo muestra datos resultados modelo indice tasa serie version edicion "
+    "ipc pib tpm uf utm nse hbv simce promedio total validacion balance "
     "trimestre semestre semana mes dia lunes martes miercoles jueves viernes sabado domingo "
     "en desde entre durante segun para como aunque tras hasta con sin sobre mediante bajo ante "
     "considerando siguiendo usando aplicando utilizando estimando analizando evaluando".split()
@@ -1765,89 +1766,136 @@ def revisar_fidelidad(texto, pauta, genero="auto"):
 # Revisión específica de escenarios v6 (`paper` y `x`)
 # ---------------------------------------------------------------------------
 
-_RE_CITA_PAREN_SEG = re.compile(
-    r"^(?:(?:vease|ver|cfr\.?|cf\.?|p\.?\s*ej\.?,?|ej\.?,?|por ejemplo,?|en|segun|citado en|cit\.\s*en)\s+)*"
-    r"(?P<autor>[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'.-]+(?:\s+(?:de|del|la|las|los|van|von|y|&|e|et\s+al\.?|[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'.-]+)){0,5})"
-    r"\s*,\s*(?P<anos>(?:19\d{2}|20\d{2})[a-d]?(?:\s*,\s*(?:19\d{2}|20\d{2})[a-d]?)*)"
+_ANO_CITA = r"(?:19|20)\d{2}[a-z]?\b"
+_ANOS_CITA = rf"(?P<anos>{_ANO_CITA}(?:\s*,\s*{_ANO_CITA})*)"
+_PALABRA_CITA = r"[A-ZÁÉÍÓÚÑÜ][A-Za-zÁÉÍÓÚÑÜáéíóúñü'’\u0300-\u036f‐‑-]+"
+_PARTICULA_CITA = r"(?:(?:[Dd]e(?:\s+(?:la|los|las))?|[Dd]el|[Vv]an|[Vv]on)\s+)?"
+_APELLIDO_CITA = (
+    rf"{_PARTICULA_CITA}{_PALABRA_CITA}(?:[ \t]+{_PARTICULA_CITA}{_PALABRA_CITA}){{0,6}}"
+    r"(?:\s*,(?:\s*[A-ZÁÉÍÓÚÑÜ]\.){1,3})?"
 )
+# Solo una firma institucional puede incluir «en». En «Pérez en Soto (2021)»
+# la cita corresponde a Soto y no a una obra en coautoría.
+_INSTITUCION_CITA = (
+    r"(?:Fundación|Asociación|Instituto|Centro|Consejo|Red|Programa|Oficina|Observatorio)"
+    rf"(?:[ \t]+{_PARTICULA_CITA}{_PALABRA_CITA}){{0,4}}[ \t]+en[ \t]+{_APELLIDO_CITA}"
+)
+_FIRMA_CITA = rf"(?:{_INSTITUCION_CITA}|{_APELLIDO_CITA})"
+_AUTOR_CITA = (
+    rf"(?P<autor>{_FIRMA_CITA}"
+    rf"(?:(?:\s*,\s*{_APELLIDO_CITA}){{0,5}},?\s+(?:y|&|e|and)\s+{_APELLIDO_CITA}|\s+et\s+al\.?)?)"
+)
+# Una sigla queda vinculada a la institución de esa entrada y a sus años.
+# Un paréntesis con cifras o una nota editorial no constituyen una sigla.
+_SIGLA_CITA = r"[A-ZÁÉÍÓÚÑÜ][A-Za-zÁÉÍÓÚÑÜáéíóúñü0-9-]{1,15}"
+_ALIAS_CITA = rf"(?:[ \t]*(?:\[(?P<sigla>{_SIGLA_CITA})\]|\((?P<abrevia>{_SIGLA_CITA})\)))?"
+_RE_CITA_PAREN_SEG = re.compile(rf"^{_AUTOR_CITA}{_ALIAS_CITA}(?:\s*,\s*|\s+){_ANOS_CITA}(?!\s*[-–]\s*{_ANO_CITA})")
 _RE_CITA_NARRATIVA = re.compile(
-    r"\b(?P<autor>(?:(?:De\s+la|De|Del|Van|Von)\s+)?[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'-]{1,}"
-    r"(?:\s+(?:y|&|e)\s+(?:(?:De\s+la|De|Del|Van|Von)\s+)?[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'-]{1,}|\s+et\s+al\.?)?)"
-    r"\s*\((?P<anos>(?:19\d{2}|20\d{2})[a-d]?(?:\s*,\s*(?:19\d{2}|20\d{2})[a-d]?)*)"
-    r"(?:\s*[,:]\s*(?:pp?\.\s*\d+(?:[-–]\d+)?|\d+))?\)"
+    rf"\b{_AUTOR_CITA}{_ALIAS_CITA}\s*\(\s*{_ANOS_CITA}"
+    r"(?:\s*[,:]\s*(?:pp?\.\s*\d+(?:[-–]\d+)?|\d+))?\s*\)"
 )
 _RE_PREFIJO_CITA = re.compile(r"^(?:(?:véase|vease|ver|cfr\.?|cf\.?|p\.?\s*ej\.?,?|ej\.?,?|por ejemplo,?|en|según|segun|citado en|cit\.\s*en)\s+)+", re.I)
 
 
 def _autores_clave(autor_bruto):
-    """Extrae apellidos/siglas plegados significativos de un bloque de autoría."""
-    limpio = re.sub(r"\bet\s+al\.?", "", autor_bruto, flags=re.I)
-    partes = re.findall(r"[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü'-]{1,}", limpio)
+    """Conserva el orden, la coautoría y la diferencia entre 'Pérez' y 'Pérez et al.'."""
+    normal = unicodedata.normalize("NFC", autor_bruto).replace("’", "'")
+    normal = normal.replace("‐", "-").replace("‑", "-")
     claves = []
-    for p in partes:
-        pl = plegar(p).strip(".'")
-        if not pl or pl in ("de", "del", "la", "las", "los", "van", "von", "et", "al"):
-            continue
-        claves.append(pl)
-    return claves
+    for autor in re.finditer(_FIRMA_CITA, normal):
+        # «García Soto» es un apellido compuesto. «García y Soto» son dos firmantes.
+        # Las partículas también identifican el apellido. Las iniciales tras la coma
+        # solo complementan el nombre, como en «Mora, J. y del Río, P.».
+        palabras = plegar(autor.group().partition(",")[0]).split()
+        if (len(palabras) > 2 and palabras[0] in ("estudio", "informe", "analisis", "trabajo", "articulo")
+                and palabras[1] == "de" and palabras[2] not in ("la", "los", "las")):
+            palabras = palabras[2:]
+        while len(palabras) > 1 and (
+            palabras[0] in _NO_AUTOR_CITA or palabras[0] in ("el", "la", "vease", "ver")
+        ):
+            palabras.pop(0)
+        if palabras:
+            claves.append(" ".join(palabras))
+    if claves and re.search(r"\bet\s+al\.?$", normal):
+        claves.append("et al.")
+    return tuple(claves)
 
 
 def _extraer_dois(texto):
-    """Extrae DOIs normalizados del texto: lista de (doi_norm, bruto, ini, fin)."""
+    """Retiene los paréntesis propios del DOI y quita los del texto que lo rodea."""
     salida = []
     for m in _RE_DOI.finditer(texto):
-        bruto = m.group().rstrip(".,;)]}")
+        bruto = m.group().rstrip(".,;")
+        sobrantes = bruto.count(")") - bruto.count("(")
+        while sobrantes > 0 and bruto.endswith(")"):
+            bruto = bruto[:-1].rstrip(".,;")
+            sobrantes -= 1
         salida.append((bruto.lower(), bruto, m.start(), m.start() + len(bruto)))
     return salida
 
 
-def _extraer_citas_autor_ano(texto):
-    """Extrae citas autor-año (parentéticas y narrativas) de un texto académico."""
+def _extraer_citas_autor_ano(texto, *, incluir_siglas=False):
+    """Extrae citas narrativas y parentéticas con su ubicación en el original."""
     citas = []
-    rangos_paren = []
-    for m in re.finditer(r"\(([^()\n]{5,240})\)", texto):
-        rangos_paren.append((m.start(), m.end()))
-        interior = m.group(1)
-        for seg in interior.split(";"):
-            seg_limpio = _RE_PREFIJO_CITA.sub("", seg.strip())
-            mc = _RE_CITA_PAREN_SEG.match(seg_limpio)
-            if not mc:
-                continue
-            autor_bruto = mc.group("autor").strip()
-            claves = _autores_clave(autor_bruto)
-            if not claves or claves[0] in _NO_AUTOR_CITA:
-                continue
-            for ano in re.findall(r"(?:19|20)\d{2}", mc.group("anos")):
-                citas.append((f"{claves[0]}:{ano}", f"({autor_bruto}, {ano})", claves, ano, m.start(), m.end()))
+
+    def agregar(m, ini, fin):
+        autor = m.group("autor")
+        if re.match(r"(?:región|provincia|comuna) de\s", autor, re.I):
+            return
+        # «El análisis de García (2020)» lleva una preposición de enlace.
+        # Un apellido compuesto como «de la Fuente» conserva la partícula.
+        if (m.re is _RE_CITA_NARRATIVA and ini and texto[ini - 1].isspace()
+                and re.search(r"[a-záéíóúñü]\s+$", texto[max(0, ini - 8):ini])
+                and re.match(r"(?:de\s+[A-ZÁÉÍÓÚÑÜ]|del\s+(?:Banco|Instituto|Ministerio|Servicio|Centro|Consejo)\b)", autor)):
+            autor = autor.split(maxsplit=1)[1]
+        claves = _autores_clave(autor)
+        if "," in autor and claves and claves[0] in _NO_AUTOR_CITA:
+            # En «En Chile, Pérez y Díaz (2020)», Chile no firma el artículo.
+            autor = autor.partition(",")[2].strip()
+            claves = _autores_clave(autor)
+        if not claves or claves[0] in _NO_AUTOR_CITA:
+            return
+        for ano in re.findall(_ANO_CITA, m.group("anos")):
+            citas.append(((claves, ano), f"{autor} ({ano})", claves, ano, ini, fin))
+            sigla = m.group("sigla") or m.group("abrevia")
+            if sigla and incluir_siglas:
+                alias = (plegar(sigla),)
+                citas.append(((alias, ano), f"{sigla} ({ano})", alias, ano, ini, fin))
+
+    for m in re.finditer(r"\(([^()]{5,1024})\)", texto):
+        for seg in m.group(1).split(";"):
+            mc = _RE_CITA_PAREN_SEG.match(_RE_PREFIJO_CITA.sub("", seg.strip()))
+            if mc:
+                agregar(mc, m.start(), m.end())
 
     for m in _RE_CITA_NARRATIVA.finditer(texto):
-        if any(a <= m.start() < b for a, b in rangos_paren):
-            continue
-        autor_bruto = m.group("autor").strip()
-        claves = _autores_clave(autor_bruto)
-        if not claves or claves[0] in _NO_AUTOR_CITA:
-            continue
-        for ano in re.findall(r"(?:19|20)\d{2}", m.group("anos")):
-            citas.append((f"{claves[0]}:{ano}", f"{autor_bruto} ({ano})", claves, ano, m.start(), m.end()))
+        agregar(m, m.start(), m.end())
     return citas
 
 
-def _cita_respaldada_en_pauta(claves, ano, citas_pauta_set, pleg_pauta):
-    if all((c, ano) in citas_pauta_set for c in claves):
-        return True
-    for m_ano in re.finditer(r"\b" + re.escape(ano) + r"\b", pleg_pauta):
-        ventana = pleg_pauta[max(0, m_ano.start() - 140) : min(len(pleg_pauta), m_ano.end() + 140)]
-        if all(re.search(r"\b" + re.escape(c).replace(r"\-", r"[-\s]") + r"\b", ventana) for c in claves):
-            return True
-    return False
+def _claves_citas_pauta(pauta):
+    """La vecindad de un nombre y una fecha no acredita una referencia."""
+    claves = {c[0] for c in _extraer_citas_autor_ano(pauta, incluir_siglas=True)}
+    # Listas sin paréntesis del tipo «Referencias: Pérez, 2019; Vera y Soto, 2020».
+    for ref in re.split(r"[:;\n]", pauta):
+        m = _RE_CITA_PAREN_SEG.fullmatch(ref.strip().lstrip("-• ").rstrip("."))
+        if m:
+            autores = _autores_clave(m.group("autor"))
+            sigla = m.group("sigla") or m.group("abrevia")
+            for a in re.findall(_ANO_CITA, m.group("anos")):
+                claves.add((autores, a))
+                if sigla:
+                    claves.add(((plegar(sigla),), a))
+    # Una lista de tres o más firmantes admite la forma abreviada con el mismo primer autor.
+    abreviadas = {((grupo[0], "et al."), ano) for grupo, ano in claves if len(grupo) >= 3}
+    return claves | abreviadas
 
 
 def _revisar_citas_paper(texto, pauta):
     """Audita citas autor-año y DOIs en ``genero == 'paper'`` contra la pauta."""
     problemas = []
     bloqueantes = []
-    pleg_pauta = re.sub(r"\s+", " ", plegar(pauta))
-    citas_pauta_set = {(c, ano) for _, _, claves, ano, _, _ in _extraer_citas_autor_ano(pauta) for c in claves}
+    citas_pauta_set = _claves_citas_pauta(pauta)
     dois_pauta = {d for d, _, _, _ in _extraer_dois(pauta)}
 
     dois_inv = []
@@ -1877,10 +1925,8 @@ def _revisar_citas_paper(texto, pauta):
 
     citas_inv = []
     citas_vistas = set()
-    for clave, etiqueta, claves, ano, ini, fin in _extraer_citas_autor_ano(texto):
-        if clave in citas_vistas:
-            continue
-        if _cita_respaldada_en_pauta(claves, ano, citas_pauta_set, pleg_pauta):
+    for clave, etiqueta, _, _, ini, fin in _extraer_citas_autor_ano(texto):
+        if clave in citas_vistas or clave in citas_pauta_set:
             continue
         citas_vistas.add(clave)
         citas_inv.append((etiqueta, ini, fin))

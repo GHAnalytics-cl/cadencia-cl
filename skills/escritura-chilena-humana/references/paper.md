@@ -5,9 +5,14 @@ Prosa académica y técnico-empírica en español de Chile: artículo para revis
 ## Fidelidad bibliográfica absoluta
 
 - **Prohibido inventar** autores, años, títulos, revistas, DOIs, tamaños de muestra, coeficientes, errores estándar, p-valores, intervalos o nombres de bases de datos. Una sola cita falsa invalida el texto completo.
-- Cita solo lo que trae la pauta, con el mismo apellido y el mismo año. Si el argumento pide una referencia que no tienes, escribe la afirmación sin cita o márcala como pendiente (`[cita pendiente]`) cuando el encargo sea un borrador.
+- Cita solo lo que trae la pauta, con los mismos firmantes, en el mismo orden y con el año completo, incluido el sufijo de «2020b». Comprueba que el DOI pertenece a esa obra y que el pasaje respalda la afirmación. Si el argumento pide una referencia que no tienes, escribe la afirmación sin cita o márcala como pendiente (`[cita pendiente]`) cuando el encargo sea un borrador.
 - Las cifras van con la precisión del original: si la pauta dice 0,42, no escribas 0,4 ni 0,420.
 - No atribuyas a un autor más de lo que dice la pauta (*documentan*, no *demuestran de manera concluyente*).
+
+## Cotejo de cantidades
+
+- Identifica primero sujeto, unidad y período. Conserva el sentido del límite y si incluye el extremo. «Más de 20 casos» equivale a «al menos 21 casos». Para litros medidos de forma continua, conserva «más de 20 litros». Con límites enteros sin redondear puedes comprobarlo con `python3 scripts/cotas.py medida "más de 20" --propuesta "al menos 21"` desde la carpeta de la skill. Si el resultado difiere de `equivalente`, conserva el original.
+- Para comparar dos proporciones simples observadas, resta antes de redondear. `python3 scripts/contraste_tasas.py datos.json` recibe `objetivo` y `referencia`, cada uno con `nombre`, `positivos` y `total`. Calcula objetivo menos referencia en puntos porcentuales, a una décima. Úsalo solo si la precisión solicitada lo permite. Quedan fuera los datos ajustados o ponderados y las tasas por tiempo de exposición.
 
 ## Registro y largo
 

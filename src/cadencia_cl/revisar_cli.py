@@ -27,6 +27,14 @@ def _cargar_revisor():
     return _cargar_script("revisar")
 
 
+def cotas_main():
+    return _cargar_script("cotas").main()
+
+
+def tasas_main():
+    return _cargar_script("contraste_tasas").main()
+
+
 def cotejo_main(argv=None):
     return _cargar_script("cotejo").main(argv)
 

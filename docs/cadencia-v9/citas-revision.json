@@ -1,0 +1,1231 @@
+{
+  "casos": {
+    "revision": [
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C01",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C02",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C03",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C04",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C05",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C06",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C07",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C08",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C09",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C10",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C11",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C12",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C13",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C14",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C15",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C16",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C17",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C18",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C19",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C20",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C21",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C22",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C23",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C24",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C25",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 2,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C26",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 2,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 3,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C27",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 3,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C28",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 2,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C29",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 2,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 3,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C30",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 3,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C31",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C32",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C33",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C34",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C35",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": true,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C36",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      }
+    ],
+    "v81": [
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C01",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C02",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C03",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C04",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C05",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "individuales",
+        "id": "C06",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C07",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C08",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C09",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C10",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C11",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "coautoria",
+        "id": "C12",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C13",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 0,
+          "reconocida": false
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C14",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C15",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 0,
+          "reconocida": false
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C16",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 0,
+          "reconocida": false
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C17",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "apellidos_compuestos",
+        "id": "C18",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C19",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C20",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C21",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C22",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C23",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "institucionales",
+        "id": "C24",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C25",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C26",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 3,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C27",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 3,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C28",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C29",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 2,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 3,
+          "reconocida": true
+        },
+        "grupo": "multiples",
+        "id": "C30",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 3,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C31",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C32",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C33",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C34",
+        "incorrecta": {
+          "alerta": false,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C35",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      },
+      {
+        "ambas": false,
+        "correcta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        },
+        "grupo": "sufijos",
+        "id": "C36",
+        "incorrecta": {
+          "alerta": true,
+          "n_citas": 1,
+          "reconocida": true
+        }
+      }
+    ]
+  },
+  "medidas": {
+    "revision": {
+      "contra_v81": {
+        "mejor": 36,
+        "p_signos": 2.9103830456733704e-11,
+        "peor": 0
+      },
+      "global": {
+        "detecta": 36,
+        "fp": 0,
+        "max_fp_95": 0.07984650951989439,
+        "n": 36,
+        "pares_resueltos": 36,
+        "sin_detectar_cita_correcta": 0,
+        "sin_detectar_cita_incorrecta": 0
+      },
+      "por_grupo": {
+        "apellidos_compuestos": {
+          "detecta": 6,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 6,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "coautoria": {
+          "detecta": 6,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 6,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "individuales": {
+          "detecta": 6,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 6,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "institucionales": {
+          "detecta": 6,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 6,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "multiples": {
+          "detecta": 6,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 6,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "sufijos": {
+          "detecta": 6,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 6,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        }
+      }
+    },
+    "v81": {
+      "global": {
+        "detecta": 2,
+        "fp": 2,
+        "max_fp_95": 0.16473473302405445,
+        "n": 36,
+        "pares_resueltos": 0,
+        "sin_detectar_cita_correcta": 2,
+        "sin_detectar_cita_incorrecta": 1
+      },
+      "por_grupo": {
+        "apellidos_compuestos": {
+          "detecta": 0,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 0,
+          "sin_detectar_cita_correcta": 2,
+          "sin_detectar_cita_incorrecta": 1
+        },
+        "coautoria": {
+          "detecta": 0,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 0,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "individuales": {
+          "detecta": 0,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 0,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "institucionales": {
+          "detecta": 0,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 0,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "multiples": {
+          "detecta": 0,
+          "fp": 0,
+          "max_fp_95": 0.39303776899708265,
+          "n": 6,
+          "pares_resueltos": 0,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        },
+        "sufijos": {
+          "detecta": 2,
+          "fp": 2,
+          "max_fp_95": 0.7286616274802475,
+          "n": 6,
+          "pares_resueltos": 0,
+          "sin_detectar_cita_correcta": 0,
+          "sin_detectar_cita_incorrecta": 0
+        }
+      }
+    }
+  },
+  "panel": "45bac7568a65a20c73883f03747aa104274b2d73ea8c0bc74994c5de277b14e0",
+  "revisor": "9c7c76ac89ffbf69a609c8a65fadb73821951ea9b4f9266fb9eac9dafdf003f4"
+}
