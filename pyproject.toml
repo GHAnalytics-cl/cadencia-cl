@@ -1,6 +1,6 @@
 [project]
 name = "cadencia-cl"
-version = "0.8.0"
+version = "0.8.2"
 description = "Cadencia-CL: prosa natural en español de Chile — Skill editorial v8 segmentada por escenarios, revisor determinista multi-perfil, servidor MCP y experimento MLX"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -29,6 +29,8 @@ all = [
 ]
 
 [project.scripts]
+cadencia-cotas = "cadencia_cl.revisar_cli:cotas_main"
+cadencia-tasas = "cadencia_cl.revisar_cli:tasas_main"
 cadencia-cotejo = "cadencia_cl.revisar_cli:cotejo_main"
 cadencia-revisar = "cadencia_cl.revisar_cli:main"
 cadencia-mcp = "cadencia_cl.mcp_server:main"
@@ -41,6 +43,8 @@ build-backend = "hatchling.build"
 packages = ["src/cadencia_cl"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"skills/escritura-chilena-humana/scripts/cotas.py" = "cadencia_cl/_cotas.py"
+"skills/escritura-chilena-humana/scripts/contraste_tasas.py" = "cadencia_cl/_contraste_tasas.py"
 "skills/escritura-chilena-humana/scripts/cotejo.py" = "cadencia_cl/_cotejo.py"
 "skills/escritura-chilena-humana/scripts/revisar.py" = "cadencia_cl/_revisar.py"
 "skills/escritura-chilena-humana/SKILL.md" = "cadencia_cl/_SKILL.md"

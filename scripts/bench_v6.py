@@ -41,6 +41,7 @@ import re
 import statistics
 import sys
 from collections import Counter, defaultdict
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -143,31 +144,6 @@ _RX_EDITORIAL_1P = re.compile(
 _RX_HASHTAG = re.compile(r"(?:^|\s)#[A-Za-zÁÉÍÓÚÑáéíóúñ0-9_]{2,}")
 _RX_EMOJI = re.compile(
     r"[\U0001F300-\U0001FAFF\u2600-\u27BF]"
-)
-
-# Citas autor-año y DOI para paper
-_RX_DOI = re.compile(r"\b10\.\d{4,9}/[^\s,;)\]]+", re.IGNORECASE)
-_RX_CITA_NARRATIVA = re.compile(
-    r"\b([A-ZÁÉÍÓÚÑ][a-zA-ZáéíóúñÁÉÍÓÚÑ-]{2,}"
-    r"(?:\s+(?:y|&|and)\s+[A-ZÁÉÍÓÚÑ][a-zA-ZáéíóúñÁÉÍÓÚÑ-]{2,}|\s+et\s+al\.?)?)"
-    r"\s*\(((?:19|20)\d{2}[a-z]?)\)"
-)
-_RX_CITA_PAREN_BLOQUE = re.compile(r"\(([^()]{4,160})\)")
-_RX_CITA_PAREN_ITEM = re.compile(
-    r"([A-ZÁÉÍÓÚÑ][a-zA-ZáéíóúñÁÉÍÓÚÑ-]{2,}"
-    r"(?:\s+(?:y|&|and)\s+[A-ZÁÉÍÓÚÑ][a-zA-ZáéíóúñÁÉÍÓÚÑ-]{2,}|\s+et\s+al\.?)?)"
-    r"\s*,?\s*((?:19|20)\d{2}[a-z]?)"
-)
-_NO_AUTOR_CITA = frozenset(
-    {
-        "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
-        "septiembre", "octubre", "noviembre", "diciembre", "ley", "decreto", "articulo",
-        "tabla", "figura", "grafico", "anexo", "capitulo", "seccion", "chile", "santiago",
-        "ine", "sii", "cmf", "dga", "sinca", "junji", "sernac", "conaf", "minvu", "ene",
-        "hbv", "nse", "simce", "uf", "utm", "pib", "ipc", "tpm", "vtf", "cesfam",
-        "abril", "mayo", "periodo", "ola", "muestra", "validacion", "modelo", "estudio",
-        "informe", "balance", "encuesta", "datos", "promedio", "total", "trimestre",
-    }
 )
 
 _VERBOS_PRENSA_CL = re.compile(
@@ -293,46 +269,36 @@ def auditar_x(texto: str, subtipo: str | None, max_chars: int = 280) -> dict[str
     }
 
 
-def extraer_citas_paper(texto: str) -> tuple[list[tuple[str, str]], list[str]]:
-    """Extrae pares ``(apellido_principal_plegado, año)`` y DOIs de un texto académico."""
-    vistas: set[tuple[str, str]] = set()
-    citas: list[tuple[str, str]] = []
+@cache
+def _lector_citas():
+    # El criterio de la prueba es el del checkout, incluso al puntuar un revisor histórico.
+    return cargar_revisor(RUTA_REVISOR_DEFECTO)
 
-    def _registrar(autor_raw: str, ano: str) -> None:
-        primer_apellido = plegar(autor_raw.split()[0].strip(".,;:"))
-        if len(primer_apellido) < 3 or primer_apellido in _NO_AUTOR_CITA:
-            return
-        clave = (primer_apellido, ano[:4])
-        if clave not in vistas:
-            vistas.add(clave)
-            citas.append(clave)
 
-    for m in _RX_CITA_NARRATIVA.finditer(texto):
-        _registrar(m.group(1), m.group(2))
-    for m in _RX_CITA_PAREN_BLOQUE.finditer(texto):
-        bloque = m.group(1)
-        if not re.search(r"(?:19|20)\d{2}", bloque):
-            continue
-        for parte in re.split(r"[;]", bloque):
-            for mi in _RX_CITA_PAREN_ITEM.finditer(parte):
-                _registrar(mi.group(1), mi.group(2))
-
-    dois = sorted({m.group(0).rstrip(".,;)") for m in _RX_DOI.finditer(texto)})
+def _referencias_paper(texto: str):
+    lector = _lector_citas()
+    citas = {c[0]: c[1] for c in lector._extraer_citas_autor_ano(texto)}
+    dois = {d[0]: d[1] for d in lector._extraer_dois(texto)}
     return citas, dois
 
 
+def extraer_citas_paper(texto: str) -> tuple[list[tuple[str, str]], list[str]]:
+    """Proyección histórica de primer apellido y año. La auditoría usa la autoría completa."""
+    citas, dois = _referencias_paper(texto)
+    return list(dict.fromkeys((grupo[0], ano) for grupo, ano in citas)), sorted(dois.values())
+
+
 def auditar_paper(texto: str, pauta: str, citas_permitidas: list[str] | None = None) -> dict[str, Any]:
-    citas, dois = extraer_citas_paper(texto)
-    ref_pool = plegar(pauta) + "\n" + "\n".join(plegar(c) for c in (citas_permitidas or []))
-    citas_inv = [
-        f"{ap} ({ano})"
-        for ap, ano in citas
-        if not (ap in ref_pool and ano in ref_pool)
-    ]
-    pauta_lower = pauta.lower()
-    dois_inv = [d for d in dois if d.lower() not in pauta_lower]
+    lector = _lector_citas()
+    citas, dois = _referencias_paper(texto)
+    referencias = [pauta] if citas_permitidas is None else citas_permitidas
+    permitidas = {clave for ref in referencias for clave in lector._claves_citas_pauta(ref)}
+    citas_inv = [etiqueta for clave, etiqueta in citas.items() if clave not in permitidas]
+    admitidos = {d[0] for d in lector._extraer_dois(pauta)}
+    dois_inv = [d for clave, d in dois.items() if clave not in admitidos]
     paper_slop = bool(_RX_PAPER_SLOP.search(plegar(texto)))
     return {
+        "criterio_citas": "grupo-autor-ano/2",
         "citas_detectadas": len(citas),
         "citas_inventadas": citas_inv,
         "n_citas_inventadas": len(citas_inv),
@@ -885,11 +851,11 @@ def imprimir_comparacion(a: dict[str, Any], b: dict[str, Any]) -> None:
             dn = f"{nb - na:+8.2f}" if (na is not None and nb is not None) else f"{'—':>8s}"
             print(
                 f"{esc:16s} "
-                f"{f'{na:8.2f}' if na is not None else f'{'—':>8s}'} "
-                f"{f'{nb:8.2f}' if nb is not None else f'{'—':>8s}'} "
+                f"{'—' if na is None else f'{na:.2f}':>8s} "
+                f"{'—' if nb is None else f'{nb:.2f}':>8s} "
                 f"{dn} "
-                f"{f'{sa:8.2f}' if sa is not None else f'{'—':>8s}'} "
-                f"{f'{sb:8.2f}' if sb is not None else f'{'—':>8s}'}"
+                f"{'—' if sa is None else f'{sa:.2f}':>8s} "
+                f"{'—' if sb is None else f'{sb:.2f}':>8s}"
             )
 
 

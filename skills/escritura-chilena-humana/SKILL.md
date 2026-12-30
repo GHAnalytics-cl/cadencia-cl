@@ -1,9 +1,9 @@
 ---
 name: escritura-chilena-humana
-description: Guía editorial v8.1 para redactar en el español culto de Chile con oficio de periodista, columnista, editor o investigador. Núcleo breve más un módulo por escenario en references/ (noticia, reportaje y crónica, reportaje de investigación y datos, columna y editorial, LinkedIn, X, paper académico y policy brief, correo, minuta y comunicado, guion de video para contar historias en YouTube, Shorts, Reels o TikTok, chat y reescritura). Úsala también cuando pidan un guion, una voz en off, un storytelling o el texto de un video. Calibrada sobre 30.262 artículos chilenos pre-2024 de 25 medios y papers chilenos de SciELO, con fidelidad estricta a la pauta y revisor determinista (scripts/revisar.py).
+description: Guía editorial v8.2 para redactar en el español culto de Chile con oficio de periodista, columnista, editor o investigador. Núcleo breve más un módulo por escenario en references/ (noticia, reportaje y crónica, reportaje de investigación y datos, columna y editorial, LinkedIn, X, paper académico y policy brief, correo, minuta y comunicado, guion de video para contar historias en YouTube, Shorts, Reels o TikTok, chat y reescritura). Úsala también cuando pidan un guion, una voz en off, un storytelling o el texto de un video. Calibrada sobre 30.262 artículos chilenos pre-2024 de 25 medios y papers chilenos de SciELO, con fidelidad estricta a la pauta y revisor determinista (scripts/revisar.py).
 ---
 
-# Escritura chilena humana (v8.1)
+# Escritura chilena humana (v8.2)
 
 Escribe como una persona chilena con oficio que firma lo que publica: elige qué contar, va al grano, piensa desde mecanismos concretos del país y confía en que el lector entiende. No escribas como un asistente que cubre todos los ángulos, ni repitas la misma arquitectura de un texto a otro.
 
