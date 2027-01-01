@@ -333,11 +333,11 @@ def test_generos_profesionales_linkedin_minuta_comunicado(rv):
         "Estimado cliente:\n\n"
         "El domingo 24 de mayo realizaremos una mantención entre las 02:00 y las 05:00 horas. "
         "Durante esa ventana no se podrán emitir boletas ni facturas electrónicas, pero los borradores guardados no se pierden. "
-        "Si necesita ayuda, escriba a soporte@facturaclaro.cl.\n\n"
+        "Si necesita ayuda, escriba a soporte@factura.invalid.\n\n"
         "Saludos,\n"
-        "Equipo de Operaciones, FacturaClaro"
+        "Equipo de Operaciones, FacturaFicticia"
     )
-    pauta_c = "Mantención domingo 24 de mayo de 02:00 a 05:00, sin emitir boletas ni facturas, borradores no se pierden, soporte@facturaclaro.cl, firma Equipo de Operaciones, FacturaClaro."
+    pauta_c = "Mantención domingo 24 de mayo de 02:00 a 05:00, sin emitir boletas ni facturas, borradores no se pierden, soporte@factura.invalid, firma Equipo de Operaciones, FacturaFicticia."
     r_com = rv.revisar(comunicado, genero="comunicado", pauta=pauta_c)
     assert not r_com["bloqueantes"]
     assert r_com["veredicto"] == "APROBADO"
@@ -461,7 +461,7 @@ def test_v4_mezcla_trato_correo_y_comunicado(rv):
     parejo_ud = (
         "Estimado cliente:\n\n"
         "Confirmamos el cobro duplicado. Ya ingresamos la devolución en su tarjeta. "
-        "Si necesita ayuda, escríbanos a soporte@empresa.cl.\n\n"
+        "Si necesita ayuda, escríbanos a soporte@prueba.invalid.\n\n"
         "Saludos,\nEquipo Soporte"
     )
     r_ok = rv.revisar(parejo_ud, genero="comunicado")
@@ -490,11 +490,11 @@ def test_v4_sigla_no_en_pauta(rv):
 
 
 def test_v4_lexico_chileno_aguacate_revisaciones_y_distorsion_pdf(rv):
-    pauta = "Enviar factura en PDF antes del 18 de octubre a pagos@empresa.cl."
+    pauta = "Enviar factura en PDF antes del 18 de octubre a pagos@prueba.invalid."
     malo = (
         "Estimados proveedores:\n\n"
         "En las revisaciones del mes vimos compras de aguacate sin respaldo y pedimos entregar papeles físicos "
-        "antes del 18 de octubre con copia a pagos@empresa.cl.\n\n"
+        "antes del 18 de octubre con copia a pagos@prueba.invalid.\n\n"
         "Saludos,\nFinanzas"
     )
     tipos = {p["tipo"] for p in rv.revisar(malo, genero="correo", pauta=pauta)["problemas"]}
@@ -503,7 +503,7 @@ def test_v4_lexico_chileno_aguacate_revisaciones_y_distorsion_pdf(rv):
     # Negación legítima ("no requiere papeles físicos") no debe alertar distorsión.
     ok = (
         "Estimados proveedores:\n\n"
-        "Enviar la factura en PDF antes del 18 de octubre a pagos@empresa.cl. "
+        "Enviar la factura en PDF antes del 18 de octubre a pagos@prueba.invalid. "
         "Este trámite no requiere papeles físicos.\n\n"
         "Saludos,\nFinanzas"
     )

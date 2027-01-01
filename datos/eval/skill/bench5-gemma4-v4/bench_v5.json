@@ -2,7 +2,7 @@
   "version": "bench-v5/1.0",
   "revisor_version": "revisar-cl/5.0.0",
   "salidas": "datos/eval/skill/bench5-gemma4-v4/salidas.jsonl",
-  "prompts": "/Users/cobgestionmacstudio/.t3/worktrees/cadencia-cl/t3-d3a31b65-6a52231b4cd8faf1/datos/eval/skill/bench_v5_40.jsonl",
+  "prompts": "datos/eval/skill/bench_v5_40.jsonl",
   "resumen": {
     "n": 40,
     "nota_media": 86.6,

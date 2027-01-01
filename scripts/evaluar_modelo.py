@@ -28,7 +28,10 @@ from mlx_lm import batch_generate, load
 from mlx_lm.sample_utils import make_logits_processors, make_sampler
 
 from cadencia_cl.prompts_sintesis import contar_palabras, verificar_preservacion
+from cadencia_cl.rutas import modelo_publicable, ruta_publicable
 from cadencia_cl.slopbench import analizar_texto, detectar_unicode_invisible, evaluar_corpus, plegar
+
+RAIZ = Path(__file__).resolve().parents[1]
 
 
 def leer_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -366,9 +369,9 @@ def main() -> None:
 
     resumen = {
         "nombre": args.nombre,
-        "modelo": args.modelo,
-        "adaptador": args.adaptador,
-        "skill_md": str(args.skill_md) if args.skill_md else None,
+        "modelo": modelo_publicable(args.modelo, RAIZ),
+        "adaptador": ruta_publicable(Path(args.adaptador), RAIZ) if args.adaptador else None,
+        "skill_md": ruta_publicable(args.skill_md, RAIZ) if args.skill_md else None,
         "temperature": args.temperature,
         "segundos": round(time.time() - t0, 1),
         "ood": {

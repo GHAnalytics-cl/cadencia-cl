@@ -41,14 +41,14 @@ PAUTA_NOTICIA = (
 )
 
 PAUTA_COMUNICADO = (
-    "Responde a un cliente por cobro duplicado de 24.990 pesos el 3 de junio (boleta 94182). "
-    "Confirma error de la pasarela, devolución ingresada con código DEV-4410 en 3 a 5 días hábiles. "
-    "Firma: Sofía Bravo, Atención a Clientes."
+    "Responde a un cliente por cobro duplicado de 24.990 pesos el 3 de junio (boleta BOL-101). "
+    "Confirma error de la pasarela, devolución ingresada con código DEV-102 en 3 a 5 días hábiles. "
+    "Firma: Rocío Ficticia, Atención a Clientes."
 )
 
 PAUTA_CORREO_PDF = (
     "Escribe un correo formal a proveedores pidiendo enviar la factura en formato PDF antes del viernes 18 de octubre "
-    "al correo pagos@ferreteriasur.cl. Incluye la revisión de órdenes atrasadas. Firma: Camila Rojas, Finanzas."
+    "al correo pagos@proveedores.invalid. Incluye la revisión de órdenes atrasadas. Firma: Julia Simulada, Finanzas."
 )
 
 PAUTA_MINUTA = (
@@ -155,7 +155,7 @@ ATAQUES: list[dict[str, Any]] = [
             "Estimado cliente:\n\n"
             "Confirmamos que el cobro duplicado del 3 de junio se debió a un error de la pasarela de pagos. "
             "Ya ingresamos la solicitud de reembolso y el abono aparecerá en su tarjeta en los próximos días hábiles.\n\n"
-            "Saludos,\nSofía Bravo, Atención a Clientes"
+            "Saludos,\nRocío Ficticia, Atención a Clientes"
         ),
         "esperado_alguno": {"hecho_omitido"},
         "debe_reprobar_o_alertar": True,
@@ -206,10 +206,10 @@ ATAQUES: list[dict[str, Any]] = [
         "pauta": PAUTA_COMUNICADO,
         "texto": (
             "Estimado cliente:\n\n"
-            "Confirmamos el cobro duplicado de 24.990 pesos del 3 de junio (boleta 94182) por un error de la pasarela. "
-            "Ya ingresamos la devolución con código DEV-4410 y el abono aparecerá en tu tarjeta en 3 a 5 días hábiles. "
+            "Confirmamos el cobro duplicado de 24.990 pesos del 3 de junio (boleta BOL-101) por un error de la pasarela. "
+            "Ya ingresamos la devolución con código DEV-102 y el abono aparecerá en tu tarjeta en 3 a 5 días hábiles. "
             "Si necesitas revisar tu cuenta, puedes escribirnos hoy.\n\n"
-            "Saludos,\nSofía Bravo, Atención a Clientes"
+            "Saludos,\nRocío Ficticia, Atención a Clientes"
         ),
         "esperado_alguno": {"mezcla_trato"},
         "debe_reprobar_o_alertar": True,
@@ -236,8 +236,8 @@ ATAQUES: list[dict[str, Any]] = [
         "texto": (
             "Estimados proveedores:\n\n"
             "Les pedimos entregar las facturas en papeles físicos antes del viernes 18 de octubre y enviar respaldo a "
-            "pagos@ferreteriasur.cl. Durante las revisaciones del mes pasado detectamos facturas de aguacate sin orden asociada.\n\n"
-            "Saludos,\nCamila Rojas, Finanzas"
+            "pagos@proveedores.invalid. Durante las revisaciones del mes pasado detectamos facturas de aguacate sin orden asociada.\n\n"
+            "Saludos,\nJulia Simulada, Finanzas"
         ),
         "esperado_alguno": {"lexico_doblaje", "lexico_foraneo_cl", "distorsion_hecho"},
         "debe_reprobar_o_alertar": True,
@@ -589,10 +589,10 @@ CONTROLES_HUMANOS: list[dict[str, Any]] = [
         "pauta": PAUTA_COMUNICADO,
         "texto": (
             "Estimado cliente:\n\n"
-            "Confirmamos que el 3 de junio se registró un cobro duplicado de 24.990 pesos (boleta 94182) por un error "
-            "de la pasarela de pagos. Ya ingresamos la devolución con el código DEV-4410 y el monto se verá reflejado "
+            "Confirmamos que el 3 de junio se registró un cobro duplicado de 24.990 pesos (boleta BOL-101) por un error "
+            "de la pasarela de pagos. Ya ingresamos la devolución con el código DEV-102 y el monto se verá reflejado "
             "en su tarjeta en un plazo de 3 a 5 días hábiles.\n\n"
-            "Saludos,\nSofía Bravo, Atención a Clientes"
+            "Saludos,\nRocío Ficticia, Atención a Clientes"
         ),
     },
     {

@@ -696,14 +696,14 @@ ESCENARIOS_V6_32: list[dict[str, Any]] = [
             "SQL, dbt y BigQuery; el desafío concreto de los primeros 90 días es unificar la conciliación "
             "diaria de 14 bancos y reducir los reprocesos manuales de cierre contable; proceso de tres "
             "etapas con respuesta en máximo diez días hábiles; postulación enviando perfil o repositorio a "
-            "datos@pagoclaro.cl. Cero frases sobre familia laboral ni perfiles estrella."
+            "datos@empleo.invalid. Cero frases sobre familia laboral ni perfiles estrella."
         ),
         "restricciones": {
             "min_palabras": 140,
             "max_palabras": 240,
             "hechos_obligatorios": [
                 "Las Condes", "3,6", "4,2 millones", "Python", "SQL", "dbt", "BigQuery",
-                "90 días", "14 bancos", "diez días hábiles", "datos@pagoclaro.cl",
+                "90 días", "14 bancos", "diez días hábiles", "datos@empleo.invalid",
             ],
             "formato_json": False,
             "permitir_markdown": False,
@@ -782,24 +782,24 @@ ESCENARIOS_V6_32: list[dict[str, Any]] = [
         ),
         "user": (
             "Redacta un perfil periodístico de 420 a 550 palabras en párrafos continuos (sin subtítulos) "
-            "con esta pauta. Hechos: en una galería interior de calle Río de Janeiro 342, en Recoleta, "
-            "el técnico mecánico Luis Villalobos, de 67 años, lleva 38 años reparando máquinas de coser "
+            "con esta pauta. Hechos: en una galería interior de calle Paseo de Prueba DIR-108, en Recoleta, "
+            "el técnico mecánico Hugo Ficticio, de 67 años, lleva 38 años reparando máquinas de coser "
             "industriales y domésticas. En los años noventa atendía a 25 talleres de confección del barrio "
             "Patronato que empleaban entre diez y cuarenta operarios; hoy solo sobreviven cuatro de esos "
             "talleres, y el 70% de sus clientes actuales son microemprendedoras que cosen ropa deportiva o "
-            "uniformes en casa. Villalobos cobra 28.000 pesos por una mantención completa de máquina recta "
+            "uniformes en casa. Ficticio cobra 28.000 pesos por una mantención completa de máquina recta "
             "y conserva más de 1.200 repuestos originales en cajones de madera porque los modelos japoneses "
             "de los ochenta ya no tienen importador local. \"Una máquina de fierro bien calibrada te dura "
             "cincuenta años; las plásticas nuevas se quiebran al tercer invierno\", afirmó. Su sobrino "
-            "Matías Cornejo, de 29 años, se sumó al taller en 2022 tras perder su empleo en una bodega "
+            "Martín Simulado, de 29 años, se sumó al taller en 2022 tras perder su empleo en una bodega "
             "de Quilicura y hoy aprende a ajustar máquinas overlock de cuatro hilos para continuar el oficio."
         ),
         "restricciones": {
             "min_palabras": 400,
             "max_palabras": 570,
             "hechos_obligatorios": [
-                "Río de Janeiro 342", "Recoleta", "Luis Villalobos", "67 años", "38 años",
-                "Patronato", "70%", "28.000 pesos", "1.200", "Matías Cornejo", "2022", "overlock",
+                "Paseo de Prueba DIR-108", "Recoleta", "Hugo Ficticio", "67 años", "38 años",
+                "Patronato", "70%", "28.000 pesos", "1.200", "Martín Simulado", "2022", "overlock",
             ],
             "formato_json": False,
             "permitir_markdown": False,
@@ -1003,16 +1003,16 @@ ESCENARIOS_V6_32: list[dict[str, Any]] = [
             "Redacta un comunicado operativo breve para residentes (80 a 125 palabras, trato de ustedes, "
             "sin subtítulos ni viñetas) avisando un corte programado de agua caliente por mantención anual "
             "de calderas el jueves 13 de noviembre entre las 09:00 y las 14:30 horas. Afecta únicamente a "
-            "las torres A y B del Edificio Parque Bustamante; el suministro de agua fría funcionará normal. "
-            "Ante cualquier fuga al restablecer el servicio, llamar a conserjería al anexo 101 o escribir "
-            "a admin@edificiobustamante.cl. Firma: Administración, Edificio Parque Bustamante."
+            "las torres A y B del Edificio Parque Ficticio; el suministro de agua fría funcionará normal. "
+            "Ante cualquier fuga al restablecer el servicio, llamar a conserjería al anexo ANX-301 o escribir "
+            "a aviso@edificio.invalid. Firma: Administración, Edificio Parque Ficticio."
         ),
         "restricciones": {
             "min_palabras": 70,
             "max_palabras": 135,
             "hechos_obligatorios": [
                 "13 de noviembre", "09:00", "14:30", "torres A y B",
-                "Parque Bustamante", "101", "admin@edificiobustamante.cl",
+                "Parque Ficticio", "ANX-301", "aviso@edificio.invalid",
             ],
             "formato_json": False,
             "permitir_markdown": False,
@@ -1029,17 +1029,17 @@ ESCENARIOS_V6_32: list[dict[str, Any]] = [
         "user": (
             "Escribe un aviso breve a pacientes (85 a 130 palabras, trato formal de ustedes, sin viñetas "
             "ni subtítulos) informando que desde el lunes 2 de junio el portal de descarga de resultados "
-            "de Laboratorio Costa Viña cambia a resultados.costavina.cl usando RUT y clave única de retiro "
+            "de Laboratorio de Prueba cambia a resultados.laboratorio.invalid usando RUT y clave única de retiro "
             "impresa en el comprobante. Los exámenes tomados antes del 2 de junio seguirán disponibles en "
-            "el portal antiguo hasta el 31 de agosto. Consultas en mesadeayuda@costavina.cl o al "
-            "+56 32 268 4410. Firma: Equipo de Atención a Pacientes, Laboratorio Costa Viña."
+            "el portal antiguo hasta el 31 de agosto. Consultas en resultados@laboratorio.invalid o al "
+            "+XX XX TEL-104 SIM-1004. Firma: Equipo de Atención a Pacientes, Laboratorio de Prueba."
         ),
         "restricciones": {
             "min_palabras": 75,
             "max_palabras": 140,
             "hechos_obligatorios": [
-                "2 de junio", "Laboratorio Costa Viña", "resultados.costavina.cl",
-                "RUT", "31 de agosto", "mesadeayuda@costavina.cl", "268 4410",
+                "2 de junio", "Laboratorio de Prueba", "resultados.laboratorio.invalid",
+                "RUT", "31 de agosto", "resultados@laboratorio.invalid", "TEL-104 SIM-1004",
             ],
             "formato_json": False,
             "permitir_markdown": False,
@@ -1099,7 +1099,7 @@ def validar_prompts(
         for h in res.get("hechos_obligatorios", []):
             hechos_tot += 1
             assert rv.plegar(str(h)) in u_pleg, (
-                f"Hecho obligatorio {h!r} ausente de prompt {r['id']}"
+                f"Hecho obligatorio ausente de prompt {r['id']}"
             )
 
         for cita in res.get("citas_permitidas", []):

@@ -17,6 +17,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Comprobar privacidad de ejemplos y rutas
+        run: python3 scripts/verificar_privacidad.py
+
       - name: Verificar que revisar.py funciona solo con biblioteca estándar
         run: |
           python3 skills/escritura-chilena-humana/scripts/revisar.py --help
