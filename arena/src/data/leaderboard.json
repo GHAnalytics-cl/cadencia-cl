@@ -72,7 +72,7 @@
     "bootstrap_semilla": 2026
   },
   "fast_detectgpt_ref": {
-    "fuente": "/Users/cobgestionmacstudio/.t3/worktrees/cadencia-cl/t3-d3a31b65-6a52231b4cd8faf1/docs/fast-detectgpt-leaderboard-v5.json",
+    "fuente": "docs/fast-detectgpt-leaderboard-v5.json",
     "scorer": "mlx-community/Qwen2.5-7B-8bit",
     "umbral_p90_humano": 1.169,
     "humano_test": {

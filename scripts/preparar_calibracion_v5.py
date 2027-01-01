@@ -179,7 +179,7 @@ async def generar_ia_sobre_briefs(
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repo-base", type=Path, default=Path("/Users/cobgestionmacstudio/dev/GHAnalytics/opensource/cadencia-cl"))
+    ap.add_argument("--repo-base", type=Path, default=RAIZ, help="Proyecto con los pares históricos (por defecto, este repositorio)")
     ap.add_argument("--n-train", type=int, default=100)
     ap.add_argument("--n-test", type=int, default=50)
     ap.add_argument("--url", default="http://127.0.0.1:8000/v1")
@@ -191,12 +191,12 @@ def main() -> int:
     ia_dir.mkdir(parents=True, exist_ok=True)
     # 1. Copiar pares históricos de las 11 fuentes originales
     base_ia = args.repo_base / "datos/calibracion/ia"
-    if base_ia.is_dir():
+    if base_ia.is_dir() and base_ia.resolve() != ia_dir.resolve():
         for src in sorted(base_ia.glob("*.jsonl")):
             dst = ia_dir / src.name
             if not dst.exists():
                 shutil.copy2(src, dst)
-        print(f"Pares base sincronizados en {ia_dir}")
+        print("Pares base sincronizados en datos/calibracion/ia")
 
     # 2. Extraer briefs nuevos de las 14 fuentes pre-2024
     valid_items = seleccionar_nuevas(RAIZ / "datos/limpio/valid.jsonl", args.n_train, semilla=2025)

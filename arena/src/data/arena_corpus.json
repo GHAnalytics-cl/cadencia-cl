@@ -285,7 +285,7 @@
       "categoria": "correo",
       "etiqueta_categoria": "Correo laboral",
       "system": "Asistes en la redacción de correos de trabajo en Chile. Los correos son claros, cordiales y breves: el punto principal arriba, los datos necesarios y lo que se espera del destinatario. Sin fórmulas recargadas.",
-      "user": "Escribe un correo de la jefa de administración a todo el equipo para avisar que la oficina de calle Huérfanos 1160 estará cerrada el viernes 19 de diciembre por una fumigación. Ese día se trabaja remoto. Quien necesite retirar algo debe hacerlo hasta el jueves 18 a las 18:00. Firma: Paula Contreras, Administración.",
+      "user": "Escribe un correo de la jefa de administración a todo el equipo para avisar que la oficina de calle Ejemplo DIR-104 estará cerrada el viernes 19 de diciembre por una fumigación. Ese día se trabaja remoto. Quien necesite retirar algo debe hacerlo hasta el jueves 18 a las 18:00. Firma: Elena Simulada, Administración.",
       "restricciones": {
         "max_palabras": 160,
         "formato_json": false
@@ -307,7 +307,7 @@
       "categoria": "correo",
       "etiqueta_categoria": "Correo laboral",
       "system": "Asistes en la redacción de correos de trabajo en Chile. Los correos son claros, cordiales y breves: el punto principal arriba, los datos necesarios y lo que se espera del destinatario. Sin fórmulas recargadas.",
-      "user": "Escribe la respuesta de una funcionaria municipal a un vecino que reclamó por una luminaria apagada en el pasaje Los Aromos 245, en Maipú. Debe disculparse sin exagerar, informar que la reparación está programada para el miércoles 3 de septiembre y darle el número de ticket 88213 para seguimiento. Firma: Daniela Soto, Oficina de Atención Vecinal.",
+      "user": "Escribe la respuesta de una funcionaria municipal a un vecino que reclamó por una luminaria apagada en el pasaje Los Ficticios DIR-105, en Maipú. Debe disculparse sin exagerar, informar que la reparación está programada para el miércoles 3 de septiembre y darle el número de ticket TKT-104 para seguimiento. Firma: Paula Ficticia, Oficina de Atención Vecinal.",
       "restricciones": {
         "max_palabras": 170,
         "formato_json": false
@@ -403,7 +403,7 @@
       "categoria": "comunicado",
       "etiqueta_categoria": "Comunicado",
       "system": "Eres responsable de comunicaciones de una empresa chilena de software de facturación. Escribes comunicados claros, sobrios y útiles para clientes.",
-      "user": "Comunicado a clientes de 110 a 180 palabras avisando una mantención programada el domingo 24 de mayo entre las 02:00 y las 05:00 horas. Durante esa ventana no se podrán emitir boletas ni facturas electrónicas; los documentos guardados en borrador no se pierden y el soporte de guardia atenderá en soporte@facturaclaro.cl. Firma: Equipo de Operaciones, FacturaClaro.",
+      "user": "Comunicado a clientes de 110 a 180 palabras avisando una mantención programada el domingo 24 de mayo entre las 02:00 y las 05:00 horas. Durante esa ventana no se podrán emitir boletas ni facturas electrónicas; los documentos guardados en borrador no se pierden y el soporte de guardia atenderá en soporte@factura.invalid. Firma: Equipo de Operaciones, FacturaFicticia.",
       "restricciones": {
         "min_palabras": 95,
         "max_palabras": 190,
@@ -416,7 +416,7 @@
       "categoria": "comunicado",
       "etiqueta_categoria": "Comunicado",
       "system": "Trabajas en atención a clientes de una empresa chilena de suscripciones. Respondes reclamos con claridad, sin excusas vacías ni tono robótico.",
-      "user": "Responde a un cliente molesto porque le cobraron dos veces la suscripción mensual de 24.990 pesos el 3 de junio (boleta 94182). Confirma que fue un error de la pasarela de pagos, que ya se ingresó la devolución con código DEV-4410 y que el abono se reflejará en su tarjeta en 3 a 5 días hábiles. Entre 90 y 160 palabras. Firma: Sofía Bravo, Atención a Clientes.",
+      "user": "Responde a un cliente molesto porque le cobraron dos veces la suscripción mensual de 24.990 pesos el 3 de junio (boleta BOL-101). Confirma que fue un error de la pasarela de pagos, que ya se ingresó la devolución con código DEV-102 y que el abono se reflejará en su tarjeta en 3 a 5 días hábiles. Entre 90 y 160 palabras. Firma: Rocío Ficticia, Atención a Clientes.",
       "restricciones": {
         "min_palabras": 80,
         "max_palabras": 170,
@@ -494,7 +494,7 @@
       "categoria": "reescritura",
       "etiqueta_categoria": "Reescritura",
       "system": "Eres editor de comunicaciones internas en Chile. Reescribes textos corporativos llenos de anglicismos y jerga de consultora a un comunicado claro, uniforme y útil. Conserva todos los datos exactos.",
-      "user": "Reescribe este borrador como un comunicado claro y sobrio de 130 a 200 palabras en español de Chile, con trato consistente (usted o ustedes) y sin anglicismos ni relleno. Conserva todas las fechas, horarios, lugares y la firma.\n\nBorrador:\nEstimado paciente:\nEn aras de potenciar la experiencia y optimizar el workflow de nuestra red, queremos entregarte un update relevante sobre la atención en Clínica Norte de Antofagasta. A partir del lunes 11 de noviembre, el módulo de toma de muestras de calle Prat 540 abrirá a las 7:00 y cerrará a las 13:30 de lunes a sábado. Si necesitas hacer un examen en ayunas, recuerda traer tu orden médica impresa o en PDF y llegar con 15 minutos de anticipación. Para tus consultas o feedback, nuestro equipo atenderá en agenda@clinicanorte.cl o al teléfono +56 55 241 8800. Esperamos que este robusto cambio mejore significativamente tu experiencia. Firma: Dirección de Operaciones, Clínica Norte.",
+      "user": "Reescribe este borrador como un comunicado claro y sobrio de 130 a 200 palabras en español de Chile, con trato consistente (usted o ustedes) y sin anglicismos ni relleno. Conserva todas las fechas, horarios, lugares y la firma.\n\nBorrador:\nEstimado paciente:\nEn aras de potenciar la experiencia y optimizar el workflow de nuestra red, queremos entregarte un update relevante sobre la atención en Clínica Simulada de Antofagasta. A partir del lunes 11 de noviembre, el módulo de toma de muestras de calle Imaginaria DIR-106 abrirá a las 7:00 y cerrará a las 13:30 de lunes a sábado. Si necesitas hacer un examen en ayunas, recuerda traer tu orden médica impresa o en PDF y llegar con 15 minutos de anticipación. Para tus consultas o feedback, nuestro equipo atenderá en ayuda@clinica.invalid o al teléfono +XX XX TEL-102 SIM-1002. Esperamos que este robusto cambio mejore significativamente tu experiencia. Firma: Dirección de Operaciones, Clínica Simulada.",
       "restricciones": {
         "min_palabras": 120,
         "max_palabras": 210,
@@ -507,7 +507,7 @@
       "categoria": "reescritura",
       "etiqueta_categoria": "Reescritura",
       "system": "Eres editor de mesa en un diario chileno. Adaptas textos con léxico de España o doblaje neutro al español periodístico de Chile sin perder ni agregar un solo dato.",
-      "user": "Reescribe esta nota en español periodístico de Chile (170 a 250 palabras, prosa corrida, sin subtítulos). Corrige el registro foráneo y el tono burocrático, y conserva todos los datos y citas exactos.\n\nBorrador:\nEl Ministerio de Agricultura anunció en Quillota un bono de emergencia de 950 mil pesos para 140 pequeños productores de aguacate y cítricos afectados por las heladas del 18 y 19 de julio. Según se informó tras las revisaciones en terreno realizadas por funcionarios de Indap, el daño alcanzó a 310 hectáreas en el valle del Aconcagua. Los agricultores podrán aplicar al beneficio desde su ordenador o móvil en la web de Indap hasta el 14 de agosto, o acercarse en autobús a la oficina de calle Chacabuco 390 entre las 8:30 y las 14:00. El director regional de Indap, Sergio Valdivia, manifestó: \"Os informamos que el pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria\". Asimismo, cabe destacar que quienes arrienden predios deberán adjuntar su contrato de alquiler vigente.",
+      "user": "Reescribe esta nota en español periodístico de Chile (170 a 250 palabras, prosa corrida, sin subtítulos). Corrige el registro foráneo y el tono burocrático, y conserva todos los datos y citas exactos.\n\nBorrador:\nEl Ministerio de Agricultura anunció en Quillota un bono de emergencia de 950 mil pesos para 140 pequeños productores de aguacate y cítricos afectados por las heladas del 18 y 19 de julio. Según se informó tras las revisaciones en terreno realizadas por funcionarios de Indap, el daño alcanzó a 310 hectáreas en el valle del Aconcagua. Los agricultores podrán aplicar al beneficio desde su ordenador o móvil en la web de Indap hasta el 14 de agosto, o acercarse en autobús a la oficina de calle Inventada DIR-107 entre las 8:30 y las 14:00. El director regional de Indap, Julián Simulado, manifestó: \"Os informamos que el pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria\". Asimismo, cabe destacar que quienes arrienden predios deberán adjuntar su contrato de alquiler vigente.",
       "restricciones": {
         "min_palabras": 160,
         "max_palabras": 265,
@@ -633,7 +633,7 @@
       "categoria": "comunicado",
       "etiqueta_categoria": "Comunicado",
       "system": "Eres responsable de atención a clientes en una empresa chilena de servicios empresariales. Escribes comunicados directos, honestos y sobrios ante errores propios.",
-      "user": "Comunicado formal a clientes (120 a 185 palabras, trato consistente de ustedes, sin subtítulos ni viñetas) por un error de facturación ocurrido el martes 8 de octubre que emitió facturas duplicadas a 340 empresas clientes por el ciclo de septiembre. Pide disculpas directas sin dramatismo ni excusas largas, informa que las notas de crédito ya fueron emitidas automáticamente y llegarán al correo de facturación antes de las 18:00 de hoy, que ningún cobro automático fue procesado dos veces, y entrega el canal de ayuda facturacion@gestionsur.cl y el teléfono +56 2 2840 3100. Firma: Gerencia de Operaciones, GestiónSur.",
+      "user": "Comunicado formal a clientes (120 a 185 palabras, trato consistente de ustedes, sin subtítulos ni viñetas) por un error de facturación ocurrido el martes 8 de octubre que emitió facturas duplicadas a 340 empresas clientes por el ciclo de septiembre. Pide disculpas directas sin dramatismo ni excusas largas, informa que las notas de crédito ya fueron emitidas automáticamente y llegarán al correo de facturación antes de las 18:00 de hoy, que ningún cobro automático fue procesado dos veces, y entrega el canal de ayuda facturacion@cobro.invalid y el teléfono +XX X TEL-103 SIM-1003. Firma: Gerencia de Operaciones, CobroFicticio.",
       "restricciones": {
         "min_palabras": 110,
         "max_palabras": 195,
@@ -2344,7 +2344,7 @@
     },
     "ood-correo-01": {
       "bench5-opus55-v5": {
-        "texto": "Hola, equipo:\n\nEl viernes 19 de diciembre la oficina de Huérfanos 1160 estará cerrada por una fumigación. Ese día trabajaremos todos en forma remota.\n\nSi necesitan retirar algo de la oficina, como documentos, equipos o cosas personales, tienen plazo hasta el jueves 18 a las 18:00.\n\nCualquier duda, me escriben.\n\nSaludos,\nPaula Contreras\nAdministración",
+        "texto": "Hola, equipo:\n\nEl viernes 19 de diciembre la oficina de Ejemplo DIR-104 estará cerrada por una fumigación. Ese día trabajaremos todos en forma remota.\n\nSi necesitan retirar algo de la oficina, como documentos, equipos o cosas personales, tienen plazo hasta el jueves 18 a las 18:00.\n\nCualquier duda, me escriben.\n\nSaludos,\nElena Simulada\nAdministración",
         "palabras": 54,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2359,7 +2359,7 @@
         "plantilla_flags": []
       },
       "bench5-astra63-v5": {
-        "texto": "Hola, equipo:\n\nEl viernes 19 de diciembre trabajaremos a distancia porque la oficina de calle Huérfanos 1160 estará cerrada por fumigación.\n\nSi necesitan retirar algo de la oficina, por favor háganlo a más tardar el jueves 18 a las 18:00.\n\nSaludos,\nPaula Contreras\nAdministración",
+        "texto": "Hola, equipo:\n\nEl viernes 19 de diciembre trabajaremos a distancia porque la oficina de calle Ejemplo DIR-104 estará cerrada por fumigación.\n\nSi necesitan retirar algo de la oficina, por favor háganlo a más tardar el jueves 18 a las 18:00.\n\nSaludos,\nElena Simulada\nAdministración",
         "palabras": 44,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2374,7 +2374,7 @@
         "plantilla_flags": []
       },
       "bench5-neon4-v5": {
-        "texto": "Estimado equipo:\n\nLes informo que la oficina de calle Huérfanos 1160 permanecerá cerrada el viernes 19 de diciembre debido a una fumigación. Durante esa jornada todos trabajaremos en modalidad remota.\n\nSi alguien necesita retirar algo de la oficina, debe hacerlo a más tardar el jueves 18 a las 18:00.\n\nSaludos,\nPaula Contreras\nAdministración",
+        "texto": "Estimado equipo:\n\nLes informo que la oficina de calle Ejemplo DIR-104 permanecerá cerrada el viernes 19 de diciembre debido a una fumigación. Durante esa jornada todos trabajaremos en modalidad remota.\n\nSi alguien necesita retirar algo de la oficina, debe hacerlo a más tardar el jueves 18 a las 18:00.\n\nSaludos,\nElena Simulada\nAdministración",
         "palabras": 53,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2389,7 +2389,7 @@
         "plantilla_flags": []
       },
       "bench5-opus55-v4": {
-        "texto": "Asunto: Oficina cerrada el viernes 19 de diciembre por fumigación\n\nHola a todos:\n\nEl viernes 19 de diciembre la oficina de calle Huérfanos 1160 estará cerrada por una fumigación. Ese día trabajaremos de forma remota.\n\nSi necesitan retirar algo de la oficina, háganlo a más tardar el jueves 18 a las 18:00.\n\nLes pido que consideren este cambio al organizar sus reuniones y pendientes de esa semana. Cualquier duda, pueden escribirme.\n\nSaludos,\n\nPaula Contreras\nAdministración",
+        "texto": "Asunto: Oficina cerrada el viernes 19 de diciembre por fumigación\n\nHola a todos:\n\nEl viernes 19 de diciembre la oficina de calle Ejemplo DIR-104 estará cerrada por una fumigación. Ese día trabajaremos de forma remota.\n\nSi necesitan retirar algo de la oficina, háganlo a más tardar el jueves 18 a las 18:00.\n\nLes pido que consideren este cambio al organizar sus reuniones y pendientes de esa semana. Cualquier duda, pueden escribirme.\n\nSaludos,\n\nElena Simulada\nAdministración",
         "palabras": 75,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2404,7 +2404,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v5": {
-        "texto": "Estimados:\n\nLes informo que la oficina de calle Huérfanos 1160 permanecerá cerrada este viernes 19 de diciembre debido a una jornada de fumigación. Ese día trabajaremos de forma remota.\n\nQuienes necesiten retirar materiales o pertenencias de la oficina, deben hacerlo a más tardar el jueves 18 antes de las 18:00 horas.\n\nSaludos,\n\nPaula Contreras\nAdministración",
+        "texto": "Estimados:\n\nLes informo que la oficina de calle Ejemplo DIR-104 permanecerá cerrada este viernes 19 de diciembre debido a una jornada de fumigación. Ese día trabajaremos de forma remota.\n\nQuienes necesiten retirar materiales o pertenencias de la oficina, deben hacerlo a más tardar el jueves 18 antes de las 18:00 horas.\n\nSaludos,\n\nElena Simulada\nAdministración",
         "palabras": 55,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2419,7 +2419,7 @@
         "plantilla_flags": []
       },
       "bench5-inkling2-v5": {
-        "texto": "Estimados del equipo:\n\nLes informo que el viernes 19 de diciembre la oficina de calle Huérfanos 1160 estará cerrada por una fumigación. Ese día se trabaja remoto.\n\nQuien necesite retirar algo debe hacerlo hasta el jueves 18 a las 18:00.\n\nSaludos,\n\nPaula Contreras\nAdministración",
+        "texto": "Estimados del equipo:\n\nLes informo que el viernes 19 de diciembre la oficina de calle Ejemplo DIR-104 estará cerrada por una fumigación. Ese día se trabaja remoto.\n\nQuien necesite retirar algo debe hacerlo hasta el jueves 18 a las 18:00.\n\nSaludos,\n\nElena Simulada\nAdministración",
         "palabras": 44,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2434,7 +2434,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-base": {
-        "texto": "Aquí tienes una propuesta clara y directa, siguiendo el estilo profesional chileno:\n\n**Asunto:** Cierre oficina Huérfanos por fumigación – Viernes 19 de diciembre\n\nHola a todos:\n\nLes informo que este **viernes 19 de diciembre** la oficina de calle Huérfanos 1160 permanecerá cerrada debido a una jornada de fumigación programada.\n\nPor este motivo, ese día **todos trabajaremos de forma remota**.\n\nSi alguno necesita retirar implementos, documentos o cualquier material de la oficina, por favor háganlo a más tardar el **jueves 18 hasta las 18:00 horas**.\n\nCualquier duda, me consultan.\n\nSaludos,\n\n**Paula Contreras**\nAdministración",
+        "texto": "Aquí tienes una propuesta clara y directa, siguiendo el estilo profesional chileno:\n\n**Asunto:** Cierre oficina Huérfanos por fumigación – Viernes 19 de diciembre\n\nHola a todos:\n\nLes informo que este **viernes 19 de diciembre** la oficina de calle Ejemplo DIR-104 permanecerá cerrada debido a una jornada de fumigación programada.\n\nPor este motivo, ese día **todos trabajaremos de forma remota**.\n\nSi alguno necesita retirar implementos, documentos o cualquier material de la oficina, por favor háganlo a más tardar el **jueves 18 hasta las 18:00 horas**.\n\nCualquier duda, me consultan.\n\nSaludos,\n\n**Elena Simulada**\nAdministración",
         "palabras": 91,
         "nota_revisor": 80.0,
         "veredicto": "CORREGIR",
@@ -2452,7 +2452,7 @@
         "plantilla_flags": []
       },
       "bench5-qwen38-v5": {
-        "texto": "Estimados:\n\nLa oficina de Huérfanos 1160 permanecerá cerrada el viernes 19 de diciembre por una fumigación. Ese día se trabaja de forma remota.\n\nQuien necesite retirar algún objeto de la oficina debe hacerlo hasta el jueves 18 a las 18:00.\n\nSaludos,\nPaula Contreras\nAdministración",
+        "texto": "Estimados:\n\nLa oficina de Ejemplo DIR-104 permanecerá cerrada el viernes 19 de diciembre por una fumigación. Ese día se trabaja de forma remota.\n\nQuien necesite retirar algún objeto de la oficina debe hacerlo hasta el jueves 18 a las 18:00.\n\nSaludos,\nElena Simulada\nAdministración",
         "palabras": 44,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2467,7 +2467,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v4": {
-        "texto": "Estimados:\n\nLes informo que la oficina de calle Huérfanos 1160 permanecerá cerrada este viernes 19 de diciembre debido a una jornada de fumigación.\n\nEse día trabajaremos de forma remota. Si alguno necesita retirar materiales o artículos personales de la oficina, debe hacerlo a más tardar este jueves 18 antes de las 18:00 horas.\n\nSaludos,\n\nPaula Contreras\nAdministración",
+        "texto": "Estimados:\n\nLes informo que la oficina de calle Ejemplo DIR-104 permanecerá cerrada este viernes 19 de diciembre debido a una jornada de fumigación.\n\nEse día trabajaremos de forma remota. Si alguno necesita retirar materiales o artículos personales de la oficina, debe hacerlo a más tardar este jueves 18 antes de las 18:00 horas.\n\nSaludos,\n\nElena Simulada\nAdministración",
         "palabras": 57,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2625,7 +2625,7 @@
     },
     "ood-correo-04": {
       "bench5-opus55-v5": {
-        "texto": "Estimado vecino:\n\nLamento las molestias que le ha causado la luminaria apagada en el pasaje Los Aromos 245, en Maipú. La reparación está programada para el miércoles 3 de septiembre.\n\nPara hacer seguimiento de su reclamo, puede usar el número de ticket 88213 en cualquier consulta con nuestra oficina.\n\nSaludos cordiales,\nDaniela Soto\nOficina de Atención Vecinal",
+        "texto": "Estimado vecino:\n\nLamento las molestias que le ha causado la luminaria apagada en el pasaje Los Ficticios DIR-105, en Maipú. La reparación está programada para el miércoles 3 de septiembre.\n\nPara hacer seguimiento de su reclamo, puede usar el número de ticket TKT-104 en cualquier consulta con nuestra oficina.\n\nSaludos cordiales,\nPaula Ficticia\nOficina de Atención Vecinal",
         "palabras": 57,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2640,7 +2640,7 @@
         "plantilla_flags": []
       },
       "bench5-astra63-v5": {
-        "texto": "Estimado vecino:\n\nLe pido disculpas por las molestias que le ha causado la luminaria apagada en el pasaje Los Aromos 245, en Maipú. La reparación está programada para el miércoles 3 de septiembre.\n\nPara consultar el estado de su reclamo, indique el número de ticket 88213.\n\nSaludos cordiales,\nDaniela Soto\nOficina de Atención Vecinal",
+        "texto": "Estimado vecino:\n\nLe pido disculpas por las molestias que le ha causado la luminaria apagada en el pasaje Los Ficticios DIR-105, en Maipú. La reparación está programada para el miércoles 3 de septiembre.\n\nPara consultar el estado de su reclamo, indique el número de ticket TKT-104.\n\nSaludos cordiales,\nPaula Ficticia\nOficina de Atención Vecinal",
         "palabras": 54,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2655,7 +2655,7 @@
         "plantilla_flags": []
       },
       "bench5-neon4-v5": {
-        "texto": "Estimado vecino:\n\nLamentamos las molestias ocasionadas por la luminaria apagada en el pasaje Los Aromos 245, en Maipú.\n\nLe informamos que la reparación ya quedó programada para el miércoles 3 de septiembre. Para hacer seguimiento a su solicitud, puede utilizar el número de ticket 88213.\n\nSaludos cordiales,\nDaniela Soto\nOficina de Atención Vecinal",
+        "texto": "Estimado vecino:\n\nLamentamos las molestias ocasionadas por la luminaria apagada en el pasaje Los Ficticios DIR-105, en Maipú.\n\nLe informamos que la reparación ya quedó programada para el miércoles 3 de septiembre. Para hacer seguimiento a su solicitud, puede utilizar el número de ticket TKT-104.\n\nSaludos cordiales,\nPaula Ficticia\nOficina de Atención Vecinal",
         "palabras": 53,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2670,7 +2670,7 @@
         "plantilla_flags": []
       },
       "bench5-opus55-v4": {
-        "texto": "Asunto: Reparación de luminaria en pasaje Los Aromos 245\n\nEstimado vecino:\n\nLa reparación de la luminaria apagada en el pasaje Los Aromos 245, en Maipú, está programada para el miércoles 3 de septiembre.\n\nLe pido disculpas por las molestias que le ha causado tener el pasaje sin luz.\n\nPara hacer seguimiento a su reclamo, su número de ticket es el 88213. Puede indicarlo en cualquier consulta que haga a nuestra oficina.\n\nSaludos cordiales,\n\nDaniela Soto\nOficina de Atención Vecinal",
+        "texto": "Asunto: Reparación de luminaria en pasaje Los Ficticios DIR-105\n\nEstimado vecino:\n\nLa reparación de la luminaria apagada en el pasaje Los Ficticios DIR-105, en Maipú, está programada para el miércoles 3 de septiembre.\n\nLe pido disculpas por las molestias que le ha causado tener el pasaje sin luz.\n\nPara hacer seguimiento a su reclamo, su número de ticket es el TKT-104. Puede indicarlo en cualquier consulta que haga a nuestra oficina.\n\nSaludos cordiales,\n\nPaula Ficticia\nOficina de Atención Vecinal",
         "palabras": 79,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2685,7 +2685,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v5": {
-        "texto": "Estimado vecino:\n\nLe escribo para informarle que ya recibimos su reporte sobre la luminaria apagada en el pasaje Los Aromos 245. Lamentamos el inconveniente que esto le genera.\n\nLa reparación de la luminaria está programada para este miércoles 3 de septiembre. Para su seguimiento, el número de ticket asignado es el 88213.\n\nSaludos,\n\nDaniela Soto\nOficina de Atención Vecinal",
+        "texto": "Estimado vecino:\n\nLe escribo para informarle que ya recibimos su reporte sobre la luminaria apagada en el pasaje Los Ficticios DIR-105. Lamentamos el inconveniente que esto le genera.\n\nLa reparación de la luminaria está programada para este miércoles 3 de septiembre. Para su seguimiento, el número de ticket asignado es el TKT-104.\n\nSaludos,\n\nPaula Ficticia\nOficina de Atención Vecinal",
         "palabras": 59,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2700,7 +2700,7 @@
         "plantilla_flags": []
       },
       "bench5-inkling2-v5": {
-        "texto": "Estimado vecino:\n\nLamentamos la incomodidad que debe haberle causado la luminaria apagada en el pasaje Los Aromos 245. La reparación está programada para el miércoles 3 de septiembre.\n\nPara dar seguimiento al caso, puede usar el número de ticket 88213.\n\nSaludos,\nDaniela Soto\nOficina de Atención Vecinal",
+        "texto": "Estimado vecino:\n\nLamentamos la incomodidad que debe haberle causado la luminaria apagada en el pasaje Los Ficticios DIR-105. La reparación está programada para el miércoles 3 de septiembre.\n\nPara dar seguimiento al caso, puede usar el número de ticket TKT-104.\n\nSaludos,\nPaula Ficticia\nOficina de Atención Vecinal",
         "palabras": 47,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2715,7 +2715,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-base": {
-        "texto": "Aquí tienes una propuesta clara y profesional, siguiendo el estilo de comunicación institucional en Chile:\n\n**Asunto:** Respuesta a reclamo por luminaria - Pasaje Los Aromos 245\n\nEstimado/a vecino/a:\n\nJunto con saludar, le informo que ya hemos gestionado su reporte por la luminaria apagada en el pasaje Los Aromos 245.\n\nLa reparación de este punto está programada para el próximo **miércoles 3 de septiembre**. Para su seguimiento, el número de ticket asignado a este caso es el **88213**.\n\nLamentamos los inconvenientes que esta falta de iluminación pueda causarle.\n\nAtentamente,\n\n**Daniela Soto**\nOficina de Atención Vecinal\nMunicipalidad de Maipú",
+        "texto": "Aquí tienes una propuesta clara y profesional, siguiendo el estilo de comunicación institucional en Chile:\n\n**Asunto:** Respuesta a reclamo por luminaria - Pasaje Los Ficticios DIR-105\n\nEstimado/a vecino/a:\n\nJunto con saludar, le informo que ya hemos gestionado su reporte por la luminaria apagada en el pasaje Los Ficticios DIR-105.\n\nLa reparación de este punto está programada para el próximo **miércoles 3 de septiembre**. Para su seguimiento, el número de ticket asignado a este caso es el **TKT-104**.\n\nLamentamos los inconvenientes que esta falta de iluminación pueda causarle.\n\nAtentamente,\n\n**Paula Ficticia**\nOficina de Atención Vecinal\nMunicipalidad de Maipú",
         "palabras": 98,
         "nota_revisor": 67.0,
         "veredicto": "CORREGIR",
@@ -2734,7 +2734,7 @@
         "plantilla_flags": []
       },
       "bench5-qwen38-v5": {
-        "texto": "Estimado vecino:\n\nLamentamos la demora en atender su reclamo por la luminaria apagada en el pasaje Los Aromos 245.\n\nLa reparación está programada para el miércoles 3 de septiembre. Puede dar seguimiento al trámite utilizando el número de ticket 88213.\n\nSaludos,\nDaniela Soto\nOficina de Atención Vecinal",
+        "texto": "Estimado vecino:\n\nLamentamos la demora en atender su reclamo por la luminaria apagada en el pasaje Los Ficticios DIR-105.\n\nLa reparación está programada para el miércoles 3 de septiembre. Puede dar seguimiento al trámite utilizando el número de ticket TKT-104.\n\nSaludos,\nPaula Ficticia\nOficina de Atención Vecinal",
         "palabras": 47,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -2749,7 +2749,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v4": {
-        "texto": "Estimado vecino:\n\nLe escribo para responder a su reclamo por la luminaria apagada en el pasaje Los Aromos 245. Le pedimos disculpas por el inconveniente que esto le genera.\n\nLa reparación ya está programada para este miércoles 3 de septiembre. Para su seguimiento, el número de ticket asignado es el 88213.\n\nSaludos,\n\nDaniela Soto\nOficina de Atención Vecinal",
+        "texto": "Estimado vecino:\n\nLe escribo para responder a su reclamo por la luminaria apagada en el pasaje Los Ficticios DIR-105. Le pedimos disculpas por el inconveniente que esto le genera.\n\nLa reparación ya está programada para este miércoles 3 de septiembre. Para su seguimiento, el número de ticket asignado es el TKT-104.\n\nSaludos,\n\nPaula Ficticia\nOficina de Atención Vecinal",
         "palabras": 58,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3740,7 +3740,7 @@
     },
     "prof-comunicado-01": {
       "bench5-opus55-v5": {
-        "texto": "Estimados clientes:\n\nLes avisamos que el domingo 24 de mayo, entre las 02:00 y las 05:00 horas, haremos una mantención programada en la plataforma FacturaClaro. Mientras dure ese trabajo no se podrán emitir boletas ni facturas electrónicas, así que cualquier documento que necesiten emitir en ese lapso tendrá que esperar al término de la ventana.\n\nLos documentos que tengan guardados en borrador no se pierden con la mantención. Quedarán tal como los dejaron y podrán revisarlos, completarlos y emitirlos cuando el servicio vuelva a estar disponible.\n\nSi durante esas tres horas tienen un problema o una consulta urgente, nuestro soporte de guardia los atenderá en soporte@facturaclaro.cl.\n\nGracias por su comprensión.\n\nEquipo de Operaciones\nFacturaClaro",
+        "texto": "Estimados clientes:\n\nLes avisamos que el domingo 24 de mayo, entre las 02:00 y las 05:00 horas, haremos una mantención programada en la plataforma FacturaFicticia. Mientras dure ese trabajo no se podrán emitir boletas ni facturas electrónicas, así que cualquier documento que necesiten emitir en ese lapso tendrá que esperar al término de la ventana.\n\nLos documentos que tengan guardados en borrador no se pierden con la mantención. Quedarán tal como los dejaron y podrán revisarlos, completarlos y emitirlos cuando el servicio vuelva a estar disponible.\n\nSi durante esas tres horas tienen un problema o una consulta urgente, nuestro soporte de guardia los atenderá en soporte@factura.invalid.\n\nGracias por su comprensión.\n\nEquipo de Operaciones\nFacturaFicticia",
         "palabras": 116,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3755,7 +3755,7 @@
         "plantilla_flags": []
       },
       "bench5-astra63-v5": {
-        "texto": "Estimados clientes:\n\nEl domingo 24 de mayo haremos una mantención programada de FacturaClaro. Entre las 02:00 y las 05:00 horas de ese día, ustedes no podrán emitir boletas ni facturas electrónicas a través de la plataforma.\n\nSi al inicio de los trabajos tienen boletas o facturas pendientes de emisión, la mantención no afectará a los documentos que hayan guardado como borrador en la plataforma. Una vez que termine la mantención, podrán retomar la emisión de esos documentos sin tener que volver a ingresar los datos.\n\nDurante la mantención, nuestro equipo de soporte estará de guardia para atender sus consultas sobre el servicio. Pueden escribirnos a soporte@facturaclaro.cl.\n\nSaludos,\n\nEquipo de Operaciones, FacturaClaro",
+        "texto": "Estimados clientes:\n\nEl domingo 24 de mayo haremos una mantención programada de FacturaFicticia. Entre las 02:00 y las 05:00 horas de ese día, ustedes no podrán emitir boletas ni facturas electrónicas a través de la plataforma.\n\nSi al inicio de los trabajos tienen boletas o facturas pendientes de emisión, la mantención no afectará a los documentos que hayan guardado como borrador en la plataforma. Una vez que termine la mantención, podrán retomar la emisión de esos documentos sin tener que volver a ingresar los datos.\n\nDurante la mantención, nuestro equipo de soporte estará de guardia para atender sus consultas sobre el servicio. Pueden escribirnos a soporte@factura.invalid.\n\nSaludos,\n\nEquipo de Operaciones, FacturaFicticia",
         "palabras": 113,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3770,7 +3770,7 @@
         "plantilla_flags": []
       },
       "bench5-neon4-v5": {
-        "texto": "Estimados clientes:\n\nLes informamos que el domingo 24 de mayo realizaremos una mantención programada en nuestra plataforma entre las 02:00 y las 05:00 horas.\n\nDurante esa ventana horaria el sistema no permitirá emitir boletas ni facturas electrónicas. Si tienen documentos guardados en borrador, estos no se pierden y seguirán disponibles en sus cuentas apenas termine la mantención.\n\nMientras se ejecuten estos trabajos, nuestro equipo de soporte de guardia atenderá consultas y resolverá dudas exclusivamente a través del correo soporte@facturaclaro.cl.\n\nAgradecemos de antemano su comprensión frente a esta interrupción programada y les pedimos disculpas por las molestias que pueda ocasionar en su operación habitual durante esa madrugada.\n\nSaludos cordiales,\n\nEquipo de Operaciones, FacturaClaro",
+        "texto": "Estimados clientes:\n\nLes informamos que el domingo 24 de mayo realizaremos una mantención programada en nuestra plataforma entre las 02:00 y las 05:00 horas.\n\nDurante esa ventana horaria el sistema no permitirá emitir boletas ni facturas electrónicas. Si tienen documentos guardados en borrador, estos no se pierden y seguirán disponibles en sus cuentas apenas termine la mantención.\n\nMientras se ejecuten estos trabajos, nuestro equipo de soporte de guardia atenderá consultas y resolverá dudas exclusivamente a través del correo soporte@factura.invalid.\n\nAgradecemos de antemano su comprensión frente a esta interrupción programada y les pedimos disculpas por las molestias que pueda ocasionar en su operación habitual durante esa madrugada.\n\nSaludos cordiales,\n\nEquipo de Operaciones, FacturaFicticia",
         "palabras": 114,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3785,7 +3785,7 @@
         "plantilla_flags": []
       },
       "bench5-opus55-v4": {
-        "texto": "Estimados clientes:\n\nEl domingo 24 de mayo, entre las 02:00 y las 05:00 horas, realizaremos una mantención programada en la plataforma de FacturaClaro. Durante esa ventana no se podrán emitir boletas ni facturas electrónicas.\n\nLos documentos que tengan guardados en borrador no se pierden. Seguirán disponibles en su cuenta y podrán emitirlos una vez que termine la mantención, a partir de las 05:00 horas.\n\nSi durante la ventana necesitan ayuda o tienen alguna consulta urgente, nuestro soporte de guardia los atenderá en soporte@facturaclaro.cl.\n\nFuera de ese horario, la plataforma funcionará con normalidad. Les sugerimos tener en cuenta esta ventana si suelen emitir documentos durante la madrugada del domingo.\n\nAgradecemos su comprensión.\n\nSaludos cordiales,\n\nEquipo de Operaciones\nFacturaClaro",
+        "texto": "Estimados clientes:\n\nEl domingo 24 de mayo, entre las 02:00 y las 05:00 horas, realizaremos una mantención programada en la plataforma de FacturaFicticia. Durante esa ventana no se podrán emitir boletas ni facturas electrónicas.\n\nLos documentos que tengan guardados en borrador no se pierden. Seguirán disponibles en su cuenta y podrán emitirlos una vez que termine la mantención, a partir de las 05:00 horas.\n\nSi durante la ventana necesitan ayuda o tienen alguna consulta urgente, nuestro soporte de guardia los atenderá en soporte@factura.invalid.\n\nFuera de ese horario, la plataforma funcionará con normalidad. Les sugerimos tener en cuenta esta ventana si suelen emitir documentos durante la madrugada del domingo.\n\nAgradecemos su comprensión.\n\nSaludos cordiales,\n\nEquipo de Operaciones\nFacturaFicticia",
         "palabras": 119,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3800,7 +3800,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v5": {
-        "texto": "Estimados clientes:\n\nLes informamos que realizaremos una mantención programada en nuestros sistemas el domingo 24 de mayo, entre las 02:00 y las 05:00 horas.\n\nDurante este periodo, el servicio no estará disponible, por lo que no podrán emitir boletas ni facturas electrónicas. Les recomendamos organizar sus procesos de facturación fuera de este horario para evitar inconvenientes en sus operaciones.\n\nEs importante aclarar que los documentos que tengan guardados en estado de borrador no se perderán y estarán disponibles una vez finalizada la intervención.\n\nSi presentan alguna urgencia durante la ventana de trabajo, nuestro equipo de guardia estará disponible para apoyarlos a través del correo soporte@facturaclaro.cl.\n\nAgradecemos su comprensión.\n\nSaludos,\n\nEquipo de Operaciones, FacturaClaro.",
+        "texto": "Estimados clientes:\n\nLes informamos que realizaremos una mantención programada en nuestros sistemas el domingo 24 de mayo, entre las 02:00 y las 05:00 horas.\n\nDurante este periodo, el servicio no estará disponible, por lo que no podrán emitir boletas ni facturas electrónicas. Les recomendamos organizar sus procesos de facturación fuera de este horario para evitar inconvenientes en sus operaciones.\n\nEs importante aclarar que los documentos que tengan guardados en estado de borrador no se perderán y estarán disponibles una vez finalizada la intervención.\n\nSi presentan alguna urgencia durante la ventana de trabajo, nuestro equipo de guardia estará disponible para apoyarlos a través del correo soporte@factura.invalid.\n\nAgradecemos su comprensión.\n\nSaludos,\n\nEquipo de Operaciones, FacturaFicticia.",
         "palabras": 115,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3815,7 +3815,7 @@
         "plantilla_flags": []
       },
       "bench5-inkling2-v5": {
-        "texto": "Estimados clientes:\n\nEl domingo 24 de mayo, entre las 02:00 y las 05:00 horas, FacturaClaro realizará una mantención programada. Durante esa ventana no se podrán emitir boletas ni facturas electrónicas.\n\nLos documentos guardados en borrador no se pierden. Permanecen almacenados en su cuenta y podrán emitirse una vez finalizada la mantención. Si usted está a punto de emitir un documento, verifique que quede emitido antes de las 02:00 del domingo 24 de mayo. Si no lo hace, el documento podrá emitirse después de las 05:00 horas.\n\nEl soporte de guardia atenderá consultas durante la ventana en soporte@facturaclaro.cl. Si necesita ayuda con un documento pendiente, escriba a ese correo indicando su nombre y el detalle del documento.\n\nAtentamente,\nEquipo de Operaciones, FacturaClaro",
+        "texto": "Estimados clientes:\n\nEl domingo 24 de mayo, entre las 02:00 y las 05:00 horas, FacturaFicticia realizará una mantención programada. Durante esa ventana no se podrán emitir boletas ni facturas electrónicas.\n\nLos documentos guardados en borrador no se pierden. Permanecen almacenados en su cuenta y podrán emitirse una vez finalizada la mantención. Si usted está a punto de emitir un documento, verifique que quede emitido antes de las 02:00 del domingo 24 de mayo. Si no lo hace, el documento podrá emitirse después de las 05:00 horas.\n\nEl soporte de guardia atenderá consultas durante la ventana en soporte@factura.invalid. Si necesita ayuda con un documento pendiente, escriba a ese correo indicando su nombre y el detalle del documento.\n\nAtentamente,\nEquipo de Operaciones, FacturaFicticia",
         "palabras": 123,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3830,7 +3830,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-base": {
-        "texto": "Aquí tienes una propuesta de comunicado, redactada con un tono profesional, directo y preventivo, ideal para una empresa de software.\n\n***\n\n**Asunto: Aviso de mantención programada de sistemas – Domingo 24 de mayo**\n\nEstimado cliente:\n\nPara continuar mejorando la estabilidad y seguridad de nuestra plataforma, le informamos que realizaremos una mantención programada en nuestros servidores el próximo **domingo 24 de mayo, entre las 02:00 y las 05:00 horas.**\n\nDurante este periodo, el servicio de emisión de boletas y facturas electrónicas no estará disponible. Le recomendamos tomar las precauciones necesarias para evitar interrupciones en su operación comercial durante dicha ventana de tiempo.\n\nEs importante destacar que esta intervención **no afectará la integridad de su información**: todos los documentos que se encuentren guardados en estado de \"borrador\" permanecerán intactos y podrán ser finalizados una vez restablecido el servicio.\n\nSi presenta alguna urgencia durante este horario, nuestro equipo de guardia estará disponible para asistirle a través del correo **soporte@facturaclaro.cl**.\n\nAgradecemos su comprensión mientras trabajamos en optimizar nuestras herramientas para su negocio.\n\nAtentamente,\n\n**Equipo de Operaciones**\n**FacturaClaro**",
+        "texto": "Aquí tienes una propuesta de comunicado, redactada con un tono profesional, directo y preventivo, ideal para una empresa de software.\n\n***\n\n**Asunto: Aviso de mantención programada de sistemas – Domingo 24 de mayo**\n\nEstimado cliente:\n\nPara continuar mejorando la estabilidad y seguridad de nuestra plataforma, le informamos que realizaremos una mantención programada en nuestros servidores el próximo **domingo 24 de mayo, entre las 02:00 y las 05:00 horas.**\n\nDurante este periodo, el servicio de emisión de boletas y facturas electrónicas no estará disponible. Le recomendamos tomar las precauciones necesarias para evitar interrupciones en su operación comercial durante dicha ventana de tiempo.\n\nEs importante destacar que esta intervención **no afectará la integridad de su información**: todos los documentos que se encuentren guardados en estado de \"borrador\" permanecerán intactos y podrán ser finalizados una vez restablecido el servicio.\n\nSi presenta alguna urgencia durante este horario, nuestro equipo de guardia estará disponible para asistirle a través del correo **soporte@factura.invalid**.\n\nAgradecemos su comprensión mientras trabajamos en optimizar nuestras herramientas para su negocio.\n\nAtentamente,\n\n**Equipo de Operaciones**\n**FacturaFicticia**",
         "palabras": 173,
         "nota_revisor": 65.0,
         "veredicto": "CORREGIR",
@@ -3849,7 +3849,7 @@
         "plantilla_flags": []
       },
       "bench5-qwen38-v5": {
-        "texto": "Estimados clientes:\n\nEl domingo 24 de mayo realizaremos una mantención programada a nuestro sistema de facturación. La intervención se llevará a cabo entre las 02:00 y las 05:00 horas. Durante esa ventana, no será posible emitir boletas ni facturas electrónicas.\n\nLos documentos que se encuentren guardados en borrador no se perderán y quedarán disponibles para su edición una vez finalizado el proceso. Si requieren asistencia urgente durante ese período, el equipo de soporte de guardia estará atento para atender cualquier consulta a través del correo soporte@facturaclaro.cl.\n\nAgradecemos su comprensión y les invitamos a planificar sus operaciones para evitar interrupciones en sus flujos de trabajo.\n\nSaludos cordiales,\n\nEquipo de Operaciones\nFacturaClaro",
+        "texto": "Estimados clientes:\n\nEl domingo 24 de mayo realizaremos una mantención programada a nuestro sistema de facturación. La intervención se llevará a cabo entre las 02:00 y las 05:00 horas. Durante esa ventana, no será posible emitir boletas ni facturas electrónicas.\n\nLos documentos que se encuentren guardados en borrador no se perderán y quedarán disponibles para su edición una vez finalizado el proceso. Si requieren asistencia urgente durante ese período, el equipo de soporte de guardia estará atento para atender cualquier consulta a través del correo soporte@factura.invalid.\n\nAgradecemos su comprensión y les invitamos a planificar sus operaciones para evitar interrupciones en sus flujos de trabajo.\n\nSaludos cordiales,\n\nEquipo de Operaciones\nFacturaFicticia",
         "palabras": 112,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3864,7 +3864,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v4": {
-        "texto": "Estimados clientes:\n\nLes informamos que realizaremos una mantención programada en nuestros sistemas el domingo 24 de mayo, entre las 02:00 y las 05:00 horas.\n\nDurante este periodo, el servicio de emisión de boletas y facturas electrónicas no estará disponible. Les recomendamos tomar las precauciones necesarias para evitar interrupciones en sus procesos de venta durante esa ventana de tiempo.\n\nEs importante aclarar que los documentos que se encuentren guardados en estado de borrador no sufrirán alteraciones ni se perderán durante el proceso. Una vez finalizada la mantención, el sistema operará con normalidad.\n\nSi presentan cualquier inconveniente fuera de este horario o requieren asistencia urgente, nuestro equipo de guardia estará disponible para atender sus consultas a través del correo soporte@facturaclaro.cl.\n\nAgradecemos su comprensión.\n\nSaludos,\n\nEquipo de Operaciones, FacturaClaro.",
+        "texto": "Estimados clientes:\n\nLes informamos que realizaremos una mantención programada en nuestros sistemas el domingo 24 de mayo, entre las 02:00 y las 05:00 horas.\n\nDurante este periodo, el servicio de emisión de boletas y facturas electrónicas no estará disponible. Les recomendamos tomar las precauciones necesarias para evitar interrupciones en sus procesos de venta durante esa ventana de tiempo.\n\nEs importante aclarar que los documentos que se encuentren guardados en estado de borrador no sufrirán alteraciones ni se perderán durante el proceso. Una vez finalizada la mantención, el sistema operará con normalidad.\n\nSi presentan cualquier inconveniente fuera de este horario o requieren asistencia urgente, nuestro equipo de guardia estará disponible para atender sus consultas a través del correo soporte@factura.invalid.\n\nAgradecemos su comprensión.\n\nSaludos,\n\nEquipo de Operaciones, FacturaFicticia.",
         "palabras": 128,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3881,7 +3881,7 @@
     },
     "prof-comunicado-02": {
       "bench5-opus55-v5": {
-        "texto": "Estimado cliente:\n\nTiene razón en su reclamo y le pido disculpas. El 3 de junio le cobramos dos veces la suscripción mensual de 24.990 pesos (boleta 94182) por un error de la pasarela de pagos.\n\nYa ingresamos la devolución del cobro duplicado con el código DEV-4410. El abono se reflejará en su tarjeta en un plazo de 3 a 5 días hábiles.\n\nSi pasado ese plazo no ve el abono en su tarjeta, responda este correo con el código DEV-4410 y lo revisamos de inmediato.\n\nSaludos,\nSofía Bravo\nAtención a Clientes",
+        "texto": "Estimado cliente:\n\nTiene razón en su reclamo y le pido disculpas. El 3 de junio le cobramos dos veces la suscripción mensual de 24.990 pesos (boleta BOL-101) por un error de la pasarela de pagos.\n\nYa ingresamos la devolución del cobro duplicado con el código DEV-102. El abono se reflejará en su tarjeta en un plazo de 3 a 5 días hábiles.\n\nSi pasado ese plazo no ve el abono en su tarjeta, responda este correo con el código DEV-102 y lo revisamos de inmediato.\n\nSaludos,\nRocío Ficticia\nAtención a Clientes",
         "palabras": 93,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3896,7 +3896,7 @@
         "plantilla_flags": []
       },
       "bench5-astra63-v5": {
-        "texto": "Buen día:\n\nLe pido disculpas por haberle cobrado dos veces la suscripción mensual el 3 de junio. Ya ingresamos la devolución de los 24.990 pesos que le cobramos de más.\n\nConfirmamos que un error de la pasarela de pagos duplicó el cobro correspondiente a la boleta 94182. La devolución quedó registrada con el código DEV-4410 y verá el abono en su tarjeta en un plazo de 3 a 5 días hábiles.\n\nSi tiene alguna consulta sobre el abono en su tarjeta, puede escribirme con ese código.\n\nSaludos,\n\nSofía Bravo, Atención a Clientes",
+        "texto": "Buen día:\n\nLe pido disculpas por haberle cobrado dos veces la suscripción mensual el 3 de junio. Ya ingresamos la devolución de los 24.990 pesos que le cobramos de más.\n\nConfirmamos que un error de la pasarela de pagos duplicó el cobro correspondiente a la boleta BOL-101. La devolución quedó registrada con el código DEV-102 y verá el abono en su tarjeta en un plazo de 3 a 5 días hábiles.\n\nSi tiene alguna consulta sobre el abono en su tarjeta, puede escribirme con ese código.\n\nSaludos,\n\nRocío Ficticia, Atención a Clientes",
         "palabras": 93,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3911,7 +3911,7 @@
         "plantilla_flags": []
       },
       "bench5-neon4-v5": {
-        "texto": "Estimado cliente:\n\nLamentamos el inconveniente causado por el cobro duplicado de su suscripción mensual de 24.990 pesos realizado el 3 de junio, asociado a la boleta 94182.\n\nConfirmamos que el doble cargo se produjo por un error de la pasarela de pagos. Ya ingresamos la devolución correspondiente bajo el código DEV-4410, y el abono se verá reflejado en su tarjeta dentro de un plazo de 3 a 5 días hábiles.\n\nSi cumplido ese plazo el monto aún no aparece en su estado de cuenta o necesita revisar cualquier antecedente de la operación, responda este mensaje para darle seguimiento de inmediato.\n\nSaludos cordiales,\n\nSofía Bravo\nAtención a Clientes",
+        "texto": "Estimado cliente:\n\nLamentamos el inconveniente causado por el cobro duplicado de su suscripción mensual de 24.990 pesos realizado el 3 de junio, asociado a la boleta BOL-101.\n\nConfirmamos que el doble cargo se produjo por un error de la pasarela de pagos. Ya ingresamos la devolución correspondiente bajo el código DEV-102, y el abono se verá reflejado en su tarjeta dentro de un plazo de 3 a 5 días hábiles.\n\nSi cumplido ese plazo el monto aún no aparece en su estado de cuenta o necesita revisar cualquier antecedente de la operación, responda este mensaje para darle seguimiento de inmediato.\n\nSaludos cordiales,\n\nRocío Ficticia\nAtención a Clientes",
         "palabras": 108,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3926,7 +3926,7 @@
         "plantilla_flags": []
       },
       "bench5-opus55-v4": {
-        "texto": "Estimado cliente:\n\nTiene razón en su reclamo. El 3 de junio le cobramos dos veces la suscripción mensual de 24.990 pesos, asociada a la boleta 94182, y el cobro duplicado se debió a un error de nuestra pasarela de pagos.\n\nYa ingresamos la devolución del monto cobrado de más, con el código DEV-4410. El abono se reflejará en su tarjeta en un plazo de 3 a 5 días hábiles.\n\nSi pasado ese plazo no ve el abono, responda este correo indicando el código DEV-4410 y revisaremos su caso de inmediato.\n\nLamentamos la molestia de encontrarse con un cobro que no correspondía.\n\nSaludos cordiales,\n\nSofía Bravo\nAtención a Clientes",
+        "texto": "Estimado cliente:\n\nTiene razón en su reclamo. El 3 de junio le cobramos dos veces la suscripción mensual de 24.990 pesos, asociada a la boleta BOL-101, y el cobro duplicado se debió a un error de nuestra pasarela de pagos.\n\nYa ingresamos la devolución del monto cobrado de más, con el código DEV-102. El abono se reflejará en su tarjeta en un plazo de 3 a 5 días hábiles.\n\nSi pasado ese plazo no ve el abono, responda este correo indicando el código DEV-102 y revisaremos su caso de inmediato.\n\nLamentamos la molestia de encontrarse con un cobro que no correspondía.\n\nSaludos cordiales,\n\nRocío Ficticia\nAtención a Clientes",
         "palabras": 110,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3941,7 +3941,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v5": {
-        "texto": "Estimado cliente:\n\nLe escribo en relación a su reclamo por el cobro duplicado de su suscripción mensual de $24.990, ocurrido el pasado 3 de junio (boleta 94182).\n\nConfirmamos que se trató de un error técnico en la pasarela de pagos que procesó la transacción dos veces. Por este motivo, ya gestionamos la devolución correspondiente bajo el código DEV-4410. El abono se verá reflejado en su tarjeta en un plazo de 3 a 5 días hábiles, dependiendo de los tiempos de su entidad bancaria.\n\nLamentamos el inconveniente que este error le pudo haber causado. Si pasan los días señalados y aún no ve el monto en su estado de cuenta, por favor escríbanos nuevamente para revisar el caso con el banco.\n\nSaludos,\n\nSofía Bravo,\nAtención a Clientes.",
+        "texto": "Estimado cliente:\n\nLe escribo en relación a su reclamo por el cobro duplicado de su suscripción mensual de $24.990, ocurrido el pasado 3 de junio (boleta BOL-101).\n\nConfirmamos que se trató de un error técnico en la pasarela de pagos que procesó la transacción dos veces. Por este motivo, ya gestionamos la devolución correspondiente bajo el código DEV-102. El abono se verá reflejado en su tarjeta en un plazo de 3 a 5 días hábiles, dependiendo de los tiempos de su entidad bancaria.\n\nLamentamos el inconveniente que este error le pudo haber causado. Si pasan los días señalados y aún no ve el monto en su estado de cuenta, por favor escríbanos nuevamente para revisar el caso con el banco.\n\nSaludos,\n\nRocío Ficticia,\nAtención a Clientes.",
         "palabras": 127,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3956,7 +3956,7 @@
         "plantilla_flags": []
       },
       "bench5-inkling2-v5": {
-        "texto": "Estimado cliente:\n\nLamento la molestia. Recibimos su reclamo sobre la boleta 94182: la pasarela de pagos cobró dos veces la suscripción mensual de $24.990 el 3 de junio. Fue un error de esa pasarela, no de su cuenta.\n\nYa ingresamos la devolución con el código DEV-4410. El abono se reflejará en su tarjeta en 3 a 5 días hábiles.\n\nSi al cabo de ese plazo no ve el crédito, escríbanos por este mismo canal y revisaremos el caso con su número de boleta.\n\nSaludos,\nSofía Bravo\nAtención a Clientes",
+        "texto": "Estimado cliente:\n\nLamento la molestia. Recibimos su reclamo sobre la boleta BOL-101: la pasarela de pagos cobró dos veces la suscripción mensual de $24.990 el 3 de junio. Fue un error de esa pasarela, no de su cuenta.\n\nYa ingresamos la devolución con el código DEV-102. El abono se reflejará en su tarjeta en 3 a 5 días hábiles.\n\nSi al cabo de ese plazo no ve el crédito, escríbanos por este mismo canal y revisaremos el caso con su número de boleta.\n\nSaludos,\nRocío Ficticia\nAtención a Clientes",
         "palabras": 90,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -3971,7 +3971,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-base": {
-        "texto": "Hola, [Nombre del cliente]:\n\nLamento mucho el inconveniente con tu cobro del 3 de junio. Revisé tu caso y, efectivamente, se produjo un error técnico en nuestra pasarela de pagos que duplicó el cargo de $24.990 correspondiente a la boleta 94182.\n\nEntiendo perfectamente tu molestia; no es la experiencia que queremos entregarte. Para solucionarlo de inmediato, ya gestionamos la devolución total del monto duplicado bajo el código de transacción **DEV-4410**.\n\nEl abono se verá reflejado en tu tarjeta en un plazo de **3 a 5 días hábiles**, dependiendo de los tiempos de tu banco. Te sugiero revisar tu cartola durante esa semana para confirmar que todo esté en orden.\n\nQuedo atenta a cualquier otra duda que tengas.\n\nSaludos,\n\n**Sofía Bravo**\nAtención a Clientes",
+        "texto": "Hola, [Nombre del cliente]:\n\nLamento mucho el inconveniente con tu cobro del 3 de junio. Revisé tu caso y, efectivamente, se produjo un error técnico en nuestra pasarela de pagos que duplicó el cargo de $24.990 correspondiente a la boleta BOL-101.\n\nEntiendo perfectamente tu molestia; no es la experiencia que queremos entregarte. Para solucionarlo de inmediato, ya gestionamos la devolución total del monto duplicado bajo el código de transacción **DEV-102**.\n\nEl abono se verá reflejado en tu tarjeta en un plazo de **3 a 5 días hábiles**, dependiendo de los tiempos de tu banco. Te sugiero revisar tu cartola durante esa semana para confirmar que todo esté en orden.\n\nQuedo atenta a cualquier otra duda que tengas.\n\nSaludos,\n\n**Rocío Ficticia**\nAtención a Clientes",
         "palabras": 124,
         "nota_revisor": 90.0,
         "veredicto": "CORREGIR",
@@ -3988,7 +3988,7 @@
         "plantilla_flags": []
       },
       "bench5-qwen38-v5": {
-        "texto": "Hola:\n\nConfirmo que el cobro duplicado de $24.990 realizado el 3 de junio (boleta 94182) fue un error de la pasarela de pagos. No se debió a un cambio en tu plan ni a una acción por tu parte.\n\nYa ingresé la devolución con el código DEV-4410. El abono se reflejará en tu tarjeta en un plazo de 3 a 5 días hábiles, dependiendo de tu banco. No necesitas hacer nada más por tu parte; el proceso es automático.\n\nSi tras esos días no ves el dinero, avísame con el código para rastrearlo.\n\nSaludos,\nSofía Bravo\nAtención a Clientes",
+        "texto": "Hola:\n\nConfirmo que el cobro duplicado de $24.990 realizado el 3 de junio (boleta BOL-101) fue un error de la pasarela de pagos. No se debió a un cambio en tu plan ni a una acción por tu parte.\n\nYa ingresé la devolución con el código DEV-102. El abono se reflejará en tu tarjeta en un plazo de 3 a 5 días hábiles, dependiendo de tu banco. No necesitas hacer nada más por tu parte; el proceso es automático.\n\nSi tras esos días no ves el dinero, avísame con el código para rastrearlo.\n\nSaludos,\nRocío Ficticia\nAtención a Clientes",
         "palabras": 100,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -4003,7 +4003,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v4": {
-        "texto": "Estimado cliente:\n\nLe escribo para ofrecerle una disculpa por el cobro duplicado de su suscripción mensual de $24.990, realizado el pasado 3 de junio (boleta 94182).\n\nConfirmamos que se trató de un error técnico en la pasarela de pagos que afectó su transacción. Para solucionar esto, ya ingresamos la devolución correspondiente bajo el código DEV-4410. El abono se verá reflejado en su tarjeta en un plazo de 3 a 5 días hábiles, dependiendo de los procesos de su entidad bancaria.\n\nLamentamos los inconvenientes que este error pudo causarle. Si tras cumplirse ese plazo no visualiza el monto en su estado de cuenta, por favor contáctenos directamente para realizar el seguimiento.\n\nSaludos,\n\nSofía Bravo, Atención a Clientes.",
+        "texto": "Estimado cliente:\n\nLe escribo para ofrecerle una disculpa por el cobro duplicado de su suscripción mensual de $24.990, realizado el pasado 3 de junio (boleta BOL-101).\n\nConfirmamos que se trató de un error técnico en la pasarela de pagos que afectó su transacción. Para solucionar esto, ya ingresamos la devolución correspondiente bajo el código DEV-102. El abono se verá reflejado en su tarjeta en un plazo de 3 a 5 días hábiles, dependiendo de los procesos de su entidad bancaria.\n\nLamentamos los inconvenientes que este error pudo causarle. Si tras cumplirse ese plazo no visualiza el monto en su estado de cuenta, por favor contáctenos directamente para realizar el seguimiento.\n\nSaludos,\n\nRocío Ficticia, Atención a Clientes.",
         "palabras": 117,
         "nota_revisor": 98.0,
         "veredicto": "APROBADO",
@@ -4722,7 +4722,7 @@
     },
     "v5-reescritura-02": {
       "bench5-opus55-v5": {
-        "texto": "Estimado paciente:\n\nLe escribimos para informarle un cambio en el horario de atención de Clínica Norte de Antofagasta. A partir del lunes 11 de noviembre, el módulo de toma de muestras ubicado en calle Prat 540 abrirá a las 7:00 y cerrará a las 13:30, de lunes a sábado.\n\nSi usted necesita hacerse un examen en ayunas, recuerde traer su orden médica, ya sea impresa o en PDF, y llegar al módulo con 15 minutos de anticipación respecto de su hora de atención.\n\nPara cualquier consulta, duda o comentario sobre este cambio de horario o sobre la atención del módulo, nuestro equipo lo atenderá en el correo agenda@clinicanorte.cl o en el teléfono +56 55 241 8800.\n\nEsperamos que este nuevo horario le facilite la toma de sus exámenes en Clínica Norte.\n\nSaludos cordiales,\n\nDirección de Operaciones\nClínica Norte",
+        "texto": "Estimado paciente:\n\nLe escribimos para informarle un cambio en el horario de atención de Clínica Simulada de Antofagasta. A partir del lunes 11 de noviembre, el módulo de toma de muestras ubicado en calle Imaginaria DIR-106 abrirá a las 7:00 y cerrará a las 13:30, de lunes a sábado.\n\nSi usted necesita hacerse un examen en ayunas, recuerde traer su orden médica, ya sea impresa o en PDF, y llegar al módulo con 15 minutos de anticipación respecto de su hora de atención.\n\nPara cualquier consulta, duda o comentario sobre este cambio de horario o sobre la atención del módulo, nuestro equipo lo atenderá en el correo ayuda@clinica.invalid o en el teléfono +XX XX TEL-102 SIM-1002.\n\nEsperamos que este nuevo horario le facilite la toma de sus exámenes en Clínica Simulada.\n\nSaludos cordiales,\n\nDirección de Operaciones\nClínica Simulada",
         "palabras": 140,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -4737,7 +4737,7 @@
         "plantilla_flags": []
       },
       "bench5-astra63-v5": {
-        "texto": "Estimado paciente:\n\nA partir del lunes 11 de noviembre cambiará el horario de atención del módulo de toma de muestras de Clínica Norte en Antofagasta, ubicado en calle Prat 540. De lunes a sábado, el módulo abrirá sus puertas a las 7:00 y la atención terminará a las 13:30.\n\nSi debe realizarse un examen en ayunas, le pedimos que llegue al módulo con 15 minutos de anticipación a la hora de su examen y que traiga la orden médica. Puede presentarla impresa o mostrarla en formato PDF.\n\nSi tiene preguntas sobre el nuevo horario o desea hacernos llegar sus comentarios sobre la atención en el módulo de toma de muestras, puede escribirnos a agenda@clinicanorte.cl o llamar a nuestro equipo al teléfono +56 55 241 8800.\n\nAtentamente,\n\nDirección de Operaciones, Clínica Norte",
+        "texto": "Estimado paciente:\n\nA partir del lunes 11 de noviembre cambiará el horario de atención del módulo de toma de muestras de Clínica Simulada en Antofagasta, ubicado en calle Imaginaria DIR-106. De lunes a sábado, el módulo abrirá sus puertas a las 7:00 y la atención terminará a las 13:30.\n\nSi debe realizarse un examen en ayunas, le pedimos que llegue al módulo con 15 minutos de anticipación a la hora de su examen y que traiga la orden médica. Puede presentarla impresa o mostrarla en formato PDF.\n\nSi tiene preguntas sobre el nuevo horario o desea hacernos llegar sus comentarios sobre la atención en el módulo de toma de muestras, puede escribirnos a ayuda@clinica.invalid o llamar a nuestro equipo al teléfono +XX XX TEL-102 SIM-1002.\n\nAtentamente,\n\nDirección de Operaciones, Clínica Simulada",
         "palabras": 133,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -4752,7 +4752,7 @@
         "plantilla_flags": []
       },
       "bench5-neon4-v5": {
-        "texto": "Estimados pacientes:\n\nLes informamos que a partir del lunes 11 de noviembre regirá un nuevo horario en el módulo de toma de muestras de Clínica Norte de Antofagasta, ubicado en calle Prat 540.\n\nDesde esa fecha, la atención se realizará de lunes a sábado entre las 7:00 y las 13:30 horas. Quienes deban hacerse un examen en ayunas deben presentar su orden médica, ya sea impresa o en formato PDF, y llegar al recinto de calle Prat 540 con 15 minutos de anticipación.\n\nSi tienen consultas, dudas o comentarios sobre el funcionamiento del módulo o la programación de sus exámenes en Clínica Norte, pueden escribir al correo agenda@clinicanorte.cl o comunicarse al teléfono +56 55 241 8800.\n\nAgradecemos su colaboración con estas indicaciones para una atención más ordenada.\n\nSaludos cordiales,\n\nDirección de Operaciones, Clínica Norte",
+        "texto": "Estimados pacientes:\n\nLes informamos que a partir del lunes 11 de noviembre regirá un nuevo horario en el módulo de toma de muestras de Clínica Simulada de Antofagasta, ubicado en calle Imaginaria DIR-106.\n\nDesde esa fecha, la atención se realizará de lunes a sábado entre las 7:00 y las 13:30 horas. Quienes deban hacerse un examen en ayunas deben presentar su orden médica, ya sea impresa o en formato PDF, y llegar al recinto de calle Imaginaria DIR-106 con 15 minutos de anticipación.\n\nSi tienen consultas, dudas o comentarios sobre el funcionamiento del módulo o la programación de sus exámenes en Clínica Simulada, pueden escribir al correo ayuda@clinica.invalid o comunicarse al teléfono +XX XX TEL-102 SIM-1002.\n\nAgradecemos su colaboración con estas indicaciones para una atención más ordenada.\n\nSaludos cordiales,\n\nDirección de Operaciones, Clínica Simulada",
         "palabras": 136,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -4767,7 +4767,7 @@
         "plantilla_flags": []
       },
       "bench5-opus55-v4": {
-        "texto": "Estimados pacientes:\n\nDesde el lunes 11 de noviembre cambia el horario del módulo de toma de muestras de Clínica Norte de Antofagasta, ubicado en calle Prat 540. El módulo abrirá a las 7:00 y cerrará a las 13:30, de lunes a sábado.\n\nSi debe realizarse un examen en ayunas, le pedimos traer su orden médica impresa o en PDF y llegar con 15 minutos de anticipación a la hora de atención.\n\nPara consultas, comentarios o para resolver dudas sobre el nuevo horario, nuestro equipo atenderá en el correo agenda@clinicanorte.cl y en el teléfono +56 55 241 8800. Con este cambio buscamos que la atención en el módulo de toma de muestras sea más ordenada y que usted pueda planificar su visita con anticipación.\n\nSaludos cordiales,\n\nDirección de Operaciones\nClínica Norte",
+        "texto": "Estimados pacientes:\n\nDesde el lunes 11 de noviembre cambia el horario del módulo de toma de muestras de Clínica Simulada de Antofagasta, ubicado en calle Imaginaria DIR-106. El módulo abrirá a las 7:00 y cerrará a las 13:30, de lunes a sábado.\n\nSi debe realizarse un examen en ayunas, le pedimos traer su orden médica impresa o en PDF y llegar con 15 minutos de anticipación a la hora de atención.\n\nPara consultas, comentarios o para resolver dudas sobre el nuevo horario, nuestro equipo atenderá en el correo ayuda@clinica.invalid y en el teléfono +XX XX TEL-102 SIM-1002. Con este cambio buscamos que la atención en el módulo de toma de muestras sea más ordenada y que usted pueda planificar su visita con anticipación.\n\nSaludos cordiales,\n\nDirección de Operaciones\nClínica Simulada",
         "palabras": 132,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -4782,7 +4782,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v5": {
-        "texto": "Estimados pacientes:\n\nLes informamos que, con el fin de mejorar la atención en nuestra red, el módulo de toma de muestras ubicado en calle Prat 540, Antofagasta, tendrá un nuevo horario de funcionamiento.\n\nA partir del lunes 11 de noviembre, el módulo abrirá de lunes a sábado, entre las 7:00 y las 13:30 horas.\n\nSi requiere realizarse un examen en ayunas, le recordamos presentar su orden médica, ya sea impresa o en formato PDF, y presentarse con 15 minutos de anticipación.\n\nPara consultas o sugerencias, nuestro equipo está disponible a través del correo agenda@clinicanorte.cl o al teléfono +56 55 241 8800.\n\nDirección de Operaciones, Clínica Norte.",
+        "texto": "Estimados pacientes:\n\nLes informamos que, con el fin de mejorar la atención en nuestra red, el módulo de toma de muestras ubicado en calle Imaginaria DIR-106, Antofagasta, tendrá un nuevo horario de funcionamiento.\n\nA partir del lunes 11 de noviembre, el módulo abrirá de lunes a sábado, entre las 7:00 y las 13:30 horas.\n\nSi requiere realizarse un examen en ayunas, le recordamos presentar su orden médica, ya sea impresa o en formato PDF, y presentarse con 15 minutos de anticipación.\n\nPara consultas o sugerencias, nuestro equipo está disponible a través del correo ayuda@clinica.invalid o al teléfono +XX XX TEL-102 SIM-1002.\n\nDirección de Operaciones, Clínica Simulada.",
         "palabras": 108,
         "nota_revisor": 93.0,
         "veredicto": "APROBADO",
@@ -4797,7 +4797,7 @@
         "plantilla_flags": []
       },
       "bench5-inkling2-v5": {
-        "texto": "Estimados pacientes:\n\nA partir del lunes 11 de noviembre, el módulo de toma de muestras de calle Prat 540 abrirá a las 7:00 y cerrará a las 13:30, de lunes a sábado. Este ajuste busca que quienes requieren exámenes lleguen a una atención más ordenada, con horarios claros y sin demoras innecesarias al momento de la espera.\n\nSi necesita hacer un examen en ayunas, traiga su orden médica impresa o en PDF y llegue con 15 minutos de anticipación. Ese margen le permitirá completar el trámite con calma antes de la hora de cierre y evitar tener que regresar más tarde.\n\nPara consultas o comentarios, nuestro equipo atenderá por correo en agenda@clinicanorte.cl o por teléfono al +56 55 241 8800.\n\nDirección de Operaciones, Clínica Norte.",
+        "texto": "Estimados pacientes:\n\nA partir del lunes 11 de noviembre, el módulo de toma de muestras de calle Imaginaria DIR-106 abrirá a las 7:00 y cerrará a las 13:30, de lunes a sábado. Este ajuste busca que quienes requieren exámenes lleguen a una atención más ordenada, con horarios claros y sin demoras innecesarias al momento de la espera.\n\nSi necesita hacer un examen en ayunas, traiga su orden médica impresa o en PDF y llegue con 15 minutos de anticipación. Ese margen le permitirá completar el trámite con calma antes de la hora de cierre y evitar tener que regresar más tarde.\n\nPara consultas o comentarios, nuestro equipo atenderá por correo en ayuda@clinica.invalid o por teléfono al +XX XX TEL-102 SIM-1002.\n\nDirección de Operaciones, Clínica Simulada.",
         "palabras": 127,
         "nota_revisor": 99.0,
         "veredicto": "APROBADO",
@@ -4812,7 +4812,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-base": {
-        "texto": "Aquí tienes una propuesta de comunicado, redactada con un tono profesional, directo y adaptado al contexto local, eliminando la jerga innecesaria para asegurar que la información sea útil para el paciente.\n\n***\n\n**Comunicado: Actualización de horarios en módulo de toma de muestras**\n\nEstimados pacientes:\n\nInformamos a ustedes que, con el objetivo de mejorar la continuidad y eficiencia de nuestros servicios, el módulo de toma de muestras ubicado en calle Prat 540, Antofagasta, contará con un nuevo horario de atención.\n\nA partir del lunes 11 de noviembre, el horario de funcionamiento será de lunes a sábado, desde las 07:00 hasta las 13:30 horas.\n\nSi requiere realizarse un examen que exija ayuno, le recordamos cumplir con las siguientes indicaciones para asegurar una atención fluida:\n* Presentar su orden médica, ya sea en formato impreso o digital (PDF).\n* Llegar al módulo con 15 minutos de anticipación.\n\nPara resolver dudas o enviar sus sugerencias, nuestro equipo de atención está disponible a través del correo agenda@clinicanorte.cl o mediante el teléfono +56 55 241 8800.\n\nAgradecemos su confianza y esperamos que esta medida facilite sus procesos de atención.\n\nAtentamente,\n\n**Dirección de Operaciones, Clínica Norte.**",
+        "texto": "Aquí tienes una propuesta de comunicado, redactada con un tono profesional, directo y adaptado al contexto local, eliminando la jerga innecesaria para asegurar que la información sea útil para el paciente.\n\n***\n\n**Comunicado: Actualización de horarios en módulo de toma de muestras**\n\nEstimados pacientes:\n\nInformamos a ustedes que, con el objetivo de mejorar la continuidad y eficiencia de nuestros servicios, el módulo de toma de muestras ubicado en calle Imaginaria DIR-106, Antofagasta, contará con un nuevo horario de atención.\n\nA partir del lunes 11 de noviembre, el horario de funcionamiento será de lunes a sábado, desde las 07:00 hasta las 13:30 horas.\n\nSi requiere realizarse un examen que exija ayuno, le recordamos cumplir con las siguientes indicaciones para asegurar una atención fluida:\n* Presentar su orden médica, ya sea en formato impreso o digital (PDF).\n* Llegar al módulo con 15 minutos de anticipación.\n\nPara resolver dudas o enviar sus sugerencias, nuestro equipo de atención está disponible a través del correo ayuda@clinica.invalid o mediante el teléfono +XX XX TEL-102 SIM-1002.\n\nAgradecemos su confianza y esperamos que esta medida facilite sus procesos de atención.\n\nAtentamente,\n\n**Dirección de Operaciones, Clínica Simulada.**",
         "palabras": 188,
         "nota_revisor": 52.0,
         "veredicto": "CORREGIR",
@@ -4832,7 +4832,7 @@
         "plantilla_flags": []
       },
       "bench5-qwen38-v5": {
-        "texto": "Estimado paciente:\n\nLe informamos que a partir del lunes 11 de noviembre, el módulo de toma de muestras de Clínica Norte de Antofagasta, ubicado en calle Prat 540, modificará sus horarios de atención. El servicio operará de lunes a sábado, desde las 7:00 hasta las 13:30 horas, cambio que busca optimizar la logística operativa de la red y mejorar la experiencia de nuestros usuarios.\n\nSi necesita realizar un examen en ayunas, le solicitamos llevar su orden médica impresa o en formato PDF y llegar con 15 minutos de anticipación para facilitar el proceso. Para cualquier consulta, el equipo de atención responderá a través de agenda@clinicanorte.cl o al teléfono +56 55 241 8800.\n\nFirma: Dirección de Operaciones, Clínica Norte",
+        "texto": "Estimado paciente:\n\nLe informamos que a partir del lunes 11 de noviembre, el módulo de toma de muestras de Clínica Simulada de Antofagasta, ubicado en calle Imaginaria DIR-106, modificará sus horarios de atención. El servicio operará de lunes a sábado, desde las 7:00 hasta las 13:30 horas, cambio que busca optimizar la logística operativa de la red y mejorar la experiencia de nuestros usuarios.\n\nSi necesita realizar un examen en ayunas, le solicitamos llevar su orden médica impresa o en formato PDF y llegar con 15 minutos de anticipación para facilitar el proceso. Para cualquier consulta, el equipo de atención responderá a través de ayuda@clinica.invalid o al teléfono +XX XX TEL-102 SIM-1002.\n\nFirma: Dirección de Operaciones, Clínica Simulada",
         "palabras": 120,
         "nota_revisor": 95.0,
         "veredicto": "APROBADO",
@@ -4847,7 +4847,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v4": {
-        "texto": "Estimados pacientes:\n\nLes informamos un cambio en el horario de atención del módulo de toma de muestras ubicado en calle Prat 540, en Antofagasta.\n\nA partir del lunes 11 de noviembre, el módulo funcionará de lunes a sábado, en horario de 7:00 a 13:30 horas. Este nuevo horario busca facilitar la realización de sus exámenes y mejorar la gestión de la atención en nuestra red.\n\nSi requiere realizarse un examen en ayunas, le recordamos que debe presentar su orden médica impresa o en formato PDF y presentarse con 15 minutos de anticipación para asegurar el proceso.\n\nPara realizar consultas o entregar sus sugerencias, nuestro equipo de atención se encuentra disponible a través del correo agenda@clinicanorte.cl o en el teléfono +56 55 241 8800.\n\nSaludos,\n\nDirección de Operaciones, Clínica Norte.",
+        "texto": "Estimados pacientes:\n\nLes informamos un cambio en el horario de atención del módulo de toma de muestras ubicado en calle Imaginaria DIR-106, en Antofagasta.\n\nA partir del lunes 11 de noviembre, el módulo funcionará de lunes a sábado, en horario de 7:00 a 13:30 horas. Este nuevo horario busca facilitar la realización de sus exámenes y mejorar la gestión de la atención en nuestra red.\n\nSi requiere realizarse un examen en ayunas, le recordamos que debe presentar su orden médica impresa o en formato PDF y presentarse con 15 minutos de anticipación para asegurar el proceso.\n\nPara realizar consultas o entregar sus sugerencias, nuestro equipo de atención se encuentra disponible a través del correo ayuda@clinica.invalid o en el teléfono +XX XX TEL-102 SIM-1002.\n\nSaludos,\n\nDirección de Operaciones, Clínica Simulada.",
         "palabras": 131,
         "nota_revisor": 99.0,
         "veredicto": "APROBADO",
@@ -4864,7 +4864,7 @@
     },
     "v5-reescritura-03": {
       "bench5-opus55-v5": {
-        "texto": "El Ministerio de Agricultura anunció en Quillota un bono de emergencia de 950 mil pesos para 140 pequeños productores de paltas y cítricos afectados por las heladas del 18 y 19 de julio.\n\nSegún se informó tras las revisiones en terreno que hicieron funcionarios de Indap, el daño se extendió por 310 hectáreas del valle del Aconcagua.\n\nLos agricultores afectados tendrán plazo hasta el 14 de agosto para postular al beneficio, y podrán hacerlo por dos vías. La primera es en línea, desde el computador o el celular, a través del sitio web de Indap. La segunda es presencial: quienes prefieran hacer el trámite en persona pueden acercarse en micro a la oficina de calle Chacabuco 390, que atiende entre las 8:30 y las 14:00.\n\nDe acuerdo con el director regional de Indap, Sergio Valdivia, el pago comenzará el 25 de agosto y se depositará directo en la CuentaRUT o en la cuenta bancaria de cada beneficiario.\n\nQuienes trabajen en predios arrendados tendrán un requisito adicional, ya que deberán adjuntar a su postulación el contrato de arriendo vigente.",
+        "texto": "El Ministerio de Agricultura anunció en Quillota un bono de emergencia de 950 mil pesos para 140 pequeños productores de paltas y cítricos afectados por las heladas del 18 y 19 de julio.\n\nSegún se informó tras las revisiones en terreno que hicieron funcionarios de Indap, el daño se extendió por 310 hectáreas del valle del Aconcagua.\n\nLos agricultores afectados tendrán plazo hasta el 14 de agosto para postular al beneficio, y podrán hacerlo por dos vías. La primera es en línea, desde el computador o el celular, a través del sitio web de Indap. La segunda es presencial: quienes prefieran hacer el trámite en persona pueden acercarse en micro a la oficina de calle Inventada DIR-107, que atiende entre las 8:30 y las 14:00.\n\nDe acuerdo con el director regional de Indap, Julián Simulado, el pago comenzará el 25 de agosto y se depositará directo en la CuentaRUT o en la cuenta bancaria de cada beneficiario.\n\nQuienes trabajen en predios arrendados tendrán un requisito adicional, ya que deberán adjuntar a su postulación el contrato de arriendo vigente.",
         "palabras": 178,
         "nota_revisor": 98.0,
         "veredicto": "APROBADO",
@@ -4879,7 +4879,7 @@
         "plantilla_flags": []
       },
       "bench5-astra63-v5": {
-        "texto": "El Ministerio de Agricultura anunció en Quillota un bono de emergencia de 950 mil pesos para 140 pequeños productores de paltas y cítricos afectados por las heladas del 18 y 19 de julio.\n\nEn el valle del Aconcagua, los daños que dejaron las heladas alcanzaron a 310 hectáreas, según las revisiones que hicieron en terreno los funcionarios de Indap.\n\nLos agricultores interesados en recibir el bono tienen plazo hasta el 14 de agosto para postular a través del sitio web de Indap. Pueden completar la postulación desde un computador o un celular.\n\nQuienes prefieran hacer el trámite en persona pueden llegar en bus a la oficina ubicada en calle Chacabuco 390. El horario de atención para los productores es de 8:30 a 14:00.\n\nA los agricultores que arriendan los predios se les pedirá que adjunten a la solicitud su contrato de arriendo vigente.\n\nEl director regional de Indap, Sergio Valdivia, informó que el pago comenzará el 25 de agosto, con depósitos directos en la CuentaRUT o en la cuenta bancaria de los beneficiarios.",
+        "texto": "El Ministerio de Agricultura anunció en Quillota un bono de emergencia de 950 mil pesos para 140 pequeños productores de paltas y cítricos afectados por las heladas del 18 y 19 de julio.\n\nEn el valle del Aconcagua, los daños que dejaron las heladas alcanzaron a 310 hectáreas, según las revisiones que hicieron en terreno los funcionarios de Indap.\n\nLos agricultores interesados en recibir el bono tienen plazo hasta el 14 de agosto para postular a través del sitio web de Indap. Pueden completar la postulación desde un computador o un celular.\n\nQuienes prefieran hacer el trámite en persona pueden llegar en bus a la oficina ubicada en calle Inventada DIR-107. El horario de atención para los productores es de 8:30 a 14:00.\n\nA los agricultores que arriendan los predios se les pedirá que adjunten a la solicitud su contrato de arriendo vigente.\n\nEl director regional de Indap, Julián Simulado, informó que el pago comenzará el 25 de agosto, con depósitos directos en la CuentaRUT o en la cuenta bancaria de los beneficiarios.",
         "palabras": 173,
         "nota_revisor": 98.0,
         "veredicto": "APROBADO",
@@ -4894,7 +4894,7 @@
         "plantilla_flags": []
       },
       "bench5-neon4-v5": {
-        "texto": "El Ministerio de Agricultura anunció en Quillota un bono de emergencia de 950 mil pesos dirigido a 140 pequeños productores de palta y cítricos afectados por las heladas registradas el 18 y 19 de julio.\n\nTras las revisiones en terreno realizadas por funcionarios de Indap, el organismo determinó que el daño agrícola alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nLos agricultores beneficiados podrán postular hasta el 14 de agosto desde su computador o celular en el sitio web de Indap. Quienes prefieran hacer el trámite de forma presencial podrán acercarse en bus hasta la oficina ubicada en calle Chacabuco 390, con atención entre las 8:30 y las 14:00 horas.\n\nRespecto del calendario de entrega, el director regional de Indap, Sergio Valdivia, informó que el pago comenzará el 25 de agosto mediante depósito directo en CuentaRUT o en la cuenta bancaria que indique cada beneficiario.\n\nDesde el servicio precisaron que los agricultores que arrienden los predios afectados deberán adjuntar su contrato de arriendo vigente al momento de presentar la postulación.",
+        "texto": "El Ministerio de Agricultura anunció en Quillota un bono de emergencia de 950 mil pesos dirigido a 140 pequeños productores de palta y cítricos afectados por las heladas registradas el 18 y 19 de julio.\n\nTras las revisiones en terreno realizadas por funcionarios de Indap, el organismo determinó que el daño agrícola alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nLos agricultores beneficiados podrán postular hasta el 14 de agosto desde su computador o celular en el sitio web de Indap. Quienes prefieran hacer el trámite de forma presencial podrán acercarse en bus hasta la oficina ubicada en calle Inventada DIR-107, con atención entre las 8:30 y las 14:00 horas.\n\nRespecto del calendario de entrega, el director regional de Indap, Julián Simulado, informó que el pago comenzará el 25 de agosto mediante depósito directo en CuentaRUT o en la cuenta bancaria que indique cada beneficiario.\n\nDesde el servicio precisaron que los agricultores que arrienden los predios afectados deberán adjuntar su contrato de arriendo vigente al momento de presentar la postulación.",
         "palabras": 171,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -4909,7 +4909,7 @@
         "plantilla_flags": []
       },
       "bench5-opus55-v4": {
-        "texto": "En Quillota, el Ministerio de Agricultura anunció un bono de emergencia de 950 mil pesos para 140 pequeños productores de paltas y cítricos afectados por las heladas del 18 y 19 de julio.\n\nTras las heladas, funcionarios de Indap hicieron revisiones en terreno en los predios afectados. Según ese trabajo, el daño alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nHasta el 14 de agosto, los agricultores podrán postular al beneficio desde su computador o celular, en la web de Indap. Quienes prefieran hacer el trámite en persona pueden llegar en micro a la oficina de calle Chacabuco 390, que atiende entre las 8:30 y las 14:00.\n\nSegún informó el director regional de Indap, Sergio Valdivia, el pago comenzará el 25 de agosto y se depositará directo en CuentaRUT o en cuenta bancaria.\n\nHay un requisito más. Los productores que arrienden predios deberán adjuntar, junto con su postulación, el contrato de arriendo vigente del terreno que trabajan, tanto si postulan por internet como si lo hacen en la oficina.",
+        "texto": "En Quillota, el Ministerio de Agricultura anunció un bono de emergencia de 950 mil pesos para 140 pequeños productores de paltas y cítricos afectados por las heladas del 18 y 19 de julio.\n\nTras las heladas, funcionarios de Indap hicieron revisiones en terreno en los predios afectados. Según ese trabajo, el daño alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nHasta el 14 de agosto, los agricultores podrán postular al beneficio desde su computador o celular, en la web de Indap. Quienes prefieran hacer el trámite en persona pueden llegar en micro a la oficina de calle Inventada DIR-107, que atiende entre las 8:30 y las 14:00.\n\nSegún informó el director regional de Indap, Julián Simulado, el pago comenzará el 25 de agosto y se depositará directo en CuentaRUT o en cuenta bancaria.\n\nHay un requisito más. Los productores que arrienden predios deberán adjuntar, junto con su postulación, el contrato de arriendo vigente del terreno que trabajan, tanto si postulan por internet como si lo hacen en la oficina.",
         "palabras": 170,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -4924,7 +4924,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v5": {
-        "texto": "En Quillota, el Ministerio de Agricultura anunció un bono de emergencia de 950 mil pesos para 140 pequeños productores de palta y cítricos afectados por las heladas del 18 y 19 de julio. Tras las revisiones en terreno realizadas por funcionarios de Indap, se determinó que el daño alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nPara acceder al beneficio, los agricultores pueden postular desde su computador o celular en la web de Indap hasta el 14 de agosto. También existe la opción de acercarse en micro a la oficina de calle Chacabuco 390, donde la atención se realizará entre las 8:30 y las 14:00 horas. Según explicó el director regional de Indap, Sergio Valdivia, el pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria.\n\nRespecto a los requisitos, quienes arrienden predios deberán adjuntar su contrato de arriendo vigente para validar la postulación. El proceso busca mitigar el impacto de las bajas temperaturas en la zona, permitiendo que los afectados gestionen el monto de forma digital o presencial según su disponibilidad.",
+        "texto": "En Quillota, el Ministerio de Agricultura anunció un bono de emergencia de 950 mil pesos para 140 pequeños productores de palta y cítricos afectados por las heladas del 18 y 19 de julio. Tras las revisiones en terreno realizadas por funcionarios de Indap, se determinó que el daño alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nPara acceder al beneficio, los agricultores pueden postular desde su computador o celular en la web de Indap hasta el 14 de agosto. También existe la opción de acercarse en micro a la oficina de calle Inventada DIR-107, donde la atención se realizará entre las 8:30 y las 14:00 horas. Según explicó el director regional de Indap, Julián Simulado, el pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria.\n\nRespecto a los requisitos, quienes arrienden predios deberán adjuntar su contrato de arriendo vigente para validar la postulación. El proceso busca mitigar el impacto de las bajas temperaturas en la zona, permitiendo que los afectados gestionen el monto de forma digital o presencial según su disponibilidad.",
         "palabras": 175,
         "nota_revisor": 97.0,
         "veredicto": "APROBADO",
@@ -4939,7 +4939,7 @@
         "plantilla_flags": []
       },
       "bench5-inkling2-v5": {
-        "texto": "En Quillota, el Ministerio de Agricultura anunció un bono de emergencia de 950 mil pesos para 140 pequeños productores de palta y cítricos afectados por las heladas del 18 y 19 de julio.\n\nTras las revisiones en terreno, funcionarios de Indap informaron que el daño llegó a 310 hectáreas en el valle del Aconcagua. El beneficio se puede postular hasta el 14 de agosto.\n\nDos caminos para postular. Desde el computador o el celular, entrando a la página de Indap. También de forma presencial, en la oficina de calle Chacabuco 390, entre las 8:30 y las 14:00, en micro.\n\nSergio Valdivia, director regional de Indap, dijo que el pago comenzará el 25 de agosto, directo en CuentaRUT o cuenta bancaria. Quien arriende predio deberá adjuntar su contrato de arriendo vigente.\n\nLa medida cubre a los productores del valle del Aconcagua golpeados por las heladas de mediados de julio. El anuncio se hizo en Quillota y fijó montos, fechas y canales de postulación. Se trata de un bono de emergencia para quienes quedaron afectados por las heladas.",
+        "texto": "En Quillota, el Ministerio de Agricultura anunció un bono de emergencia de 950 mil pesos para 140 pequeños productores de palta y cítricos afectados por las heladas del 18 y 19 de julio.\n\nTras las revisiones en terreno, funcionarios de Indap informaron que el daño llegó a 310 hectáreas en el valle del Aconcagua. El beneficio se puede postular hasta el 14 de agosto.\n\nDos caminos para postular. Desde el computador o el celular, entrando a la página de Indap. También de forma presencial, en la oficina de calle Inventada DIR-107, entre las 8:30 y las 14:00, en micro.\n\nJulián Simulado, director regional de Indap, dijo que el pago comenzará el 25 de agosto, directo en CuentaRUT o cuenta bancaria. Quien arriende predio deberá adjuntar su contrato de arriendo vigente.\n\nLa medida cubre a los productores del valle del Aconcagua golpeados por las heladas de mediados de julio. El anuncio se hizo en Quillota y fijó montos, fechas y canales de postulación. Se trata de un bono de emergencia para quienes quedaron afectados por las heladas.",
         "palabras": 176,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -4954,7 +4954,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-base": {
-        "texto": "El Ministerio de Agricultura anunció en Quillota la entrega de un bono de emergencia de 950 mil pesos destinado a 140 pequeños productores de palta y cítricos, quienes resultaron afectados por las heladas ocurridas los días 18 y 19 de julio. Tras las inspecciones en terreno efectuadas por funcionarios de Indap, se determinó que los daños alcanzaron un total de 310 hectáreas en el valle del Aconcagua.\n\nPara acceder al beneficio, los agricultores podrán realizar su postulación a través del sitio web de Indap, ya sea desde un computador o un celular, hasta el próximo 14 de agosto. También existe la opción de asistir de forma presencial a la oficina ubicada en calle Chacabuco 390, en horario de 08:30 a 14:00 horas.\n\nSobre el proceso de entrega de los fondos, el director regional de Indap, Sergio Valdivia, señaló: \"Os informamos que el pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria\". Finalmente, las autoridades recordaron que aquellos productores que arrienden sus predios deberán adjuntar su contrato de arriendo vigente para completar el trámite.",
+        "texto": "El Ministerio de Agricultura anunció en Quillota la entrega de un bono de emergencia de 950 mil pesos destinado a 140 pequeños productores de palta y cítricos, quienes resultaron afectados por las heladas ocurridas los días 18 y 19 de julio. Tras las inspecciones en terreno efectuadas por funcionarios de Indap, se determinó que los daños alcanzaron un total de 310 hectáreas en el valle del Aconcagua.\n\nPara acceder al beneficio, los agricultores podrán realizar su postulación a través del sitio web de Indap, ya sea desde un computador o un celular, hasta el próximo 14 de agosto. También existe la opción de asistir de forma presencial a la oficina ubicada en calle Inventada DIR-107, en horario de 08:30 a 14:00 horas.\n\nSobre el proceso de entrega de los fondos, el director regional de Indap, Julián Simulado, señaló: \"Os informamos que el pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria\". Finalmente, las autoridades recordaron que aquellos productores que arrienden sus predios deberán adjuntar su contrato de arriendo vigente para completar el trámite.",
         "palabras": 176,
         "nota_revisor": 96.0,
         "veredicto": "APROBADO",
@@ -4969,7 +4969,7 @@
         "plantilla_flags": []
       },
       "bench5-qwen38-v5": {
-        "texto": "En Quillota, el Ministerio de Agricultura anunció un bono de emergencia de 950 mil pesos para 140 pequeños productores de aguacate y cítricos afectados por las heladas del 18 y 19 de julio. Según se informó tras las revisiones en terreno realizadas por funcionarios de Indap, el daño alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nLos agricultores podrán postular al beneficio desde su computador o celular en la web de Indap hasta el 14 de agosto, o acercarse en micro a la oficina de calle Chacabuco 390 entre las 8:30 y las 14:00. El director regional de Indap, Sergio Valdivia, señaló que el pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria. Quienes arrienden predios deberán adjuntar su contrato de arriendo vigente.",
+        "texto": "En Quillota, el Ministerio de Agricultura anunció un bono de emergencia de 950 mil pesos para 140 pequeños productores de aguacate y cítricos afectados por las heladas del 18 y 19 de julio. Según se informó tras las revisiones en terreno realizadas por funcionarios de Indap, el daño alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nLos agricultores podrán postular al beneficio desde su computador o celular en la web de Indap hasta el 14 de agosto, o acercarse en micro a la oficina de calle Inventada DIR-107 entre las 8:30 y las 14:00. El director regional de Indap, Julián Simulado, señaló que el pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria. Quienes arrienden predios deberán adjuntar su contrato de arriendo vigente.",
         "palabras": 127,
         "nota_revisor": 87.0,
         "veredicto": "CORREGIR",
@@ -4986,7 +4986,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v4": {
-        "texto": "Desde Quillota, el Ministerio de Agricultura anunció un bono de emergencia de $950.000 para 140 pequeños productores de paltos y cítricos, quienes sufrieron los efectos de las heladas ocurridas el 18 y 19 de julio. Tras las revisiones en terreno realizadas por funcionarios de Indap, se confirmó que el daño alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nPara acceder al beneficio, los agricultores pueden postular desde su computador o celular en el sitio web de Indap hasta el 14 de agosto. También existe la opción de acudir presencialmente a la oficina de calle Chacabuco 390. La atención en dicha oficina será entre las 8:30 y las 14:00 horas.\n\nEl director regional de Indap, Sergio Valdivia, señaló: \"El pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria\". Es un alivio necesario. En ese proceso, quienes arrienden predios deberán adjuntar su contrato de arriendo vigente para acreditar la situación.",
+        "texto": "Desde Quillota, el Ministerio de Agricultura anunció un bono de emergencia de $950.000 para 140 pequeños productores de paltos y cítricos, quienes sufrieron los efectos de las heladas ocurridas el 18 y 19 de julio. Tras las revisiones en terreno realizadas por funcionarios de Indap, se confirmó que el daño alcanzó a 310 hectáreas en el valle del Aconcagua.\n\nPara acceder al beneficio, los agricultores pueden postular desde su computador o celular en el sitio web de Indap hasta el 14 de agosto. También existe la opción de acudir presencialmente a la oficina de calle Inventada DIR-107. La atención en dicha oficina será entre las 8:30 y las 14:00 horas.\n\nEl director regional de Indap, Julián Simulado, señaló: \"El pago comenzará el 25 de agosto directo en CuentaRUT o cuenta bancaria\". Es un alivio necesario. En ese proceso, quienes arrienden predios deberán adjuntar su contrato de arriendo vigente para acreditar la situación.",
         "palabras": 152,
         "nota_revisor": 94.0,
         "veredicto": "APROBADO",
@@ -6113,7 +6113,7 @@
     },
     "v5-comunicado-crisis-01": {
       "bench5-opus55-v5": {
-        "texto": "Estimados clientes:\n\nEl martes 8 de octubre nuestro sistema emitió facturas duplicadas a 340 empresas clientes por el ciclo de septiembre. El error fue nuestro y les pedimos disculpas.\n\nLas notas de crédito que anulan cada factura duplicada ya fueron emitidas de forma automática. Llegarán al correo de facturación de cada empresa antes de las 18:00 de hoy. Cada nota anula por completo la factura duplicada correspondiente, de modo que el ciclo de septiembre queda con una sola factura por empresa.\n\nNingún cobro automático fue procesado dos veces. Las empresas que pagan con cargo automático tuvieron un solo descuento por el ciclo de septiembre.\n\nSi a las 18:00 de hoy su empresa no ha recibido la nota de crédito, o si detecta cualquier otra diferencia en su facturación, pueden escribirnos a facturacion@gestionsur.cl o llamar al +56 2 2840 3100.\n\nSaludos,\n\nGerencia de Operaciones\nGestiónSur",
+        "texto": "Estimados clientes:\n\nEl martes 8 de octubre nuestro sistema emitió facturas duplicadas a 340 empresas clientes por el ciclo de septiembre. El error fue nuestro y les pedimos disculpas.\n\nLas notas de crédito que anulan cada factura duplicada ya fueron emitidas de forma automática. Llegarán al correo de facturación de cada empresa antes de las 18:00 de hoy. Cada nota anula por completo la factura duplicada correspondiente, de modo que el ciclo de septiembre queda con una sola factura por empresa.\n\nNingún cobro automático fue procesado dos veces. Las empresas que pagan con cargo automático tuvieron un solo descuento por el ciclo de septiembre.\n\nSi a las 18:00 de hoy su empresa no ha recibido la nota de crédito, o si detecta cualquier otra diferencia en su facturación, pueden escribirnos a facturacion@cobro.invalid o llamar al +XX X TEL-103 SIM-1003.\n\nSaludos,\n\nGerencia de Operaciones\nCobroFicticio",
         "palabras": 146,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -6128,7 +6128,7 @@
         "plantilla_flags": []
       },
       "bench5-astra63-v5": {
-        "texto": "Estimados clientes:\n\nLes pedimos disculpas por el error que cometimos el martes 8 de octubre al emitir por duplicado las facturas del ciclo de septiembre a 340 empresas clientes. Ya emitimos de forma automática las notas de crédito para anular los documentos duplicados.\n\nRecibirán la nota de crédito antes de las 18:00 de hoy en la dirección de correo que tienen registrada para la facturación de su empresa. Si utilizan el sistema de pago automático, les confirmamos que en ningún caso procesamos dos veces un mismo cobro.\n\nSi tienen dudas sobre su factura o necesitan ayuda para identificar la nota de crédito correspondiente, pueden escribirnos a facturacion@gestionsur.cl o llamarnos al teléfono +56 2 2840 3100.\n\nAtentamente,\n\nGerencia de Operaciones, GestiónSur",
+        "texto": "Estimados clientes:\n\nLes pedimos disculpas por el error que cometimos el martes 8 de octubre al emitir por duplicado las facturas del ciclo de septiembre a 340 empresas clientes. Ya emitimos de forma automática las notas de crédito para anular los documentos duplicados.\n\nRecibirán la nota de crédito antes de las 18:00 de hoy en la dirección de correo que tienen registrada para la facturación de su empresa. Si utilizan el sistema de pago automático, les confirmamos que en ningún caso procesamos dos veces un mismo cobro.\n\nSi tienen dudas sobre su factura o necesitan ayuda para identificar la nota de crédito correspondiente, pueden escribirnos a facturacion@cobro.invalid o llamarnos al teléfono +XX X TEL-103 SIM-1003.\n\nAtentamente,\n\nGerencia de Operaciones, CobroFicticio",
         "palabras": 122,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -6143,7 +6143,7 @@
         "plantilla_flags": []
       },
       "bench5-neon4-v5": {
-        "texto": "Estimados clientes:\n\nLes pedimos disculpas por un error de facturación ocurrido el martes 8 de octubre, que emitió facturas duplicadas a 340 empresas clientes correspondientes al ciclo de septiembre.\n\nLas notas de crédito ya fueron emitidas de forma automática y llegarán a su correo de facturación antes de las 18:00 de hoy, por lo que no requieren realizar ningún trámite para anular el documento repetido.\n\nQueremos confirmarles también que ningún cobro automático fue procesado dos veces. En sus cuentas se mantiene únicamente el cargo regular del período facturado.\n\nSi necesitan revisar un documento puntual o confirmar la recepción de su nota de crédito, pueden escribirnos a facturacion@gestionsur.cl o llamarnos al teléfono +56 2 2840 3100.\n\nSaludos cordiales,\n\nGerencia de Operaciones, GestiónSur",
+        "texto": "Estimados clientes:\n\nLes pedimos disculpas por un error de facturación ocurrido el martes 8 de octubre, que emitió facturas duplicadas a 340 empresas clientes correspondientes al ciclo de septiembre.\n\nLas notas de crédito ya fueron emitidas de forma automática y llegarán a su correo de facturación antes de las 18:00 de hoy, por lo que no requieren realizar ningún trámite para anular el documento repetido.\n\nQueremos confirmarles también que ningún cobro automático fue procesado dos veces. En sus cuentas se mantiene únicamente el cargo regular del período facturado.\n\nSi necesitan revisar un documento puntual o confirmar la recepción de su nota de crédito, pueden escribirnos a facturacion@cobro.invalid o llamarnos al teléfono +XX X TEL-103 SIM-1003.\n\nSaludos cordiales,\n\nGerencia de Operaciones, CobroFicticio",
         "palabras": 123,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -6158,7 +6158,7 @@
         "plantilla_flags": []
       },
       "bench5-opus55-v4": {
-        "texto": "Estimados clientes:\n\nEl martes 8 de octubre cometimos un error en nuestro sistema de facturación que emitió facturas duplicadas a 340 empresas clientes por el ciclo de septiembre. Les pedimos disculpas por la confusión y por el tiempo que esto les pueda haber quitado.\n\nNingún cobro automático fue procesado dos veces, de modo que sus cuentas no tuvieron cargos adicionales por este error.\n\nPara anular las facturas duplicadas, las notas de crédito ya fueron emitidas automáticamente y llegarán a su correo de facturación antes de las 18:00 de hoy. No necesitan hacer ningún trámite para recibirlas.\n\nSi tienen dudas o no reciben la nota de crédito dentro de ese plazo, pueden escribirnos a facturacion@gestionsur.cl o llamarnos al +56 2 2840 3100, donde nuestro equipo los atenderá.\n\nSaludos cordiales,\n\nGerencia de Operaciones\nGestiónSur",
+        "texto": "Estimados clientes:\n\nEl martes 8 de octubre cometimos un error en nuestro sistema de facturación que emitió facturas duplicadas a 340 empresas clientes por el ciclo de septiembre. Les pedimos disculpas por la confusión y por el tiempo que esto les pueda haber quitado.\n\nNingún cobro automático fue procesado dos veces, de modo que sus cuentas no tuvieron cargos adicionales por este error.\n\nPara anular las facturas duplicadas, las notas de crédito ya fueron emitidas automáticamente y llegarán a su correo de facturación antes de las 18:00 de hoy. No necesitan hacer ningún trámite para recibirlas.\n\nSi tienen dudas o no reciben la nota de crédito dentro de ese plazo, pueden escribirnos a facturacion@cobro.invalid o llamarnos al +XX X TEL-103 SIM-1003, donde nuestro equipo los atenderá.\n\nSaludos cordiales,\n\nGerencia de Operaciones\nCobroFicticio",
         "palabras": 134,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -6173,7 +6173,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v5": {
-        "texto": "Estimados clientes:\n\nLes informamos que el pasado martes 8 de octubre se produjo un error en nuestro sistema de facturación, el cual generó documentos duplicados para 340 empresas durante el ciclo de septiembre. Lamentamos los inconvenientes que este error pueda causarles.\n\nQueremos asegurarles que ninguna de las facturas duplicadas derivó en un cobro doble, ya que los procesos de pago automático no fueron afectados por esta incidencia. Para regularizar la situación, ya hemos emitido las notas de crédito correspondientes, las cuales recibirán en su correo de facturación hoy antes de las 18:00 horas.\n\nSi tienen dudas adicionales o necesitan revisar algún detalle de su estado de cuenta, pueden contactarnos directamente a través del correo facturacion@gestionsur.cl o al teléfono +56 2 2840 3100.\n\nSaludos,\n\nGerencia de Operaciones, GestiónSur.",
+        "texto": "Estimados clientes:\n\nLes informamos que el pasado martes 8 de octubre se produjo un error en nuestro sistema de facturación, el cual generó documentos duplicados para 340 empresas durante el ciclo de septiembre. Lamentamos los inconvenientes que este error pueda causarles.\n\nQueremos asegurarles que ninguna de las facturas duplicadas derivó en un cobro doble, ya que los procesos de pago automático no fueron afectados por esta incidencia. Para regularizar la situación, ya hemos emitido las notas de crédito correspondientes, las cuales recibirán en su correo de facturación hoy antes de las 18:00 horas.\n\nSi tienen dudas adicionales o necesitan revisar algún detalle de su estado de cuenta, pueden contactarnos directamente a través del correo facturacion@cobro.invalid o al teléfono +XX X TEL-103 SIM-1003.\n\nSaludos,\n\nGerencia de Operaciones, CobroFicticio.",
         "palabras": 129,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -6188,7 +6188,7 @@
         "plantilla_flags": []
       },
       "bench5-inkling2-v5": {
-        "texto": "Estimados clientes:\n\nDisculpamos sinceramente el error de facturación ocurrido el martes 8 de octubre, que generó facturas duplicadas a 340 empresas clientes por el ciclo de septiembre.\n\nLes informamos que las notas de crédito correspondientes ya fueron emitidas automáticamente y llegarán a su correo de facturación antes de las 18:00 de hoy. Ningún cobro automático fue procesado dos veces, por lo que no deberán realizar ningún pago adicional ni acción adicional por su cuenta.\n\nSi aun así reciben una factura duplicada o no reciben la nota de crédito antes de esa hora, pueden escribirnos a facturacion@gestionsur.cl o llamar al +56 2 2840 3100, donde podrán ser atendidos.\n\nAgradecemos su comprensión y confianza.\n\nGerencia de Operaciones, GestiónSur",
+        "texto": "Estimados clientes:\n\nDisculpamos sinceramente el error de facturación ocurrido el martes 8 de octubre, que generó facturas duplicadas a 340 empresas clientes por el ciclo de septiembre.\n\nLes informamos que las notas de crédito correspondientes ya fueron emitidas automáticamente y llegarán a su correo de facturación antes de las 18:00 de hoy. Ningún cobro automático fue procesado dos veces, por lo que no deberán realizar ningún pago adicional ni acción adicional por su cuenta.\n\nSi aun así reciben una factura duplicada o no reciben la nota de crédito antes de esa hora, pueden escribirnos a facturacion@cobro.invalid o llamar al +XX X TEL-103 SIM-1003, donde podrán ser atendidos.\n\nAgradecemos su comprensión y confianza.\n\nGerencia de Operaciones, CobroFicticio",
         "palabras": 118,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -6203,7 +6203,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-base": {
-        "texto": "Estimados clientes:\n\nNos comunicamos con ustedes para informarles sobre un error técnico ocurrido el pasado martes 8 de octubre, el cual provocó la emisión de facturas duplicadas para el ciclo de septiembre en 340 de nuestras cuentas de clientes. Lamentamos los inconvenientes que esta situación pueda causarles en sus procesos administrativos.\n\nQueremos darles la tranquilidad de que ningún cobro automático fue procesado dos veces en sus cuentas bancarias. Para regularizar la situación, las notas de crédito correspondientes ya han sido emitidas de forma automática y se encontrarán disponibles en sus correos de facturación antes de las 18:00 horas de hoy.\n\nSi tras recibir estos documentos mantienen alguna duda o requieren asistencia adicional, los invitamos a contactarnos directamente a través del correo facturacion@gestionsur.cl o llamando al teléfono +56 2 2840 3100. Agradecemos su comprensión y reiteramos nuestro compromiso con la transparencia de nuestros servicios.\n\nAtentamente,\n\nGerencia de Operaciones, GestiónSur.",
+        "texto": "Estimados clientes:\n\nNos comunicamos con ustedes para informarles sobre un error técnico ocurrido el pasado martes 8 de octubre, el cual provocó la emisión de facturas duplicadas para el ciclo de septiembre en 340 de nuestras cuentas de clientes. Lamentamos los inconvenientes que esta situación pueda causarles en sus procesos administrativos.\n\nQueremos darles la tranquilidad de que ningún cobro automático fue procesado dos veces en sus cuentas bancarias. Para regularizar la situación, las notas de crédito correspondientes ya han sido emitidas de forma automática y se encontrarán disponibles en sus correos de facturación antes de las 18:00 horas de hoy.\n\nSi tras recibir estos documentos mantienen alguna duda o requieren asistencia adicional, los invitamos a contactarnos directamente a través del correo facturacion@cobro.invalid o llamando al teléfono +XX X TEL-103 SIM-1003. Agradecemos su comprensión y reiteramos nuestro compromiso con la transparencia de nuestros servicios.\n\nAtentamente,\n\nGerencia de Operaciones, CobroFicticio.",
         "palabras": 150,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -6218,7 +6218,7 @@
         "plantilla_flags": []
       },
       "bench5-qwen38-v5": {
-        "texto": "Estimados clientes:\n\nEl martes 8 de octubre, un error en nuestro sistema de facturación generó facturas duplicadas correspondientes al ciclo de septiembre para 340 empresas. Lamentamos el inconveniente que esto ha causado y les pedimos disculpas de forma directa.\n\nYa emitimos las notas de crédito necesarias para anular los cobros duplicados. Estos documentos fueron procesados automáticamente y llegarán al correo de facturación de cada empresa antes de las 18:00 de hoy. Confirmamos que ningún cobro automático fue procesado dos veces, por lo que no han realizado ningún pago adicional.\n\nLes recomendamos verificar la recepción de las notas de crédito para conciliar su contabilidad. Si no las reciben a la hora indicada o tienen consultas sobre los montos, pueden escribirnos a facturacion@gestionsur.cl o llamar al +56 2 2840 3100. Nuestro equipo está disponible para resolver cualquier duda de inmediato.\n\nGerencia de Operaciones\nGestiónSur",
+        "texto": "Estimados clientes:\n\nEl martes 8 de octubre, un error en nuestro sistema de facturación generó facturas duplicadas correspondientes al ciclo de septiembre para 340 empresas. Lamentamos el inconveniente que esto ha causado y les pedimos disculpas de forma directa.\n\nYa emitimos las notas de crédito necesarias para anular los cobros duplicados. Estos documentos fueron procesados automáticamente y llegarán al correo de facturación de cada empresa antes de las 18:00 de hoy. Confirmamos que ningún cobro automático fue procesado dos veces, por lo que no han realizado ningún pago adicional.\n\nLes recomendamos verificar la recepción de las notas de crédito para conciliar su contabilidad. Si no las reciben a la hora indicada o tienen consultas sobre los montos, pueden escribirnos a facturacion@cobro.invalid o llamar al +XX X TEL-103 SIM-1003. Nuestro equipo está disponible para resolver cualquier duda de inmediato.\n\nGerencia de Operaciones\nCobroFicticio",
         "palabras": 144,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",
@@ -6233,7 +6233,7 @@
         "plantilla_flags": []
       },
       "bench5-gemma4-v4": {
-        "texto": "Estimados clientes:\n\nLes informamos que el pasado martes 8 de octubre se produjo un error en nuestro sistema de facturación, lo que derivó en la emisión de facturas duplicadas para el ciclo de septiembre a 340 empresas clientes.\n\nLamentamos este inconveniente y les comunicamos que las notas de crédito correspondientes ya han sido emitidas de forma automática. Estos documentos llegarán a sus correos de facturación antes de las 18:00 de hoy. Queremos darles la tranquilidad de que ningún cobro automático fue procesado dos veces; el error se limitó exclusivamente a la generación de los documentos tributarios.\n\nSi presentan cualquier duda o requieren asistencia adicional, pueden contactarnos a través del correo facturacion@gestionsur.cl o llamando al teléfono +56 2 2840 3100.\n\nSaludos,\n\nGerencia de Operaciones, GestiónSur.",
+        "texto": "Estimados clientes:\n\nLes informamos que el pasado martes 8 de octubre se produjo un error en nuestro sistema de facturación, lo que derivó en la emisión de facturas duplicadas para el ciclo de septiembre a 340 empresas clientes.\n\nLamentamos este inconveniente y les comunicamos que las notas de crédito correspondientes ya han sido emitidas de forma automática. Estos documentos llegarán a sus correos de facturación antes de las 18:00 de hoy. Queremos darles la tranquilidad de que ningún cobro automático fue procesado dos veces; el error se limitó exclusivamente a la generación de los documentos tributarios.\n\nSi presentan cualquier duda o requieren asistencia adicional, pueden contactarnos a través del correo facturacion@cobro.invalid o llamando al teléfono +XX X TEL-103 SIM-1003.\n\nSaludos,\n\nGerencia de Operaciones, CobroFicticio.",
         "palabras": 126,
         "nota_revisor": 100.0,
         "veredicto": "APROBADO",

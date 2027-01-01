@@ -33,6 +33,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 if str(RAIZ / "src") not in sys.path:
     sys.path.insert(0, str(RAIZ / "src"))
 
+from cadencia_cl.rutas import ruta_publicable  # noqa: E402
+
 DIR_SKILL = RAIZ / "datos/eval/skill"
 DIR_JUICIO = DIR_SKILL / "juicio"
 RUTA_PROMPTS = DIR_SKILL / "bench_v5_40.jsonl"
@@ -511,7 +513,7 @@ def _cargar_fast_detectgpt(ruta_fdg: Path | None) -> tuple[dict[str, Any], str |
     for cand in candidatos:
         if cand and cand.is_file():
             try:
-                return json.loads(cand.read_text(encoding="utf-8")), str(cand)
+                return json.loads(cand.read_text(encoding="utf-8")), ruta_publicable(cand, RAIZ)
             except Exception:
                 continue
     return {}, None
@@ -894,7 +896,7 @@ def consolidar_leaderboard(
         "version": "leaderboard-v5/1.0",
         "generado_en": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "revisor_version": revisor_version or "revisar-cl/5.0.0",
-        "prompts_archivo": str(prompts_path.relative_to(RAIZ)) if prompts_path.is_relative_to(RAIZ) else str(prompts_path),
+        "prompts_archivo": ruta_publicable(prompts_path, RAIZ),
         "n_prompts": len(prompts),
         "generos": generos,
         "n_modelos": len(tabla),
@@ -982,7 +984,7 @@ def main(argv: list[str] | None = None) -> int:
     args.salida.parent.mkdir(parents=True, exist_ok=True)
     args.salida.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     imprimir_resumen(doc)
-    print(f"\nEscrito: {args.salida}")
+    print(f"\nEscrito: {ruta_publicable(args.salida, RAIZ)}")
     return 0
 
 

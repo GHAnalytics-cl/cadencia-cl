@@ -341,5 +341,18 @@ python3 scripts/redteam_revisor.py   # 22/22 ataques adversariales detectados ·
 
 ## Higiene de datos y licencia
 
-- Los artículos descargados de medios chilenos se mantienen exclusivamente en local (`datos/`, ignorado por Git) para respetar el copyright de los medios; este repositorio publica únicamente código, manifiestos de recolección, métricas, rúbricas, prompts OOD originales y la Skill.
+Los artículos descargados se mantienen fuera de Git en los directorios de corpus indicados en [`.gitignore`](.gitignore). El árbol versionado incluye ejemplos, respuestas y juicios de evaluación.
+
+### Privacidad y trazabilidad de los ejemplos
+
+Respecto de la revisión `902d4ea`, se anonimizaron 13 casos de las series profesional, OOD, v5 y v6, junto con sus copias en generadores, respuestas, juicios y Arena. La revisión también cubrió los ejemplos de las pruebas. Se sustituyeron 9 correos, 4 teléfonos, 8 direcciones con numeración y un portal. También se cambiaron firmas, nombres de entidades privadas e identificadores asociados. Se conservaron las referencias geográficas generales, los organismos públicos y las citas bibliográficas.
+
+Los resultados corresponden a la evaluación anterior a la anonimización. Se mantienen los ID, el orden, las claves A/B, las decisiones, las versiones y las métricas originales. Los textos y algunos motivos de los jueces contienen sustituciones. Una nueva ejecución puede cambiar los conteos, la tokenización, el reconocimiento de entidades y las puntuaciones. Para comparar ejecuciones hay que registrar la revisión del corpus y del revisor.
+
+Al preparar un caso, usa dominios terminados en `.invalid`, teléfonos como `+XX X TEL-103 SIM-1003` y direcciones como `calle Ejemplo DIR-104`. Conserva los mismos identificadores en la pauta y en los hechos obligatorios. Los informes usan rutas relativas al proyecto. La etiqueta `externo/` conserva solo el nombre final de un archivo externo, por lo que puede haber coincidencias de nombres. Para importar pares históricos desde otro proyecto, indica su raíz con `--repo-base`.
+
+Antes de publicar, ejecuta `python3 scripts/verificar_privacidad.py` y `pytest -q tests/test_privacidad_eval.py`. El control de CI busca patrones de contactos y rutas en archivos de texto, incluidos los comprimidos con gzip. Informa archivo, línea y categoría. La revisión manual sigue siendo necesaria para nombres, direcciones ambiguas y formatos nuevos. El control cubre el árbol actual, sin limpiar el historial, otras ramas ni copias ya distribuidas.
+
+### Licencia
+
 - Código, Skill y documentación: [Apache-2.0](LICENSE). Modelo base: `Qwen/Qwen3.5-9B` (Apache-2.0).

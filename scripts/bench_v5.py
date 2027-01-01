@@ -39,6 +39,7 @@ from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
+from cadencia_cl.rutas import ruta_publicable  # noqa: E402
 from cadencia_cl.slopbench import analizar_texto, plegar  # noqa: E402
 
 RUTA_REVISOR_DEFECTO = RAIZ / "skills/escritura-chilena-humana/scripts/revisar.py"
@@ -373,8 +374,8 @@ def evaluar_lote(
     return {
         "version": "bench-v5/1.0",
         "revisor_version": rv.VERSION,
-        "salidas": str(salidas_path),
-        "prompts": str(prompts_path),
+        "salidas": ruta_publicable(salidas_path, RAIZ),
+        "prompts": ruta_publicable(prompts_path, RAIZ),
         "resumen": _resumen_sub(filas),
         "plantillas_y_diversidad": plantillas,
         "distancia_corpus_cl": dist,

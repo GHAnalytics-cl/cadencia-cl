@@ -9,7 +9,7 @@ ensayo) y por medio (CIPER, Ex-Ante, El Líbero, CEP, LyD, Palabra Pública, etc
 Uso::
 
     uv run python scripts/radiografia_corpus.py \
-        --datos-raiz /Users/cobgestionmacstudio/dev/GHAnalytics/opensource/cadencia-cl
+        --datos-raiz .
 """
 
 from __future__ import annotations

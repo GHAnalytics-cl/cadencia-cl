@@ -29,11 +29,16 @@ import argparse
 import json
 import math
 import random
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "src"))
+
+from cadencia_cl.rutas import ruta_publicable  # noqa: E402
+
 DIR = RAIZ / "datos/eval/skill/juicio"
 PROMPTS_DEFECTO = (
     "datos/eval/ood_prompts.jsonl",
@@ -294,7 +299,7 @@ def leer(ruta: str | Path) -> dict[str, dict[str, Any]]:
                 continue
             d = json.loads(linea)
             if d["id"] in filas:
-                raise ValueError(f"{ruta}: id duplicado {d['id']}")
+                raise ValueError(f"{ruta_publicable(Path(ruta), RAIZ)}: id duplicado {d['id']}")
             filas[d["id"]] = d
     return filas
 
@@ -391,14 +396,19 @@ def preparar(args):
             f.write(json.dumps(p, ensure_ascii=False) + "\n")
     (DIR / f"{args.nombre}_clave.json").write_text(
         json.dumps(
-            {"x": str(args.x), "y": str(args.y), "clave": clave, "categorias": categorias,
-             "preguntas": preguntas},
+            {
+                "x": ruta_publicable(Path(args.x), RAIZ),
+                "y": ruta_publicable(Path(args.y), RAIZ),
+                "clave": clave,
+                "categorias": categorias,
+                "preguntas": preguntas,
+            },
             ensure_ascii=False,
             indent=1,
         ),
         encoding="utf-8",
     )
-    print(f"{len(paquete)} casos -> {DIR / (args.nombre + '_paquete.jsonl')}")
+    print(f"{len(paquete)} casos -> {ruta_publicable(DIR / (args.nombre + '_paquete.jsonl'), RAIZ)}")
 
 
 def resolver(args):

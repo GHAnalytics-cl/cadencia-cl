@@ -15,12 +15,18 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import sys
 import random
 import time
 from pathlib import Path
 from typing import Any
 
 import httpx
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "src"))
+
+from cadencia_cl.rutas import modelo_publicable  # noqa: E402
 
 
 def cargar_briefs(ruta: Path, n: int, semilla: int) -> list[dict[str, Any]]:
@@ -31,6 +37,7 @@ def cargar_briefs(ruta: Path, n: int, semilla: int) -> list[dict[str, Any]]:
 
 
 async def generar(args: argparse.Namespace) -> None:
+    etiqueta = modelo_publicable(args.etiqueta or args.modelo, RAIZ)
     briefs = cargar_briefs(Path(args.briefs), args.n, args.semilla)
     salida = Path(args.salida)
     salida.parent.mkdir(parents=True, exist_ok=True)
@@ -39,7 +46,7 @@ async def generar(args: argparse.Namespace) -> None:
         hechos = {json.loads(linea)["id"] for linea in salida.open(encoding="utf-8")}
     skill = Path(args.skill_md).read_text(encoding="utf-8") if args.skill_md else None
     pendientes = [b for b in briefs if b["id"] not in hechos]
-    print(f"{args.modelo}: {len(pendientes)} pendientes de {len(briefs)}", flush=True)
+    print(f"{etiqueta}: {len(pendientes)} pendientes de {len(briefs)}", flush=True)
     sem = asyncio.Semaphore(args.concurrencia)
     lock = asyncio.Lock()
     t0 = time.time()
@@ -85,7 +92,7 @@ async def generar(args: argparse.Namespace) -> None:
             async with lock:
                 with salida.open("a", encoding="utf-8") as f:
                     f.write(json.dumps({
-                        "id": b["id"], "modelo": args.etiqueta or args.modelo, "skill": bool(skill),
+                        "id": b["id"], "modelo": etiqueta, "skill": bool(skill),
                         "texto": texto, "humano": humano, "meta": b.get("meta", {}),
                     }, ensure_ascii=False) + "\n")
                 listos += 1
@@ -93,7 +100,7 @@ async def generar(args: argparse.Namespace) -> None:
                     print(f"  {listos}/{len(pendientes)} ({time.time() - t0:.0f}s)", flush=True)
 
         await asyncio.gather(*(uno(b) for b in pendientes))
-    print(f"{args.modelo}: listo en {time.time() - t0:.0f}s", flush=True)
+    print(f"{etiqueta}: listo en {time.time() - t0:.0f}s", flush=True)
 
 
 def main() -> None:

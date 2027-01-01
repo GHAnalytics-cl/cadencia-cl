@@ -143,7 +143,7 @@ def test_mcp_v7_version_reportaje_y_alertas_nuevas():
 
     vp = mcp_server.ejecutar_herramienta("verificar_pauta", {
         "texto": "Enviar papeles físicos antes del 18 de octubre al fondo (MIM).",
-        "pauta": "Enviar factura en PDF antes del 18 de octubre a pagos@empresa.cl.",
+        "pauta": "Enviar factura en PDF antes del 18 de octubre a pagos@prueba.invalid.",
         "genero": "correo",
     })
     tipos = {a["tipo"] for a in vp["alertas"]}

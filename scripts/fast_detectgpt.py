@@ -18,12 +18,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import math
 import statistics
 from pathlib import Path
 
 import mlx.core as mx
 from mlx_lm import load
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "src"))
+
+from cadencia_cl.rutas import modelo_publicable  # noqa: E402
 
 ESCORER_DEFECTO = "LiquidAI/LFM2.5-8B-A1B-MLX-8bit"
 
@@ -88,7 +94,7 @@ def main():
         umbral = orden[int(0.9 * (len(orden) - 1))]
         for r in resultados.values():
             r["pasa_p90_humano_pct"] = round(100 * sum(v <= umbral for v in r["valores"]) / max(len(r["valores"]), 1), 1)
-    ruta_salida.write_text(json.dumps({"scorer": args.modelo, "umbral_p90_humano": umbral, "fuentes": resultados},
+    ruta_salida.write_text(json.dumps({"scorer": modelo_publicable(args.modelo, RAIZ), "umbral_p90_humano": umbral, "fuentes": resultados},
                                       ensure_ascii=False, indent=1), encoding="utf-8")
     if umbral is not None:
         print(f"umbral p90 humano = {umbral:+.3f}")

@@ -46,6 +46,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 sys.path.insert(0, str(RAIZ / "scripts"))
 from bench_v7 import CAPAS, hechos_faltantes, rango_literal, rango_resumen  # noqa: E402
+from cadencia_cl.rutas import modelo_publicable, ruta_publicable  # noqa: E402
 from cadencia_cl.slopbench import analizar_texto, plegar  # noqa: E402
 
 PROMPTS_DEFECTO = ["datos/eval/ood_prompts.jsonl", "datos/eval/chat_prompts.jsonl"]
@@ -588,11 +589,12 @@ def main():
         if s.get("rondas"):
             filas_r0.append({"id": pid, "categoria": p.get("categoria"), **revisar_salida(rv, p, s["rondas"][0])})
 
+    skill = args.skill if args.modo_skill == "monolitico" else args.skill_dir
     resumen: dict[str, Any] = {
         "etiqueta": args.etiqueta,
         "modo_skill": args.modo_skill,
-        "skill": args.skill if args.modo_skill == "monolitico" else str(args.skill_dir),
-        "modelo": args.modelo,
+        "skill": ruta_publicable(_resolver_ruta(skill), RAIZ) if skill else None,
+        "modelo": modelo_publicable(args.modelo, RAIZ),
         "rondas": args.rondas,
         "final": resumir(filas),
     }

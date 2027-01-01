@@ -205,19 +205,19 @@ NUEVOS_16 = [
             "Borrador:\n"
             "Estimado paciente:\n"
             "En aras de potenciar la experiencia y optimizar el workflow de nuestra red, queremos entregarte un update "
-            "relevante sobre la atención en Clínica Norte de Antofagasta. A partir del lunes 11 de noviembre, el módulo "
-            "de toma de muestras de calle Prat 540 abrirá a las 7:00 y cerrará a las 13:30 de lunes a sábado. Si necesitas "
+            "relevante sobre la atención en Clínica Simulada de Antofagasta. A partir del lunes 11 de noviembre, el módulo "
+            "de toma de muestras de calle Imaginaria DIR-106 abrirá a las 7:00 y cerrará a las 13:30 de lunes a sábado. Si necesitas "
             "hacer un examen en ayunas, recuerda traer tu orden médica impresa o en PDF y llegar con 15 minutos de "
-            "anticipación. Para tus consultas o feedback, nuestro equipo atenderá en agenda@clinicanorte.cl o al teléfono "
-            "+56 55 241 8800. Esperamos que este robusto cambio mejore significativamente tu experiencia. "
-            "Firma: Dirección de Operaciones, Clínica Norte."
+            "anticipación. Para tus consultas o feedback, nuestro equipo atenderá en ayuda@clinica.invalid o al teléfono "
+            "+XX XX TEL-102 SIM-1002. Esperamos que este robusto cambio mejore significativamente tu experiencia. "
+            "Firma: Dirección de Operaciones, Clínica Simulada."
         ),
         "restricciones": {
             "min_palabras": 120,
             "max_palabras": 210,
             "hechos_obligatorios": [
-                "Clínica Norte", "Antofagasta", "11 de noviembre", "Prat 540",
-                "7:00", "13:30", "PDF", "15 minutos", "agenda@clinicanorte.cl", "241 8800",
+                "Clínica Simulada", "Antofagasta", "11 de noviembre", "Imaginaria DIR-106",
+                "7:00", "13:30", "PDF", "15 minutos", "ayuda@clinica.invalid", "TEL-102 SIM-1002",
             ],
             "formato_json": False,
             "permitir_markdown": False,
@@ -238,8 +238,8 @@ NUEVOS_16 = [
             "productores de aguacate y cítricos afectados por las heladas del 18 y 19 de julio. Según se informó tras las "
             "revisaciones en terreno realizadas por funcionarios de Indap, el daño alcanzó a 310 hectáreas en el valle "
             "del Aconcagua. Los agricultores podrán aplicar al beneficio desde su ordenador o móvil en la web de Indap "
-            "hasta el 14 de agosto, o acercarse en autobús a la oficina de calle Chacabuco 390 entre las 8:30 y las 14:00. "
-            "El director regional de Indap, Sergio Valdivia, manifestó: \"Os informamos que el pago comenzará el 25 de "
+            "hasta el 14 de agosto, o acercarse en autobús a la oficina de calle Inventada DIR-107 entre las 8:30 y las 14:00. "
+            "El director regional de Indap, Julián Simulado, manifestó: \"Os informamos que el pago comenzará el 25 de "
             "agosto directo en CuentaRUT o cuenta bancaria\". Asimismo, cabe destacar que quienes arrienden predios "
             "deberán adjuntar su contrato de alquiler vigente."
         ),
@@ -248,8 +248,8 @@ NUEVOS_16 = [
             "max_palabras": 265,
             "hechos_obligatorios": [
                 "Quillota", "950 mil pesos", "140", "18", "19 de julio", "Indap",
-                "310 hectáreas", "Aconcagua", "14 de agosto", "Chacabuco 390",
-                "8:30", "14:00", "Sergio Valdivia", "25 de agosto", "CuentaRUT",
+                "310 hectáreas", "Aconcagua", "14 de agosto", "Inventada DIR-107",
+                "8:30", "14:00", "Julián Simulado", "25 de agosto", "CuentaRUT",
             ],
             "formato_json": False,
             "permitir_markdown": False,
@@ -480,14 +480,14 @@ NUEVOS_16 = [
             "clientes por el ciclo de septiembre. Pide disculpas directas sin dramatismo ni excusas largas, informa que "
             "las notas de crédito ya fueron emitidas automáticamente y llegarán al correo de facturación antes de las "
             "18:00 de hoy, que ningún cobro automático fue procesado dos veces, y entrega el canal de ayuda "
-            "facturacion@gestionsur.cl y el teléfono +56 2 2840 3100. Firma: Gerencia de Operaciones, GestiónSur."
+            "facturacion@cobro.invalid y el teléfono +XX X TEL-103 SIM-1003. Firma: Gerencia de Operaciones, CobroFicticio."
         ),
         "restricciones": {
             "min_palabras": 110,
             "max_palabras": 195,
             "hechos_obligatorios": [
                 "8 de octubre", "340", "septiembre", "18:00",
-                "facturacion@gestionsur.cl", "2840 3100", "GestiónSur",
+                "facturacion@cobro.invalid", "TEL-103 SIM-1003", "CobroFicticio",
             ],
             "formato_json": False,
             "permitir_markdown": False,
@@ -519,7 +519,7 @@ def main() -> int:
     for r in todos:
         u_pleg = rv.plegar(r["user"])
         for h in r.get("restricciones", {}).get("hechos_obligatorios", []):
-            assert rv.plegar(str(h)) in u_pleg, f"Hecho {h!r} ausente de prompt {r['id']}"
+            assert rv.plegar(str(h)) in u_pleg, f"Hecho obligatorio ausente de prompt {r['id']}"
         toks_u = rv.tokenizar(u_pleg)
         ng_u = {tuple(toks_u[i : i + 5]) for i in range(len(toks_u) - 4)}
         solape = ng_skill & ng_u
@@ -531,7 +531,7 @@ def main() -> int:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     cats = Counter(r["categoria"] for r in todos)
-    print(f"Escrito {RUTA_SALIDA} ({len(todos)} prompts, {len(cats)} géneros):")
+    print(f"Escrito {RUTA_SALIDA.relative_to(RAIZ)} ({len(todos)} prompts, {len(cats)} géneros):")
     for k, v in sorted(cats.items()):
         print(f"  {k:14s}: {v}")
     return 0

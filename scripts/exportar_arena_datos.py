@@ -35,6 +35,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 if str(RAIZ / "src") not in sys.path:
     sys.path.insert(0, str(RAIZ / "src"))
 
+from cadencia_cl.rutas import ruta_publicable  # noqa: E402
+
 RUTA_PROMPTS = RAIZ / "datos/eval/skill/bench_v5_40.jsonl"
 DIR_SKILL = RAIZ / "datos/eval/skill"
 DIR_JUICIO = DIR_SKILL / "juicio"
@@ -350,10 +352,10 @@ def main(argv: list[str] | None = None) -> int:
         f"Exportado Arena Cadencia-CL ({corpus['n_modelos']} modelos × {corpus['n_prompts']} prompts, "
         f"{lb_arena['total_duelos_ciegos']} duelos LLM, higiene copyright OK):"
     )
-    print(f"  - {ruta_lb_arena} ({ruta_lb_arena.stat().st_size:,} bytes)")
-    print(f"  - {ruta_corpus} ({ruta_corpus.stat().st_size:,} bytes)")
+    print(f"  - {ruta_publicable(ruta_lb_arena, RAIZ)} ({ruta_lb_arena.stat().st_size:,} bytes)")
+    print(f"  - {ruta_publicable(ruta_corpus, RAIZ)} ({ruta_corpus.stat().st_size:,} bytes)")
     if not args.sin_docs and args.salida_docs:
-        print(f"  - {args.salida_docs} ({args.salida_docs.stat().st_size:,} bytes)")
+        print(f"  - {ruta_publicable(args.salida_docs, RAIZ)} ({args.salida_docs.stat().st_size:,} bytes)")
     return 0
 
 

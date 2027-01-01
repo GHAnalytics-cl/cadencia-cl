@@ -198,13 +198,13 @@ def test_v61_regresiones_titulo_markdown_y_firma_comunicado(rv):
 
     # 2) Firma institucional larga sin punto final en comunicado NO dispara termina_cortado
     for firma in (
-        "Equipo de Atención a Pacientes, Laboratorio Costa Viña",
-        "Administración Edificio Parque Bustamante",
+        "Equipo de Atención a Pacientes, Laboratorio de Prueba",
+        "Administración Edificio Parque Ficticio",
         "Equipo de Operaciones — Centro Médico Providencia",
     ):
         com = (
             "Estimados pacientes:\n\n"
-            "Desde el lunes 2 de junio los resultados de exámenes se descargarán en resultados.costavina.cl "
+            "Desde el lunes 2 de junio los resultados de exámenes se descargarán en resultados.laboratorio.invalid "
             "usando su RUT y la clave impresa en el comprobante.\n\n"
             f"{firma}"
         )
